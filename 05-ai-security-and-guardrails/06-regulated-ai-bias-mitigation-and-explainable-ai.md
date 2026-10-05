@@ -321,7 +321,7 @@ flowchart LR
 5. **Constrained Prompting**: The system prompt instructs the language model to generate natural language using only the statutory codes provided.
 6. **Output Validation**: An invariant assertion verifies that all mandatory codes exist in the final output before delivery.
 
-In banking architectures, this pipeline enforces dual-read validation. The downstream compliance engine parses the generated output with an invariant AST check: if the language model adds an extraneous, ungrounded explanation (such as referencing an applicant's employer or ZIP code that was never present in the top Shapley drivers), the validator raises a `RegulatoryInvariantBreach` exception. The response is intercepted and dropped immediately, and a pre-compiled statutory notice fallback template is emitted instead. This circuit breaker guarantees that no ungrounded natural language explanation reaches consumer inboxes.
+In banking architectures, this pipeline enforces dual-read validation. The downstream compliance engine parses the generated output with an invariant AST check. If the language model adds an extraneous, ungrounded explanation not present in the top Shapley drivers, the validator raises a `RegulatoryInvariantBreach` exception. The response is intercepted and dropped immediately, and a pre-compiled statutory notice fallback template is emitted instead. This circuit breaker guarantees that no ungrounded natural language explanation reaches consumer inboxes.
 
 ---
 

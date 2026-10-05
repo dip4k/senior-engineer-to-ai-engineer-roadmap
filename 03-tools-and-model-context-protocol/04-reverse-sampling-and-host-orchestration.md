@@ -280,7 +280,7 @@ When hosting multiple MCP servers concurrently over `stdio`, host runtimes face 
 
 Production host runtimes solve this by maintaining non-blocking asynchronous pipe readers paired with worker task queues. The host decouples frame deserialization from payload processing. Incoming tool payloads stream into an in-memory buffer ring, ensuring the subprocess stdout never blocks. Furthermore, host supervisors monitor resident set size (RSS) memory consumption and CPU utilization of child worker processes. If an MCP tool process leaks memory or exceeds 512 megabytes of RAM during data processing, the supervisor issues a graceful SIGTERM signal followed by SIGKILL after a five-second grace period. This process fencing guarantees that individual misbehaved tools cannot exhaust host machine resources or degrade neighboring inference requests.
 
-Additionally, connection health is actively maintained through periodic ping heartbeats. The host sends a `ping` JSON-RPC frame every 15 seconds. If three successive pings fail to receive a pong acknowledgment within a 5-second deadline, the host marks the transport channel dead, evicts pending tool calls with a timeout error, and restarts the underlying child process from a clean initial state.
+Additionally, connection health is actively maintained through periodic ping heartbeats. The host sends a `ping` JSON-RPC frame every 15 seconds. If three successive pings fail to receive an acknowledgment within five seconds, the host marks the transport channel dead. It evicts pending tool calls with a timeout error and restarts the underlying child process from a clean initial state.
 
 ---
 

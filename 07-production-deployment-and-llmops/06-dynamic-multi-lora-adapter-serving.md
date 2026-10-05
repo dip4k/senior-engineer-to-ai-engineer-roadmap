@@ -42,7 +42,7 @@ Think of dynamic multi-adapter serving as an **Industrial Overhead Projector wit
 
 - **The Projector (Frozen Base Model)**: Emits high-powered general linguistic and reasoning intelligence (140 GB).
 - **The Slides (LoRA Adapters)**: Thin, lightweight transparency overlays (50 MB each).
-- **The Batch**: Advanced Tensor Core kernels allow the projector to shine light through Slide A on the left side of the room, Slide B in the center, and Slide C on the right side simultaneously in a single flash!
+- **The Batch**: Advanced Tensor Core kernels project multiple slides simultaneously. Slide A covers the left screen, Slide B the center, and Slide C the right screen in a single pass.
 
 > ⚠️ **Where this analogy breaks**: A physical projector can only overlay slides across the entire beam. In GPU execution, a single forward pass must split the input tensor into slices, applying different adapter matrix multiplications to different tokens in the batch.
 
@@ -325,13 +325,13 @@ if __name__ == "__main__":
 
 ### Production Failure Mode: Adapter Rank Heterogeneity and GPU Kernel Fragmentation
 
-When different tenants provide custom LoRAs trained with widely varying rank configurations (for instance, Tenant A trains with `r=8`, Tenant B with `r=64`, and Tenant C with `r=128`), serving engines encounter computational inefficiencies during the batched segmented GEMM phase.
+When tenants provide LoRAs with varying ranks (such as `r=8`, `r=64`, and `r=128`), serving engines encounter computational inefficiencies during the segmented GEMM phase.
 
 In serving runtimes using naive kernel dispatching, variable ranks prevent the GPU from executing uniform matrix multiplication tiles across tensor cores. The engine is forced to either pad smaller rank matrices up to the maximum observed rank (`r=128`) with zeroes or launch fragmented, individual CUDA kernels for each adapter slice. This padding wastes GPU memory bandwidth and degrades continuous batching throughput.
 
 Production multi-LoRA platforms resolve this through **Rank Standardization Policies**:
 1. **Tiered Standard Ranks**: Platform guidelines restrict tenant fine-tuning pipelines to fixed architectural ranks (for example, standardizing on `r=16` for conversational tasks and `r=64` for complex reasoning or code generation).
-2. **Specialized Segmented Kernels**: Serving frameworks deploy optimized CUDA kernels (such as Punica's BGMV — Batched Generalized Matrix-Vector multiplication or S-LoRA's unified segmented tiling) that dynamically partition GPU thread blocks to handle heterogeneous ranks without excessive memory padding or host synchronization stalls.
+2. **Specialized Segmented Kernels**: Serving frameworks deploy optimized CUDA kernels (such as Punica's BGMV or S-LoRA's unified segmented tiling). These kernels dynamically partition thread blocks to handle heterogeneous ranks without excessive memory padding or host synchronization stalls.
 
 ---
 
@@ -346,13 +346,14 @@ Your engineering team serves 80 distinct customer LoRA adapters on an 8x H100 vL
 
 This issue is caused by **Adapter Memory Thrashing (Page-In Storm)**.
 
-Because your GPU adapter pool holds only 16 active adapters while 80 distinct adapters receive traffic, random request scheduling forces the engine to evict and reload 50 MB adapter weights over the PCIe bus on almost every single continuous batch step. The PCIe bus saturates, stalling GPU execution.
+Your GPU adapter pool holds only 16 active adapters while 80 distinct adapters receive traffic. Random request scheduling forces the engine to evict and reload 50 MB adapter weights over the PCIe bus on nearly every iteration. The PCIe bus saturates, stalling GPU execution.
 
 **Production Solution**:
 Implement **Adapter-Affinity Routing** at the AI Gateway layer:
 1. The gateway routes requests for the same adapter ID to the same engine instance.
 2. The batch scheduler clusters requests for identical adapters into consecutive iterations, ensuring high cache hit rates in the GPU adapter pool.
 3. You increase `--max-loras` to match high-frequency tenants and set `--max-cpu-loras` to keep warm adapters in host RAM.
+4. The engine records adapter hit ratios in Prometheus. If thrashing persists, the orchestrator triggers autoscaling to distribute high-traffic adapters across dedicated instances.
 
 </details>
 

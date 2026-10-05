@@ -398,7 +398,7 @@ Field technicians using mobile tablets in off-grid environments run local voice-
 
 1. Subscribe to the OS Battery Status API (`navigator.getBattery()`) and thermal state hooks.
 2. Restrict continuous autoregressive generation: batch field observations into discrete, on-demand completions rather than open-ended real-time loops.
-3. If battery drops below 20% or thermal throttling is signaled by the OS, throttle generation speed, switch to a smaller 1B quantized model, or alert the technician to connect to external power before initiating subsequent inference tasks.
+3. If battery drops below 20% or thermal throttling is signaled, throttle generation speed or switch to a smaller 1B model. Alternatively, alert the technician to connect to external power before continuing inference tasks.
 </details>
 
 ---

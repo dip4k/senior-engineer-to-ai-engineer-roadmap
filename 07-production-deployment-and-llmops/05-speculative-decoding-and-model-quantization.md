@@ -301,7 +301,7 @@ Step Efficiency               : 4 tokens in 1 target forward pass!
 
 A common operational anti-pattern is pairing an oversized draft model with the target model (such as using an 8B draft model to speculate for a 14B target model). Because autoregressive decoding is memory-bandwidth bound, reading the 8B model's weights on every draft step consumes precious GPU High Bandwidth Memory (HBM) bandwidth. If the draft model execution takes longer than 40% of the target model's forward pass duration, the mathematical speedup ceiling collapses.
 
-Production guidelines mandate that draft models should not exceed 5% to 10% of the target model's parameter count (for example, pairing a 1B to 3B draft model with a 70B target model). Alternatively, platform engineers deploy multi-head speculative architectures (such as Medusa or Eagle) that generate draft tokens directly from the target model's top hidden states, eliminating the need to load and execute an independent secondary model in VRAM.
+Production guidelines mandate that draft models should not exceed 5% to 10% of the target model's parameter count (for example, pairing a 1B to 3B draft model with a 70B target model). Alternatively, platform engineers deploy multi-head speculative architectures (such as Medusa or Eagle). These architectures generate draft tokens directly from the target model's top hidden states without loading a secondary model in VRAM.
 
 ---
 

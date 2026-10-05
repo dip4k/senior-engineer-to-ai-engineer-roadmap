@@ -24,7 +24,7 @@ Phase 2: Decode Phase (Token Generation)
   from High Bandwidth Memory (HBM) to SRAM to compute a single token.
 ```
 
-Because single-user decoding is bound by memory bus speed, the only way to saturate GPU hardware during decode is **dense batching**: reading model weights from HBM once and computing activations across multiple active requests simultaneously.
+Single-user decoding is bound by memory bus speed. The only way to saturate GPU hardware during decode is **dense batching**: reading model weights from HBM once and computing activations across multiple requests simultaneously.
 
 ---
 

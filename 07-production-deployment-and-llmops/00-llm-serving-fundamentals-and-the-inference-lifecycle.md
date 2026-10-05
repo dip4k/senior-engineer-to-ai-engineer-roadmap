@@ -71,7 +71,7 @@ async def chat(request: ChatRequest):
 This naive implementation triggers three critical production failures:
 1. **Premature Out-Of-Memory (OOM) Crashes**: Model weights occupy static memory (e.g., 15 GB for an 8B model in 16-bit). As concurrent requests arrive, each allocates dynamic KV cache memory. Without virtualized paging, variable prompt lengths cause severe memory fragmentation, crashing the GPU process.
 2. **Head-of-Line Blocking**: When Client A sends a 16,000-token document, the GPU enters prompt processing mode for seconds. Concurrent streaming requests from Client B, C, and D stall completely.
-3. **Severe Hardware Underutilization**: Generating tokens sequentially consumes less than 2% of peak GPU compute capacity because compute units spend 98% of their cycles waiting for model weights to travel from High-Bandwidth Memory (HBM) to processor caches.
+3. **Severe Hardware Underutilization**: Sequential token generation uses under 2% of peak GPU compute capacity. Compute units spend 98% of their cycles waiting for weights to travel from High-Bandwidth Memory (HBM) to processor caches.
 
 ---
 
