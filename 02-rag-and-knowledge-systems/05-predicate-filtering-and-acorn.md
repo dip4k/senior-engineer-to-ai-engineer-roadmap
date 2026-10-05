@@ -1,6 +1,6 @@
 # Lesson 05: Predicate Filtering: Multi-Tenant Security and Augmented Connectivity Over Random Neighbors (ACORN) Graph Navigation
 
-> **Tier**: `🔵 Advanced` | **Estimated Read Time**: 20 min | **Prerequisites**: [Phase 02 Lesson 03: Hybrid Search](./03-hybrid-search-bm25-and-hnsw.md), [Phase 02 Lesson 04: Reciprocal Rank Fusion and Cross-Encoder Reranking](./04-reciprocal-rank-fusion-and-cross-encoders.md)  
+> **Tier**: `🔵 Advanced` | **Estimated Read Time**: 20 min | **Last verified**: 2026-10-05 | **Prerequisites**: [Phase 02 Lesson 03: Hybrid Search](./03-hybrid-search-bm25-and-hnsw.md), [Phase 02 Lesson 04: Reciprocal Rank Fusion and Cross-Encoder Reranking](./04-reciprocal-rank-fusion-and-cross-encoders.md)  
 > **Core Concept**: Enforcing enterprise multi-tenant security predicates on vector indexes without suffering filter starvation or graph disconnection, using ACORN 2-hop graph exploration and PostgreSQL pgvector 0.8.0+ iterative scans and Row Level Security (RLS).  
 > **New AI terms introduced**: Predicate Filtering, Filter Starvation, Graph Disconnection, ACORN (Augmented Connectivity Over Random Neighbors), 2-Hop Neighborhood Exploration, Iterative Scan, Row Level Security (RLS), Multi-Tenant Isolation.  
 > **AI terms assumed from earlier lessons**: HNSW, Vector Database, Dense Retrieval, Dot Product, L2 Normalization, Cosine Similarity, Embedding.

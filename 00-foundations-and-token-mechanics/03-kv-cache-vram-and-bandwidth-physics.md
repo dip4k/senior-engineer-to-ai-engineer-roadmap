@@ -1,6 +1,6 @@
 # Lesson 03: The Memory Notebook of a Language Model: Key-Value Cache, Prefill/Decode and Memory Sizing (KV Cache)
 
-> **Tier**: `🟡 Engineering Depth` | **Read time**: ~20 min | **Prerequisites**: [Lesson 02: Transformer Inference & Hardware Realities](./02-transformer-and-hardware-physics.md)  
+> **Tier**: `🟡 Engineering Depth` | **Read time**: ~20 min | **Last verified**: 2026-10-05 | **Prerequisites**: [Lesson 02: Transformer Inference & Hardware Realities](./02-transformer-and-hardware-physics.md)  
 > **Core Concept**: While a model writes an answer it keeps a per-request notebook of what it already worked out about every earlier token, so it never redoes that work. That notebook lives in GPU memory, grows with every token and every user, and is what limits how many people one GPU can serve.  
 > **New AI terms introduced**: KV cache, prefill, decode, time to first token (TTFT), tokens per second (TPS), multi-head attention (MHA), multi-query attention (MQA), grouped-query attention (GQA), multi-head latent attention (MLA), PagedAttention, batching  
 > **AI terms assumed from earlier lessons**: [token](./00-what-is-an-llm.md), [context window](./00-what-is-an-llm.md), [inference](./00-what-is-an-llm.md), [logits](./01-tokenization-and-bpe-mechanics.md), [GPU, VRAM, HBM](./02-transformer-and-hardware-physics.md), [weights](./02-transformer-and-hardware-physics.md), [transformer](./02-transformer-and-hardware-physics.md), [attention](./02-transformer-and-hardware-physics.md), [compute-bound and memory-bound](./02-transformer-and-hardware-physics.md)

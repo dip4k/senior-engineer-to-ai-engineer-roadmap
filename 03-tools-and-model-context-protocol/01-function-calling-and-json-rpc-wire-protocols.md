@@ -1,15 +1,13 @@
 # Lesson 01: Function Calling and Remote Procedure Call (JSON-RPC) Wire Protocols
 
-> **Tier**: `🟡 Engineering Depth`  
-> **Estimated Reading Time**: 35 minutes  
+> **Tier**: `🟡 Engineering Depth` | **Estimated Reading Time**: 35 minutes | **Last verified**: 2026-10-05
 > **Prerequisites**: [Lesson 00: Tool Use Fundamentals & MCP](00-tool-use-and-mcp-fundamentals.md), [Phase 01 Lesson 04: Constrained Decoding](../01-prompt-and-context-engineering/04-constrained-decoding-and-schema-fsm.md)  
 > **Target Audience**: Senior Software Engineers, Systems Architects  
 > 
 > **Core Concept**: Language models generate text — they cannot directly execute code, call APIs, or query databases. **Function calling** (also called tool calling) bridges this gap. The model generates a structured JSON request describing which function it wants to call and its parameters. Your application code executes that function and feeds the result back to the model. Under the hood, this communication often follows the **JSON-RPC 2.0** standard.
 > 
-> **Term Ledger**:
-> - `New AI terms introduced`: `Function Calling`, `Tool Schema`, `Tool Call`, `Tool Result`, `JSON-RPC 2.0`, `Context Bombing`.
-> - `AI terms assumed from earlier lessons`: `Token`, `Prompt`, `Inference`, `Context Window`, `Constrained Decoding`.
+> **New AI terms introduced**: Function Calling, Tool Schema, Tool Call, Tool Result, JSON-RPC 2.0, Context Bombing.  
+> **AI terms assumed from earlier lessons**: Token, Prompt, Inference, Context Window, Constrained Decoding.
 
 ---
 

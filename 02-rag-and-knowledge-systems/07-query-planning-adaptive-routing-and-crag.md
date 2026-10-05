@@ -1,6 +1,6 @@
 # Lesson 07: Query Planning, Adaptive Routing, and Corrective Retrieval (CRAG)
 
-> **Tier**: `🟡 Engineering Depth` | **Estimated Read Time**: 22 min | **Prerequisites**: [Phase 02 Lesson 04: RRF & Cross-Encoders](./04-reciprocal-rank-fusion-and-cross-encoders.md), [Phase 02 Lesson 05: Predicate Filtering](./05-predicate-filtering-and-acorn.md), [Phase 02 Lesson 06: GraphRAG](./06-graphrag-and-entity-traversal.md)  
+> **Tier**: `🟡 Engineering Depth` | **Estimated Read Time**: 22 min | **Last verified**: 2026-10-05 | **Prerequisites**: [Phase 02 Lesson 04: RRF & Cross-Encoders](./04-reciprocal-rank-fusion-and-cross-encoders.md), [Phase 02 Lesson 05: Predicate Filtering](./05-predicate-filtering-and-acorn.md), [Phase 02 Lesson 06: GraphRAG](./06-graphrag-and-entity-traversal.md)  
 > **Core Concept**: Production RAG replaces static linear retrieval with adaptive query routing, multi-question decomposition, and pre-generation confidence evaluators (Corrective RAG) that prune noise or trigger fallback search.  
 > **New AI terms introduced**: Query Decomposition, Adaptive Routing, Corrective RAG (CRAG), Self-RAG, Semantic Cache, Sub-Query.  
 > **AI terms assumed from earlier lessons**: RAG, Vector Database, Dense Retrieval, BM25, Cross-Encoder, GraphRAG, Token, Cosine Similarity, Prompt Caching.

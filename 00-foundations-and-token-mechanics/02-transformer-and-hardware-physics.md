@@ -1,6 +1,6 @@
 # Lesson 02: Why Your Graphics Processing Unit Waits on Memory: Transformers and Hardware Limits (GPU, VRAM, Arithmetic Intensity)
 
-> **Tier**: `🟡 Engineering Depth` | **Read time**: ~16 min | **Prerequisites**: [Lesson 01: Tokenization](./01-tokenization-and-bpe-mechanics.md)  
+> **Tier**: `🟡 Engineering Depth` | **Read time**: ~16 min | **Last verified**: 2026-10-05 | **Prerequisites**: [Lesson 01: Tokenization](./01-tokenization-and-bpe-mechanics.md)  
 > **Core Concept**: A GPU can do far more arithmetic per second than its memory can feed it. Because an LLM writes its reply one token at a time, the speed you see is usually set by memory bandwidth, not by how many math units the chip has.  
 > **New AI terms introduced**: GPU, VRAM, high-bandwidth memory (HBM), FLOPs, arithmetic intensity, compute-bound, memory-bound, parameter (weight), transformer, attention  
 > **AI terms assumed from earlier lessons**: [LLM](./00-what-is-an-llm.md), [token](./00-what-is-an-llm.md), [inference](./00-what-is-an-llm.md), [prompt](./00-what-is-an-llm.md), [softmax](./01-tokenization-and-bpe-mechanics.md)

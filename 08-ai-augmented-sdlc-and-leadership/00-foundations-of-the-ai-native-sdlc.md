@@ -1,9 +1,9 @@
-# Lesson 00: Foundations of the AI-Native SDLC (Software 3.0)
+# Lesson 00: Foundations of the AI-Native Software Development Life Cycle (SDLC)
 
-> **Tier**: `🟢 Core` | **Read time**: ~12 min | **Prerequisites**: [Phase 00: Foundations](../00-foundations-and-token-mechanics/README.md), [Phase 04: Stateful Agents](../04-agentic-systems-and-orchestration/README.md)  
+> **Tier**: `🟢 Core` | **Read time**: ~12 min | **Last verified**: 2026-10-05 | **Prerequisites**: [Phase 00: Foundations](../00-foundations-and-token-mechanics/README.md), [Phase 04: Stateful Agents](../04-agentic-systems-and-orchestration/README.md)  
 > **Core Concept**: Software engineering is shifting from manual syntax typing to autonomous agent orchestration. Developers act as system architects and verification arbiters who guide closed feedback loops.  
 > **New AI terms introduced**: Software 3.0, ReAct loop, closed-loop execution, open-loop generation  
-> **AI terms assumed from earlier lessons**: [token](../00-foundations-and-token-mechanics/01-tokens-and-byte-pair-encoding.md), [context window](../01-prompt-and-context-engineering/01-context-windows-and-attention-budgets.md), [tool](../03-tools-and-model-context-protocol/01-function-calling-mechanics.md), [agent](../04-agentic-systems-and-orchestration/01-agentic-architectures-and-patterns.md)
+> **AI terms assumed from earlier lessons**: [token](../00-foundations-and-token-mechanics/01-tokenization-and-bpe-mechanics.md), [context window](../01-prompt-and-context-engineering/01-context-ast-architecture.md), [tool](../03-tools-and-model-context-protocol/01-function-calling-and-json-rpc-wire-protocols.md), [agent](../04-agentic-systems-and-orchestration/01-workflows-vs-agents-and-orchestration-patterns.md)
 
 ---
 

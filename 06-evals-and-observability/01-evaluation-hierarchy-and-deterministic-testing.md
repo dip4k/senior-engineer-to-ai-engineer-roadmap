@@ -1,6 +1,6 @@
 # Lesson 01: Evaluation Hierarchy and Deterministic Testing: Building the Level 1 Safety Gate
 
-> **Tier**: `🟡 Engineering Depth` | **Read time**: ~16 min | **Prerequisites**: [Lesson 00: Evals & Observability Foundations](./00-evals-and-observability-foundations.md)  
+> **Tier**: `🟡 Engineering Depth` | **Read time**: ~16 min | **Last verified**: 2026-10-05 | **Prerequisites**: [Lesson 00: Evals & Observability Foundations](./00-evals-and-observability-foundations.md)  
 > **Core Concept**: Language models are stochastic engines whose outputs must pass fast, zero-cost deterministic code assertions on CPU before escalating to expensive model-based evaluators.  
 > **New AI terms introduced**: Hamel Husain 3-level evaluation hierarchy, Level 1 evaluation, deterministic code gate, AST validation, latency SLA ceiling, token budget assertion  
 > **AI terms assumed from earlier lessons**: [evaluation (eval)](./00-evals-and-observability-foundations.md), [ground truth](./00-evals-and-observability-foundations.md), [golden dataset](./00-evals-and-observability-foundations.md), [LLM-as-a-Judge](./00-evals-and-observability-foundations.md), [large language model (LLM)](../00-foundations-and-token-mechanics/00-what-is-an-llm.md), [token](../00-foundations-and-token-mechanics/01-tokenization-and-bpe-mechanics.md), [prompt](../01-prompt-and-context-engineering/00-prompt-engineering-fundamentals-roles-and-in-context-learning.md), [tool calling](../03-tools-and-model-context-protocol/00-tool-use-and-mcp-fundamentals.md)
@@ -400,8 +400,8 @@ When establishing Level 1 gates in your CI/CD pipelines, track the following ope
 
 | Evaluation Mechanism | Marginal Cost | Latency | Scalability | Context Nuance | Best Used For |
 |---|---|---|---|---|---|
-| **Level 1: Deterministic Code** | **$0.00 (CPU)** | **< 1 ms** | **Infinite (10k+/s)** | Low (Syntax/Schema) | **Pre-commit hooks, CI/CD PR status gates, schema compliance** |
-| **Level 2: LLM-as-a-Judge** | ~$0.005–$0.03 | 1,000–3,000 ms | Bounded by Rate Limits | High (Reasoning/Tone) | Semantic accuracy, groundedness, reference scoring |
+| **Level 1: Deterministic Code** | **\$0.00 (CPU)** | **< 1 ms** | **Infinite (10k+/s)** | Low (Syntax/Schema) | **Pre-commit hooks, CI/CD PR status gates, schema compliance** |
+| **Level 2: LLM-as-a-Judge** | ~\$0.005–\$0.03 | 1,000–3,000 ms | Bounded by Rate Limits | High (Reasoning/Tone) | Semantic accuracy, groundedness, reference scoring |
 | **Level 3: Online Telemetry** | Telemetry ingestion | Real-time stream | High | Highest (Real Users) | Production drift detection, anomaly mining |
 
 ---

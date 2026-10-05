@@ -1,6 +1,6 @@
 # Lesson 00: LLM Serving Fundamentals & The Inference Lifecycle
 
-> **Tier**: `🟢 Core` | **Read time**: ~12 min | **Prerequisites**: [Phase 00: KV Cache Mechanics](../00-foundations-and-token-mechanics/03-kv-cache-vram-and-bandwidth-physics.md), [Phase 06: Golden Telemetry Signals](../06-evals-and-observability/06-telemetry-metrics-cost-governance-and-golden-signals.md)  
+> **Tier**: `🟢 Core` | **Read time**: ~12 min | **Last verified**: 2026-10-05 | **Prerequisites**: [Phase 00: KV Cache Mechanics](../00-foundations-and-token-mechanics/03-kv-cache-vram-and-bandwidth-physics.md), [Phase 06: Golden Telemetry Signals](../06-evals-and-observability/06-telemetry-metrics-cost-governance-and-golden-signals.md)  
 > **Core Concept**: Serving Large Language Models breaks traditional stateless web server patterns: requests split into compute-bound prompt processing and memory-bandwidth-bound token generation, constrained by GPU memory bus speed.  
 > **New AI terms introduced**: prefill phase, decode phase, arithmetic intensity, memory bandwidth wall, time-to-first-token (TTFT), inter-token latency (ITL), continuous batching  
 > **AI terms assumed from earlier lessons**: [token](../00-foundations-and-token-mechanics/01-tokenization-and-bpe-mechanics.md), [KV cache](../00-foundations-and-token-mechanics/03-kv-cache-vram-and-bandwidth-physics.md), [context window](../01-prompt-and-context-engineering/02-token-budgeting-and-compaction.md), [tokens per second](../06-evals-and-observability/06-telemetry-metrics-cost-governance-and-golden-signals.md)
@@ -115,7 +115,7 @@ flowchart LR
     ```text
     Hardware Balance Point = 989 TFLOPs / 3.35 TB/s ≈ 295 FLOPs/byte
     ```
-  - During **Prefill**, the GPU processes T prompt tokens at once. For 2,048 tokens, arithmetic intensity is ≈ 2,048 FLOPs/byte. Sitting far above 295, the workload is **compute-bound**, utilizing nearly 100% of tensor cores.
+  - During **Prefill**, the GPU processes T prompt tokens at once. For 2,048 tokens, arithmetic intensity is ≈ 2,048 FLOPs/byte. Sitting far above 295, the workload is **compute-bound**, using nearly 100% of tensor cores.
   - During **Decode**, the GPU processes 1 token (T=1). Generating one token requires ≈ 16 billion FLOPs, while reading 16 GB of weights transfers 16 × 10^9 bytes:
     ```text
     Decode Arithmetic Intensity = (2 × Parameters) / (2 Bytes × Parameters) = 1.0 FLOP/byte

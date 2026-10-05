@@ -1,9 +1,9 @@
 # Lesson 04: Designing AI-Friendly Codebases and Strict Typing
 
-> **Tier**: `🟡 Engineering Depth` | **Read time**: ~18 min | **Prerequisites**: [Lesson 02: Spec-Driven Development & Codebase Contracts](./02-spec-driven-development-and-codebase-contracts.md)  
+> **Tier**: `🟡 Engineering Depth` | **Read time**: ~18 min | **Last verified**: 2026-10-05 | **Prerequisites**: [Lesson 02: Spec-Driven Development & Codebase Contracts](./02-spec-driven-development-and-codebase-contracts.md)  
 > **Core Concept**: Structuring software systems for machine comprehension through strict static typing, hexagonal ports and adapters, modular file budgets (<300 lines), and deterministic Abstract Syntax Tree (AST) boundary validation.  
 > **New AI terms introduced**: machine comprehension, symbol tree, AST grep, hexagonal boundary  
-> **AI terms assumed from earlier lessons**: [context window](../01-prompt-and-context-engineering/01-context-windows-and-attention-budgets.md), [Merkle AST indexing](./01-ai-coding-toolchains-and-agent-architectures.md), [Spec-Driven Development](./02-spec-driven-development-and-codebase-contracts.md)
+> **AI terms assumed from earlier lessons**: [context window](../01-prompt-and-context-engineering/01-context-ast-architecture.md), [Merkle AST indexing](./01-ai-coding-toolchains-and-agent-architectures.md), [Spec-Driven Development](./02-spec-driven-development-and-codebase-contracts.md)
 
 ---
 
@@ -38,6 +38,8 @@ WHY AGENTS BREAK IN CLUTTERED CODEBASES
 ```
 
 Human developers navigate messy codebases through memory and informal peer chats. Autonomous coding agents have none of this implicit context. To maximize agent velocity without compromising quality, architects must intentionally design systems for **machine comprehension**.
+
+When an AI agent interacts with strongly typed contracts, the type checker acts as a real-time feedback loop. Pydantic v2 domain schemas and immutable dataclasses provide deterministic compile-time boundaries. This enables language models to verify their proposed code edits against concrete type signatures before running full test suites.
 
 ---
 

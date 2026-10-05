@@ -1,15 +1,13 @@
 # Lesson 00: Tool Use Fundamentals & The Model Context Protocol (MCP)
 
-> **Tier**: `🟢 Core`  
-> **Estimated Reading Time**: 25 minutes  
+> **Tier**: `🟢 Core` | **Estimated Reading Time**: 25 minutes | **Last verified**: 2026-10-05
 > **Prerequisites**: [Phase 00 Lesson 01](../00-foundations-and-token-mechanics/01-tokenization-and-bpe-mechanics.md) (Tokens & Inference), [Phase 01 Lesson 00](../01-prompt-and-context-engineering/00-prompt-engineering-fundamentals-roles-and-in-context-learning.md) (Prompt Engineering)  
 > **Target Audience**: Backend Engineers, Systems Architects  
 > 
 > **Core Concept**: Language models predict words based on probabilities. They cannot run code, execute SQL, or access network sockets. **Tool use** (or **function calling**) solves this limitation: the model outputs structured JSON declaring which function it wants to call and what arguments to pass. Your host application intercepts that JSON, runs the real code safely, and feeds the result back to the model. The **Model Context Protocol (MCP)** provides an open, universal standard for this host-to-tool communication.
 > 
-> **Term Ledger**:
-> - `New AI terms introduced`: `Tool Use` / `Function Calling`, `Tool Schema`, `Tool Call`, `Tool Execution Loop`, `Model Context Protocol (MCP)`.
-> - `AI terms assumed from earlier lessons`: `Token`, `Prompt`, `Inference`, `Context Window`, `Hallucination`.
+> **New AI terms introduced**: Tool Use / Function Calling, Tool Schema, Tool Call, Tool Execution Loop, Model Context Protocol (MCP).  
+> **AI terms assumed from earlier lessons**: Token, Prompt, Inference, Context Window, Hallucination.
 
 ---
 

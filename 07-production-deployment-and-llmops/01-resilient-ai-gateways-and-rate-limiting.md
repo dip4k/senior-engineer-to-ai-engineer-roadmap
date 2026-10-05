@@ -1,6 +1,6 @@
 # Lesson 01: Resilient Multi-Provider AI Gateways & Rate Limiting
 
-> **Tier**: `🟢 Core` | **Read time**: ~15 min | **Prerequisites**: [Lesson 00: LLM Serving Fundamentals](./00-llm-serving-fundamentals-and-the-inference-lifecycle.md)  
+> **Tier**: `🟢 Core` | **Read time**: ~15 min | **Last verified**: 2026-10-05 | **Prerequisites**: [Lesson 00: LLM Serving Fundamentals](./00-llm-serving-fundamentals-and-the-inference-lifecycle.md)  
 > **Core Concept**: Traditional request-based rate limiting fails for LLMs because token costs vary by orders of magnitude; an AI gateway protects infrastructure with two-phase token reservation, circuit breakers, and automated multi-provider failover.  
 > **New AI terms introduced**: token-bucket rate limiting, two-phase token reservation, fallback cascade, circuit breaker, decorrelated jitter  
 > **AI terms assumed from earlier lessons**: [token](../00-foundations-and-token-mechanics/01-tokenization-and-bpe-mechanics.md), [time-to-first-token](./00-llm-serving-fundamentals-and-the-inference-lifecycle.md), [tokens per second](./00-llm-serving-fundamentals-and-the-inference-lifecycle.md)
@@ -118,7 +118,7 @@ flowchart TD
 
 - 🧒 **Analogy**: A dual-fuel generator at a data center that seamlessly switches from primary natural gas to backup diesel when municipal gas pressure drops.
 - ⚙️ **Engineering**: 
-  - The gateway maintains ordered provider pools (e.g., Tier 1: Anthropic Claude 3.7 Sonnet → Tier 2: Google Gemini 2.5 Flash → Tier 3: Internal vLLM cluster).
+  - The gateway maintains ordered provider pools (e.g., Tier 1: Anthropic Claude 3.7 Sonnet as of 2025-02 → Tier 2: Google Gemini 2.5 Flash → Tier 3: Internal vLLM cluster).
   - When the primary circuit breaker trips to `OPEN` or returns an unrecoverable 5xx status, the gateway automatically transforms the payload schema and invokes the secondary provider.
   - The gateway normalizes responses into a single OpenAI-compatible JSON schema, insulating downstream application code from provider-specific wire schemas.
 - ⚠️ **What breaks if you skip this**: Upstream provider outages (such as regional cloud networking failures) become direct outages for your end-users.

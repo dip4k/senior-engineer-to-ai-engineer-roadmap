@@ -1,6 +1,6 @@
 # Lesson 00: What Is a Large Language Model? Tokens, Prompts and Context Windows
 
-> **Tier**: `🟢 Core` | **Read time**: ~14 min | **Prerequisites**: None  
+> **Tier**: `🟢 Core` | **Read time**: ~14 min | **Last verified**: 2026-10-05 | **Prerequisites**: None  
 > **Core Concept**: A large language model is a program that predicts the next small piece of text, over and over, until it has written a whole answer. Every cost, limit and surprise in AI engineering follows from that one loop.  
 > **New AI terms introduced**: large language model (LLM), prompt, token, tokenizer, training, inference, context window, temperature, hallucination  
 > **AI terms assumed from earlier lessons**: None

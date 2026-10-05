@@ -29,7 +29,7 @@
    - State mutations on Domain Entities must occur through explicit methods returning `Result<T>` or raising domain events.
 4. **Data Access & Idempotency**:
    - All state-altering HTTP endpoints (`POST`, `PUT`, `PATCH`) must enforce the `Idempotency-Key` HTTP header.
-   - Never write raw unparameterized SQL strings. All queries must utilize EF Core with compiled queries or strongly typed Dapper queries with explicit parameter mapping.
+   - Never write raw unparameterized SQL strings. All queries must use EF Core with compiled queries or strongly typed Dapper queries with explicit parameter mapping.
 
 ---
 

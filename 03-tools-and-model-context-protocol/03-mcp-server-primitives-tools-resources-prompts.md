@@ -1,15 +1,13 @@
 # Lesson 03: Model Context Protocol (MCP) Server Primitives: Tools, Resources, Prompts & Elicitation
 
-> **Tier**: `🟡 Engineering Depth`  
-> **Estimated Reading Time**: 50 minutes  
+> **Tier**: `🟡 Engineering Depth` | **Estimated Reading Time**: 50 minutes | **Last verified**: 2026-10-05
 > **Prerequisites**: [Lesson 02: MCP Architecture, Transports & Lifecycle](02-mcp-architecture-transports-and-lifecycle.md)  
 > **Target Audience**: Senior Software Engineers, Systems Architects  
 > 
 > **Core Concept**: An MCP server exposes distinct types of capabilities to AI applications: **Tools** (executable actions that query or mutate state), **Resources** (passive, read-only data attached via URI schemas), **Prompts** (reusable prompt templates for user workflows), and **Elicitation** (pausing execution to request missing parameters or human confirmation). Think of it like a REST API: tools are POST/PUT mutations, resources are GET queries, and prompts are dynamic request templates.
 > 
-> **Term Ledger**:
-> - `New AI terms introduced`: `MCP Tool`, `MCP Resource`, `MCP Prompt`, `Elicitation`, `Resource URI`.
-> - `AI terms assumed from earlier lessons`: `MCP Host`, `MCP Client`, `MCP Server`, `JSON-RPC 2.0`.
+> **New AI terms introduced**: MCP Tool, MCP Resource, MCP Prompt, Elicitation, Resource URI.  
+> **AI terms assumed from earlier lessons**: MCP Host, MCP Client, MCP Server, JSON-RPC 2.0.
 
 ---
 

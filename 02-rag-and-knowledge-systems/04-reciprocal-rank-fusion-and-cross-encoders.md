@@ -1,6 +1,6 @@
 # Lesson 04: Reciprocal Rank Fusion and Cross-Encoder Reranking
 
-> **Tier**: `🟡 Engineering Depth` | **Estimated Read Time**: 22 min | **Prerequisites**: [Phase 02 Lesson 03: Hybrid Search](./03-hybrid-search-bm25-and-hnsw.md)  
+> **Tier**: `🟡 Engineering Depth` | **Estimated Read Time**: 22 min | **Last verified**: 2026-10-05 | **Prerequisites**: [Phase 02 Lesson 03: Hybrid Search](./03-hybrid-search-bm25-and-hnsw.md)  
 > **Core Concept**: Merging lexical and vector search scores requires rank-harmonic mathematics (RRF, k=60) to prevent outlier score distortion, followed by deep cross-encoder reranking over top candidates.  
 > **New AI terms introduced**: Reciprocal Rank Fusion (RRF), Cross-Encoder, Bi-Encoder, Score Normalization Fallacy, MRR (Mean Reciprocal Rank), NDCG (Normalized Discounted Cumulative Gain), Hit Rate@K.  
 > **AI terms assumed from earlier lessons**: RAG, BM25, HNSW, Vector Database, Dense Retrieval, Sparse Lexical Retrieval, Cosine Similarity, Self-Attention.
@@ -371,7 +371,7 @@ Test your architectural intuition:
 > **Scenario**: A search query returns an exact keyword hit on BM25 with a score of `42.8`, while the second document scores `3.1`. The vector search returns cosine similarity scores of `0.82` for Document B and `0.80` for Document A.
 >
 > 1. Why does applying Min-Max normalization and linear weighting `(0.5 * BM25 + 0.5 * Vector)` fail in this scenario?
-> 2. How does Reciprocal Rank Fusion ($k=60$) solve this issue?
+> 2. How does Reciprocal Rank Fusion (k = 60) solve this issue?
 
 <details>
 <summary><b>View Solution</b></summary>

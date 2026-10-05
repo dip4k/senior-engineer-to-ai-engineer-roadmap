@@ -1,6 +1,6 @@
 # Lesson 01: How Text Becomes Tokens, and Tokens Become Text: Byte-Pair Encoding (BPE) and Sampling
 
-> **Tier**: `🟡 Engineering Depth` | **Read time**: ~22 min | **Prerequisites**: [Lesson 00: What Is a Large Language Model?](./00-what-is-an-llm.md)  
+> **Tier**: `🟡 Engineering Depth` | **Read time**: ~22 min | **Last verified**: 2026-10-05 | **Prerequisites**: [Lesson 00: What Is a Large Language Model?](./00-what-is-an-llm.md)  
 > **Core Concept**: A model never sees your text. It sees a row of integers produced by a fixed splitting scheme, and it answers with a score for every possible next integer. This lesson shows how the splitting scheme (byte-pair encoding) works, why it makes some text cost far more than other text, and how those scores become the next token.  
 > **New AI terms introduced**: vocabulary, token ID, subword, byte-pair encoding (BPE), logits, softmax, sampling, greedy decoding, top-k, top-p (and a deeper look at temperature)  
 > **AI terms assumed from earlier lessons**: [large language model (LLM)](./00-what-is-an-llm.md), [prompt](./00-what-is-an-llm.md), [token](./00-what-is-an-llm.md), [tokenizer](./00-what-is-an-llm.md), [context window](./00-what-is-an-llm.md), [temperature](./00-what-is-an-llm.md)

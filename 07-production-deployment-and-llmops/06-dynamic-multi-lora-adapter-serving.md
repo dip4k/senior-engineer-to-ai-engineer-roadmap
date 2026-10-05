@@ -1,6 +1,6 @@
 # Lesson 06: Dynamic Multi-LoRA Adapter Serving at Scale
 
-> **Tier**: `🔵 Advanced` | **Read time**: ~16 min | **Prerequisites**: [Lesson 04: Continuous Batching, PagedAttention & RadixAttention](./04-vllm-continuous-batching-and-radixattention.md)  
+> **Tier**: `🔵 Advanced` | **Read time**: ~16 min | **Last verified**: 2026-10-05 | **Prerequisites**: [Lesson 04: Continuous Batching, PagedAttention & RadixAttention](./04-vllm-continuous-batching-and-radixattention.md)  
 > **Core Concept**: Serving hundreds of fine-tuned domain models on dedicated GPU clusters is economically unviable; dynamic Multi-LoRA runtimes host a single frozen base model and apply low-rank adapter matrices to disparate requests in the same batch.  
 > **New AI terms introduced**: LoRA adapter, low-rank adaptation, segmented batched GEMM, adapter memory paging, S-LoRA  
 > **AI terms assumed from earlier lessons**: [token](../00-foundations-and-token-mechanics/01-tokenization-and-bpe-mechanics.md), [continuous batching](./00-llm-serving-fundamentals-and-the-inference-lifecycle.md), [PagedAttention](./04-vllm-continuous-batching-and-radixattention.md)
@@ -322,6 +322,16 @@ if __name__ == "__main__":
 | **In-Context Prompting** | High (Inflates prompt tokens). | Moderate. | High TTFT (Extra tokens). | Unlimited (No weights). |
 | **Dedicated Full Models** | Astronomical (~20,000 USD/mo/model). | **Highest.** | Zero adapter overhead. | Very Low (< 5 due to cost). |
 | **Dynamic Multi-LoRA (vLLM)** | **Lowest (Shared cluster).** | **High (Custom weights).** | Negligible (< 3% latency delta). | **Hundreds (100–500+).** |
+
+### Production Failure Mode: Adapter Rank Heterogeneity and GPU Kernel Fragmentation
+
+When different tenants provide custom LoRAs trained with widely varying rank configurations (for instance, Tenant A trains with `r=8`, Tenant B with `r=64`, and Tenant C with `r=128`), serving engines encounter computational inefficiencies during the batched segmented GEMM phase.
+
+In serving runtimes using naive kernel dispatching, variable ranks prevent the GPU from executing uniform matrix multiplication tiles across tensor cores. The engine is forced to either pad smaller rank matrices up to the maximum observed rank (`r=128`) with zeroes or launch fragmented, individual CUDA kernels for each adapter slice. This padding wastes GPU memory bandwidth and degrades continuous batching throughput.
+
+Production multi-LoRA platforms resolve this through **Rank Standardization Policies**:
+1. **Tiered Standard Ranks**: Platform guidelines restrict tenant fine-tuning pipelines to fixed architectural ranks (for example, standardizing on `r=16` for conversational tasks and `r=64` for complex reasoning or code generation).
+2. **Specialized Segmented Kernels**: Serving frameworks deploy optimized CUDA kernels (such as Punica's BGMV — Batched Generalized Matrix-Vector multiplication or S-LoRA's unified segmented tiling) that dynamically partition GPU thread blocks to handle heterogeneous ranks without excessive memory padding or host synchronization stalls.
 
 ---
 

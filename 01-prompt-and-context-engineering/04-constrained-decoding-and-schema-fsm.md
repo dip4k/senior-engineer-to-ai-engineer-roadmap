@@ -1,7 +1,7 @@
 # Lesson 04: Constrained Decoding & Schema FSMs
 
-> **Tier**: `🟡 Engineering Depth` | **Read time**: ~18 min | **Prerequisites**: [Lesson 00: Prompt Engineering Fundamentals](./00-prompt-engineering-fundamentals-roles-and-in-context-learning.md), [Lesson 01: Context AST Architecture](./01-context-ast-architecture.md)  
-> **Core Concept**: Natural language prompt begging and generic JSON Mode cannot prevent syntax slipping or schema hallucination in production. Constrained grammar decoding enforces a Deterministic Finite Automaton (DFA) directly inside the GPU sampling loop, masking illegal token logits to $-\infty$ so that emitted outputs are mathematically guaranteed to match your Pydantic or JSON schema.  
+> **Tier**: `🟡 Engineering Depth` | **Read time**: ~18 min | **Last verified**: 2026-10-05 | **Prerequisites**: [Lesson 00: Prompt Engineering Fundamentals](./00-prompt-engineering-fundamentals-roles-and-in-context-learning.md), [Lesson 01: Context AST Architecture](./01-context-ast-architecture.md)  
+> **Core Concept**: Natural language prompt begging and generic JSON Mode cannot prevent syntax slipping or schema hallucination in production. Constrained grammar decoding enforces a Deterministic Finite Automaton (DFA) directly inside the GPU sampling loop, masking illegal token logits to -∞ so that emitted outputs are mathematically guaranteed to match your Pydantic or JSON schema.  
 > **New AI terms introduced**: Constrained decoding (grammar-guided generation), logit masking, Deterministic Finite Automaton (DFA) / FSM, vocabulary partitioning, over-constrained schema deadlock.  
 > **AI terms assumed from earlier lessons**: [Token](../00-foundations-and-token-mechanics/01-tokenization-and-bpe-mechanics.md), [Vocabulary](../00-foundations-and-token-mechanics/01-tokenization-and-bpe-mechanics.md), [Logits](../00-foundations-and-token-mechanics/02-transformer-and-hardware-physics.md), [Softmax](../00-foundations-and-token-mechanics/02-transformer-and-hardware-physics.md), [Autoregressive decode](../00-foundations-and-token-mechanics/03-kv-cache-vram-and-bandwidth-physics.md), [Context AST](./01-context-ast-architecture.md).
 
@@ -81,13 +81,13 @@ In constrained decoding, the grammar acts as a physical gate on the output befor
 A **Deterministic Finite Automaton (DFA)** (or **Finite State Machine**) is a computational model consisting of a finite set of states and transitions. In constrained decoding, the schema compiles into a DFA where each state represents the grammatical context of the output.
 
 * 🧒 **The Analogy**: A train track switch. The train can only travel along tracks that have been laid. If the track branches only to the left, the train cannot physically turn right.
-* ⚙️ **The Engineering**: Before generation begins, the runtime compiles the JSON schema into a state machine. At each step `t`, the current state $S_t$ dictates exactly which characters or tokens are grammatically permitted next.
+* ⚙️ **The Engineering**: Before generation begins, the runtime compiles the JSON schema into a state machine. At each step `t`, the current state S_t dictates exactly which characters or tokens are grammatically permitted next.
 
 ---
 
 ### Token-Level Logit Masking
 
-**Logit masking** is the process of modifying the model's raw unnormalized output scores (logits) before softmax sampling, setting the scores of illegal tokens to negative infinity ($-\infty$).
+**Logit masking** is the process of modifying the model's raw unnormalized output scores (logits) before softmax sampling, setting the scores of illegal tokens to negative infinity (-∞).
 
 * 🧒 **The Analogy**: Covering all wrong answers on a multiple-choice exam with black tape before picking an answer. You can only choose from the uncovered options.
 * ⚙️ **The Engineering**: Examine the forward pass at the token logit level:
@@ -111,8 +111,8 @@ flowchart TD
 #### Step-by-Step Logit Masking Walkthrough:
 1. **FSM State Query**: The generation runtime maintains a state machine compiled from the schema. At step `t`, the state machine determines valid grammatical continuations. For example, after `"age": `, only digits `0-9` are legally permitted.
 2. **Grammar Evaluation**: The engine looks up which tokens in the 128,000-token vocabulary match the allowed character sequences.
-3. **Bitmask Construction**: An additive mask vector $M_t$ is constructed. Legal tokens receive `0.0`. All illegal tokens receive $-\infty$.
-4. **Raw Logits Arrival**: The transformer emits unnormalized raw logits $L_t$ for all vocabulary tokens from its final linear layer.
+3. **Bitmask Construction**: An additive mask vector M_t is constructed. Legal tokens receive `0.0`. All illegal tokens receive -∞.
+4. **Raw Logits Arrival**: The transformer emits unnormalized raw logits L_t for all vocabulary tokens from its final linear layer.
 5. **Additive Masking**: The mask is added directly to the raw logits:
    ```text
    L_masked[token] = L_t[token]       if token in Allowed_Tokens(State)
@@ -123,7 +123,7 @@ flowchart TD
    e^(-infinity) = 0.0
    ```
    The probability of sampling any illegal token becomes strictly 0.0.
-7. **Emit & Transition**: The sampled token is emitted to the output buffer, and the FSM advances to state $S_{t+1}$ (for example, expecting a closing brace or comma).
+7. **Emit & Transition**: The sampled token is emitted to the output buffer, and the FSM advances to state S_{t+1} (for example, expecting a closing brace or comma).
 
 * ⚠️ **What happens if you skip this?** Downstream parsers crash on missing keys or trailing commas, forcing expensive secondary LLM retry loops.
 
@@ -378,7 +378,7 @@ CVEs:        ['CVE-2024-45321', 'CVE-2025-10294']
 2. How does FSM logit masking mathematically prevent illegal tokens from being generated?
    <details>
    <summary>Reveal Answer</summary>
-   The generation runtime tracks the current state in a Deterministic Finite Automaton (DFA). It sets the logits of all grammatically illegal tokens to $-\infty$. When the softmax function calculates sampling probabilities, $e^{-\infty} = 0.0$, making it mathematically impossible to sample an illegal token.
+   The generation runtime tracks the current state in a Deterministic Finite Automaton (DFA). It sets the logits of all grammatically illegal tokens to -∞. When the softmax function calculates sampling probabilities, exp(-∞) = 0.0, making it mathematically impossible to sample an illegal token.
    </details>
 
 3. What is an over-constrained schema deadlock, and how should an architect prevent it?
@@ -394,7 +394,7 @@ CVEs:        ['CVE-2024-45321', 'CVE-2025-10294']
 ### Key Takeaways
 - **Never Parse Free-Form JSON in Production**: Natural language prompt begging and regex stripping fail under high volume.
 - **JSON Mode != Schema Conformance**: JSON Mode guarantees syntax, not schema keys or type contracts.
-- **FSM Logit Masking is Mathematical**: Masking illegal tokens with $-\infty$ guarantees 100% schema adherence at the GPU sampling layer.
+- **FSM Logit Masking is Mathematical**: Masking illegal tokens with -∞ guarantees 100% schema adherence at the GPU sampling layer.
 - **XGrammar is the Modern Standard**: High-throughput engines co-design grammar evaluation with GPU tensor kernels to achieve sub-millisecond masking overhead.
 - **Always Design Escape Hatches**: Include nullable fields and uncertainty enums to prevent over-constrained schema deadlocks.
 

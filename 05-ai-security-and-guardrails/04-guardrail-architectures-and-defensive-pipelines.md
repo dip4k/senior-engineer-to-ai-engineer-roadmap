@@ -1,9 +1,9 @@
 # Lesson 04: Guardrail Architectures: Multi-Tier Latency Pipelines & Safety Classifiers
 
-> **Tier**: `🟡 Engineering Depth` | **Read time**: ~16 min | **Prerequisites**: [Lesson 01: AI Threat Modeling & OWASP Top 10](./01-threat-modeling-and-owasp-top-10.md), [Lesson 02: Prompt Injection Defenses](./02-prompt-injection-defenses-and-jailbreaks.md)  
+> **Tier**: `🟡 Engineering Depth` | **Read time**: ~16 min | **Last verified**: 2026-10-05 | **Prerequisites**: [Lesson 01: AI Threat Modeling & OWASP Top 10](./01-threat-modeling-and-owasp-top-10.md), [Lesson 02: Prompt Injection Defenses](./02-prompt-injection-defenses-and-jailbreaks.md)  
 > **Core Concept**: Production AI guardrails are multi-tier pipelines balancing strict latency budgets (sub-1ms regex → 20ms SLM classifiers → 200ms safety models) across pre-inference and post-inference execution boundaries.  
 > **New AI terms introduced**: guardrail, pre-inference guard, post-inference guard, SLM classifier, semantic router, PII vault  
-> **AI terms assumed from earlier lessons**: [prompt injection](./00-ai-security-fundamentals-and-defense-in-depth.md), [canary token](./00-ai-security-fundamentals-and-defense-in-depth.md), [token](../../00-foundations-and-token-mechanics/01-tokenization-and-bpe-mechanics.md), [context window](../../01-prompt-and-context-engineering/01-context-windows-and-attention-budgets.md), [tool calling](../../03-tools-and-model-context-protocol/01-function-calling-and-tool-schemas.md)
+> **AI terms assumed from earlier lessons**: [prompt injection](./00-ai-security-fundamentals-and-defense-in-depth.md), [canary token](./00-ai-security-fundamentals-and-defense-in-depth.md), [token](../00-foundations-and-token-mechanics/01-tokenization-and-bpe-mechanics.md), [context window](../01-prompt-and-context-engineering/01-context-ast-architecture.md), [tool calling](../03-tools-and-model-context-protocol/01-function-calling-and-json-rpc-wire-protocols.md)
 
 ---
 
@@ -276,6 +276,14 @@ Leaked Output Safe: False (Canary extraction intercepted!)
 | **SLM Classifiers (ShieldGemma 2B)** | 15–25 ms | Low-to-Moderate | Low (Contextually aware) | Tier 1 overt jailbreak and safety filtering. |
 | **Heavy Safety Classifiers (Llama Guard 3)** | 100–300 ms | High (Dedicated GPU) | Very Low (Trained taxonomy) | Tier 2 multi-category regulatory audit. |
 | **Conversational Rails (NeMo Colang 2.0)** | 50–200 ms | Moderate (FSM logic) | Low | Multi-turn dialog flow and topic governance. |
+
+### Production Circuit Breakers: Fail-Open vs. Fail-Closed
+
+In high-load production environments, safety classifiers can become saturated or experience upstream GPU timeouts. Security architects must explicitly define circuit breaker policies:
+
+1. **Fail-Closed for Tool Mutators**: The gateway must fail closed if an ingress guardrail times out while guarding an agent that executes financial transfers or database writes. In this scenario, it rejects the request with HTTP 503.
+2. **Fail-Open for Informational Retrieval**: For read-only conversational queries, an enterprise may fail open to an aggressive deterministic regex fallback when the neural classifier exceeds its 50ms timeout window.
+3. **Telemetry & Shedding**: Export guardrail latency spans to OpenTelemetry collectors. If P95 latency for neural moderation exceeds 80ms under peak load, shed traffic by downgrading to lightweight deterministic checks while raising operator alerts.
 
 ---
 

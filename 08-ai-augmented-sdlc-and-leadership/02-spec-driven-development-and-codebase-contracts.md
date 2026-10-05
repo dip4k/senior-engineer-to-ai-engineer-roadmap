@@ -1,9 +1,9 @@
 # Lesson 02: Spec-Driven Development and Codebase Contracts (SDD)
 
-> **Tier**: `🟢 Core` | **Read time**: ~14 min | **Prerequisites**: [Lesson 01: AI Coding Toolchains & Architectures](./01-ai-coding-toolchains-and-agent-architectures.md)  
+> **Tier**: `🟢 Core` | **Read time**: ~14 min | **Last verified**: 2026-10-05 | **Prerequisites**: [Lesson 01: AI Coding Toolchains & Architectures](./01-ai-coding-toolchains-and-agent-architectures.md)  
 > **Core Concept**: Spec-Driven Development replaces ad-hoc conversational chat with version-controlled machine contracts (`AGENT.md`, `.cursor/rules/*.mdc`, OpenAPI 3.1) at the repository root, keeping context lean via the Kernel and Pointer pattern.  
 > **New AI terms introduced**: Spec-Driven Development (SDD), codebase constitution, Kernel and Pointer pattern, attention dilution, instruction decay  
-> **AI terms assumed from earlier lessons**: [token](../00-foundations-and-token-mechanics/01-tokens-and-byte-pair-encoding.md), [context window](../01-prompt-and-context-engineering/01-context-windows-and-attention-budgets.md), [prompt caching](./01-ai-coding-toolchains-and-agent-architectures.md)
+> **AI terms assumed from earlier lessons**: [token](../00-foundations-and-token-mechanics/01-tokenization-and-bpe-mechanics.md), [context window](../01-prompt-and-context-engineering/01-context-ast-architecture.md), [prompt caching](./01-ai-coding-toolchains-and-agent-architectures.md)
 
 ---
 
@@ -44,7 +44,7 @@ To build durable software with autonomous agents, engineering teams must transit
 ## 2. The Mental Model: The Michelin Kitchen Station Handbook
 
 Imagine the kitchen of a three-star restaurant with twelve line cooks:
-- If the executive chef had to visit every station each morning to verbally recite: *"Slice the carrots into two-inch matchsticks, cook the risotto with unsalted butter, and never use tap water,"* the kitchen would collapse into chaos within an hour.
+- If the chef had to visit every station each morning to verbally recite recipes and knife cuts, the kitchen would collapse into chaos within an hour.
 - Instead, the kitchen runs on an immutable, laminated **Station Handbook** posted at every prep table. It specifies exact knife cuts, cooking temperatures, allergen protocols, and plating rules.
 
 ```mermaid

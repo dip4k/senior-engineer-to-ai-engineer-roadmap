@@ -1,6 +1,6 @@
 # Lesson 06: Graph Retrieval-Augmented Generation (GraphRAG) and Entity Traversal
 
-> **Tier**: `🔵 Advanced` | **Estimated Read Time**: 24 min | **Prerequisites**: [Phase 02 Lesson 03: Hybrid Search](./03-hybrid-search-bm25-and-hnsw.md), [Phase 02 Lesson 05: Predicate Filtering and ACORN Graph Navigation](./05-predicate-filtering-and-acorn.md)  
+> **Tier**: `🔵 Advanced` | **Estimated Read Time**: 24 min | **Last verified**: 2026-10-05 | **Prerequisites**: [Phase 02 Lesson 03: Hybrid Search](./03-hybrid-search-bm25-and-hnsw.md), [Phase 02 Lesson 05: Predicate Filtering and ACORN Graph Navigation](./05-predicate-filtering-and-acorn.md)  
 > **Core Concept**: Synthesizing dataset-wide insights using GraphRAG (Graph Retrieval-Augmented Generation)—combining hierarchical community clustering (Leiden algorithm) with enterprise schemas to answer holistic queries without semantic drift.  
 > **New AI terms introduced**: GraphRAG, Leiden Community Detection, Community Summaries, Global Search (Map-Reduce), Local Search (Entity Traversal), Semantic Bleed, Dual-Level Retrieval (LightRAG).  
 > **AI terms assumed from earlier lessons**: RAG, Vector Database, Dense Retrieval, Embedding, HNSW, Predicate Filtering, Context Window.

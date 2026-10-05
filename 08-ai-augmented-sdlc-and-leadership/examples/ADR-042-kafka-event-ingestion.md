@@ -34,7 +34,7 @@ During morning traffic spikes, connection pool exhaustion causes API latency to 
 Chosen Option: **Option A (Apache Kafka)**.
 
 ### Rationale:
-- **Partition-Keyed Ordering**: By utilizing `DeviceId` as the Kafka message partition key, events for any single device are guaranteed to be processed in strict chronological sequence by a single partition consumer.
+- **Partition-Keyed Ordering**: By using `DeviceId` as the Kafka message partition key, events for any single device are guaranteed to be processed in strict chronological sequence by a single partition consumer.
 - **High Throughput & Low Latency**: Kafka's append-only sequential log architecture effortlessly handles 150k events/sec at single-digit millisecond write latencies.
 - **Replayability**: Configurable multi-day log retention allows consumer services to be taken down for maintenance and replay state without data loss.
 

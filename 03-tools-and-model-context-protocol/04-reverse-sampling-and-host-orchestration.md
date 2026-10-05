@@ -1,15 +1,13 @@
 # Lesson 04: Host Orchestration, Execution Governors, and Sampling Lifecycle
 
-> **Tier**: `⚫ Deep Dive`  
-> **Estimated Reading Time**: 45 minutes  
+> **Tier**: `⚫ Deep Dive` | **Estimated Reading Time**: 45 minutes | **Last verified**: 2026-10-05
 > **Prerequisites**: [Lesson 02: MCP Architecture, Transports & Lifecycle](02-mcp-architecture-transports-and-lifecycle.md), [Lesson 03: MCP Server Primitives](03-mcp-server-primitives-tools-resources-prompts.md)  
 > **Target Audience**: Senior Software Engineers, Systems Architects  
 > 
 > **Core Concept**: In standard tool use, the flow is unidirectional: the model calls tools. In advanced setups, tool servers can request the host application to generate completions (**reverse sampling**). More critically, the MCP host acts as the supervisor kernel: managing process pools, enforcing token limits, compacting bloated payloads, and tripping circuit breakers on infinite retry loops. This lesson covers host orchestration mechanics and the architectural reasons why reverse sampling evolved toward host-side agent loops.
 > 
-> **Term Ledger**:
-> - `New AI terms introduced`: `Host Orchestration`, `Reverse Sampling`, `Execution Governor`, `Oscillation Circuit Breaker`, `Context Compaction`.
-> - `AI terms assumed from earlier lessons`: `MCP Host`, `MCP Server`, `MCP Tool`, `Context Window`.
+> **New AI terms introduced**: Host Orchestration, Reverse Sampling, Execution Governor, Oscillation Circuit Breaker, Context Compaction.  
+> **AI terms assumed from earlier lessons**: MCP Host, MCP Server, MCP Tool, Context Window.
 
 ---
 
@@ -276,6 +274,13 @@ class McpHostGateway:
 ### Failure Mode 3: Host Hang on Server Lockup
 * **Root Cause**: A child process running over `stdio` enters an infinite loop or deadlocks on a database lock. The Host `await reader.readline()` awaits indefinitely, freezing the entire application UI.
 * **Production Fix**: Wrap all JSON-RPC calls in strict timeouts (`asyncio.wait_for(..., timeout=30.0)`). If a server fails to respond within 30 seconds, emit a cancellation notification and terminate the subprocess.
+
+### 6.4 Production Subprocess Lifecycle and Backpressure Management
+When hosting multiple MCP servers concurrently over `stdio`, host runtimes face operating system-level contention issues. A slow database query in a tool server causes standard I/O pipe buffers to saturate. On Linux, standard pipe capacity is typically 64 kilobytes. Once full, any subsequent writes to stdout by the tool server block the calling thread immediately.
+
+Production host runtimes solve this by maintaining non-blocking asynchronous pipe readers paired with worker task queues. The host decouples frame deserialization from payload processing. Incoming tool payloads stream into an in-memory buffer ring, ensuring the subprocess stdout never blocks. Furthermore, host supervisors monitor resident set size (RSS) memory consumption and CPU utilization of child worker processes. If an MCP tool process leaks memory or exceeds 512 megabytes of RAM during data processing, the supervisor issues a graceful SIGTERM signal followed by SIGKILL after a five-second grace period. This process fencing guarantees that individual misbehaved tools cannot exhaust host machine resources or degrade neighboring inference requests.
+
+Additionally, connection health is actively maintained through periodic ping heartbeats. The host sends a `ping` JSON-RPC frame every 15 seconds. If three successive pings fail to receive a pong acknowledgment within a 5-second deadline, the host marks the transport channel dead, evicts pending tool calls with a timeout error, and restarts the underlying child process from a clean initial state.
 
 ---
 

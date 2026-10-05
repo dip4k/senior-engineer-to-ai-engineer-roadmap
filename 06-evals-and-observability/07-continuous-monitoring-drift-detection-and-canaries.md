@@ -1,12 +1,10 @@
 # Continuous Production Monitoring and Drift Detection: Population Stability Index (PSI), Concept Drift, and Hourly Canary Probes
 
-> **[Tier: ⚫ Deep Dive]**  
-> **Estimated Reading Time: 16 minutes**  
-> **Core Concept**: Production AI systems experience three distinct forms of distribution shift—Data Drift, Concept Drift, and Prompt Drift—requiring unified telemetry bridges, Population Stability Index calculations, and automated hourly canary probes.
-
-### Term Ledger
-- **New AI terms introduced**: Data Drift, Concept Drift, Prompt Drift (Vendor Drift), Population Stability Index (PSI), Maximum Mean Discrepancy (MMD), Canary Probe.
-- **AI terms assumed from earlier lessons**: token, embedding, context window, distributed trace, span, W3C traceparent.
+> **Tier**: `⚫ Deep Dive` | **Estimated Reading Time**: 16 minutes | **Last verified**: 2026-10-05  
+> **Prerequisites**: [Lesson 06: Telemetry Metrics and Cost Governance](./06-telemetry-metrics-cost-governance-and-golden-signals.md)  
+> **Core Concept**: Production AI systems experience three distinct forms of distribution shift—Data Drift, Concept Drift, and Prompt Drift—requiring unified telemetry bridges, Population Stability Index calculations, and automated hourly canary probes.  
+> **New AI terms introduced**: Data Drift, Concept Drift, Prompt Drift (Vendor Drift), Population Stability Index (PSI), Maximum Mean Discrepancy (MMD), Canary Probe  
+> **AI terms assumed from earlier lessons**: token, embedding, context window, distributed trace, span, W3C traceparent
 
 ---
 

@@ -1,9 +1,9 @@
 # Lesson 01: AI Coding Toolchains and Agent Architectures (Tool Ecosystems)
 
-> **Tier**: `🟡 Engineering Depth` | **Read time**: ~18 min | **Prerequisites**: [Lesson 00: Foundations of the AI-Native SDLC](./00-foundations-of-the-ai-native-sdlc.md), [Phase 03: Tools & MCP](../03-tools-and-model-context-protocol/README.md)  
+> **Tier**: `🟡 Engineering Depth` | **Read time**: ~18 min | **Last verified**: 2026-10-05 | **Prerequisites**: [Lesson 00: Foundations of the AI-Native SDLC](./00-foundations-of-the-ai-native-sdlc.md), [Phase 03: Tools & MCP](../03-tools-and-model-context-protocol/README.md)  
 > **Core Concept**: Modern AI coding tools differ by architectural form factor, AST indexing strategy, prompt caching mechanics, and permission boundaries. Engineering leads must evaluate blast radiuses and token economics rather than marketing claims.  
 > **New AI terms introduced**: prompt caching, prefix caching, Merkle AST indexing, shadow workspace, blast radius  
-> **AI terms assumed from earlier lessons**: [ReAct loop](./00-foundations-of-the-ai-native-sdlc.md), [context window](../01-prompt-and-context-engineering/01-context-windows-and-attention-budgets.md), [tool schema](../03-tools-and-model-context-protocol/01-function-calling-mechanics.md), [Model Context Protocol](../03-tools-and-model-context-protocol/02-mcp-architecture-and-transports.md)
+> **AI terms assumed from earlier lessons**: [ReAct loop](./00-foundations-of-the-ai-native-sdlc.md), [context window](../01-prompt-and-context-engineering/01-context-ast-architecture.md), [tool schema](../03-tools-and-model-context-protocol/01-function-calling-and-json-rpc-wire-protocols.md), [Model Context Protocol](../03-tools-and-model-context-protocol/02-mcp-architecture-transports-and-lifecycle.md)
 
 ---
 

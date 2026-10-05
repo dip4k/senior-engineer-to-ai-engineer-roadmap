@@ -1,9 +1,9 @@
-# Lesson 06: Regulated AI Compliance: CI/CD Algorithmic Fairness & Hybrid Explainable AI
+# Lesson 06: Regulated AI Compliance: Continuous Integration Algorithmic Fairness & Hybrid Explainable AI
 
-> **Tier**: `⚫ Deep Dive` | **Read time**: ~25 min | **Prerequisites**: [Lesson 01: AI Threat Modeling & OWASP Top 10](./01-threat-modeling-and-owasp-top-10.md), [Structured Outputs & Schema Engineering](../../01-prompt-and-context-engineering/03-few-shot-prompting-and-in-context-learning.md), [AI Security Fundamentals](./00-ai-security-fundamentals-and-defense-in-depth.md)  
+> **Tier**: `⚫ Deep Dive` | **Read time**: ~25 min | **Last verified**: 2026-10-05 | **Prerequisites**: [Lesson 01: AI Threat Modeling & OWASP Top 10](./01-threat-modeling-and-owasp-top-10.md), [Constrained Decoding & Schema FSM](../01-prompt-and-context-engineering/04-constrained-decoding-and-schema-fsm.md), [AI Security Fundamentals](./00-ai-security-fundamentals-and-defense-in-depth.md)  
 > **Core Concept**: In regulated sectors, autonomous AI systems face strict statutory liability. Engineers must enforce mathematical parity invariants like the Four-Fifths Rule in CI/CD pipelines. Production systems combine deterministic feature attributions with schema-constrained language generation to eliminate adverse action hallucinations.  
 > **New AI terms introduced**: algorithmic bias, protected attribute, disparate impact ratio (DIR), four-fifths rule, demographic parity, equalized odds, explainable ai (XAI), shapley values / treeSHAP, adverse action notice  
-> **AI terms assumed from earlier lessons**: [hallucination](./00-ai-security-fundamentals-and-defense-in-depth.md), [threat modeling](./01-threat-modeling-and-owasp-top-10.md), [token](../../00-foundations-and-token-mechanics/01-tokenization-and-bpe-mechanics.md), [context window](../../01-prompt-and-context-engineering/01-context-windows-and-attention-budgets.md), [guardrail](./04-guardrail-architectures-and-defensive-pipelines.md)
+> **AI terms assumed from earlier lessons**: [hallucination](./00-ai-security-fundamentals-and-defense-in-depth.md), [threat modeling](./01-threat-modeling-and-owasp-top-10.md), [token](../00-foundations-and-token-mechanics/01-tokenization-and-bpe-mechanics.md), [context window](../01-prompt-and-context-engineering/01-context-ast-architecture.md), [guardrail](./04-guardrail-architectures-and-defensive-pipelines.md)
 
 ---
 
@@ -63,7 +63,7 @@ The **legal stenographer** cannot calculate risk scores or change underwriting d
 [Deterministic Actuary: Verifiable Math] ──(Statutory Codes)──> [Legal Stenographer: Constrained Prose]
 ```
 
-### Where This Analogy Breaks Down
+**Where this analogy breaks**:
 Human stenographers understand legal consequences intuitively. A generative language model has no concept of truth or law. If left unconstrained, a language model generates convincing fictions to complete sentence patterns. You must bind the generative model to strict Pydantic schemas and deterministic feature attributions.
 
 ---
@@ -91,7 +91,7 @@ flowchart TD
 ```
 
 ### Step-by-Step Walkthrough (Stage 1):
-1. **Training & Validation Partition**: Data pipelines load historical underwriting data containing financial features $X$ and sensitive demographic attributes $A$.
+1. **Training & Validation Partition**: Data pipelines load historical underwriting data containing financial features X and sensitive demographic attributes A.
 2. **Model Training**: Tabular algorithms train on numerical predictors. High-stakes financial risk is never assigned to generative text models.
 3. **Automated Fairness Suite**: CI/CD unit tests compute statistical parity metrics across groups.
 4. **Statutory Release Gate**: The gate checks if Disparate Impact Ratio meets the Four-Fifths rule and Equalized Odds gap remains below statutory bounds.
@@ -130,7 +130,7 @@ flowchart LR
 
 ## 4. Measuring Algorithmic Fairness in CI/CD
 
-To prevent discriminatory bias, software pipelines evaluate models across sensitive demographic attributes $A$.
+To prevent discriminatory bias, software pipelines evaluate models across sensitive demographic attributes A.
 
 ```text
 ===================================================================================================
@@ -320,6 +320,8 @@ flowchart LR
 4. **CFPB Code Translation**: Technical column keys map to immutable regulatory reason strings.
 5. **Constrained Prompting**: The system prompt instructs the language model to generate natural language using only the statutory codes provided.
 6. **Output Validation**: An invariant assertion verifies that all mandatory codes exist in the final output before delivery.
+
+In banking architectures, this pipeline enforces dual-read validation. The downstream compliance engine parses the generated output with an invariant AST check: if the language model adds an extraneous, ungrounded explanation (such as referencing an applicant's employer or ZIP code that was never present in the top Shapley drivers), the validator raises a `RegulatoryInvariantBreach` exception. The response is intercepted and dropped immediately, and a pre-compiled statutory notice fallback template is emitted instead. This circuit breaker guarantees that no ungrounded natural language explanation reaches consumer inboxes.
 
 ---
 

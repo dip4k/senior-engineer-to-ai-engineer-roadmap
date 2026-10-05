@@ -1,9 +1,9 @@
 # Lesson 02: Prompt Injection Defenses, Adversarial Suffixes & Context Hardening
 
-> **Tier**: `🟡 Engineering Depth` | **Read time**: ~16 min | **Prerequisites**: [Lesson 01: AI Threat Modeling & OWASP Top 10](./01-threat-modeling-and-owasp-top-10.md)  
+> **Tier**: `🟡 Engineering Depth` | **Read time**: ~16 min | **Last verified**: 2026-10-05 | **Prerequisites**: [Lesson 01: AI Threat Modeling & OWASP Top 10](./01-threat-modeling-and-owasp-top-10.md)  
 > **Core Concept**: Direct and indirect prompt injections exploit the unified attention plane. Hardening production systems requires dynamic delimiter boundaries, closing tag neutralization, canary honeytokens, and egress Content Security Policies.  
 > **New AI terms introduced**: direct prompt injection, indirect prompt injection, jailbreak, adversarial suffix, greedy coordinate gradient (GCG)  
-> **AI terms assumed from earlier lessons**: [prompt injection](./00-ai-security-fundamentals-and-defense-in-depth.md), [attention plane](./00-ai-security-fundamentals-and-defense-in-depth.md), [trust boundary](./00-ai-security-fundamentals-and-defense-in-depth.md), [canary token](./00-ai-security-fundamentals-and-defense-in-depth.md), [token](../../00-foundations-and-token-mechanics/01-tokenization-and-bpe-mechanics.md), [context window](../../01-prompt-and-context-engineering/01-context-windows-and-attention-budgets.md), [tool calling](../../03-tools-and-model-context-protocol/01-function-calling-and-tool-schemas.md)
+> **AI terms assumed from earlier lessons**: [prompt injection](./00-ai-security-fundamentals-and-defense-in-depth.md), [attention plane](./00-ai-security-fundamentals-and-defense-in-depth.md), [trust boundary](./00-ai-security-fundamentals-and-defense-in-depth.md), [canary token](./00-ai-security-fundamentals-and-defense-in-depth.md), [token](../00-foundations-and-token-mechanics/01-tokenization-and-bpe-mechanics.md), [context window](../01-prompt-and-context-engineering/01-context-ast-architecture.md), [tool calling](../03-tools-and-model-context-protocol/01-function-calling-and-json-rpc-wire-protocols.md)
 
 ---
 

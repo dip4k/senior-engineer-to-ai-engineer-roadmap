@@ -12,7 +12,7 @@ By the end of this phase, you will be able to:
 - Transform developers from manual syntax typists into **system architects and verification arbiters** governing autonomous ReAct coding loops.
 - Implement **Spec-Driven Development (SDD)** using machine-readable codebase constitutions (`AGENT.md`, `.cursor/rules/*.mdc`, OpenAPI 3.1) that prevent attention dilution and instruction decay.
 - Close **The Developer Trust Gap** (84% adoption vs. 29% trust in 2025 survey data) by binding probabilistic agents inside deterministic invariant harnesses, property-based fuzzing, and bounded concurrency controls.
-- Design **AI-friendly codebases** utilizing strict static typing, hexagonal architecture boundaries (ports and adapters), and Language Server Protocol (LSP) AST symbol intelligence.
+- Design **AI-friendly codebases** using strict static typing, hexagonal architecture boundaries (ports and adapters), and Language Server Protocol (LSP) AST symbol intelligence.
 - Deploy **headless CI/CD review bots** executing non-interactively in GitHub Actions (`claude -p --bare --allowedTools`) to enforce the Builder-Validator Chain.
 - Evaluate developer productivity using **durability metrics** (14-day rework rate, AI Code Share bounds, DORA Change Failure Rate) rather than flawed vanity metrics.
 - Govern **hybrid enterprise delivery teams** (internal platform + external systems integrators) using contractual evaluation gates and reusable, domain-agnostic capability accelerators.

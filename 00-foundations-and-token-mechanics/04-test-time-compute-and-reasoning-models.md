@@ -1,6 +1,6 @@
 # Lesson 04: Letting a Model Think Before It Answers (Test-Time Compute and Reasoning Models)
 
-> **Tier**: `🔵 Advanced` | **Read time**: ~16 min | **Prerequisites**: [Lesson 03: KV cache, prefill and decode](./03-kv-cache-vram-and-bandwidth-physics.md)  
+> **Tier**: `🔵 Advanced` | **Read time**: ~16 min | **Last verified**: 2026-10-05 | **Prerequisites**: [Lesson 03: KV cache, prefill and decode](./03-kv-cache-vram-and-bandwidth-physics.md)  
 > **Core Concept**: A reasoning model spends extra tokens writing out its working before it gives the final answer. Those working tokens are billed and count toward limits even though you often never see them, so you need a budget and a ceiling around them.  
 > **New AI terms introduced**: reasoning model, test-time compute, thinking tokens, token governor  
 > **AI terms assumed from earlier lessons**: [large language model (LLM)](./00-what-is-an-llm.md), [prompt](./00-what-is-an-llm.md), [token](./00-what-is-an-llm.md), [inference](./00-what-is-an-llm.md), [context window](./00-what-is-an-llm.md), [hallucination](./00-what-is-an-llm.md), [temperature](./00-what-is-an-llm.md), [decode](./03-kv-cache-vram-and-bandwidth-physics.md), [KV cache](./03-kv-cache-vram-and-bandwidth-physics.md)
@@ -237,7 +237,7 @@ spent today: $0.0671 of $0.08
 What to notice:
 - **The easy task uses a fraction of its budget.** A budget is a limit, not a purchase. You only pay for what the model generates.
 - **The hard task hits the cap.** It needed 9,000 thinking tokens and got 4,000. The governor reports `cap-hit` so you can log it and decide whether the answer is trustworthy or the task needs a bigger budget.
-- **The second retry is refused before any money is spent.** Worst case ($0.0433) is more than what is left ($0.0129). Check this number, not the running total alone.
+- **The second retry is refused before any money is spent.** Worst case (\$0.0433) is more than what is left (\$0.0129). Check this number, not the running total alone.
 - **Real providers enforce caps differently.** In the simulation the budget is strict. Real dials are often soft guidance, so always also pass the provider's hard output cap.
 
 ## 6. Trade-Offs

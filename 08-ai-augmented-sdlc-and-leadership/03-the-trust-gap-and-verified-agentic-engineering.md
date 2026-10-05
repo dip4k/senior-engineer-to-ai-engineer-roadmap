@@ -1,6 +1,6 @@
 # Lesson 03: The Developer Trust Gap and Verified Engineering
 
-> **Tier**: `🟡 Engineering Depth` | **Read time**: ~20 min | **Prerequisites**: [Lesson 02: Spec-Driven Development & Codebase Contracts](./02-spec-driven-development-and-codebase-contracts.md)  
+> **Tier**: `🟡 Engineering Depth` | **Read time**: ~20 min | **Last verified**: 2026-10-05 | **Prerequisites**: [Lesson 02: Spec-Driven Development & Codebase Contracts](./02-spec-driven-development-and-codebase-contracts.md)  
 > **Core Concept**: Overcoming the paradox of high developer adoption (84%) and low code trust (29%) by replacing superficial mock tests with property-based invariant fuzzing and bounded concurrency controls.  
 > **New AI terms introduced**: developer trust gap, circular testing trap, property-based fuzzing, invariant harness  
 > **AI terms assumed from earlier lessons**: [ReAct loop](./00-foundations-of-the-ai-native-sdlc.md), [Spec-Driven Development](./02-spec-driven-development-and-codebase-contracts.md)

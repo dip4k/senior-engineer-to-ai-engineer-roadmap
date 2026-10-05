@@ -1,16 +1,16 @@
 # Edge AI, Local Model Runtimes & Hybrid Cloud-Device Routing
 
-> **Tier**: 🔵 Advanced  
-> **Estimated Reading Time**: 16 minutes  
-> **Prerequisites**: Lesson 01 (Resilient AI Gateways), Lesson 06 (Dynamic Multi-LoRA Serving)  
-> **Core Concept**: Hybrid edge-cloud routing delegates routine tasks and privacy-sensitive data to client-side Small Language Models (SLMs) via WebGPU or local runtimes, dispatching complex reasoning to cloud gateways.
+> **Tier**: `🔵 Advanced` | **Read time**: ~16 min | **Last verified**: 2026-10-05 | **Prerequisites**: [Resilient AI Gateways](./01-resilient-ai-gateways-and-rate-limiting.md), [Dynamic Multi-LoRA Serving](./06-dynamic-multi-lora-adapter-serving.md)  
+> **Core Concept**: Hybrid edge-cloud routing delegates routine tasks and privacy-sensitive data to client-side Small Language Models (SLMs) via WebGPU or local runtimes, dispatching complex reasoning to cloud gateways.  
+> **New AI terms introduced**: Small Language Model (SLM), WebGPU, WebLLM, ONNX Runtime GenAI, hybrid edge-cloud routing  
+> **AI terms assumed from earlier lessons**: [token](../00-foundations-and-token-mechanics/01-tokenization-and-bpe-mechanics.md), [quantization](../00-foundations-and-token-mechanics/05-slms-and-quantization-mechanics.md), [AI gateway](./01-resilient-ai-gateways-and-rate-limiting.md), [vLLM](./04-vllm-continuous-batching-and-radixattention.md)
 
 ---
 
 ### Term Ledger
 | Term | Status | Definition / Clarification |
 | :--- | :--- | :--- |
-| **Small Language Model (SLM)** | Introduced | A compact neural network (1B to 4B parameters) optimized to execute directly on consumer CPUs, GPUs, or NPUs with minimal memory footprints. |
+| **Small Language Model (SLM)** | Introduced | A compact neural network (1B to 4B parameters, such as Llama 3.2 as of 2024-09) optimized to execute directly on consumer CPUs, GPUs, or NPUs with minimal memory footprints. |
 | **WebGPU** | Introduced | A modern web browser API providing direct, low-level hardware acceleration to browser tabs without installing native drivers. |
 | **WebLLM** | Introduced | A high-performance in-browser serving engine that runs quantized models directly on WebGPU in client browser tabs. |
 | **ONNX Runtime GenAI** | Introduced | A native cross-platform execution engine for running generative models on Windows, Linux, and edge IoT devices via DirectML or CPU. |
@@ -47,12 +47,12 @@ The solution is a **Tiered Hybrid Architecture**:
 ```text
 [ Client Device Tier (Edge) ]
   • Runtime: WebGPU, Apple MLX, Ollama, ONNX Runtime GenAI.
-  • Model: 4-bit Quantized SLM (1B–4B parameters, e.g., Phi-4, Gemma 2, Llama-3.2).
+  • Model: 4-bit Quantized SLM (1B–4B parameters, e.g., Phi-4, Gemma 2, Llama-3.2 as of 2024-09).
   • Responsibilities: Keystroke autocompletion, PII redaction, intent routing, offline fallback.
                       │
                       ▼ (If complex reasoning or fresh web context required)
 [ Enterprise Cloud Tier (AI Gateway) ]
-  • Runtime: High-throughput vLLM cluster or frontier APIs (Claude 3.7, GPT-4o).
+  • Runtime: High-throughput vLLM cluster or frontier APIs (Claude 3.7 Sonnet, GPT-4o as of 2025-02).
   • Responsibilities: Deep multi-step reasoning, massive context synthesis, RAG retrieval.
 ```
 
@@ -77,6 +77,8 @@ Heavy centralized supercomputer:
 • Consults massive historical archives
 • Formulates long-term strategic plans.
 ```
+
+**Where this analogy breaks**: In human military command, a field scout possesses independent situational awareness and knows when they are in over their head. An edge neural network has no self-awareness; without explicit confidence scoring and deterministic intent classification, an SLM will hallucinate plausible assertions rather than escalating to cloud headquarters.
 
 - **The Scout (Local SLM)**: Filters 80% of routine traffic on-device for zero marginal dollar cost and zero network latency.
 - **The Headquarters (Cloud Gateway)**: Handles the 20% of high-complexity queries that genuinely require frontier reasoning power.
@@ -406,6 +408,7 @@ Field technicians using mobile tablets in off-grid environments run local voice-
 - **Edge AI eliminates data egress and marginal token costs**: Local SLMs run on consumer hardware for immediate response times.
 - **Always probe hardware before instantiating models**: Verify VRAM capacity, power source, and WebGPU limits to prevent browser crashes.
 - **The hybrid continuum is the winning architecture**: Use local SLMs for redaction, filtering, and simple tasks; route complex reasoning to cloud gateways.
+- **Maintain strict fail-closed privacy boundaries**: When processing zero-egress regulated records, disable automatic cloud failovers completely to prevent inadvertent compliance violations during local runtime restarts.
 
 ### Authoritative Primary Sources
 - **WebLLM: High-Performance In-Browser LLM Serving with WebGPU**: [webllm.mlc.ai](https://webllm.mlc.ai)

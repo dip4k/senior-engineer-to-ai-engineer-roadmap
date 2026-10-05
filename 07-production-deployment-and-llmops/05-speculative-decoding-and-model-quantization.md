@@ -1,6 +1,6 @@
 # Lesson 05: Speculative Decoding & Modern Hardware Quantization
 
-> **Tier**: `⚫ Deep Dive` | **Read time**: ~18 min | **Prerequisites**: [Lesson 04: Continuous Batching, PagedAttention & RadixAttention](./04-vllm-continuous-batching-and-radixattention.md)  
+> **Tier**: `⚫ Deep Dive` | **Read time**: ~18 min | **Last verified**: 2026-10-05 | **Prerequisites**: [Lesson 04: Continuous Batching, PagedAttention & RadixAttention](./04-vllm-continuous-batching-and-radixattention.md)  
 > **Core Concept**: Speculative decoding breaks the autoregressive memory bandwidth wall by having a small draft model propose multiple tokens that the large model verifies in a single compute-bound forward pass, while FP8 and NVFP4 silicon double Tensor Core execution speed.  
 > **New AI terms introduced**: speculative decoding, draft model, target model, acceptance rate (alpha), FP8 quantization, NVFP4 quantization  
 > **AI terms assumed from earlier lessons**: [token](../00-foundations-and-token-mechanics/01-tokenization-and-bpe-mechanics.md), [decode phase](./00-llm-serving-fundamentals-and-the-inference-lifecycle.md), [arithmetic intensity](./00-llm-serving-fundamentals-and-the-inference-lifecycle.md), [PagedAttention](./04-vllm-continuous-batching-and-radixattention.md)
@@ -296,6 +296,12 @@ Step Efficiency               : 4 tokens in 1 target forward pass!
 | **AWQ 4-Bit (Weight-Only)** | Medium (Offline calibration) | **75% VRAM Reduction** | 1.2–1.5x Speedup | Minimal (< 0.5% on 70B models) |
 | **Speculative Decoding** | Medium (Requires draft model) | None (Adds draft VRAM) | **2.0–3.0x Speedup** | **Mathematically Zero Quality Loss** |
 | **Blackwell NVFP4** | Low (On Blackwell GPUs) | **75% VRAM Reduction** | **2.5–3.5x Speedup** | Minimal (< 0.8% with 2-level scaling) |
+
+### Production Failure Mode: Memory Bandwidth Saturation vs. Draft Model Sizing
+
+A common operational anti-pattern is pairing an oversized draft model with the target model (such as using an 8B draft model to speculate for a 14B target model). Because autoregressive decoding is memory-bandwidth bound, reading the 8B model's weights on every draft step consumes precious GPU High Bandwidth Memory (HBM) bandwidth. If the draft model execution takes longer than 40% of the target model's forward pass duration, the mathematical speedup ceiling collapses.
+
+Production guidelines mandate that draft models should not exceed 5% to 10% of the target model's parameter count (for example, pairing a 1B to 3B draft model with a 70B target model). Alternatively, platform engineers deploy multi-head speculative architectures (such as Medusa or Eagle) that generate draft tokens directly from the target model's top hidden states, eliminating the need to load and execute an independent secondary model in VRAM.
 
 ---
 

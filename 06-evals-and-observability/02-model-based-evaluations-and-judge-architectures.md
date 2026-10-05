@@ -1,6 +1,6 @@
 # Lesson 02: Model-Based Evaluations and Judge Architectures: Discrete Rubrics, Bias Mitigations and Statistical Calibration
 
-> **Tier**: `🟡 Engineering Depth` | **Read time**: ~18 min | **Prerequisites**: [Lesson 01: Evaluation Hierarchy & Deterministic Testing](./01-evaluation-hierarchy-and-deterministic-testing.md)  
+> **Tier**: `🟡 Engineering Depth` | **Read time**: ~18 min | **Last verified**: 2026-10-05 | **Prerequisites**: [Lesson 01: Evaluation Hierarchy & Deterministic Testing](./01-evaluation-hierarchy-and-deterministic-testing.md)  
 > **Core Concept**: LLM-as-a-Judge systems replace subjective human grading with automated evaluation models, but they require discrete binary rubrics, order-swapped bias mitigations, and chance-adjusted statistical calibration to avoid false confidence.  
 > **New AI terms introduced**: G-Eval, binary pass/fail rubric, position bias, verbosity bias, self-preference bias, Cohen's Kappa (κ), Krippendorff's Alpha (α), Prometheus-2, reference-based evaluation, reference-free evaluation  
 > **AI terms assumed from earlier lessons**: [evaluation (eval)](./00-evals-and-observability-foundations.md), [ground truth](./00-evals-and-observability-foundations.md), [golden dataset](./00-evals-and-observability-foundations.md), [LLM-as-a-Judge](./00-evals-and-observability-foundations.md), [Level 1 evaluation](./01-evaluation-hierarchy-and-deterministic-testing.md), [large language model (LLM)](../00-foundations-and-token-mechanics/00-what-is-an-llm.md), [token](../00-foundations-and-token-mechanics/01-tokenization-and-bpe-mechanics.md), [prompt](../01-prompt-and-context-engineering/00-prompt-engineering-fundamentals-roles-and-in-context-learning.md), [chain-of-thought (CoT)](../00-foundations-and-token-mechanics/04-test-time-compute-and-reasoning-models.md)
@@ -399,10 +399,10 @@ When deploying model-based judges in continuous integration, track the following
 
 | Evaluation Methodology | Marginal Cost | Latency | Consistency | Nuance & Reasoning | Best Used For |
 |---|---|---|---|---|---|
-| **Exact Match / Regex** | $0.00 | < 1 ms | 100% | Zero | Level 1 unit assertions, schema validation |
-| **Embedding Cosine Distance** | ~$0.00002 | 15–30 ms | 100% (Fixed Model) | Low (Semantic proximity only) | Coarse similarity filtering, RAG retrieval relevance |
-| **LLM-as-a-Judge (Binary CoT)** | ~$0.005–$0.02 | 1,000–2,500 ms | High (>95% at temp=0) | Deep (Nuance, logic, grounding) | Level 2 CI/CD regression gating, faithfulness |
-| **Human Expert Review** | $5.00–$25.00 | Hours to Days | Moderate (60–80% agreement) | Highest | Golden dataset creation, judge calibration |
+| **Exact Match / Regex** | \$0.00 | < 1 ms | 100% | Zero | Level 1 unit assertions, schema validation |
+| **Embedding Cosine Distance** | ~\$0.00002 | 15–30 ms | 100% (Fixed Model) | Low (Semantic proximity only) | Coarse similarity filtering, RAG retrieval relevance |
+| **LLM-as-a-Judge (Binary CoT)** | ~\$0.005–\$0.02 | 1,000–2,500 ms | High (>95% at temp=0) | Deep (Nuance, logic, grounding) | Level 2 CI/CD regression gating, faithfulness |
+| **Human Expert Review** | \$5.00–\$25.00 | Hours to Days | Moderate (60–80% agreement) | Highest | Golden dataset creation, judge calibration |
 
 ---
 

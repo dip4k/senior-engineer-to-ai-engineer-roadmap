@@ -1,6 +1,6 @@
 # Lesson 02: High-Performance Token Streaming & Backpressure
 
-> **Tier**: `🟢 Core` | **Read time**: ~14 min | **Prerequisites**: [Lesson 01: Resilient Multi-Provider AI Gateways](./01-resilient-ai-gateways-and-rate-limiting.md)  
+> **Tier**: `🟢 Core` | **Read time**: ~14 min | **Last verified**: 2026-10-05 | **Prerequisites**: [Lesson 01: Resilient Multi-Provider AI Gateways](./01-resilient-ai-gateways-and-rate-limiting.md)  
 > **Core Concept**: Streaming tokens via Server-Sent Events eliminates user-facing latency, but unmanaged streams cause TCP socket buffer bloat and burn expensive "zombie tokens" unless client cancellations propagate upstream.  
 > **New AI terms introduced**: zombie token, server-sent events (SSE), cancellation propagation, socket backpressure  
 > **AI terms assumed from earlier lessons**: [token](../00-foundations-and-token-mechanics/01-tokenization-and-bpe-mechanics.md), [time-to-first-token](./00-llm-serving-fundamentals-and-the-inference-lifecycle.md), [inter-token latency](./00-llm-serving-fundamentals-and-the-inference-lifecycle.md)

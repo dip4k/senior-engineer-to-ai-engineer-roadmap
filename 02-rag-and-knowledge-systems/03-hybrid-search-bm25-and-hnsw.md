@@ -1,6 +1,6 @@
 # Lesson 03: Hybrid Search: Lexical Keyword Matching (BM25), Vector Proximity Graphs (HNSW) and Memory Physics
 
-> **Tier**: `🟡 Engineering Depth` | **Estimated Read Time**: 20 min | **Prerequisites**: [Phase 00: Transformer Latent Spaces](../00-foundations-and-token-mechanics/02-transformer-and-hardware-physics.md), [Phase 02 Lesson 01: Document Parsing and Structural Chunking Strategies](./01-document-parsing-and-chunking.md)  
+> **Tier**: `🟡 Engineering Depth` | **Estimated Read Time**: 20 min | **Last verified**: 2026-10-05 | **Prerequisites**: [Phase 00: Transformer Latent Spaces](../00-foundations-and-token-mechanics/02-transformer-and-hardware-physics.md), [Phase 02 Lesson 01: Document Parsing and Structural Chunking Strategies](./01-document-parsing-and-chunking.md)  
 > **Core Concept**: Production search requires combining exact keyword matching (via BM25 inverted indices) with semantic concept proximity (via HNSW multi-layer vector graphs), balancing query precision against resident DRAM sizing.  
 > **New AI terms introduced**: BM25 Okapi, Inverted Index, HNSW (Hierarchical Navigable Small World), Skip List Graph, Dot Product, Inner Product, L2 Normalization, Scalar Quantization, Binary Quantization, Matryoshka Representation Learning (MRL).  
 > **AI terms assumed from earlier lessons**: RAG, Vector Database, Dense Embedding, Sparse Lexical Retrieval, Cosine Similarity, Token, Latent Space.
@@ -418,7 +418,7 @@ Query: 'Find technical specs for SKU-90812'
 
 Test your architectural intuition:
 
-> **Scenario**: A search platform team is provisioning infrastructure for 10 million vectors (1536 dimensions, FP32). They choose HNSW with parameter $M = 32$. The cloud team provisions a single instance with 32 GB RAM.
+> **Scenario**: A search platform team is provisioning infrastructure for 10 million vectors (1536 dimensions, FP32). They choose HNSW with parameter M = 32. The cloud team provisions a single instance with 32 GB RAM.
 >
 > 1. What is the approximate resident DRAM requirement for this index?
 > 2. Will the instance run comfortably in production, and what architectural compression technique should they apply?

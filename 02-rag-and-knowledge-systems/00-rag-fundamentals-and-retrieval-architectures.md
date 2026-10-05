@@ -1,6 +1,6 @@
 # Lesson 00: Retrieval-Augmented Generation (RAG) Fundamentals and Memory Architectures
 
-> **Tier**: `🟢 Core` | **Estimated Read Time**: 16 min | **Prerequisites**: [Phase 00: Transformer Latent Spaces](../00-foundations-and-token-mechanics/02-transformer-and-hardware-physics.md), [Phase 01: Context AST](../01-prompt-and-context-engineering/01-context-ast-architecture.md)  
+> **Tier**: `🟢 Core` | **Estimated Read Time**: 16 min | **Last verified**: 2026-10-05 | **Prerequisites**: [Phase 00: Transformer Latent Spaces](../00-foundations-and-token-mechanics/02-transformer-and-hardware-physics.md), [Phase 01: Context AST](../01-prompt-and-context-engineering/01-context-ast-architecture.md)  
 > **Core Concept**: Large language models act as closed-book reasoning engines. Retrieval-Augmented Generation (RAG) connects them to external databases so they answer queries using verified enterprise facts rather than static memory weights.  
 > **New AI terms introduced**: RAG (Retrieval-Augmented Generation), Parametric Memory, Non-Parametric Memory, Vector Database, Embedding, Dense Retrieval, Sparse Lexical Retrieval, Grounding, Hallucination, Retrieval Recall.  
 > **AI terms assumed from earlier lessons**: Token, Latent Space, Context Window, KV Cache, In-Context Learning, Attention Matrix.

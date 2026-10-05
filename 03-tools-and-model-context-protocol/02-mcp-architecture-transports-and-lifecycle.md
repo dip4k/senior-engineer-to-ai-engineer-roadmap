@@ -1,15 +1,13 @@
 # Lesson 02: Model Context Protocol (MCP) Architecture, Transports & Protocol Lifecycle
 
-> **Tier**: `🟡 Engineering Depth`  
-> **Estimated Reading Time**: 45 minutes  
+> **Tier**: `🟡 Engineering Depth` | **Estimated Reading Time**: 45 minutes | **Last verified**: 2026-10-05
 > **Prerequisites**: [Lesson 01: Function Calling & JSON-RPC Wire Protocols](01-function-calling-and-json-rpc-wire-protocols.md)  
 > **Target Audience**: Senior Software Engineers, Systems Architects  
 > 
 > **Core Concept**: The **Model Context Protocol (MCP)** is an open standard that defines how AI applications discover and use external tools. Think of MCP as the "USB standard for AI tools" — just as USB lets any computer connect to any peripheral without custom drivers, MCP lets any AI application connect to any tool server without custom integration code. MCP uses the JSON-RPC 2.0 wire protocol and supports two transport modes: **stdio** (standard input/output pipes for local child processes) and **Streamable HTTP** (for cloud microservices over the network).
 > 
-> **Term Ledger**:
-> - `New AI terms introduced`: `MCP Host`, `MCP Client`, `MCP Server`, `stdio Transport`, `Streamable HTTP`, `Capability Negotiation`.
-> - `AI terms assumed from earlier lessons`: `Function Calling`, `JSON-RPC 2.0`, `Tool Schema`.
+> **New AI terms introduced**: MCP Host, MCP Client, MCP Server, stdio Transport, Streamable HTTP, Capability Negotiation.  
+> **AI terms assumed from earlier lessons**: Function Calling, JSON-RPC 2.0, Tool Schema.
 
 ---
 

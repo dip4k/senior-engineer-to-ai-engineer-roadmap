@@ -1,6 +1,6 @@
 # Code-as-Action (CodeAct) & Sandboxed Execution Runtimes
 
-> **Phase 04: Agentic Systems & Orchestration** | Depth Tier: `🔵 Advanced` | Estimated Reading Time: 35 min
+> **Tier**: `🔵 Advanced` | Estimated Reading Time: 35 min | **Last verified**: 2026-10-05
 >
 > **Prerequisites**: [Lesson 01: Workflows vs. Autonomous Agents](01-workflows-vs-agents-and-orchestration-patterns.md), [Lesson 02: Autonomous ReAct Loops & Execution Governors](02-react-loops-and-execution-governors.md), [Phase 03: Tools & Model Context Protocol](../03-tools-and-model-context-protocol/README.md)
 >

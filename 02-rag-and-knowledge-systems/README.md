@@ -138,49 +138,19 @@ In enterprise systems, retrieval quality is mathematically bounded by the struct
 The ingestion flow is a decoupled, asynchronous ETL pipeline triggered whenever enterprise documents are created, updated, or synced via Change Data Capture (CDC):
 
 ```mermaid
-flowchart TD
-    subgraph Sources["1. Multi-Source Ingestion"]
-        S1["📄 Multi-Column PDFs"]
-        S2["📊 Financial Spreadsheets"]
-        S3["📝 Markdown & Docs"]
-        S4["🗄️ Relational DB Records"]
-    end
-
-    subgraph Parsing["2. Structural Extraction & Layout Analysis"]
-        P1["📐 Layout Boundary Detection<br>(Bounding boxes & reading order)"]
-        P2["📊 Tabular Structure Preservation<br>(HTML/Markdown table matrices)"]
-        P3["🧹 Text Cleaning & Unicode Normalization"]
-    end
-
-    subgraph Chunking["3. Advanced Chunking Engine"]
-        C1["👨‍👦 Hierarchical Parent-Child Linking<br>(Small 128t child + Large 512t parent)"]
-        C2["⏳ Late Chunking Embeddings<br>(Post-attention contextual pooling)"]
-        C3["🏷️ Contextual Prepending<br>(Inject doc title & section summaries)"]
-    end
-
-    subgraph Indexing["4. Dual-Index & Graph Storage"]
-        I1[("🗄️ Dense Vector Index<br>HNSW / DiskANN (Cosine)")]
-        I2[("🗄️ Sparse Inverted Index<br>Okapi BM25 / SPLADE")]
-        I3[("🕸️ Knowledge Graph Store<br>Entities, Triples & Communities")]
-        I4["🛡️ Multi-Tenant RBAC Metadata<br>(Strict tenant_id pre-filtering)"]
-    end
-
-    Sources --> Parsing
-    Parsing --> Chunking
-    Chunking --> Indexing
-
-    style Sources fill:none,stroke:#2563eb,stroke-width:2px
-    style Parsing fill:none,stroke:#d97706,stroke-width:2px
-    style Chunking fill:none,stroke:#7c3aed,stroke-width:2px
-    style Indexing fill:none,stroke:#16a34a,stroke-width:2px
+flowchart LR
+    A["1. Multi-Source Ingestion<br>(PDFs, Markdown, DB Records)"] --> B["2. Layout Analysis<br>(Tables, Reading Order)"]
+    B --> C["3. Advanced Chunking<br>(Parent-Child, Late Chunking)"]
+    C --> D["4. Dual-Index Storage<br>(HNSW Dense + BM25 Sparse)"]
+    D --> E["5. Security & RBAC<br>(Tenant Pre-Filtering)"]
 ```
 
 ### Ingestion Pipeline Walkthrough:
-1. **Source Ingestion & Polling**: Connectors ingest heterogeneous enterprise documents (PDFs, DOCX, Confluence, Jira, Postgres) across event streams (Kafka/CDC) or batch jobs.
-2. **Layout-Aware Parsing**: Replaces naive text extractors with spatial polygon boundary detection to preserve two-column reading flow and table matrices without horizontal text cross-bleeding.
-3. **Hierarchical & Contextual Chunking**: Breaks text into small "child" chunks for laser-focused semantic retrieval while retaining pointers to larger "parent" sections. Chunks are prepended with document-level summaries to eliminate ambiguous pronouns (*"Contextual Retrieval"*).
-4. **Dual & Graph Indexing**: Every chunk is indexed twice: once into high-dimensional vector graphs (e.g. HNSW) for conceptual matching and once into inverted text indexes (BM25) for exact alphanumeric codes. Entity relationships are extracted into knowledge graphs.
-5. **Security & Metadata Tagging**: Every chunk is stamped with immutable tenant IDs, access control lists (ACLs), source URIs, and byte offsets for auditable provenance.
+1. **Source Ingestion & Polling**: Connectors ingest heterogeneous enterprise documents across event streams or batch jobs.
+2. **Layout-Aware Parsing**: Spatial boundary detection preserves two-column reading flow and table matrices without text corruption.
+3. **Hierarchical & Contextual Chunking**: Breaks text into small child chunks for semantic precision while retaining parent context.
+4. **Dual & Graph Indexing**: Chunks are indexed into dense vector stores (HNSW) for concepts and sparse inverted indexes (BM25) for exact codes.
+5. **Security & Metadata Tagging**: Stamped with immutable tenant IDs, access control lists (ACLs), and source offsets for provenance.
 
 ---
 
@@ -190,32 +160,14 @@ Modern AI systems engineering categorizes RAG into three distinct evolutionary p
 
 ```mermaid
 flowchart TD
-    subgraph P1["Paradigm 1: Traditional (Naive) RAG (2023)"]
-        Q1["User Query"] --> EMB1["Embed Query"] --> VEC1["Vector DB Top-K"] --> LLM1["Direct Prompt Stuffing"]
-    end
-
-    subgraph P2["Paradigm 2: Improved (Advanced) RAG (2024-2025)"]
-        Q2["User Query"] --> PRE["Query Expansion / HyDE"]
-        PRE --> DUAL["Hybrid Search (BM25 + Dense)"]
-        DUAL --> RRF["RRF Fusion (k=60)"]
-        RRF --> RERANK["Cross-Encoder Reranker"]
-        RERANK --> LLM2["Grounded Prompt + XML Citations"]
-    end
-
-    subgraph P3["Paradigm 3: AI-Assisted (Agentic / Adaptive) RAG (2025-2026)"]
-        Q3["User Query"] --> ROUTE{"Adaptive Router"}
-        ROUTE -- "Composite" --> DECOMP["Sub-Query Decomposition"]
-        ROUTE -- "Factual" --> CRAG["Corrective RAG (CRAG)"]
-        CRAG --> CONF{"Confidence Evaluation"}
-        CONF -- "High (>= 0.75)" --> SYNTH["Synthesis with Self-RAG Critique"]
-        CONF -- "Low (< 0.35)" --> WEB["External Fallback Search"]
-        SYNTH --> VERIFY{"Hallucination Bouncer"}
-    end
-
-    style P1 fill:none,stroke:#dc2626,stroke-width:2px
-    style P2 fill:none,stroke:#2563eb,stroke-width:2px
-    style P3 fill:none,stroke:#16a34a,stroke-width:2px
+    P1["1. Naive RAG<br>(Embed → Vector Top-K → Direct Prompt Stuffing)"] -->|Keyword Blindness| P2["2. Advanced Hybrid RAG<br>(BM25 + Dense + RRF + Cross-Encoder)"]
+    P2 -->|Multi-Hop Gaps| P3["3. Agentic & Adaptive RAG<br>(Adaptive Routing + CRAG + Verification)"]
 ```
+
+### Evolutionary Paradigms Walkthrough:
+1. **Naive RAG (2023)**: Direct vector similarity search stuffing top chunks into prompts; vulnerable to semantic drift, noise, and exact keyword blindness.
+2. **Advanced Hybrid RAG (2024–2025)**: Combines Okapi BM25 sparse search with dense embeddings via Reciprocal Rank Fusion (RRF) and filters with cross-encoder rerankers.
+3. **Agentic & Adaptive RAG (2025–2026)**: Uses dynamic query routing, corrective web searches (CRAG), and self-reflective evaluation loops to dynamically recover from retrieval failures.
 
 ### Detailed Paradigm Breakdown:
 

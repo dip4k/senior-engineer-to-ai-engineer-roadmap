@@ -1,6 +1,6 @@
 # Lesson 07: Enterprise AI Delivery Governance and Accelerators
 
-> **Tier**: `🔵 Advanced` | **Read time**: ~22 min | **Prerequisites**: [Lesson 02: Spec-Driven Development & Codebase Contracts](./02-spec-driven-development-and-codebase-contracts.md), [Lesson 05: Headless CI/CD Review Bots](./05-headless-ci-cd-agents-and-automated-review-gates.md)  
+> **Tier**: `🔵 Advanced` | **Read time**: ~22 min | **Last verified**: 2026-10-05 | **Prerequisites**: [Lesson 02: Spec-Driven Development & Codebase Contracts](./02-spec-driven-development-and-codebase-contracts.md), [Lesson 05: Headless CI/CD Review Bots](./05-headless-ci-cd-agents-and-automated-review-gates.md)  
 > **Core Concept**: Governing hybrid enterprise delivery teams (internal platform engineers and external systems integrators) using contractual evaluation gates, and engineering modular capability accelerators that eliminate duplicative business silos.  
 > **New AI terms introduced**: hybrid delivery governance, capability accelerator, contractual evaluation gate, executable ADR  
 > **AI terms assumed from earlier lessons**: [Spec-Driven Development](./02-spec-driven-development-and-codebase-contracts.md), [hexagonal boundary](./04-architecting-ai-friendly-codebases.md), [headless agent execution](./05-headless-ci-cd-agents-and-automated-review-gates.md)
@@ -154,7 +154,7 @@ flowchart TD
 ### Mechanism 2: Contractual Evaluation Gates in CI
 * 🧒 **The Analogy**: An escrow account for a real estate purchase. The title company does not wire funds to the seller until the building inspector confirms the roof has no leaks.
 * ⚙️ **The Engineering**: Bind vendor statements of work (SOWs) directly to automated CI quality gates:
-  - **Quantitative Accuracy Gate**: Partner code must achieve target evaluation metrics on an independent holdout golden dataset (e.g., Groundedness $\ge 0.90$, Retrieval Recall@5 $\ge 0.85$).
+  - **Quantitative Accuracy Gate**: Partner code must achieve target evaluation metrics on an independent holdout golden dataset (e.g., Groundedness ≥ 0.90, Retrieval Recall@5 ≥ 0.85).
   - **Performance and Latency Gate**: p95 inference latency must remain under 1,500ms across 200 concurrent simulated user turns.
   - **Code Hygiene Gate**: Zero high-severity SAST vulnerabilities, zero hardcoded secrets, and 14-day rework rate on initial modules under 10%.
   - **Commercial Acceptance**: Milestone sign-offs and vendor invoicing are legally bound to automated CI pipeline pass badges.
@@ -304,6 +304,14 @@ When inheriting a legacy AI asset delivered by an external vendor, lead architec
 * **Root Cause**: Lack of a centralized platform engineering team offering reusable capability accelerators.
 * **Production Fix**: Establish a core AI Platform team that delivers shared, well-documented retrieval and gateway accelerators.
 
+### The Technical Lead Transition in AI-Native Organizations
+
+As teams adopt autonomous coding agents and external AI accelerators, the role of Tech Leads and Staff Engineers fundamentally transforms:
+
+1. **From Code Author to Systems Arbiter**: Rather than writing foundational boilerplate, technical leaders design evaluation harnesses, define domain boundary contracts, and curate holdout evaluation datasets.
+2. **Deterministic Governance**: AI team leads enforce zero-trust reviews: every agent-generated change must be accompanied by reproducible automated tests and property assertions before entering main branches.
+3. **Cross-Department Standardization**: Leaders ensure individual squad initiatives share centralized capability accelerators rather than building duplicative inference gateways.
+
 ---
 
 ## 7. Quick Check
@@ -321,7 +329,7 @@ When inheriting a legacy AI asset delivered by an external vendor, lead architec
 1. Withhold milestone sign-off until the partner's code passes internal CI gates.
 2. Mandate compliance with `AGENT.md` invariants (zero hardcoded secrets, secrets injected via environment variables).
 3. Require the partner to submit an ADR justifying any third-party parsing wrapper before merge.
-4. Enforce automated evaluation tests proving extraction accuracy meets the agreed threshold (e.g., F1 $\ge 0.95$) on an independent evaluation test dataset.
+4. Enforce automated evaluation tests proving extraction accuracy meets the agreed threshold (e.g., F1 ≥ 0.95) on an independent evaluation test dataset.
 </details>
 
 ---

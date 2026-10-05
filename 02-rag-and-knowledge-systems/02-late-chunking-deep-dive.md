@@ -1,6 +1,6 @@
 # Lesson 02: Late Chunking: Contextual Embeddings via Deferred Boundary Pooling
 
-> **Tier**: `⚫ Deep Dive` | **Estimated Read Time**: 22 min | **Prerequisites**: [Phase 00: Transformer Latent Spaces](../00-foundations-and-token-mechanics/02-transformer-and-hardware-physics.md), [Phase 02 Lesson 01: Document Parsing and Structural Chunking Strategies](./01-document-parsing-and-chunking.md)  
+> **Tier**: `⚫ Deep Dive` | **Estimated Read Time**: 22 min | **Last verified**: 2026-10-05 | **Prerequisites**: [Phase 00: Transformer Latent Spaces](../00-foundations-and-token-mechanics/02-transformer-and-hardware-physics.md), [Phase 02 Lesson 01: Document Parsing and Structural Chunking Strategies](./01-document-parsing-and-chunking.md)  
 > **Core Concept**: Traditional chunking breaks self-attention between chunks, creating pronoun blindness. Late Chunking embeds the entire document first and defers mean-pooling until chunk spans are defined over token hidden states.  
 > **New AI terms introduced**: Late Chunking, Deferred Boundary Pooling, Token Activation Matrix, Span Mean-Pooling, Chunking Blindness, Receptive Field.  
 > **AI terms assumed from earlier lessons**: Token, Embedding, Transformer, Self-Attention, BPE, Latent Space, Vector Database, RAG.

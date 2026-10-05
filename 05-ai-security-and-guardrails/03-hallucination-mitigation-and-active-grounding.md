@@ -1,9 +1,9 @@
-# Lesson 03: Hallucination Mitigation: Token Offsets, NLI Entailment & Constrained Decoding
+# Lesson 03: Hallucination Mitigation: Token Offsets, Natural Language Inference (NLI) & Constrained Decoding
 
-> **Tier**: `🟡 Engineering Depth` | **Read time**: ~16 min | **Prerequisites**: [Lesson 01: AI Threat Modeling & OWASP Top 10](./01-threat-modeling-and-owasp-top-10.md), [Structured Outputs & Schema Engineering](../../01-prompt-and-context-engineering/03-structured-outputs-and-schema-engineering.md), [Chunking & Indexing Strategies](../../02-rag-and-knowledge-systems/02-chunking-and-indexing-strategies.md)  
+> **Tier**: `🟡 Engineering Depth` | **Read time**: ~16 min | **Last verified**: 2026-10-05 | **Prerequisites**: [Lesson 01: AI Threat Modeling & OWASP Top 10](./01-threat-modeling-and-owasp-top-10.md), [Constrained Decoding & Schema FSM](../01-prompt-and-context-engineering/04-constrained-decoding-and-schema-fsm.md), [Document Parsing & Chunking](../02-rag-and-knowledge-systems/01-document-parsing-and-chunking.md)  
 > **Core Concept**: Hallucinations in production AI systems are not random creative quirks; they are verifiable failures of faithfulness or factuality. Mitigating hallucinations requires deterministic character-offset citations, Natural Language Inference (NLI) verification loops, and schema-constrained decoding.  
 > **New AI terms introduced**: hallucination, intrinsic hallucination, extrinsic hallucination, natural language inference (NLI), cross-encoder, constrained decoding  
-> **AI terms assumed from earlier lessons**: [token](../../00-foundations-and-token-mechanics/01-tokenization-and-bpe-mechanics.md), [context window](../../01-prompt-and-context-engineering/01-context-windows-and-attention-budgets.md), [attention](../../00-foundations-and-token-mechanics/03-attention-mechanisms-and-context-scaling.md), [system prompt](../../01-prompt-and-context-engineering/02-structured-prompts-and-few-shot.md), [tool calling](../../03-tools-and-model-context-protocol/01-function-calling-and-tool-schemas.md)
+> **AI terms assumed from earlier lessons**: [token](../00-foundations-and-token-mechanics/01-tokenization-and-bpe-mechanics.md), [context window](../01-prompt-and-context-engineering/01-context-ast-architecture.md), [attention](../00-foundations-and-token-mechanics/02-transformer-and-hardware-physics.md), [system prompt](../01-prompt-and-context-engineering/00-prompt-engineering-fundamentals-roles-and-in-context-learning.md), [tool calling](../03-tools-and-model-context-protocol/01-function-calling-and-json-rpc-wire-protocols.md)
 
 ---
 
@@ -70,7 +70,7 @@ flowchart TD
 ```
 
 1. **Extrinsic Hallucinations (Factuality)**: The model produces assertions that cannot be validated against real-world truth. For example: claiming that *"PostgreSQL was created in 2014 by Microsoft"*. This occurs because pre-training data lacks the fact. The architectural defense is **Retrieval-Augmented Generation (RAG)**.
-2. **Intrinsic Hallucinations (Faithfulness)**: The model produces assertions that contradict the reference context provided in the prompt. For example: the retrieved chunk states *"Operating expenses were $12.4M"*, but the model writes *"Operating expenses reached $42.1M"*. This occurs due to attention noise over long contexts. The architectural defense is **Deterministic Offset Verification** and **Natural Language Inference (NLI)** checking.
+2. **Intrinsic Hallucinations (Faithfulness)**: The model produces assertions that contradict the reference context provided in the prompt. For example: the retrieved chunk states *"Operating expenses were \$12.4M"*, but the model writes *"Operating expenses reached \$42.1M"*. This occurs due to attention noise over long contexts. The architectural defense is **Deterministic Offset Verification** and **Natural Language Inference (NLI)** checking.
 
 ---
 
@@ -268,6 +268,14 @@ Hallucination Catch: True | Scores: {'entailment': 0.05, 'neutral': 0.15, 'contr
 | **Character-Offset Citations** | 5–15 ms | Zero | Very High for quotes | Legal contract review, compliance documents, medical records. |
 | **NLI Cross-Encoder Verification** | 50–200 ms | Local compute | Very High for synthesis | Critical factual summarization and customer-facing RAG. |
 | **Self-Correction Critic Agent** | 500–1,500 ms | 2x token cost | High | Asynchronous pipelines and high-value compliance reports. |
+
+### Production Latency Budgeting for Verification Passes
+
+When designing high-throughput services, engineering teams must budget verification latency into their overall P95 target. In typical production architectures:
+
+1. **Deterministic Offset Checks run first**: Checking exact string character offsets in memory takes under 1 millisecond. This should execute synchronously on the gateway thread before invoking any neural models.
+2. **Batch NLI Verification**: For multi-sentence summaries, pass all candidate assertions into a single batched inference call against a quantized cross-encoder rather than running separate round-trips per claim. This reduces total scoring overhead from 300ms down to 45ms on modern GPU infrastructure.
+3. **Selective Tiering**: Apply lightweight regex and offset verification on interactive chat flows; reserve full cross-encoder NLI entailment scoring for compliance-critical pipelines where hallucination costs exceed latency penalties.
 
 ---
 

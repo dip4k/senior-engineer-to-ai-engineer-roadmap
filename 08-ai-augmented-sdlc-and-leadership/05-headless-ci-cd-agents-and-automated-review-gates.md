@@ -1,6 +1,6 @@
-# Lesson 05: Headless CI/CD Review Bots and Automated Gates
+# Lesson 05: Headless Continuous Integration (CI/CD) Review Bots and Automated Gates
 
-> **Tier**: `🟡 Engineering Depth` | **Read time**: ~20 min | **Prerequisites**: [Lesson 01: AI Coding Toolchains & Architectures](./01-ai-coding-toolchains-and-agent-architectures.md), [Lesson 04: Designing AI-Friendly Codebases](./04-architecting-ai-friendly-codebases.md)  
+> **Tier**: `🟡 Engineering Depth` | **Read time**: ~20 min | **Last verified**: 2026-10-05 | **Prerequisites**: [Lesson 01: AI Coding Toolchains & Architectures](./01-ai-coding-toolchains-and-agent-architectures.md), [Lesson 04: Designing AI-Friendly Codebases](./04-architecting-ai-friendly-codebases.md)  
 > **Core Concept**: Deploying non-interactive AI agents in CI/CD pipelines to enforce the Builder-Validator Chain, eliminating human reviewer fatigue and catching subtle security, schema drift, and architectural regressions before merge.  
 > **New AI terms introduced**: headless agent execution, Builder-Validator Chain, author-reviewer bias, blocker severity gate  
 > **AI terms assumed from earlier lessons**: [ReAct loop](./00-foundations-of-the-ai-native-sdlc.md), [Spec-Driven Development](./02-spec-driven-development-and-codebase-contracts.md), [hexagonal boundary](./04-architecting-ai-friendly-codebases.md)
@@ -275,7 +275,7 @@ Finding 2 [BLOCKER] at src/api/routes.py:6
 
 ## 7. Quick Check
 
-**Scenario**: A senior developer configures a CI review bot using a prompt that instructs the model to *"Check this PR and approve if it looks good."* The bot begins approving pull requests containing breaking database migration changes that drop production columns.
+**Scenario**: A developer configures a CI review bot using: *"Check this PR and approve if it looks good."* The bot begins approving pull requests containing breaking database migrations that drop production columns.
 
 **Question**: What prompt engineering failure caused the bot to approve destructive changes, and how should the review gate be restructured?
 

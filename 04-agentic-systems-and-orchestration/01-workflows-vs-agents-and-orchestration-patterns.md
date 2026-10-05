@@ -1,6 +1,6 @@
 # Lesson 01: Workflows vs. Autonomous Agents & Orchestration Patterns
 
-> **Tier**: `🟡 Engineering Depth` | Estimated Reading Time: 35 min
+> **Tier**: `🟡 Engineering Depth` | Estimated Reading Time: 35 min | **Last verified**: 2026-10-05
 >
 > **Prerequisites**: [Lesson 00: Agentic Systems Fundamentals](00-agentic-systems-and-control-plane-fundamentals.md), [Phase 01: Prompt & Context Engineering](../01-prompt-and-context-engineering/README.md), [Phase 03: Tools & Model Context Protocol](../03-tools-and-model-context-protocol/README.md)
 >

@@ -1,6 +1,6 @@
 # Lesson 03: Agent Trajectory and State Mutation Evaluations: Multi-Step Auditing and Modern Benchmarks
 
-> **Tier**: `🔵 Advanced` | **Read time**: ~20 min | **Prerequisites**: [Lesson 02: Model-Based Evaluations & Judge Architectures](./02-model-based-evaluations-and-judge-architectures.md)  
+> **Tier**: `🔵 Advanced` | **Read time**: ~20 min | **Last verified**: 2026-10-05 | **Prerequisites**: [Lesson 02: Model-Based Evaluations & Judge Architectures](./02-model-based-evaluations-and-judge-architectures.md)  
 > **Core Concept**: Evaluating an autonomous agent requires grading its intermediate decision path—tool precision, argument adherence, step efficiency, and environment state mutation—rather than merely scoring its final conversational summary.  
 > **New AI terms introduced**: agent trajectory evaluation, tool precision, tool recall, step count efficiency (E_steps), loop thrashing, state mutation verification, TAU-bench, SWE-bench Pro, UK AISI Inspect AI, Pass^k metric  
 > **AI terms assumed from earlier lessons**: [evaluation (eval)](./00-evals-and-observability-foundations.md), [ground truth](./00-evals-and-observability-foundations.md), [LLM-as-a-Judge](./00-evals-and-observability-foundations.md), [large language model (LLM)](../00-foundations-and-token-mechanics/00-what-is-an-llm.md), [tool calling](../03-tools-and-model-context-protocol/00-tool-use-and-mcp-fundamentals.md), [agent](../04-agentic-systems-and-orchestration/00-agentic-systems-and-control-plane-fundamentals.md)
@@ -135,7 +135,7 @@ Standard academic benchmarks like MMLU measure static memorization. Modern agent
 | **SWE-bench Pro** | Complex Software Engineering | Multi-file repository tasks with long execution traces across dozens of programming languages. | Replaced SWE-bench Verified after audits revealed test contamination; evaluates long-horizon coding durability. |
 | **TAU-bench (Sierra)** | Enterprise API Tool Use | Evaluates agents in dynamic multi-turn retail, airline, and banking domains with simulated users and live databases. | Evaluates multi-turn policy adherence and underlying database state mutations rather than text claims. |
 | **UK AISI Inspect AI** | Standardized Agent Harness | Developed by the UK AI Safety Institute; modular Python framework (`inspect_ai`) with sandboxed Docker execution. | The leading open-source standard for building custom, reproducible enterprise agent evaluation suites. |
-| **Pass^k Metric** | Agentic Reliability | Requires an agent to independently solve a task $k$ times from scratch to prove consistency. | Replaces optimistic single-run pass rates with statistical reliability bounds. |
+| **Pass^k Metric** | Agentic Reliability | Requires an agent to independently solve a task k times from scratch to prove consistency. | Replaces optimistic single-run pass rates with statistical reliability bounds. |
 
 ---
 

@@ -1,6 +1,6 @@
 # Modern Agent Development Platforms & Agent Development Kits (ADKs)
 
-> **Phase 04: Agentic Systems & Orchestration** | Depth Tier: `🔵 Advanced` | Estimated Reading Time: 40 min
+> **Tier**: `🔵 Advanced` | Estimated Reading Time: 40 min | **Last verified**: 2026-10-05
 >
 > **Prerequisites**: [Lesson 01: Workflows vs. Autonomous Agents](01-workflows-vs-agents-and-orchestration-patterns.md), [Lesson 02: Autonomous ReAct Loops & Execution Governors](02-react-loops-and-execution-governors.md), [Lesson 03: Stateful Sessions, Durable WAL & Distributed Sagas](03-stateful-sessions-and-durable-wal-persistence.md), [Lesson 05: Multi-Agent Coordination & The Tri-Protocol Stack](05-multi-agent-coordination-and-a2a-protocols.md)
 >

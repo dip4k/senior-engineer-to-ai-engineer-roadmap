@@ -1,6 +1,6 @@
 # Lesson 00: Evaluation and Observability Foundations: Moving from Deterministic Assertions to Probabilistic Verification
 
-> **Tier**: `🟢 Core` | **Read time**: ~12 min | **Prerequisites**: [Phase 05: AI Security & Guardrails](../05-ai-security-and-guardrails/README.md)  
+> **Tier**: `🟢 Core` | **Read time**: ~12 min | **Last verified**: 2026-10-05 | **Prerequisites**: [Phase 05: AI Security & Guardrails](../05-ai-security-and-guardrails/README.md)  
 > **Core Concept**: Generative AI models produce probabilistic distributions rather than deterministic values, requiring multi-signal evaluation harnesses instead of single-string equality assertions.  
 > **New AI terms introduced**: evaluation (eval), ground truth, golden dataset, benchmark, LLM-as-a-Judge, trace span, generation span  
 > **AI terms assumed from earlier lessons**: [large language model (LLM)](../00-foundations-and-token-mechanics/00-what-is-an-llm.md), [prompt](../01-prompt-and-context-engineering/00-prompt-engineering-fundamentals-roles-and-in-context-learning.md), [token](../00-foundations-and-token-mechanics/01-tokenization-and-bpe-mechanics.md), [context window](../00-foundations-and-token-mechanics/02-transformer-and-hardware-physics.md), [inference](../00-foundations-and-token-mechanics/03-kv-cache-vram-and-bandwidth-physics.md), [hallucination](../05-ai-security-and-guardrails/03-hallucination-mitigation-and-active-grounding.md), [tool calling](../03-tools-and-model-context-protocol/00-tool-use-and-mcp-fundamentals.md), [agent](../04-agentic-systems-and-orchestration/00-agentic-systems-and-control-plane-fundamentals.md)
@@ -276,10 +276,10 @@ Verified schema validity, word budget, and required domain terms.
 
 | Evaluation Technique | Latency (per test) | Financial Cost | Semantic Flexibility | Deterministic Precision | Best Suited For |
 |---|:---:|:---:|:---:|:---:|---|
-| **Exact String Match** | <0.1 ms | $0.00 | None (Fragile) | 100% | Fixed entity IDs, UUIDs, enum codes |
-| **Heuristic Multi-Signal** | <1 ms | $0.00 | Moderate | High | Schemas, word budgets, required keywords |
-| **LLM-as-a-Judge** | 500–2,000 ms | $0.005–$0.03 | High | Moderate (Needs Calibration) | Nuanced reasoning, empathy, tone |
-| **Human Expert Review** | Hours / Days | $2.00–$10.00 | Highest | Variable | Calibration gold sets, policy audits |
+| **Exact String Match** | <0.1 ms | \$0.00 | None (Fragile) | 100% | Fixed entity IDs, UUIDs, enum codes |
+| **Heuristic Multi-Signal** | <1 ms | \$0.00 | Moderate | High | Schemas, word budgets, required keywords |
+| **LLM-as-a-Judge** | 500–2,000 ms | \$0.005–\$0.03 | High | Moderate (Needs Calibration) | Nuanced reasoning, empathy, tone |
+| **Human Expert Review** | Hours / Days | \$2.00–\$10.00 | Highest | Variable | Calibration gold sets, policy audits |
 
 ### Common Production Failure Modes
 

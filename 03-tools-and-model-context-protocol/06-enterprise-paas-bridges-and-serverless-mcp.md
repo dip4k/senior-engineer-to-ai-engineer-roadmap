@@ -1,15 +1,13 @@
 # Lesson 06: Enterprise PaaS Bridges and Serverless Model Context Protocol (MCP)
 
-> **Tier**: `🔵 Advanced`  
-> **Estimated Reading Time**: 40 minutes  
+> **Tier**: `🔵 Advanced` | **Estimated Reading Time**: 40 minutes | **Last verified**: 2026-10-05
 > **Prerequisites**: [Lesson 02 (Transports and Lifecycle)](./02-mcp-architecture-transports-and-lifecycle.md), [Lesson 05 (Sandboxing and Security)](./05-sandboxing-security-and-confused-deputy-defenses.md)  
 > **Target Audience**: Senior Software Engineers, Enterprise Solutions Architects  
 > 
 > **Core Concept**: Enterprise organizations store their critical business records in massive Platform-as-a-Service (PaaS) platforms such as SAP, Salesforce, and ServiceNow. Connecting AI agents to these systems requires building Model Context Protocol (MCP) tool servers that act as secure bridges. These bridges translate natural language tool calls into audited, authenticated enterprise API transactions. This lesson covers identity propagation using OAuth 2.1 On-Behalf-Of flows, parameter and value boundaries, and cloud-native serverless deployments using Streamable HTTP.
 > 
-> **Term Ledger**:
-> - `New AI terms introduced`: `Identity Propagation`, `On-Behalf-Of (OBO) Flow`, `OAuth 2.1 Resource Server`, `Enterprise-Managed Authorization (EMA)`, `Serverless MCP`.
-> - `AI terms assumed from earlier lessons`: `Tool Calling`, `Model Context Protocol (MCP)`, `Streamable HTTP`, `JSON-RPC 2.0`, `Host`, `Server`, `Elicitation`.
+> **New AI terms introduced**: Identity Propagation, On-Behalf-Of (OBO) Flow, OAuth 2.1 Resource Server, Enterprise-Managed Authorization (EMA), Serverless MCP.  
+> **AI terms assumed from earlier lessons**: Tool Calling, Model Context Protocol (MCP), Streamable HTTP, JSON-RPC 2.0, Host, Server, Elicitation.
 
 ---
 
@@ -220,7 +218,7 @@ class PurchaseOrderApprovalRequest(BaseModel):
         max_autonomous_limit = 10000.00
         if amount > max_autonomous_limit:
             raise ValueError(
-                f"Autonomous spending limit exceeded (${amount:,.2f} > ${max_autonomous_limit:,.2f}). "
+                f"Autonomous spending limit exceeded (USD {amount:,.2f} > USD {max_autonomous_limit:,.2f}). "
                 "Action requires cryptographic human-in-the-loop step-up approval."
             )
         return amount

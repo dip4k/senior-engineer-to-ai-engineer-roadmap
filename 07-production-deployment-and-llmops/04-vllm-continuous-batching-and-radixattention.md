@@ -1,6 +1,6 @@
 # Lesson 04: Continuous Batching, PagedAttention & RadixAttention
 
-> **Tier**: `⚫ Deep Dive` | **Read time**: ~18 min | **Prerequisites**: [Lesson 00: LLM Serving Fundamentals](./00-llm-serving-fundamentals-and-the-inference-lifecycle.md)  
+> **Tier**: `⚫ Deep Dive` | **Read time**: ~18 min | **Last verified**: 2026-10-05 | **Prerequisites**: [Lesson 00: LLM Serving Fundamentals](./00-llm-serving-fundamentals-and-the-inference-lifecycle.md)  
 > **Core Concept**: High-throughput inference engines maximize GPU utilization by replacing static request batching with iteration-level continuous batching, OS-style virtual memory paging (PagedAttention), and trie-based prefix reuse (RadixAttention).  
 > **New AI terms introduced**: PagedAttention, RadixAttention, chunked prefill, prefill-decode disaggregation  
 > **AI terms assumed from earlier lessons**: [KV cache](../00-foundations-and-token-mechanics/03-kv-cache-vram-and-bandwidth-physics.md), [prefill phase](./00-llm-serving-fundamentals-and-the-inference-lifecycle.md), [decode phase](./00-llm-serving-fundamentals-and-the-inference-lifecycle.md), [continuous batching](./00-llm-serving-fundamentals-and-the-inference-lifecycle.md)
@@ -360,6 +360,13 @@ flowchart TD
 | **Memory Management** | Contiguous pre-allocation (OOM risks). | PagedAttention virtual blocks. | Radix tree LRU page cache. |
 | **Prefill Reuse** | None. | Hash-based exact prefixes. | Automatic tree trie sharing across turns. |
 | **Operational Risk** | High latency on variable prompts. | KV cache exhaustion under extreme load. | Trie thrashing if prompt traffic is chaotic. |
+
+### Production Failure Mode: Memory Fragmentation and KV Cache Preemption Under High Concurrency
+
+When incoming concurrency spikes beyond provisioned GPU capacity, the PagedAttention memory manager exhausts its pool of free 16-token physical blocks. Production serving engines handle this resource pressure using two distinct preemption strategies:
+
+1. **Swap-to-Host (CPU Memory Swapping)**: The engine offloads evicted KV cache blocks over PCIe to host system RAM. When GPU VRAM frees up, blocks are transferred back. While this avoids terminating requests, PCIe transfer bandwidth limits (16 to 32 GB/s on PCIe 4.0/5.0) introduce noticeable latency spikes and token jitter.
+2. **Recompute Preemption (Drop and Re-Prefill)**: The engine drops the sequence from memory entirely and recalculates the prefill phase once queue pressure subsides. For short sequences, recomputation is often faster than paying bidirectional PCIe memory transfer overhead. In production clusters, platform engineers monitor the `vllm:num_requests_waiting` and `vllm:gpu_cache_usage_factor` Prometheus metrics, setting autoscaler triggers at 85% cache saturation to prevent preemption cascades.
 
 ---
 

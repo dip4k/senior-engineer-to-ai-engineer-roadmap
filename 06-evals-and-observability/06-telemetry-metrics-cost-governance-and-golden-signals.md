@@ -1,12 +1,10 @@
 # Telemetry Metrics and Cost Governance: The Six Golden Signals, Streaming Latency, and Prefix Caching
 
-> **[Tier: 🟡 Engineering Depth]**  
-> **Estimated Reading Time: 14 minutes**  
-> **Core Concept**: Production AI systems require real-time monitoring of the Six Golden Signals—TTFT, TPS, Cache Hit Ratio, Token Inflation Ratio, Fallback Frequency, and Fully Burdened Cost—to safeguard user experience and prevent economic blowouts.
-
-### Term Ledger
-- **New AI terms introduced**: TTFT (Time To First Token), TPS (Tokens Per Second), ITL (Inter-Token Latency), TTFC (Time To First Chunk), prefix caching, token inflation ratio.
-- **AI terms assumed from earlier lessons**: token, context window, attention, KV cache, latency, distributed trace, span.
+> **Tier**: `🟡 Engineering Depth` | **Estimated Reading Time**: 14 minutes | **Last verified**: 2026-10-05  
+> **Prerequisites**: [Lesson 05: OpenTelemetry Distributed Tracing](./05-opentelemetry-distributed-tracing-and-agent-spans.md)  
+> **Core Concept**: Production AI systems require real-time monitoring of the Six Golden Signals—TTFT, TPS, Cache Hit Ratio, Token Inflation Ratio, Fallback Frequency, and Fully Burdened Cost—to safeguard user experience and prevent economic blowouts.  
+> **New AI terms introduced**: TTFT (Time To First Token), TPS (Tokens Per Second), ITL (Inter-Token Latency), TTFC (Time To First Chunk), prefix caching, token inflation ratio  
+> **AI terms assumed from earlier lessons**: token, context window, attention, KV cache, latency, distributed trace, span
 
 ---
 
@@ -137,7 +135,7 @@ flowchart TD
   Fully Burdened Cost Formula:
   Cost = Sum(Input_Tokens * Price_In) + Sum(Output_Tokens * Price_Out) + Tool_Compute_Cost
   ```
-* **Unit Economics**: Allows engineering to establish financial unit economics: *"An automated customer support resolution costs $0.038, whereas a manual human agent costs $4.50."*
+* **Unit Economics**: Allows engineering to establish financial unit economics: *"An automated customer support resolution costs \$0.038, whereas a manual human agent costs \$4.50."*
 
 ---
 

@@ -8,25 +8,13 @@
 
 ```mermaid
 flowchart TD
-    subgraph RepoConfig["1. Repository Context Specification"]
-        A["Root AGENT.md Directives"] --> B["Hexagonal Architecture Boundaries"]
-        B --> C["Approved / Banned Dependency Rules"]
-    end
-
-    subgraph AgentLoop["2. Autonomous Agent Execution Loop"]
-        D["Feature Issue / User Story"] --> E["Red-Green-Refactor TDD Protocol"]
-        E --> F["Deterministic CLI Validation (Build / Test / Lint)"]
-    end
-
-    subgraph CIReview["3. Automated PR Review Gate"]
-        G["PR Git Diff Extraction"] --> H["AI PR Review Bot (.github/workflows)"]
-        H --> I{"Blocker Severity Check"}
-        I -->|"Blocker Detected"| J["Fail CI Status Check & Post Inline Diff"]
-        I -->|"Clean"| K["Pass Check & Await Human Lead Sign-Off"]
-    end
-
-    RepoConfig --> AgentLoop
-    AgentLoop --> CIReview
+    A["1. Root AGENT.md Directives"] --> B["2. Feature User Story"]
+    B --> C["3. Red-Green-Refactor Loop"]
+    C --> D["4. CLI Verification (Build & Test)"]
+    D --> E["5. AI PR Review Bot"]
+    E --> F{"6. Blocker Check"}
+    F -->|"Blocker"| G["7. Block CI and Post Diff"]
+    F -->|"Clean"| H["8. Pass to Human Lead"]
 ```
 
 ### Visual Walkthrough of the Capstone Flow

@@ -45,6 +45,11 @@ flowchart TD
     style Capstone stroke:#dc2626,stroke-width:2px
 ```
 
+1. **Foundations (L00)**: Establishes the attention plane vs control plane separation and deterministic trust boundaries.
+2. **Threat Surface (L01–L02)**: Models vulnerabilities via OWASP Top 10 and hardens prompts with dynamic delimiters and canary honeytokens.
+3. **Defensive Topology (L04–L05)**: Deploys multi-tier latency guardrail pipelines and isolates agent privileges using Dual-LLM quarantine.
+4. **Verification & Hardening (L07 → Capstone)**: Automates vulnerability regression gates in CI/CD and deploys the end-to-end secure gateway.
+
 ---
 
 ### Track B: Regulated Systems, Fairness & Output Trust (<8 Nodes)
@@ -64,6 +69,11 @@ flowchart TD
     style L07_B stroke:#2563eb,stroke-width:2px
     style Capstone_B stroke:#dc2626,stroke-width:2px
 ```
+
+1. **Deterministic Boundaries (L00_B–L01_B)**: Adapts classical STRIDE threat modeling to probabilistic decision engines.
+2. **Faithfulness & Grounding (L03)**: Eliminates hallucinations using character-offset citations and schema-constrained decoders.
+3. **Compliance & Attribution (L06)**: Validates four-fifths fairness invariants and deterministic treeSHAP attributions.
+4. **Automated Enforcement (L07_B → Capstone_B)**: Runs regression gates and verifies compliance in the Capstone harness.
 
 ---
 

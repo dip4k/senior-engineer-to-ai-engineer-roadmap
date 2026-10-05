@@ -1,6 +1,6 @@
 # Lesson 01: Document Parsing and Structural Chunking Strategies
 
-> **Tier**: `🟡 Engineering Depth` | **Estimated Read Time**: 18 min | **Prerequisites**: [Phase 00: BPE Tokenization](../00-foundations-and-token-mechanics/01-tokenization-and-bpe-mechanics.md), [Phase 02 Lesson 00: RAG Fundamentals](./00-rag-fundamentals-and-retrieval-architectures.md)  
+> **Tier**: `🟡 Engineering Depth` | **Estimated Read Time**: 18 min | **Last verified**: 2026-10-05 | **Prerequisites**: [Phase 00: BPE Tokenization](../00-foundations-and-token-mechanics/01-tokenization-and-bpe-mechanics.md), [Phase 02 Lesson 00: RAG Fundamentals](./00-rag-fundamentals-and-retrieval-architectures.md)  
 > **Core Concept**: Production document ingestion requires converting spatial, multi-column PDFs and financial tables into relational structures using layout-aware parsing, Parent-Child hierarchical linking, and contextual enrichment.  
 > **New AI terms introduced**: Layout-Aware Parsing, Parent-Child Chunking, Contextual Retrieval, Visual Patch Retrieval, ColPali, Semantic Chunking.  
 > **AI terms assumed from earlier lessons**: RAG, Token, Embedding, Vector Database, Dense Retrieval, BPE, Context Window, Prompt Caching.

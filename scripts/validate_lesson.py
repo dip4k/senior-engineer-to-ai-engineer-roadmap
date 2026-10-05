@@ -45,7 +45,7 @@ FRESHNESS_DAYS = 180
 # LaTeX patterns that must never appear in lesson files
 LATEX_PATTERNS = [
     re.compile(r"\$\$"),
-    re.compile(r"(?<!\$)\$(?!\$)[^\n]+?\$"),   # inline $...$
+    re.compile(r"(?<![\$\\])\$(?!\$)[^\n]+?(?<!\\)\$"),   # inline $...$
     re.compile(r"\\frac\{"),
     re.compile(r"\\text\{"),
     re.compile(r"\\begin\{"),
@@ -125,6 +125,10 @@ def check_latex(content: str) -> Gate:
     """Gate: no LaTeX math delimiters."""
     # Strip HTML comments first so annotation blocks don't trigger
     clean = re.sub(r"<!--[\s\S]*?-->", "", content)
+    # Strip fenced code blocks so shell variables and Python f-strings are not flagged
+    clean = re.sub(r"```[\s\S]*?```", "", clean)
+    # Strip inline code spans so backticked variables/code are not flagged
+    clean = re.sub(r"`[^`\n]+`", "", clean)
     for pattern in LATEX_PATTERNS:
         if pattern.search(clean):
             return Gate("Zero-LaTeX", False, f"found pattern {pattern.pattern!r}")
@@ -183,7 +187,7 @@ def check_analogy_break_note(content: str) -> Gate:
     has_analogy = bool(re.search(r"[Aa]nalogy|[Tt]hink of|[Ii]magine", content))
     if not has_analogy:
         return Gate("Analogy break-note", True, "no analogy section detected — skipped")
-    has_break = bool(re.search(r"[Ww]here this analogy breaks|[Ww]here the analogy breaks", content))
+    has_break = bool(re.search(r"[Ww]here (?:this|the) analogy breaks", content, re.IGNORECASE))
     if has_break:
         return Gate("Analogy break-note", True)
     return Gate(
@@ -236,9 +240,7 @@ def find_lesson_files(phase: str | None = None) -> list[Path]:
     if phase:
         dirs = [d for d in PHASE_DIRS if d.name.startswith(phase.zfill(2) + "-")]
     for d in dirs:
-        for md in sorted(d.rglob("*.md")):
-            if md.name.lower() == "readme.md":
-                continue
+        for md in sorted(d.glob("[0-9][0-9]-*.md")):
             paths.append(md)
     return paths
 

@@ -1,6 +1,6 @@
 # Lesson 02: Autonomous ReAct Loops & Execution Governors
 
-> **Tier**: `🟡 Engineering Depth` | Estimated Reading Time: 35 min
+> **Tier**: `🟡 Engineering Depth` | Estimated Reading Time: 35 min | **Last verified**: 2026-10-05
 >
 > **Prerequisites**: [Lesson 00: Agentic Systems Fundamentals](00-agentic-systems-and-control-plane-fundamentals.md), [Lesson 01: Workflows vs. Autonomous Agents](01-workflows-vs-agents-and-orchestration-patterns.md), [Phase 03: Tools & Model Context Protocol](../03-tools-and-model-context-protocol/README.md)
 >
@@ -536,7 +536,7 @@ Which loop governor mechanism catches this failure earliest, and how does it pre
 
 **Mechanism**: **Action Fingerprinting with a SHA-256 Sliding Window Buffer**.
 
-**Engineering Operation**: The governor hashes the tool name (`run_test`) and its sorted parameters (`{"target": "utils.py"}`) or tracks code diff hashes. If the exact same action and error signature recur within the last $N$ turns without environment changes, the runtime blocks the network call immediately. It injects a synthetic error message prompting an alternative strategy or escalates to a human engineer, preventing runaway token consumption.
+**Engineering Operation**: The governor hashes the tool name (`run_test`) and its sorted parameters (`{"target": "utils.py"}`) or tracks code diff hashes. If the exact same action and error signature recur within the last N turns without environment changes, the runtime blocks the network call immediately. It injects a synthetic error message prompting an alternative strategy or escalates to a human engineer, preventing runaway token consumption.
 </details>
 
 ---

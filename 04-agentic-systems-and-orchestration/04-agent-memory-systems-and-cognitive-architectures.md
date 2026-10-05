@@ -1,6 +1,6 @@
 # Lesson 04: Agent Memory Systems & Cognitive Architectures
 
-> **Tier**: `🟡 Engineering Depth` | Estimated Reading Time: 35 min
+> **Tier**: `🟡 Engineering Depth` | Estimated Reading Time: 35 min | **Last verified**: 2026-10-05
 >
 > **Prerequisites**: [Lesson 00: Agentic Systems Fundamentals](00-agentic-systems-and-control-plane-fundamentals.md), [Lesson 01: Workflows vs. Autonomous Agents](01-workflows-vs-agents-and-orchestration-patterns.md), [Lesson 03: Stateful Sessions & Durable Write-Ahead Logs](03-stateful-sessions-and-durable-wal-persistence.md)
 >

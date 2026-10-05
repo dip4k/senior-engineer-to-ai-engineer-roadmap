@@ -1,6 +1,6 @@
 # Lesson 03: Dual-Tier Caching & Asynchronous Batch APIs
 
-> **Tier**: `🟡 Engineering Depth` | **Read time**: ~16 min | **Prerequisites**: [Lesson 01: Resilient Multi-Provider AI Gateways](./01-resilient-ai-gateways-and-rate-limiting.md)  
+> **Tier**: `🟡 Engineering Depth` | **Read time**: ~16 min | **Last verified**: 2026-10-05 | **Prerequisites**: [Lesson 01: Resilient Multi-Provider AI Gateways](./01-resilient-ai-gateways-and-rate-limiting.md)  
 > **Core Concept**: Sub-5ms exact string hashing and semantic vector caching eliminate redundant inference costs, while asynchronous Batch APIs cut non-interactive token expenses by 50%.  
 > **New AI terms introduced**: semantic vector cache, exact hash cache, cosine similarity threshold (tau), asynchronous batch API  
 > **AI terms assumed from earlier lessons**: [embedding](../02-rag-and-knowledge-systems/00-rag-fundamentals-and-retrieval-architectures.md), [cosine similarity](../02-rag-and-knowledge-systems/00-rag-fundamentals-and-retrieval-architectures.md), [prompt prefix caching](../01-prompt-and-context-engineering/03-prefix-and-prompt-caching.md)

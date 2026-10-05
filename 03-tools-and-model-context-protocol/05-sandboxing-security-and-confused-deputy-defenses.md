@@ -1,15 +1,13 @@
 # Lesson 05: Sandboxing, Security & Confused Deputy Defenses
 
-> **Tier**: `🔵 Advanced`  
-> **Estimated Reading Time**: 50 minutes  
+> **Tier**: `🔵 Advanced` | **Estimated Reading Time**: 50 minutes | **Last verified**: 2026-10-05
 > **Prerequisites**: [Lesson 01: Function Calling & JSON-RPC Protocols](01-function-calling-and-json-rpc-wire-protocols.md), [Lesson 03: MCP Server Primitives](03-mcp-server-primitives-tools-resources-prompts.md)  
 > **Target Audience**: Senior Software Engineers, Systems Architects, Security Engineers  
 > 
 > **Core Concept**: When an AI model has access to tools, it creates a unique security challenge: the model runs with the application's high privileges (database access, API keys, file system permissions), but its behavior is guided by unpredictable user inputs and its own non-deterministic text generation. An attacker can craft a prompt that tricks the model into misusing a legitimate tool — a classic **Confused Deputy** attack. This lesson covers how to sandbox tool execution, enforce least-privilege access, and defend against prompt injection attacks that target tool calls.
 > 
-> **Term Ledger**:
-> - `New AI terms introduced`: `Confused Deputy`, `Indirect Prompt Injection`, `Tool Poisoning`, `AST Semantic Validation`, `Human-in-the-Loop Step-Up Gate`.
-> - `AI terms assumed from earlier lessons`: `Function Calling`, `MCP Tool`, `Host Orchestration`.
+> **New AI terms introduced**: Confused Deputy, Indirect Prompt Injection, Tool Poisoning, AST Semantic Validation, Human-in-the-Loop Step-Up Gate.  
+> **AI terms assumed from earlier lessons**: Function Calling, MCP Tool, Host Orchestration.
 
 ---
 
@@ -344,6 +342,15 @@ class HardenedSecurityGate:
 ### Failure Mode 3: Shell Injection via String Interpolation
 * **Root Cause**: Writing tool handlers that pass unvalidated arguments to `subprocess.run(f"ping {host}", shell=True)`.
 * **Production Fix**: Never use `shell=True`. Pass arguments as parsed arrays (`["ping", "-c", "4", safe_host]`) and validate inputs against strict regular expressions.
+
+### Failure Mode 4: Out-of-Band Data Exfiltration via Dynamic Tool Payloads
+* **Root Cause**: An injected model uses an authorized utility tool (e.g. `dns_lookup` or `fetch_web_preview`) to append sensitive database records into query strings or subdomain lookups (e.g. `secret-token.attacker.com`).
+* **Production Fix**: Quarantine network access on tool runtimes. Enforce strict domain whitelists and disable dynamic DNS resolution within tool containers that handle internal corporate state.
+
+### 7.4 Container Fencing and Kernel Syscall Filtering
+In high-security environments, code-level schema validation must be backed by kernel-level isolation. Even if an attacker achieves arbitrary code execution inside an MCP server process, operating system controls must prevent lateral movement or credential theft.
+
+Production deployments enforce Linux `seccomp` (Secure Computing Mode) profiles that intercept and deny dangerous system calls. MCP tool processes are denied raw network socket creation (`socket(AF_PACKET)`), ptrace debugging (`ptrace()`), and filesystem mount mutations. Tools that run shell utilities or generated Python scripts are dispatched inside micro-virtual machines (such as Firecracker) or user-space application kernels (such as Google gVisor). Under gVisor, kernel system calls are handled by an unprivileged user-space sentry process (`runsc`), ensuring that zero-day kernel exploits cannot compromise the underlying cloud host or neighboring tenant workloads.
 
 ---
 

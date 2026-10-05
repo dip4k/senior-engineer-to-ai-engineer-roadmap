@@ -1,6 +1,6 @@
 # Lesson 06: Deep Dive: The Roofline Model and Memory-Aware Attention (FlashAttention)
 
-> **Tier**: `⚫ Deep Dive` | **Read time**: ~20 min | **Prerequisites**: [Lesson 02: Transformers and Hardware Limits](./02-transformer-and-hardware-physics.md)  
+> **Tier**: `⚫ Deep Dive` | **Read time**: ~20 min | **Last verified**: 2026-10-05 | **Prerequisites**: [Lesson 02: Transformers and Hardware Limits](./02-transformer-and-hardware-physics.md)  
 > **Core Concept**: The roofline model is a single chart that says whether a job is limited by math or by memory. FlashAttention uses that idea to compute exactly the same attention result while writing far less data to slow memory, by working on small tiles in fast on-chip memory.  
 > **New AI terms introduced**: SRAM, roofline model, tiling, FlashAttention, online softmax, kernel  
 > **AI terms assumed from earlier lessons**: [LLM](./00-what-is-an-llm.md), [token](./00-what-is-an-llm.md), [prompt](./00-what-is-an-llm.md), [softmax](./01-tokenization-and-bpe-mechanics.md), [GPU](./02-transformer-and-hardware-physics.md), [VRAM](./02-transformer-and-hardware-physics.md), [HBM](./02-transformer-and-hardware-physics.md), [FLOPs](./02-transformer-and-hardware-physics.md), [arithmetic intensity](./02-transformer-and-hardware-physics.md), [compute-bound and memory-bound](./02-transformer-and-hardware-physics.md), [weights](./02-transformer-and-hardware-physics.md), [attention](./02-transformer-and-hardware-physics.md)

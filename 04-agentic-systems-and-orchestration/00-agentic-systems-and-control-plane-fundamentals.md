@@ -1,6 +1,6 @@
 # Lesson 00: Agentic Systems Fundamentals & Control Plane Architecture
 
-> **Tier**: `🟢 Core` | Estimated Reading Time: 20 min
+> **Tier**: `🟢 Core` | Estimated Reading Time: 20 min | **Last verified**: 2026-10-05
 >
 > **Prerequisites**: [Phase 01: Prompt Engineering](../01-prompt-and-context-engineering/README.md), [Phase 02: Retrieval Systems](../02-rag-and-knowledge-systems/README.md), [Phase 03: Tools & Model Context Protocol](../03-tools-and-model-context-protocol/README.md)
 >

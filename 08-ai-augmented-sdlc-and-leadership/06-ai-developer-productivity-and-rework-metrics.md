@@ -1,6 +1,6 @@
 # Lesson 06: AI Developer Productivity and Rework Metrics
 
-> **Tier**: `🟡 Engineering Depth` | **Read time**: ~18 min | **Prerequisites**: [Lesson 00: Foundations of the AI-Native SDLC](./00-foundations-of-the-ai-native-sdlc.md), [Lesson 05: Headless CI/CD Review Bots](./05-headless-ci-cd-agents-and-automated-review-gates.md)  
+> **Tier**: `🟡 Engineering Depth` | **Read time**: ~18 min | **Last verified**: 2026-10-05 | **Prerequisites**: [Lesson 00: Foundations of the AI-Native SDLC](./00-foundations-of-the-ai-native-sdlc.md), [Lesson 05: Headless CI/CD Review Bots](./05-headless-ci-cd-agents-and-automated-review-gates.md)  
 > **Core Concept**: Measuring software engineering efficiency in the Software 3.0 era by abandoning flawed vanity metrics (LOC, autocomplete acceptance) and instituting durable engineering metrics: 14-day rework rate, AI Code Share bounds, and DORA deployment stability.  
 > **New AI terms introduced**: 14-day rework rate, AI Code Share, code churn, DORA amplifier effect  
 > **AI terms assumed from earlier lessons**: [ReAct loop](./00-foundations-of-the-ai-native-sdlc.md), [Spec-Driven Development](./02-spec-driven-development-and-codebase-contracts.md)
@@ -111,8 +111,10 @@ flowchart TD
 ### Mechanism 3: AI Code Share (%) and Healthy Thresholds
 * 🧒 **The Analogy**: Concrete to rebar ratio in civil engineering. Too little rebar causes concrete to crack; too much rebar leaves no room for concrete to bond.
 * ⚙️ **The Engineering**: **AI Code Share** measures the percentage of merged lines drafted by AI assistants vs. authored directly by human engineers:
-  $$\text{AI Code Share} = \frac{\text{AI-Generated Merged Lines}}{\text{Total Merged Lines}} \times 100$$
-  - **Under 30%**: The organization is under-utilizing AI leverage.
+```text
+AI Code Share (%) = (AI-Generated Merged Lines / Total Merged Lines) * 100
+```
+  - **Under 30%**: The organization is under-using AI leverage.
   - **50% to 70% (Healthy Sweet Spot)**: High authoring leverage guided by active human architectural design and domain modeling.
   - **Above 85%**: Red flag signaling "vibe coding" and rubber-stamp reviews. Correlates with spikes in 14-day rework rates.
 * ⚠️ **What happens if you skip this?**: Unmonitored teams generate 95% of their code via AI, lose domain understanding, and face catastrophic refactoring costs months later.
