@@ -122,6 +122,20 @@ flowchart TD
 
 ---
 
+## 🎙️ Interview Readiness & Bar-Raiser Practice Drills
+
+Test your engineering leadership, senior transition narrative, and system design trade-offs:
+- **Senior Transition Blueprint**: [Domain 11: Senior Transition Guide (8+ Years Backend to AI)](../genai-interview-preparation/11-ai-system-design-and-enterprise-architecture/01-senior-transition-guide.md)
+- **7 Core Architectural Trade-Off Axes**: [Domain 11: System Design Framework, Capacity Sizing & ADRs](../genai-interview-preparation/11-ai-system-design-and-enterprise-architecture/02-system-design-framework-and-tradeoffs.md)
+- **Multi-Tenant Platform Design**: [Domain 11: 50M-Document Multi-Tenant RAG with CDC Sync](../genai-interview-preparation/11-ai-system-design-and-enterprise-architecture/03-multi-tenant-rag-platform.md)
+- **Autonomous Support Platform**: [Domain 11: Autonomous Customer Support Platform & HITL Gates](../genai-interview-preparation/11-ai-system-design-and-enterprise-architecture/04-agentic-support-platform.md)
+- **Async Task Engines & Sagas**: [Domain 11: Asynchronous Task Engines & Queueing Sagas](../genai-interview-preparation/11-ai-system-design-and-enterprise-architecture/05-asynchronous-task-engines.md)
+- **Executive Bar-Raiser Simulation**: [Domain 12: Staff Architect 60-Minute Whiteboard System Design Simulation](../genai-interview-preparation/12-interview-practice-and-case-studies/04-senior-architect-mock-interview.md)
+- **Hiring Scorecards & Rubrics**: [Domain 12: Staff & Senior AI Engineer Hiring Calibration Rubrics](../genai-interview-preparation/12-interview-practice-and-case-studies/11-scorecards-and-rubrics.md)
+- **Crisis Leadership & Outages**: [High-Stakes Behavioral & Scenario Guide (CARL+S Framework)](../interview/high-stakes-behavioral-and-scenario-guide.md)
+
+---
+
 ## 🧭 Navigation
 
 ### Phase Progression

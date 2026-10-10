@@ -80,16 +80,21 @@ In a Senior or Staff AI Engineer interview, interviewers do not care if you can 
 - **The 80% that doesn't matter for 95% of software roles:** Writing backpropagation loops from scratch, CUDA C++ kernel optimization, custom model training loss derivations.
 - **The 20% that drives 80% of architecture decisions:** 
   - Tokenizer mechanics and BPE penalties
-  - KV-Cache VRAM formulas and Grouped-Query Attention (GQA)
-  - Prefill (O(N^2) compute-bound) vs. Decode (O(1) memory-bound)
+  - KV-Cache VRAM formulas, Grouped-Query Attention (GQA), and Multi-Head Latent Attention (MLA low-rank key-value compression)
+  - Prefill-Decode Disaggregation (Mooncake / Splitwise) separating compute-bound prefill (GEMM) from memory-bound decode (GEMV)
+  - Test-Time Compute & Reasoning Models (o1/o3/DeepSeek-R1 Process Reward Models vs. Outcome Reward Models, reasoning distillation)
   - Constrained Grammar Decoding (FSM logit masking)
-  - Physical Prompt Caching mechanics (Anthropic / Gemini / OpenAI)
+  - Provider Prefix Prompt Caching (KV reuse) vs. Gateway Semantic Caching (vector similarity)
+  - Multi-LoRA Dynamic Serving (S-LoRA / Punica) for low-overhead multi-tenant adapter execution
+  - Dynamic Tool RAG & Hierarchical Domain Routing (scaling agents past 50+ enterprise tools)
+  - Real-Time Streaming RAG with Change Data Capture (CDC via Debezium/Kafka & HNSW tombstoning)
   - Hybrid Search (BM25 + Dense) with Reciprocal Rank Fusion (RRF) and Cross-Encoder Reranking
   - Model Context Protocol (MCP) Client-Host-Server architecture
-  - Anthropic 5 Workflow Patterns vs. Autonomous ReAct loops
+  - Anthropic 5 Workflow Patterns vs. Autonomous ReAct loops vs. Durable HITL Checkpointed State Machines
   - Agent-to-Agent (A2A) Protocols & Dynamic Swarm Handoffs
   - Dual-LLM Privilege Separation for indirect prompt injection
-  - Binary pass/fail Evals-Driven Development and OpenTelemetry distributed tracing
+  - Binary pass/fail Evals-Driven Development, Executable Sandboxed Code/SQL Evals (pass@k in microVMs), and OpenTelemetry GenAI tracing
+
 
 ---
 
@@ -739,6 +744,15 @@ When an agent executes state-mutating actions across microservices (e.g., reserv
 | **Hosting Strategy** | **Serverless (Cloud Run / ACA)** | **Self-Hosted vLLM on GPU Cluster** | Variable traffic, rapid prototyping, zero infrastructure management, proprietary frontier models. | Strict data sovereignty/HIPAA on-prem, high sustained token volume (> 50M tokens/day), latency control. |
 | **Tool Interface** | **Custom REST API Schemas** | **Model Context Protocol (MCP)** | Single-purpose internal prototype. | **Enterprise standard:** Multi-host compatibility, sandboxed execution, shared team tool catalogs. |
 | **Output Enforcement** | **JSON Mode (Prompting)** | **Strict JSON Schema (Logit Masking)** | Non-critical text extraction where occasional retry is acceptable. | **Enterprise standard:** Database mutations, microservice contracts, zero-tolerance for syntax errors. |
+| **Serving Architecture** | **Co-located vLLM Serving** | **Disaggregated Prefill-Decode (Mooncake/Splitwise)** | Uniform prompt/output token ratios, small clusters (<4 GPUs), operational simplicity. | Disproportionate token asymmetry (10k prefill vs 50 decode), high cluster concurrency, eliminating KV contention. |
+| **Tool Catalog Sizing** | **Static Tool Schemas in Context** | **Dynamic Tool RAG (Vector + Router)** | Small tool suites (<= 10 tools), static single-domain agents. | Enterprise agents with 50+ tools; slashes prompt token bloat by 90% and prevents argument hallucinations. |
+| **Agent Lifecycle** | **Ephemeral Freeform ReAct Loop** | **Durable HITL Checkpointed State Machine** | Short single-session coding tasks, non-mutating research exploration. | Long-running enterprise workflows (hours/days), mutating financial transactions, human-in-the-loop approvals. |
+| **Evaluation Paradigm** | **LLM-as-a-Judge** | **Sandboxed Code/SQL Execution (pass@k)** | Open-ended text quality, tone, style, qualitative summarization. | Deterministic functional verification: executable code, SQL queries, schema compliance in isolated microVMs. |
+| **Prompt Caching** | **Gateway Semantic Caching (Vector Cosine)** | **Provider Prefix Prompt Caching (KV Blocks)** | Semantically repetitive queries across different users, cold cache savings across sessions. | Static system prompts, long shared documents, multi-turn agent conversations with 1024+ token common prefixes. |
+| **Reasoning Strategy** | **Prompt Engineering / Few-Shot** | **Test-Time Compute (Reasoning Models / PRMs)** | Low-latency chat, extraction, deterministic classification (<500ms). | Complex multi-hop logic, formal math, code generation, where thinking tokens eliminate architectural hallucination. |
+| **Vector Sync** | **Batch Nightly Vector ETL** | **CDC Real-Time Streaming RAG (Debezium/Kafka)** | Slowly changing static documentation, knowledge bases with daily refresh tolerances. | Real-time transactional data (orders, inventory, inventory prices) where staleness violates SLAs. |
+| **Multi-Tenant Fine-Tuning** | **Dedicated Model Deployments** | **Multi-LoRA Dynamic Serving (S-LoRA / Punica)** | Isolated dedicated compliance per tenant, high sustained per-tenant throughput. | 50+ enterprise tenants with distinct domain adapters sharing a single frozen base model in GPU VRAM. |
+
 
 ---
 
@@ -798,3 +812,32 @@ VRAM for Model Weights (GB) ≈ (Parameters in Billions * Bytes per Weight / 10^
 1,000 Tokens ≈ 750 English Words (~1.33 tokens per word)
 1 Code Line (C# / Python / TypeScript) ≈ 10 - 15 Tokens
 ```
+
+### 6. Multi-Head Latent Attention (MLA) KV-Cache Compression:
+```text
+KV Memory (MLA) = 2 * L * d_c * B * S
+```
+- `L`: Number of transformer layers
+- `d_c`: Latent compression dimension (e.g., 512 in DeepSeek-V2/V3), replacing `2 * H_kv * d_k` (typically 4,096 in GQA)
+- `B`: Batch size (concurrent requests)
+- `S`: Total sequence length (context + generation tokens)
+- **Compression Factor:** Slashes KV cache memory by **85–93%** relative to standard MHA, allowing 4x–8x higher concurrent batch sizes on identical GPU hardware without quality degradation.
+
+### 7. Unbiased Pass@k Metric for Executable Code/SQL Evals:
+```text
+pass@k = 1 - ( C(n - c, k) / C(n, k) )
+```
+- `n`: Total number of code/SQL candidate solutions generated per problem (`n >= k`, e.g., `n = 100`)
+- `c`: Number of generated candidates that passed all unit tests and assertions
+- `k`: Target evaluation sample threshold (e.g., `pass@1`, `pass@5`, `pass@10`)
+- `C(a, b)`: Combinations of `a` items taken `b` at a time: `a! / (b! * (a - b)!)`
+- **Why it matters:** Evaluates true functional coding capability without needing to evaluate all `k` subsets manually or introducing high-variance point estimates.
+
+### 8. Effective Speculative Decoding Throughput:
+```text
+Speedup = 1 / ( (1 - alpha) + (alpha / K) )
+```
+- `alpha`: Acceptance rate of draft model tokens by the target model (`0.0 <= alpha <= 1.0`)
+- `K`: Number of speculative draft tokens generated per iteration
+- **Rule of Thumb:** If `alpha > 0.70`, speedup is typically 2.0x–2.8x; if `alpha < 0.40`, generation throughput degrades below baseline due to verification compute overhead.
+

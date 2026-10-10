@@ -1,7 +1,7 @@
 # Enterprise Use Case 7: Copilot Studio & Enterprise PaaS MCP Bridge
 > **Serverless MCP over SSE, Azure Container Apps, Hybrid AI Search & Microsoft Entra ID Governance**
 
-> **Phase Alignment**: [Phase 02: Enterprise Retrieval & Knowledge Systems](../02-retrieval-augmented-generation-and-knowledge-systems/README.md) (Primary) • [Phase 03: Tools & Model Context Protocol](../03-tools-and-model-context-protocol/README.md)  
+> **Phase Alignment**: [Phase 02: Enterprise Retrieval & Knowledge Systems](../02-rag-and-knowledge-systems/README.md) (Primary) • [Phase 03: Tools & Model Context Protocol](../03-tools-and-model-context-protocol/README.md)  
 > [🔙 Back to Use Cases Directory](./README.md) • [Senior Transition Guide](../senior-transition-guide.md)
 
 ---

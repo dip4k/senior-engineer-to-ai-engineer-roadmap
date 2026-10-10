@@ -131,6 +131,21 @@ flowchart TD
 
 ---
 
+## 🎙️ Interview Readiness & Bar-Raiser Practice Drills
+
+Test your serving engine internals, latency waterfalls, and platform capacity math:
+- **vLLM & Inference Infrastructure**: [Domain 09: High-Throughput Inference with vLLM, PagedAttention & RadixAttention](../genai-interview-preparation/09-ai-platform-engineering-and-llmops/04-inference-infrastructure-vllm.md)
+- **Serving Latency Waterfalls**: [Domain 09: Sub-Second Latency Profiling, TTFT & Speculative Decoding](../genai-interview-preparation/09-ai-platform-engineering-and-llmops/02-latency-optimization.md)
+- **AI Gateways & Rate Limiting**: [Domain 09: Centralized AI Gateways, Token-Bucket Limiting & Resilient Failover](../genai-interview-preparation/09-ai-platform-engineering-and-llmops/01-enterprise-gateway-cdc-evals.md)
+- **Semantic Caching & Collisions**: [Domain 09: Dual-Tier Exact & Semantic Caching Architectures](../genai-interview-preparation/09-ai-platform-engineering-and-llmops/03-semantic-caching.md)
+- **LoRA Weight Folding & Sizing**: [Domain 06: Parameter-Efficient Fine-Tuning (PEFT, LoRA & QLoRA)](../genai-interview-preparation/06-model-adaptation-and-optimization/05-peft-lora-and-adapters.md)
+- **Model Economics & TCO Break-Even**: [Domain 06: Enterprise Model Selection Decision Framework & TCO Curves](../genai-interview-preparation/06-model-adaptation-and-optimization/06-model-selection.md)
+- **Live Coding Challenge**: [Thread-Safe Token-Bucket Limiter with Streaming Settlement](../interview/ai-platform-engineer-handbook.md#challenge-1-thread-safe-token-bucket-limiter-with-streaming-settlement)
+- **Live Interview Simulation**: [Round 3 Mock Interview: Production Optimization](../genai-interview-preparation/12-interview-practice-and-case-studies/03-round-3-production-optimization.md)
+- **Production Reference Code**: Inspect the token bucket limiter and model router in [`agent-forge/gateway/`](../agent-forge/gateway/).
+
+---
+
 ## 🧭 Navigation
 
 ### Phase Progression

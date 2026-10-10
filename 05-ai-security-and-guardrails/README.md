@@ -112,6 +112,22 @@ The phase includes runnable security implementations in [`examples/`](./examples
 
 ---
 
+## 🎙️ Interview Readiness & Bar-Raiser Practice Drills
+
+Test your prompt injection defenses, dual-LLM quarantine, and PII masking:
+- **Prompt Injection & Dual-LLM Quarantine**: [Domain 08: Direct vs. Indirect Injection & Dual-LLM Quarantine](../genai-interview-preparation/08-ai-security-and-governance/01-prompting-and-security.md)
+- **Defense-in-Depth Systems**: [Domain 08: Guardrails, Output Sanitization & Adversarial Defenses](../genai-interview-preparation/08-ai-security-and-governance/02-applied-production-systems.md)
+- **PII Scrubbing & Tenant Isolation**: [Domain 08: Enterprise PII Masking & Cryptographic Tenant Isolation](../genai-interview-preparation/08-ai-security-and-governance/03-pii-redaction-and-isolation.md)
+- **ABAC Policy & Code Sandboxing**: [Domain 08: Attribute-Based Access Control & Execution Sandboxing](../genai-interview-preparation/08-ai-security-and-governance/04-tool-authorization-sandboxing.md)
+- **Compliance & Supply Chain**: [Domain 08: Immutable Audit Logs, GDPR Article 17 & SafeTensors](../genai-interview-preparation/08-ai-security-and-governance/05-governance-and-compliance.md)
+- **Production Incident Post-Mortem**: [Case Study: Enterprise RAG Cross-Tenant Data Leak Post-Mortem](../genai-interview-preparation/12-interview-practice-and-case-studies/06-case-study-production-incident-postmortem.md)
+- **Automated Lab Verification**:
+  ```bash
+  python scripts/verify_lab.py --lab 6   # Dual-LLM Quarantine & Indirect Injection Defenses
+  ```
+
+---
+
 ## 🧭 Global Curriculum Navigation
 
 | Previous Phase | Current Phase | Next Phase |

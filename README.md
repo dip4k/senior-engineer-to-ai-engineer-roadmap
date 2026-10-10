@@ -46,6 +46,7 @@ For engineers looking for an end-to-end conceptual overview before diving into t
 
 ## 📑 Table of Contents
 
+* 🎓 [**Unified GenAI Interview Master Track (81 Modules)**](./genai-interview-preparation/README.md) *(Master syllabus, checklist, 12 domains, 50 bar-raiser probes, coding katas & rubrics)*
 * 🤖 [**Interactive Learning & Practice with Agents (Antigravity, Claude Code, Copilot)**](./LEARNING_WITH_AGENTS.md) *(Pre-setup agents, skills, and automated grading)*
 * 📓 [**Interactive Google Colab Companion Notebooks**](./notebooks/README.md) *(8 visual, 1-click executable labs with zero local setup)*
 * 📖 [**Production AI & Agentic Glossary by Practice**](./ai-engineering-glossary-by-practice.md) *(Essential 1–2 sentence companion guide across 21 disciplines)*
@@ -238,6 +239,7 @@ In addition to the 9 curriculum phases, this repository provides battle-tested e
 
 | Guide / Playbook | Artifact Type | Primary Usefulness & Target Objective |
 | :--- | :--- | :--- |
+| 🎓 [**Unified GenAI Interview Master Track (81 Modules)**](./genai-interview-preparation/README.md) | **12-Domain Complete System** | 81 fully specified interview modules across 12 domains: ML foundations, RAG, agents, orchestration, protocols, optimization, evals, security, LLMOps, applied AI, system design, and coding katas. Includes [Master Progress Checklist](./genai-interview-preparation/progress-checklist.md) and [Curriculum Index](./genai-interview-preparation/curriculum-index.md). |
 | 📖 [**Production AI & Agentic Glossary by Practice**](./ai-engineering-glossary-by-practice.md) | **Glossary & Decision Matrix** | Rapid-recall 1–2 sentence explanations across 21 core practices, high-value trade-off rules, and senior architectural defense question trees. |
 | 🎯 [**80/20 AI System Design Interview Prep Sheet**](./interview/80-20-ai-interview-prep-sheet.md) | **System Design Cheat Sheet** | Master 5 end-to-end enterprise blueprints, 25 architect Q&As, and tradeoff matrices (ReAct vs. DAG, Vector DB vs. relational, MCP vs. REST). |
 | 🎙️ [**AI Platform Engineer Interview Handbook**](./interview/ai-platform-engineer-handbook.md) | **Platform & Infra Guide** | Hardware capacity math (KV-cache VRAM, 1B vector sizing), storage engine internals (HNSW tombstoning, ACORN), and 45-min live coding challenges. |
@@ -376,6 +378,7 @@ Every topic and lesson across the curriculum is classified using the **4-Tier Le
 
 Navigate directly to the core curriculum tracks, lab directories, and curated catalogs across the repository:
 
+* 🎓 [**Unified GenAI Interview Master Track (81 Modules)**](./genai-interview-preparation/README.md): Comprehensive 12-domain senior/staff AI engineer interview system with coding katas, failure drills, and progress tracking.
 * 🗺️ [**Master Curriculum Syllabus (Phases 00–08)**](#master-curriculum-syllabus): Progressive 9-phase systems engineering syllabus from hardware inference to SDLC leadership.
 * 🧪 [**Hands-On Practice Labs Showcase**](#hands-on-practice-labs-showcase): 7 runnable enterprise labs (Python/Pydantic & .NET 9) covering stateful agents, MCP, and SAGAs.
 * 🌟 [**The Premier Standalone Engineering Guides**](#the-premier-standalone-engineering-guides): 16 specialized playbooks organized across Interview, Architecture, SRE, and Governance tracks.

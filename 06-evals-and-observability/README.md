@@ -195,4 +195,25 @@ Before advancing to **[Phase 07: Production Deployment & LLMOps](../07-productio
 - [ ] **OpenTelemetry Compliance**: Are all GenAI spans emitting standard `gen_ai.operation.name`, `gen_ai.agent.name`, and token usage attributes?
 - [ ] **Hourly Canary Monitoring**: Does a background worker dispatch golden canary probes to cloud endpoints every 60 minutes to catch silent provider updates?
 
+---
+
+## 🎙️ Interview Readiness & Bar-Raiser Practice Drills
+
+Test your evaluation methodology, OpenTelemetry tracing, and classification systems:
+- **RAG Evals Deep Dive**: [Domain 07: Component-Wise RAG Evaluation (Ragas & Golden Sets)](../genai-interview-preparation/07-evaluation-observability-and-reliability/01-rag-evaluation.md)
+- **LLM-as-a-Judge Calibration**: [Domain 07: LLM-as-a-Judge Bias Mitigation & Cohen's Kappa Gating](../genai-interview-preparation/07-evaluation-observability-and-reliability/02-llm-as-judge.md)
+- **Agent Trajectory Evals**: [Domain 07: Autonomous Agent Trajectory Evaluation & Sandboxed Rollbacks](../genai-interview-preparation/07-evaluation-observability-and-reliability/03-agent-evals.md)
+- **OpenTelemetry GenAI Tracing**: [Domain 07: OpenTelemetry Semantic Conventions & TTFT/TPOT Decomposition](../genai-interview-preparation/07-evaluation-observability-and-reliability/04-opentelemetry-tracing.md)
+- **Production Incident Diagnosis**: [Domain 07: 15-Minute GenAI Incident Diagnosis & Canary Rollbacks](../genai-interview-preparation/07-evaluation-observability-and-reliability/05-production-diagnosis.md)
+- **Domain Classification & Calibration**: [Domain 10: Extreme Class Imbalance & Platt Calibration](../genai-interview-preparation/10-advanced-applied-ai/04-genai-classification.md)
+- **Production Case Study**: [High-Throughput Financial Dispute Classifier (250,000 Disputes/Day)](../genai-interview-preparation/12-interview-practice-and-case-studies/07-case-study-financial-dispute-classifier.md)
+- **Production Reference Code**: Inspect the GenAI distributed tracer in [`agent-forge/observability/tracer.py`](../agent-forge/observability/tracer.py).
+- **Automated Lab Verification**:
+  ```bash
+  python scripts/verify_lab.py --lab 5   # OpenTelemetry GenAI Semantic Conventions Tracing
+  python scripts/verify_lab.py --lab 7   # Hybrid ML Fairness, Bias Detection & Explainability
+  ```
+
+---
+
 *(Proceed to **[Phase 07: Production Deployment & LLMOps](../07-production-deployment-and-llmops/README.md)**)*

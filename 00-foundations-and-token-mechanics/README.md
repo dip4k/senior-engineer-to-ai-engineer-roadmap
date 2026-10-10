@@ -125,6 +125,21 @@ flowchart TD
 
 ---
 
+## 🎙️ Interview Readiness & Bar-Raiser Practice Drills
+
+Test your token economics, attention mechanics, and hardware math against senior-level interview questions:
+- **Foundations & Architecture**: [Domain 01: Computational Abstractions](../genai-interview-preparation/01-llm-and-ml-foundations/01-computational-abstractions.md)
+- **Weights & GPU Physics**: [Domain 01: Neural Weights, Float Precision & GPU VRAM](../genai-interview-preparation/01-llm-and-ml-foundations/02-neural-weights-and-gpu-physics.md)
+- **Token Mechanics & Budgets**: [Domain 01: Tokenization Mechanics & Vocab Sizing](../genai-interview-preparation/01-llm-and-ml-foundations/03-tokens-and-token-budgets.md)
+- **Attention & Transformers**: [Domain 01: Scaled Dot-Product Attention & FlashAttention](../genai-interview-preparation/01-llm-and-ml-foundations/05-transformer-and-self-attention.md)
+- **Transformer & BERT Foundations**: [Domain 01: BERT Encoders vs. Autoregressive Decoders](../genai-interview-preparation/01-llm-and-ml-foundations/06-transformer-and-bert-foundations.md)
+- **Decoding & Logits**: [Domain 01: Decoding Strategies (Temperature, Top-K, Top-P)](../genai-interview-preparation/01-llm-and-ml-foundations/07-decoding-mechanics.md)
+- **Hardware Capacity Math**: [The Senior AI Platform Engineer Interview Handbook: KV-Cache Equations](../interview/ai-platform-engineer-handbook.md)
+- **Live Interview Simulation**: [Round 2 Mock Interview: Embeddings & LLMs](../genai-interview-preparation/12-interview-practice-and-case-studies/02-round-2-embeddings-and-llms.md)
+- **Formula Cheatsheet**: [48-Hour Rapid-Recall Formula Cheatsheet](../genai-interview-preparation/12-interview-practice-and-case-studies/12-rapid-recall-cheatsheet.md)
+
+---
+
 ## 🧭 Navigation
 
 ### Phase Progression

@@ -117,6 +117,30 @@ flowchart LR
 
 ---
 
+## 🎙️ Interview Readiness & Bar-Raiser Practice Drills
+
+Test your stateful agent loops, durable execution, and trajectory evaluation:
+- **Agentic Fundamentals & ReAct Loops**: [Domain 03: Workflows vs. Autonomous Agent Loops](../genai-interview-preparation/03-agents-and-agentic-ai/01-agentic-fundamentals-and-loops.md)
+- **Tool Calling & Authorization**: [Domain 03: Tool Calling Runtime Interception & Pydantic Validation](../genai-interview-preparation/03-agents-and-agentic-ai/02-tool-calling-runtime.md)
+- **Planning & Task Decomposition**: [Domain 03: Upfront Planning, LLM Compiler & DAG Scheduling](../genai-interview-preparation/03-agents-and-agentic-ai/03-planning-and-decomposition.md)
+- **State & Memory Hierarchy**: [Domain 03: Multi-Turn State, Memory Compaction & Retention](../genai-interview-preparation/03-agents-and-agentic-ai/04-agent-state-and-memory.md)
+- **Bounded Autonomy & HITL**: [Domain 03: Deterministic Harness, Budget Ceilings & Loop Detection](../genai-interview-preparation/03-agents-and-agentic-ai/05-bounded-autonomy-and-harness.md)
+- **Trajectory Evals**: [Domain 03: Trajectory Evaluation, Step Precision & Benchmark Harnesses](../genai-interview-preparation/03-agents-and-agentic-ai/06-agent-evaluations.md)
+- **Orchestration Patterns & DAGs**: [Domain 04: Graph Execution Engines (LangGraph / State Machines)](../genai-interview-preparation/04-workflow-orchestration-and-multi-agent-systems/01-orchestration-patterns-and-dags.md)
+- **Durable Execution & WAL**: [Domain 04: Write-Ahead Logging (WAL) & Crash Replay](../genai-interview-preparation/04-workflow-orchestration-and-multi-agent-systems/02-durable-execution-and-wal.md)
+- **Multi-Agent Topologies**: [Domain 04: Supervisor-Worker, Router & Consensus Swarms](../genai-interview-preparation/04-workflow-orchestration-and-multi-agent-systems/03-advanced-agentic-orchestration.md)
+- **Distributed State & Concurrency**: [Domain 04: Shared Blackboard vs. Message Passing & Race Prevention](../genai-interview-preparation/04-workflow-orchestration-and-multi-agent-systems/04-distributed-state.md)
+- **Failure Recovery & Sagas**: [Domain 04: Error Compounding, Idempotency & Distributed Sagas](../genai-interview-preparation/04-workflow-orchestration-and-multi-agent-systems/05-failure-recovery-and-sagas.md)
+- **Live Coding Kata**: [Pure Python Durable Agent Write-Ahead Log Replay Kata](../genai-interview-preparation/12-interview-practice-and-case-studies/08-coding-katas.md#kata-3-durable-agent-write-ahead-log-wal-replay-engine)
+- **Production Reference Code**: Inspect the event-store Write-Ahead Log in [`agent-forge/runtime/orchestrator.py`](../agent-forge/runtime/orchestrator.py).
+- **Automated Lab Verification**:
+  ```bash
+  python scripts/verify_lab.py --lab 3   # Stateful Agent Orchestration & WAL Replay
+  python scripts/verify_lab.py --lab 4   # Agent Failure Defense & Self-Healing
+  ```
+
+---
+
 ## 🧭 Navigation
 
 ### Phase Progression

@@ -2,8 +2,7 @@
 
 > **A practical, systems-first roadmap for software engineers transitioning into production AI engineering.**  
 > Every concept, phase, and subtopic is explained in simple, everyday language without confusing academic jargon.
->
-> [← Master Curriculum & Architecture (README.md)](./README.md) • [📖 Glossary by Practice](./ai-engineering-glossary-by-practice.md) • [🤖 Learning with Agents](./LEARNING_WITH_AGENTS.md) • [🏗️ Platform Infrastructure Roadmap](./ai-platform-and-agent-infrastructure-roadmap.md)
+> [← Master Curriculum & Architecture (README.md)](./README.md) • [📖 Glossary by Practice](./ai-engineering-glossary-by-practice.md) • [🤖 Learning with Agents](./LEARNING_WITH_AGENTS.md) • [🏗️ Platform Infrastructure Roadmap](./ai-platform-and-agent-infrastructure-roadmap.md) • [🎙️ Unified 12-Domain Senior AI Interview Prep](./genai-interview-preparation/README.md) • [🎯 Advanced Agentic Domain](./genai-interview-preparation/04-workflow-orchestration-and-multi-agent-systems/03-advanced-agentic-orchestration.md) • [🏢 Enterprise Gateway & CDC Domain](./genai-interview-preparation/09-ai-platform-engineering-and-llmops/01-enterprise-gateway-cdc-evals.md)
 
 ---
 
@@ -27,8 +26,8 @@
   - [2.2 Vector Storage, Indexing & Approximate Nearest Neighbors](#22-vector-storage-indexing--approximate-nearest-neighbors)
   - [2.3 Sparse Keyword Search & Hybrid Search](#23-sparse-keyword-search--hybrid-search)
   - [2.4 Reciprocal Rank Fusion & Cross-Encoder Reranking](#24-reciprocal-rank-fusion--cross-encoder-reranking)
-  - [2.5 Advanced Retrieval: Contextual RAG, HyDE & GraphRAG](#25-advanced-retrieval-contextual-rag-hyde--graphrag)
-  - [2.6 Ingestion Pipelines & Late Chunking](#26-ingestion-pipelines--late-chunking)
+  - [2.5 Pre-Retrieval Query Engineering & Advanced Retrieval](#25-pre-retrieval-query-engineering--advanced-retrieval)
+  - [2.6 Real-Time Streaming RAG, Change Data Capture (CDC) & Ingestion Pipelines](#26-real-time-streaming-rag-change-data-capture-cdc--ingestion-pipelines)
   - [2.7 Multi-Tenant Isolation & Enterprise Data Partitioning](#27-multi-tenant-isolation--enterprise-data-partitioning)
 - [Phase 03: Tools & Model Context Protocol (MCP)](#phase-03-tools--model-context-protocol-mcp)
   - [3.1 Function Calling & Foreign-Function Interfaces](#31-function-calling--foreign-function-interfaces)
@@ -39,10 +38,11 @@
   - [3.6 Execution Sandboxing & Zero-Trust Tool Security](#36-execution-sandboxing--zero-trust-tool-security)
 - [Phase 04: Agentic Systems & Stateful Orchestration](#phase-04-agentic-systems--stateful-orchestration)
   - [4.1 Autonomous Agent Fundamentals & The ReAct Loop](#41-autonomous-agent-fundamentals--the-react-loop)
-  - [4.2 Durable Execution & Event-Sourced Write-Ahead Logs](#42-durable-execution--event-sourced-write-ahead-logs)
+  - [4.2 Durable Execution, Event-Sourced WAL & Human-in-the-Loop (HITL)](#42-durable-execution-event-sourced-wal--human-in-the-loop-hitl)
   - [4.3 Agent Memory Hierarchy & Time-Travel Debugging](#43-agent-memory-hierarchy--time-travel-debugging)
-  - [4.4 Bounded Iterations, Tool Call Repair & Infinite Loop Prevention](#44-bounded-iterations-tool-call-repair--infinite-loop-prevention)
-  - [4.5 Multi-Agent Systems & Agent-to-Agent Protocols](#45-multi-agent-systems--agent-to-agent-protocols)
+  - [4.4 Dynamic Tool RAG & Hierarchical Enterprise Tool Routing](#44-dynamic-tool-rag--hierarchical-enterprise-tool-routing)
+  - [4.5 Bounded Iterations, Tool Call Repair & Infinite Loop Prevention](#45-bounded-iterations-tool-call-repair--infinite-loop-prevention)
+  - [4.6 Multi-Agent Collaboration Topologies & Protocols](#46-multi-agent-collaboration-topologies--protocols)
 - [Phase 05: AI Security & Guardrails](#phase-05-ai-security--guardrails)
   - [5.1 Threat Modeling & The OWASP Top 10 for LLMs](#51-threat-modeling--the-owasp-top-10-for-llms)
   - [5.2 Direct & Indirect Prompt Injection Defenses](#52-direct--indirect-prompt-injection-defenses)
@@ -51,28 +51,30 @@
   - [5.5 Semantic Firewalls, PII Masking & Runtime Guardrails](#55-semantic-firewalls-pii-masking--runtime-guardrails)
   - [5.6 Algorithmic Fairness, Bias Detection & Explainability](#56-algorithmic-fairness-bias-detection--explainability)
 - [Phase 06: Evals & Observability](#phase-06-evals--observability)
-  - [6.1 Evaluation Hierarchy: Deterministic vs. Model-Based Evals](#61-evaluation-hierarchy-deterministic-vs-model-based-evals)
+  - [6.1 Evaluation Hierarchy: Deterministic Assertions & Executable Sandboxed Evals](#61-evaluation-hierarchy-deterministic-assertions--executable-sandboxed-evals)
   - [6.2 Production Evaluation Frameworks: DeepEval, Promptfoo & Ragas](#62-production-evaluation-frameworks-deepeval-promptfoo--ragas)
   - [6.3 Groundedness, Faithfulness & Hallucination Scoring](#63-groundedness-faithfulness--hallucination-scoring)
   - [6.4 LLM-as-a-Judge Calibration & Bias Mitigation](#64-llm-as-a-judge-calibration--bias-mitigation)
   - [6.5 Agent Trajectory Evaluation](#65-agent-trajectory-evaluation)
-  - [6.6 OpenTelemetry GenAI Observability & Trace Waterfalls](#66-opentelemetry-genai-observability--trace-waterfalls)
+  - [6.6 Synthetic Data Generation Engines: Self-Instruct & Evol-Instruct](#66-synthetic-data-generation-engines-self-instruct--evol-instruct)
+  - [6.7 OpenTelemetry GenAI Observability & Trace Waterfalls](#67-opentelemetry-genai-observability--trace-waterfalls)
 - [Phase 07: High-Throughput Serving & LLMOps](#phase-07-high-throughput-serving--llmops)
-  - [7.1 Serving Engine Internals & PagedAttention](#71-serving-engine-internals--pagedattention)
+  - [7.1 Serving Engine Internals: PagedAttention & Prefill-Decode Disaggregation](#71-serving-engine-internals-pagedattention--prefill-decode-disaggregation)
   - [7.2 Serving Latency Triad & KV-Cache Sizing Math](#72-serving-latency-triad--kv-cache-sizing-math)
   - [7.3 Prefix Caching & RadixAttention KV-Cache Sharing](#73-prefix-caching--radixattention-kv-cache-sharing)
   - [7.4 Speculative Decoding: EAGLE-3 & P-EAGLE](#74-speculative-decoding-eagle-3--p-eagle)
-  - [7.5 Resilient AI Gateways & Traffic Control](#75-resilient-ai-gateways--traffic-control)
-  - [7.6 Model Fine-Tuning Realities & Parameter-Efficient Tuning](#76-model-fine-tuning-realities--parameter-efficient-tuning)
+  - [7.5 Resilient AI Gateways, Dynamic Cascade Routing & Traffic Control](#75-resilient-ai-gateways-dynamic-cascade-routing--traffic-control)
+  - [7.6 Model Fine-Tuning Realities & Multi-LoRA Dynamic Serving](#76-model-fine-tuning-realities--multi-lora-dynamic-serving)
 - [Phase 08: AI-Augmented SDLC & Agentic Development](#phase-08-ai-augmented-sdlc--agentic-development)
   - [8.1 Spec-Driven Development vs. Vibe Coding](#81-spec-driven-development-vs-vibe-coding)
   - [8.2 The Agentic Coding Loop & Terminal Execution](#82-the-agentic-coding-loop--terminal-execution)
   - [8.3 Agentic Extensibility: Skills, Hooks, Plugins & Environment Setup](#83-agentic-extensibility-skills-hooks-plugins--environment-setup)
-  - [8.4 Codebase Context: Repo Maps & Tree-sitter ASTs](#84-codebase-context-repo-maps--tree-sitter-asts)
+  - [8.4 Codebase Context: Repo Maps & Tree-sitter AST Symbol Graphs](#84-codebase-context-repo-maps--tree-sitter-ast-symbol-graphs)
   - [8.5 Automated TDD Loops & Compiler Verification Gates](#85-automated-tdd-loops--compiler-verification-gates)
   - [8.6 Agentic Coding Tools & SWE-bench Benchmarks](#86-agentic-coding-tools--swe-bench-benchmarks)
   - [8.7 Autonomous Pull Request Reviews & CI/CD Agents](#87-autonomous-pull-request-reviews--cicd-agents)
   - [8.8 Enterprise Governance, ISO 42001 & EU AI Act Compliance](#88-enterprise-governance-iso-42001--eu-ai-act-compliance)
+- [🎯 Specialized Role Tracks & System Design Deep Dives](#-specialized-role-tracks--system-design-deep-dives)
 - [🧪 Hands-On Labs & Interactive Companion Notebooks](#-hands-on-labs--interactive-companion-notebooks)
 - [🧭 Navigation](#-navigation)
 
@@ -89,21 +91,21 @@ flowchart TD
     end
 
     subgraph Track2["Track 2: Knowledge Systems & Tool Protocols"]
-        P02["🔍 Phase 02: Retrieval & Knowledge Systems<br>(Hybrid RAG • Contextual Retrieval • GraphRAG • RRF)"]
+        P02["🔍 Phase 02: Retrieval & Knowledge Systems<br>(Hybrid RAG • HyDE & CDC • GraphRAG • Late Chunking)"]
         P03["🔌 Phase 03: Tools & Model Context Protocol<br>(MCP JSON-RPC • CodeAct • Sandboxed MicroVMs)"]
         P02 --> P03
     end
 
     subgraph Track3["Track 3: Autonomous Action & Defensive Systems"]
-        P04["🔄 Phase 04: Agentic Systems & Orchestration<br>(ReAct Loop • Durable WAL • Memory • A2A Swarms)"]
+        P04["🔄 Phase 04: Agentic Systems & Orchestration<br>(ReAct • Durable WAL & HITL • Dynamic Tool RAG • Topologies)"]
         P05["🛡️ Phase 05: AI Security & Guardrails<br>(Prompt Injection • Dual-LLM Quarantine • PII Masking)"]
         P04 --> P05
     end
 
     subgraph Track4["Track 4: Production Scale, Observability & Agentic SDLC"]
-        P06["📊 Phase 06: Evals & Observability<br>(OTel GenAI • DeepEval • Promptfoo • Ragas • Judges)"]
-        P07["⚡ Phase 07: High-Throughput Serving & LLMOps<br>(vLLM • RadixAttention • EAGLE-3 • Latency Triad)"]
-        P08["💻 Phase 08: AI-Augmented SDLC & Agentic Dev<br>(Spec-Driven Dev • Repo Maps • SWE-bench • CI/CD)"]
+        P06["📊 Phase 06: Evals & Observability<br>(OTel GenAI • Sandboxed pass@k • Evol-Instruct • Judges)"]
+        P07["⚡ Phase 07: High-Throughput Serving & LLMOps<br>(Disaggregation • Multi-LoRA • PagedAttention • Cascades)"]
+        P08["💻 Phase 08: AI-Augmented SDLC & Agentic Dev<br>(Spec-Driven Dev • AST Symbol Graphs • SWE-bench • CI/CD)"]
         P06 --> P07 --> P08
     end
 
@@ -129,9 +131,9 @@ flowchart TD
 
 ### Visual Roadmap Walkthrough:
 1. **Track 1 (Blue / Primitives)**: Master tokens, GPU memory math, attention mechanics, and compiled prompt structures (Phase 00 & 01).
-2. **Track 2 (Green / Knowledge & Tools)**: Ground models with Contextual RAG, GraphRAG, and connect them to external APIs over MCP and CodeAct (Phase 02 & 03).
-3. **Track 3 (Amber / Action & Defenses)**: Build crash-resilient agents backed by durable Write-Ahead Logs (WAL) and secure them against prompt injection with dual-LLM quarantines (Phase 04 & 05).
-4. **Track 4 (Purple / Scale & SDLC)**: Instrument traces with OpenTelemetry, serve models with PagedAttention and speculative decoding, and lead engineering with Spec-Driven agentic workflows (Phase 06, 07 & 08).
+2. **Track 2 (Green / Knowledge & Tools)**: Ground models with Pre-Retrieval query engineering (HyDE, decomposition), Real-Time CDC streaming RAG, GraphRAG, and connect them to external APIs over MCP and CodeAct (Phase 02 & 03).
+3. **Track 3 (Amber / Action & Defenses)**: Build crash-resilient agents backed by durable Write-Ahead Logs (WAL) and Human-in-the-Loop (HITL) checkpointing, scale to 50+ enterprise tools with Dynamic Tool RAG, and secure execution with dual-LLM quarantines (Phase 04 & 05).
+4. **Track 4 (Purple / Scale & SDLC)**: Instrument traces with OpenTelemetry, validate with sandboxed `pass@k` execution and synthetic data engines, serve models with Prefill-Decode Disaggregation and Multi-LoRA, route via dynamic gateway cascades, and modernize codebases with Tree-sitter AST symbol graphs (Phase 06, 07 & 08).
 
 ---
 
@@ -263,19 +265,26 @@ flowchart TD
 - **2.4.2 Cross-Encoder Rerankers** -> Deep transformer models scoring query-document pairs together for fine-grained relevance at slightly higher latency.
 - **2.4.3 Two-Stage Retrieval** -> Fast first-stage hybrid retrieval (getting top 50 matches) followed by precision cross-encoder reranking (passing top 5 to the LLM).
 
-### 2.5 **Advanced Retrieval: Contextual RAG, HyDE & GraphRAG**
-> Overcome the limitations of simple passage chunking.
+### 2.5 **Pre-Retrieval Query Engineering & Advanced Retrieval**
+> Reshape ambiguous queries and overcome passage chunking limitations to maximize retrieval recall.
 
-- **2.5.1 Contextual Retrieval (Anthropic)** -> Prepending document-level context to each chunk before embedding, cutting retrieval failures by 35% to 67%.
-- **2.5.2 Hypothetical Document Embeddings (HyDE)** -> Asking the model to write a hypothetical answer first, then embedding that answer to find real documents.
-- **2.5.3 GraphRAG (Microsoft / Neo4j)** -> Extracting entities, relationships, and Leiden community summaries to answer complex multi-hop questions.
-- **2.5.4 Late Interaction / ColBERT** -> Storing multi-vector token representations to compute fine-grained token alignments instead of single vectors.
+- **2.5.1 Pre-Retrieval Query Engineering** -> Bridging the linguistic asymmetry between short, interrogative user questions and long, declarative document chunks before querying vector indexes.
+- **2.5.2 Hypothetical Document Embeddings (HyDE)** -> Prompting a fast language model to write a speculative answer document first, then embedding that answer to find real ground-truth documents with high vector proximity.
+- **2.5.3 Sub-Query Decomposition** -> Decomposing complex comparative or multi-hop prompts into parallel atomic sub-queries, querying vector stores independently, and synthesizing candidate pools using Reciprocal Rank Fusion.
+- **2.5.4 Step-Back Prompting** -> Generating an abstract high-level conceptual query to retrieve foundational architecture documentation and system principles during root-cause analysis.
+- **2.5.5 Contextual Retrieval (Anthropic)** -> Prepending document-level context to each chunk before embedding, cutting retrieval failures by 35% to 67%.
+- **2.5.6 GraphRAG (Microsoft / Neo4j)** -> Extracting entities, relationships, and Leiden community summaries to answer complex multi-hop questions across global themes.
+- **2.5.7 Late Interaction / ColBERT** -> Storing multi-vector token representations to compute fine-grained token alignments instead of single compressed vectors.
 
-### 2.6 **Ingestion Pipelines & Late Chunking**
-> Prepare, clean, and partition documents into clean contextual units.
+### 2.6 **Real-Time Streaming RAG, Change Data Capture (CDC) & Ingestion Pipelines**
+> Stream live mutations from transactional databases into vector stores without locking tables or degrading search quality.
 
-- **2.6.1 Chunking Strategies** -> Splitting text by character count, sentence boundaries, or structural markdown headers.
-- **2.6.2 Late Chunking** -> Embedding the entire document first and pooling embeddings into chunk spans to preserve cross-paragraph meaning.
+- **2.6.1 Real-Time Streaming RAG via CDC** -> Using Debezium and Apache Kafka to tail PostgreSQL Write-Ahead Logs (WAL), streaming document inserts, updates, and deletes to asynchronous vector workers in under 2 seconds.
+- **2.6.2 Vector Tombstone Lifecycle Management** -> Flagging modified or deleted documents with soft-delete tombstones (`is_deleted = true`) to exclude them instantly from queries via metadata pre-filters, followed by off-peak background vacuuming and HNSW graph compaction.
+- **2.6.3 Chunking Strategies** -> Splitting text by character count, sentence boundaries, or structural markdown headers to maintain semantic integrity.
+- **2.6.4 Late Chunking** -> Embedding the entire document first and pooling embeddings into chunk spans to preserve cross-paragraph meaning across long texts.
+
+> 🔗 **Deep Dive Track**: See the [Multi-Tenant RAG Platform Architecture with CDC](./genai-interview-preparation/11-ai-system-design-and-enterprise-architecture/03-multi-tenant-rag-platform.md) and [Enterprise AI Gateway, CDC & Evals](./genai-interview-preparation/09-ai-platform-engineering-and-llmops/01-enterprise-gateway-cdc-evals.md) for production CDC event pipelines and HNSW tombstone compaction strategies.
 
 ### 2.7 **Multi-Tenant Isolation & Enterprise Data Partitioning**
 > Prevent cross-tenant data leakage in corporate knowledge bases.
@@ -345,12 +354,13 @@ flowchart TD
 - **4.1.2 Agents vs. Chatbots** -> Chatbots answer questions in one turn; agents autonomously pursue goals across multiple turns.
 - **4.1.3 Deterministic Software Harness** -> The outer code wrapper that manages state, enforces limits, and terminates execution safely.
 
-### 4.2 **Durable Execution & Event-Sourced Write-Ahead Logs**
-> Ensure agent workflows survive crashes without losing progress.
+### 4.2 **Durable Execution, Event-Sourced WAL & Human-in-the-Loop (HITL)**
+> Ensure agent workflows survive process crashes without losing progress and safely pause for human approvals.
 
 - **4.2.1 Event-Sourced Write-Ahead Logs (WAL)** -> Appending every prompt, thought, tool call, and tool output to an append-only disk ledger before acting.
-- **4.2.2 State Rehydration** -> Rebuilding an agent's working memory from its event log after unexpected container restarts.
-- **4.2.3 Tool Idempotency Keys** -> Attaching unique transaction keys to tool calls so retrying never charges a user twice.
+- **4.2.2 State Rehydration & Checkpoint Stores** -> Rebuilding an agent's working memory from its persistent event log or database checkpoint store (PostgreSQL / Redis) after container restarts.
+- **4.2.3 Human-in-the-Loop (HITL) Suspension & Resumption** -> Asynchronously interrupting graph execution (`__interrupt__`) on high-stakes actions (wire transfers, database mutations, infrastructure provisioning), yielding worker threads without blocking compute, and resuming deterministically from checkpoints upon human approval via webhook callback.
+- **4.2.4 Tool Idempotency Keys** -> Attaching unique transaction keys derived from step identifiers to tool calls so retrying never charges a user twice or executes duplicate side effects.
 
 ### 4.3 **Agent Memory Hierarchy & Time-Travel Debugging**
 > Managing how agents remember information over short and long horizons.
@@ -358,19 +368,30 @@ flowchart TD
 - **4.3.1 Memory Tiers** -> Active scratchpad (in context), episodic memory (past sessions in SQL), and semantic memory (timeless facts in vector DBs).
 - **4.3.2 Time-Travel Debugging & Replay** -> Pausing an agent run, rewinding past turns, editing context, and resuming execution.
 
-### 4.4 **Bounded Iterations, Tool Call Repair & Infinite Loop Prevention**
+### 4.4 **Dynamic Tool RAG & Hierarchical Enterprise Tool Routing**
+> Scale agent capabilities to 50–100+ enterprise microservices without context bloat or hallucinated parameters.
+
+- **4.4.1 The High-Scale Tool Bottleneck** -> Hardcoding dozens of OpenAPI schemas exhausts context budgets, spikes Time to First Token (TTFT), and degrades tool selection accuracy.
+- **4.4.2 Hierarchical Intent Routing** -> Classifying incoming user requests with a fast router model to dispatch to domain-specific sub-agents (e.g., Billing, Logistics, Identity).
+- **4.4.3 Dynamic Tool RAG** -> Indexing OpenAPI schemas in an in-memory vector store, semantically retrieving only the top-3 to top-5 most relevant tool schemas for the active turn, and binding them dynamically to the LLM.
+- **4.4.4 Parameter Self-Correction Loops** -> Validating emitted tool arguments against strict Pydantic schemas, feeding validation errors back to the model as observations for automatic single-turn repair.
+
+### 4.5 **Bounded Iterations, Tool Call Repair & Infinite Loop Prevention**
 > Keep agents from running away, deadlocking, or draining budgets.
 
-- **4.4.1 Bounded Iteration Caps** -> Setting hard maximum loop limits (typically 5 to 10 turns) and token spending caps per task.
-- **4.4.2 Action Fingerprinting** -> Hashing recent tool calls and parameters to detect repetitive loops and break them early.
-- **4.4.3 Automated Tool Repair** -> Automatically detecting schema mismatches (e.g. string instead of float) and coercing parameters cleanly.
+- **4.5.1 Bounded Iteration Caps** -> Setting hard maximum loop limits (typically 5 to 10 turns) and token spending caps per task.
+- **4.5.2 Action Fingerprinting & Cycle Detection** -> Hashing recent tool calls and parameters to detect repetitive loops and break them early.
+- **4.5.3 Automated Tool Repair** -> Automatically detecting schema mismatches (e.g. string instead of float) and coercing parameters cleanly.
 
-### 4.5 **Multi-Agent Systems & Agent-to-Agent Protocols**
-> Coordinate teams of specialized agents to solve large tasks.
+### 4.6 **Multi-Agent Collaboration Topologies & Protocols**
+> Coordinate teams of specialized agents to solve large tasks without delegation death-spirals.
 
-- **4.5.1 Subagent Delegation** -> Spawning focused subagents (Planner, Researcher, Coder, Reviewer) with clean, separate context windows.
-- **4.5.2 Agent-to-Agent (A2A) Protocols** -> Open messaging protocols and Agent Cards for cross-framework collaboration (Linux Foundation standard).
-- **4.5.3 Distributed Sagas & Compensating Actions** -> Designing rollback steps when multi-step workflows fail midway through execution.
+- **4.6.1 Subagent Delegation** -> Spawning focused subagents (Planner, Researcher, Coder, Reviewer) with clean, separate context windows.
+- **4.6.2 Multi-Agent Topologies** -> Decoupling workflows into Sequential Pipelines (linear DAGs for ETL/code gen), Supervisor-Worker (hub-and-spoke for enterprise support), and Peer-to-Peer Swarms (consensus/debate for high-stakes audits).
+- **4.6.3 Agent-to-Agent (A2A) Protocols** -> Open messaging protocols and Agent Cards for cross-framework collaboration (Linux Foundation standard).
+- **4.6.4 Distributed Sagas & Compensating Actions** -> Designing rollback steps when multi-step workflows fail midway through execution.
+
+> 🔗 **Deep Dive Track**: See [Domain 04: Advanced Agentic Orchestration](./genai-interview-preparation/04-workflow-orchestration-and-multi-agent-systems/03-advanced-agentic-orchestration.md) and [Domain 04: Failure Recovery & Sagas](./genai-interview-preparation/04-workflow-orchestration-and-multi-agent-systems/05-failure-recovery-and-sagas.md) for Dynamic Tool RAG architectures, HITL state machine flows, and multi-agent topologies.
 
 ---
 
@@ -424,12 +445,13 @@ flowchart TD
 
 [📂 Explore Phase 06 Hub & Lessons](./06-evals-and-observability/README.md)
 
-### 6.1 **Evaluation Hierarchy: Deterministic vs. Model-Based Evals**
-> Build a testing pyramid combining fast code assertions with capable model judges.
+### 6.1 **Evaluation Hierarchy: Deterministic Assertions & Executable Sandboxed Evals**
+> Build a testing pyramid combining fast code assertions, sandboxed execution, and capable model judges.
 
 - **6.1.1 Deterministic Assertions** -> Invariant code checks testing output JSON schemas, latency budgets, and regex patterns.
-- **6.1.2 Golden Evaluation Datasets** -> Curated banks of representative inputs paired with verified reference outputs.
-- **6.1.3 Automated CI/CD Regression Gates** -> Running evaluations on pull requests to stop regressions before deploying prompts or tools.
+- **6.1.2 Executable Sandboxed Evals (`pass@k`)** -> Moving beyond subjective LLM-as-a-judge for code generation and Text-to-SQL. Running generated snippets and SQL queries against live unit test suites and database fixtures inside isolated ephemeral microVMs (Docker / gVisor), measuring functional correctness with unbiased `pass@k` (e.g., pass@1, pass@10) metrics.
+- **6.1.3 Golden Evaluation Datasets** -> Curated banks of representative inputs paired with verified reference outputs.
+- **6.1.4 Automated CI/CD Regression Gates** -> Running evaluations on pull requests to stop regressions before deploying prompts or tools.
 
 ### 6.2 **Production Evaluation Frameworks: DeepEval, Promptfoo & Ragas**
 > Industry-standard evaluation tools for development and release pipelines.
@@ -457,12 +479,22 @@ flowchart TD
 - **6.5.1 Trajectory Diffing** -> Comparing an agent's tool steps against a golden reference path to verify efficiency.
 - **6.5.2 Tool Call Precision** -> Measuring whether the agent picked the right tool and passed clean, valid parameters.
 
-### 6.6 **OpenTelemetry GenAI Observability & Trace Waterfalls**
+### 6.6 **Synthetic Data Generation Engines: Self-Instruct & Evol-Instruct**
+> Systematically generate high-quality fine-tuning and evaluation datasets when human domain data is scarce.
+
+- **6.6.1 Self-Instruct Engine** -> Bootstrapping diverse instruction datasets from small seed exemplar banks to expand evaluation coverage.
+- **6.6.2 Evol-Instruct Framework** -> Systematically increasing prompt complexity along in-depth (adding constraints, multi-step reasoning, edge cases) and in-breadth (domain and entity mutations) axes.
+- **6.6.3 Programmatic Rejection Sampling** -> Filtering generated pairs through syntax parsers, Pydantic validators, reward models, and executable unit tests before inclusion.
+- **6.6.4 MinHash & LSH Deduplication** -> Pruning near-duplicate synthetic samples (Jaccard similarity > 0.80) using Locality-Sensitive Hashing to maximize diversity and prevent benchmark data contamination.
+
+### 6.7 **OpenTelemetry GenAI Observability & Trace Waterfalls**
 > Monitor and trace AI requests across distributed production environments.
 
-- **6.6.1 OTel GenAI Semantic Conventions** -> Standardized trace attributes (`gen_ai.agent.id`, `gen_ai.tool.name`, `gen_ai.usage.input_tokens`) from the dedicated `semantic-conventions-genai` repo.
-- **6.6.2 Distributed Trace Waterfalls** -> Recording an entire user transaction as a nested tree of spans showing latency per step.
-- **6.6.3 Golden Signals (Cost, Latency, Errors)** -> Live dashboards tracking Time to First Token (TTFT), error spikes, and token spending per tenant.
+- **6.7.1 OTel GenAI Semantic Conventions** -> Standardized trace attributes (`gen_ai.agent.id`, `gen_ai.tool.name`, `gen_ai.usage.input_tokens`) from the dedicated `semantic-conventions-genai` repo.
+- **6.7.2 Distributed Trace Waterfalls** -> Recording an entire user transaction as a nested tree of spans showing latency per step.
+- **6.7.3 Golden Signals (Cost, Latency, Errors)** -> Live dashboards tracking Time to First Token (TTFT), error spikes, and token spending per tenant.
+
+> 🔗 **Deep Dive Track**: See [Domain 07: OpenTelemetry Tracing & TTFT/TPOT Decomposition](./genai-interview-preparation/07-evaluation-observability-and-reliability/04-opentelemetry-tracing.md) and [Domain 10: Synthetic Data Pipelines & Evol-Instruct](./genai-interview-preparation/10-advanced-applied-ai/08-synthetic-data.md) for sandboxed eval pipelines and synthetic data production engines.
 
 ---
 
@@ -471,11 +503,12 @@ flowchart TD
 
 [📂 Explore Phase 07 Hub & Lessons](./07-production-deployment-and-llmops/README.md)
 
-### 7.1 **Serving Engine Internals & PagedAttention**
-> Understand how modern inference engines manage GPU memory under high load.
+### 7.1 **Serving Engine Internals: PagedAttention & Prefill-Decode Disaggregation**
+> Understand how modern inference engines manage GPU memory and separate compute from memory bandwidth.
 
 - **7.1.1 Continuous Batching** -> Inserting new requests dynamically into running GPU batches without waiting for long sequences to finish.
-- **7.1.2 PagedAttention (vLLM)** -> Managing KV-cache memory in virtual pages (like OS virtual memory), eliminating memory waste and boosting throughput by 2x to 4x.
+- **7.1.2 PagedAttention (vLLM)** -> Managing KV-cache memory in non-contiguous virtual pages (like OS virtual memory), eliminating memory waste and boosting throughput by 2x to 4x.
+- **7.1.3 Prefill-Decode Disaggregation (Splitwise / Mooncake)** -> Decoupling compute-bound prompt prefill (dense GEMM, saturating GPU Tensor Cores) from memory-bandwidth-bound token decode (GEMV, bottlenecked by HBM reads) into dedicated GPU pools. Streaming precomputed KV-cache chunks over ultra-low-latency RDMA/InfiniBand to eliminate Time Per Output Token (TPOT) streaming jitter and maximize cluster utilization.
 
 ### 7.2 **Serving Latency Triad & KV-Cache Sizing Math**
 > Accurately measure latency and calculate GPU memory footprints.
@@ -498,18 +531,22 @@ flowchart TD
 - **7.4.1 Speculative Drafting** -> Using a lightweight draft model to propose tokens verified in parallel by the target model.
 - **7.4.2 EAGLE-3 & P-EAGLE** -> Advanced speculative draft heads fusing multi-layer hidden states and drafting in parallel, doubling generation speed with zero quality loss.
 
-### 7.5 **Resilient AI Gateways & Traffic Control**
-> Manage traffic spikes, quotas, caching, and multi-provider failover.
+### 7.5 **Resilient AI Gateways, Dynamic Cascade Routing & Traffic Control**
+> Manage traffic spikes, quotas, caching, multi-provider failover, and dynamic model routing.
 
-- **7.5.1 Token-Bucket Rate Limiting** -> Throttling requests per tenant by Requests Per Minute (RPM) and Tokens Per Minute (TPM).
-- **7.5.2 Semantic Response Caching** -> Returning cached answers for semantically equivalent questions using fast vector similarity checks.
-- **7.5.3 Multi-Provider Failover** -> Routing traffic to secondary providers or falling back to local SLMs during cloud API outages.
+- **7.5.1 Dynamic Model Routing Cascades** -> Evaluating prompt complexity in real time (< 15ms) to route queries across a 3-tier cascade: Tier 1 (Fast SLM 8B, low-cost extraction/classification at ~0.15 USD per 1M tokens) -> Tier 2 (Frontier Generalist, multi-doc RAG/agent orchestration at ~3.00 USD per 1M tokens) -> Tier 3 (Reasoning Models, formal logic/complex code at ~15.00 USD per 1M tokens), cutting token expenditure by 70%.
+- **7.5.2 Token-Bucket Rate Limiting & Quota Reservation** -> Reserving estimated token budgets upfront and settling exact streamed usage, throttling per tenant by Requests Per Minute (RPM) and Tokens Per Minute (TPM).
+- **7.5.3 Semantic Response Caching** -> Returning cached answers for semantically equivalent questions using fast vector similarity checks.
+- **7.5.4 Multi-Provider Failover & Fallbacks** -> Routing traffic to secondary cloud providers or local SLMs during upstream API degradation.
 
-### 7.6 **Model Fine-Tuning Realities & Parameter-Efficient Tuning**
-> Know when to fine-tune models versus relying on context engineering.
+### 7.6 **Model Fine-Tuning Realities & Multi-LoRA Dynamic Serving**
+> Know when to fine-tune models versus relying on context engineering, and serve hundreds of adapters concurrently.
 
 - **7.6.1 The Decision Triad** -> Prompting fixes format; RAG provides factual knowledge; Fine-tuning adjusts style, domain vocabulary, or small model behaviors.
 - **7.6.2 Parameter-Efficient Fine-Tuning (PEFT / LoRA)** -> Freezing base model weights and training lightweight low-rank adapters, slashing GPU memory needs during training.
+- **7.6.3 Multi-LoRA Dynamic Serving (S-LoRA / Punica)** -> Serving hundreds of tenant-specific or task-specific LoRA adapters concurrently on a single frozen base model in GPU VRAM. Managing adapter weights via unified memory paging and executing batched segmented GEMM kernels across disparate tenant requests simultaneously without dedicated GPU clusters.
+
+> 🔗 **Deep Dive Track**: See the [Inference Infrastructure & vLLM Serving Guide](./genai-interview-preparation/09-ai-platform-engineering-and-llmops/04-inference-infrastructure-vllm.md) and [System Design Framework & Trade-Offs](./genai-interview-preparation/11-ai-system-design-and-enterprise-architecture/02-system-design-framework-and-tradeoffs.md) for disaggregated serving cluster design, Multi-LoRA segmented GEMM, and Medusa/EAGLE speculative decoding.
 
 ---
 
@@ -540,11 +577,11 @@ flowchart TD
 - **8.3.4 Environment Setup & Sandboxing** -> Setting up isolated virtual environments (`uv`, `venv`), devcontainers, and shell allowlists so agents develop safely.
 - **8.3.5 Specialized Subagent Personas** -> Dividing large tasks across distinct agent roles (Architect, Coder, Reviewer, Tester) with scoped permissions.
 
-### 8.4 **Codebase Context: Repo Maps & Tree-sitter ASTs**
-> Help agents navigate large repositories without burning context windows.
+### 8.4 **Codebase Context: Repo Maps & Tree-sitter AST Symbol Graphs**
+> Help agents navigate large repositories and modernize legacy architectures without burning context windows.
 
 - **8.4.1 Compressed Repo Maps** -> Generating a ranked map of classes, functions, and cross-file dependencies so agents understand repo architecture without reading every line.
-- **8.4.2 Tree-sitter AST Parsing** -> Concrete syntax tree parsing across 100+ languages to extract precise symbol definitions and relationships.
+- **8.4.2 Tree-sitter AST Parsing & Symbol Dependency Graphs** -> Concrete syntax tree parsing across 100+ languages to extract symbols (classes, methods, signatures, imports) without splitting functions across chunk boundaries. Constructing bidirectional symbol dependency graphs (call graphs, class hierarchies, import/export references) for precise context hydration during large-scale refactoring and legacy modernization.
 - **8.4.3 Repository Directives (`AGENTS.md`, `CLAUDE.md`)** -> Defining project boundaries, typing rules, testing requirements, and architectural standards for agents.
 
 ### 8.5 **Automated TDD Loops & Compiler Verification Gates**
@@ -572,6 +609,21 @@ flowchart TD
 - **8.8.1 EU AI Act Obligations** -> Classifying systems by risk tiers (Prohibited, High-Risk, GPAI, Minimal) and enforcing audit logging and transparency.
 - **8.8.2 ISO/IEC 42001 (AIMS)** -> Implementing Artificial Intelligence Management Systems to treat evaluation scorecards, guardrail logs, and agent audit trails as compliance evidence.
 
+> 🔗 **Deep Dive Track**: See the [Enterprise Gateway, CDC & Eval Architecture](./genai-interview-preparation/09-ai-platform-engineering-and-llmops/01-enterprise-gateway-cdc-evals.md) and [Multi-Tenant Enterprise RAG Platform Architecture](./genai-interview-preparation/11-ai-system-design-and-enterprise-architecture/03-multi-tenant-rag-platform.md) for Tree-sitter AST symbol graph architectures and Gateway FinOps cascades.
+
+---
+
+## 🎯 Unified GenAI Interview Track & System Design Deep Dives
+
+To prepare for senior, staff, and principal AI engineering interviews at frontier labs (OpenAI, Anthropic, Databricks, Meta) and enterprise systems leaders (Stripe, Snowflake, Uber), explore the unified 12-domain interview track and deep dives:
+
+| Specialized Track | Key Systems Covered | Target Roles | Primary Reference |
+| :--- | :--- | :--- | :---: |
+| **Domain 04 & 09: Advanced Agentic Orchestration & Serving Infrastructure** | Dynamic Tool RAG (50+ tools), Supervisor/Swarm topologies, HITL checkpointing, Prefill-Decode Disaggregation (Splitwise/Mooncake), Multi-LoRA (S-LoRA/Punica), Speculative Medusa/EAGLE | Senior/Staff AI Engineer, AI Platform Architect | [Explore Orchestration](./genai-interview-preparation/04-workflow-orchestration-and-multi-agent-systems/03-advanced-agentic-orchestration.md) & [Explore vLLM Serving](./genai-interview-preparation/09-ai-platform-engineering-and-llmops/04-inference-infrastructure-vllm.md) |
+| **Domain 09 & 11: Enterprise AI Gateway, Streaming RAG & Evaluation Engineering** | Pre-Retrieval Query Engineering (HyDE, Sub-Query Decomposition, Step-Back), Real-Time CDC (Debezium/Kafka/WAL), Vector Tombstones, Executable Sandboxed Evals (`pass@k`), Synthetic Evol-Instruct, Gateway Cascades, Tree-sitter AST Symbol Graphs | Staff AI Platform Engineer, Enterprise AI Systems Lead | [Explore Gateway Architecture](./genai-interview-preparation/09-ai-platform-engineering-and-llmops/01-enterprise-gateway-cdc-evals.md) & [Explore Multi-Tenant RAG](./genai-interview-preparation/11-ai-system-design-and-enterprise-architecture/03-multi-tenant-rag-platform.md) |
+| **Domain 11: AI System Design & Enterprise Architecture** | High-Throughput Inference Clusters, 50M-Doc Multi-Tenant RAG with CDC, Autonomous Support Agents, Distributed Task Engines & Sagas | Principal AI Architect, Staff AI Engineer | [Explore System Design](./genai-interview-preparation/11-ai-system-design-and-enterprise-architecture/02-system-design-framework-and-tradeoffs.md) |
+| **Domain 12: Interview Practice, Rubrics & Coding Katas** | Three-Round System Design, Failure Diagnosis Drills, Bar-Raiser Probes, Live Coding Katas (RRF, LoRA, WAL), Staff Scorecards & Cheatsheet | Senior/Staff Candidates | [Explore Interview Practice](./genai-interview-preparation/12-interview-practice-and-case-studies/01-round-1-rag-fundamentals.md) |
+
 ---
 
 ## 🧪 Hands-On Labs & Interactive Companion Notebooks
@@ -596,6 +648,10 @@ Every major phase in this roadmap is paired with a verified CLI evaluation lab a
 ## 🧭 Navigation
  
 - **Master Curriculum Syllabus**: [← Back to Master Curriculum & Architecture (README.md)](./README.md)
+- **Unified GenAI Interview Preparation (81 Modules)**:
+  - [🎓 GenAI Interview Preparation Hub](./genai-interview-preparation/README.md)
+  - [📋 Master Progress Checklist](./genai-interview-preparation/progress-checklist.md)
+  - [🗺️ Curriculum Index & Domain Mapping](./genai-interview-preparation/curriculum-index.md)
 - **Interactive Companion Notebooks**: [📓 Google Colab Notebook Suite](./notebooks/README.md)
 - **Practice Glossary**: [📖 Production AI & Agentic Glossary by Practice](./ai-engineering-glossary-by-practice.md)
 - **Interactive Learning**: [🤖 Interactive Learning & Practice with Agents](./LEARNING_WITH_AGENTS.md)

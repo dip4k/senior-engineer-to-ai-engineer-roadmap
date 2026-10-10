@@ -97,6 +97,17 @@ flowchart TD
 
 ---
 
+## 🎙️ Interview Readiness & Bar-Raiser Practice Drills
+
+Test your context window physics, structured extraction, and prompt caching against senior-level interview questions:
+- **Context Windows & Limits**: [Domain 01: Context Windows, RoPE & 'Lost in the Middle'](../genai-interview-preparation/01-llm-and-ml-foundations/08-context-windows-and-limits.md)
+- **Structured JSON & Grammars**: [Domain 01: Model APIs, JSON Schema Enforcement & Grammar Decoding](../genai-interview-preparation/01-llm-and-ml-foundations/10-structured-outputs.md)
+- **Production Extraction**: [Domain 10: Grammar-Constrained Decoding vs. Pydantic Instructor](../genai-interview-preparation/10-advanced-applied-ai/03-structured-extraction.md)
+- **Contextual Retrieval & Prompt Caching**: [Domain 10: Anthropic Contextual Retrieval & Prefix Prompt Caching](../genai-interview-preparation/10-advanced-applied-ai/05-contextual-retrieval-prompt-caching.md)
+- **Live Interview Simulation**: [Round 2 Mock Interview: Embeddings & LLMs](../genai-interview-preparation/12-interview-practice-and-case-studies/02-round-2-embeddings-and-llms.md)
+
+---
+
 ## 🧭 Navigation
 
 - **Previous Phase**: **[← Phase 00: Foundations, LLM Mechanics & Token Economics](../00-foundations-and-token-mechanics/README.md)**

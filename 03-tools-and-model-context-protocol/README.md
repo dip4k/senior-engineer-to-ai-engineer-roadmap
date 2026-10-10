@@ -179,6 +179,22 @@ Tested reference implementations are available in the [`examples/`](./examples/)
 
 ---
 
+## 🎙️ Interview Readiness & Bar-Raiser Practice Drills
+
+Test your tool schema design, execution sandboxing, and protocol wire standards:
+- **Tool Calling & Runtime Interception**: [Domain 03: Tool Calling Runtime & Action Authorization](../genai-interview-preparation/03-agents-and-agentic-ai/02-tool-calling-runtime.md)
+- **Protocol Taxonomy (MCP vs. A2A vs. AG-UI)**: [Domain 05: Wire Protocols, JSON-RPC & Capabilities](../genai-interview-preparation/05-ai-protocols-and-interoperability/01-agentic-protocols-mcp-a2a.md)
+- **OpenAPI Schema Ingestion & Tool RAG**: [Domain 05: OpenAPI Ingestion & JSON Schema Strictness](../genai-interview-preparation/05-ai-protocols-and-interoperability/02-openapi-and-tool-schemas.md)
+- **Streaming & Transports (SSE vs. WebSockets)**: [Domain 05: Real-Time Streaming & Wire Transports](../genai-interview-preparation/05-ai-protocols-and-interoperability/03-streaming-and-transports.md)
+- **Protocol Security & OAuth2 Token Exchange**: [Domain 05: Enterprise Protocol Security (RFC 8693 & W3C Trace)](../genai-interview-preparation/05-ai-protocols-and-interoperability/04-protocol-security.md)
+- **Production Reference Code**: Inspect the enterprise MCP payment and policy servers in [`agent-forge/mcp/`](../agent-forge/mcp/).
+- **Automated Lab Verification**:
+  ```bash
+  python scripts/verify_lab.py --lab 2
+  ```
+
+---
+
 ## 🧭 Navigation
 
 - [← Previous Phase: Phase 02 Enterprise Knowledge Systems](../02-rag-and-knowledge-systems/README.md)

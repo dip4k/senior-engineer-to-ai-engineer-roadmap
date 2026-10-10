@@ -341,6 +341,29 @@ Phase 02 is organized into 8 modular engineering lessons, a cloud architecture r
 
 ---
 
+## 🎙️ Interview Readiness & Bar-Raiser Practice Drills
+
+Test your grounded retrieval architecture and latency trade-offs against live interview questions:
+- **RAG Architecture & Boundaries**: [Domain 02: End-to-End RAG Architecture](../genai-interview-preparation/02-embeddings-search-and-rag/01-rag-architecture.md)
+- **Parsing & Tables**: [Domain 02: Document Parsing & Structural Preservation](../genai-interview-preparation/02-embeddings-search-and-rag/02-document-parsing.md)
+- **Chunking Boundary Physics**: [Domain 02: Chunking Strategies & Boundary Effects](../genai-interview-preparation/02-embeddings-search-and-rag/03-chunking-strategies.md)
+- **Vector Space Math**: [Domain 02: Vector Geometry & Capacity Planning](../genai-interview-preparation/02-embeddings-search-and-rag/04-embeddings-and-vector-search.md)
+- **ANN & Hybrid Search**: [Domain 02: Approximate Nearest Neighbors & Hybrid RRF](../genai-interview-preparation/02-embeddings-search-and-rag/05-retrieval-and-ann.md)
+- **Production SEV-1 Troubleshooting**: [Domain 02: Systematic RAG Incident Playbook](../genai-interview-preparation/02-embeddings-search-and-rag/06-rag-troubleshooting.md)
+- **Query Transformation & HyDE**: [Domain 02: Pre-Retrieval Transformation & Multi-Query](../genai-interview-preparation/02-embeddings-search-and-rag/07-query-transformation.md)
+- **Advanced & Agentic RAG**: [Domain 02: Self-RAG & Corrective RAG (CRAG)](../genai-interview-preparation/02-embeddings-search-and-rag/08-advanced-rag.md)
+- **Multimodal Visual Retrieval**: [Domain 02: ColPali Late Interaction with Vision Models](../genai-interview-preparation/02-embeddings-search-and-rag/09-multimodal-colpali.md)
+- **Graph-Based Retrieval**: [Domain 02: Knowledge Graphs & Microsoft GraphRAG](../genai-interview-preparation/02-embeddings-search-and-rag/10-graphrag.md)
+- **System Design Blueprint**: [Case Study: 50M-Page Multi-Tenant Health Insurance RAG](../genai-interview-preparation/12-interview-practice-and-case-studies/05-case-study-insurance-claims-rag.md)
+- **Live Interview Simulation**: [Round 1 Mock Interview: RAG Fundamentals](../genai-interview-preparation/12-interview-practice-and-case-studies/01-round-1-rag-fundamentals.md)
+- **Live Coding Kata**: [Pure Python Reciprocal Rank Fusion Kata](../genai-interview-preparation/12-interview-practice-and-case-studies/08-coding-katas.md#kata-1-pure-python-reciprocal-rank-fusion-rrf-engine)
+- **Automated Lab Verification**:
+  ```bash
+  python scripts/verify_lab.py --lab 1
+  ```
+
+---
+
 ## 🧭 Navigation
 
 ### Phase Progression

@@ -114,6 +114,57 @@ Max Concurrent Streams = 500 GB / 1.05 GB/user ≈ 476 concurrent active streams
 
 ---
 
+### The Frontier KV-Cache Architecture: Multi-Head Latent Attention (MLA)
+
+While Grouped-Query Attention (GQA) reduces memory by forcing multiple query heads to share a smaller pool of key/value heads, **Multi-Head Latent Attention (MLA)** (pioneered in DeepSeek-V2, DeepSeek-V3, and DeepSeek-R1) fundamentally re-engineers KV-cache compression through low-rank matrix projection.
+
+```
+┌────────────────────────────────────────────────────────────────────────────────────────┐
+│             EVOLUTION OF ATTENTION ARCHITECTURES & KV-CACHE FOOTPRINTS                 │
+└────────────────────────────────────────────────────────────────────────────────────────┘
+
+1. Multi-Head Attention (MHA):
+   [Query Heads: 128] ────────► [KV Heads: 128]
+   Cache Footprint per token/layer: 2 · 128 · 128 = 32,768 floats (Baseline 100%)
+
+2. Grouped-Query Attention (GQA):
+   [Query Heads: 128 (16 groups)] ──► [KV Heads: 8]
+   Cache Footprint per token/layer: 2 · 8 · 128 = 2,048 floats (~6.25% of MHA)
+
+3. Multi-Head Latent Attention (MLA):
+   [Query Heads: 128] ──► Low-Rank Projection ──► [Latent Vector c_KV: 512-dim + RoPE k_R: 64-dim]
+   Cache Footprint per token/layer: (512 + 64) = 576 floats (~1.75% of MHA! 3.5x smaller than GQA)
+```
+
+#### How MLA Works Mechanically:
+1. **Low-Rank Compression of Keys and Values:** Instead of caching large multi-head Key and Value tensors, the hidden state is projected into a single compressed latent vector `c_KV` of dimension `d_c` (512 dimensions in DeepSeek-V3).
+2. **Decoupled Rotary Position Embedding (RoPE):** Standard RoPE cannot be directly multiplied into a compressed low-rank matrix without losing position sensitivity. MLA solves this by splitting Key computation: it generates an uncompressed, decoupled positional key `k_R` of dimension `d_R` (64 dimensions) that carries RoPE.
+3. **During the Decode Phase:** Only the compressed latent vector `c_KV` and the decoupled positional key `k_R` are stored in GPU VRAM!
+4. **On-the-Fly Matrix Absorption:** When computing attention, the model absorbs the projection matrices directly into the query projections during matrix multiplication, completely eliminating the need to decompress and materialize full multi-head keys and values in VRAM.
+
+#### The MLA KV-Cache Formula:
+```text
+KV Cache Memory (bytes/token/layer) = (d_c + d_R) · P_precision
+Total KV Cache Memory (bytes/sequence) = n_layers · (d_c + d_R) · L_context · P_precision
+```
+
+#### Whiteboard Comparison: DeepSeek-V3 (MLA) vs. Standard 70B (GQA)
+Assume a 61-layer model, 32,000-token context, running in FP16 (2 bytes per parameter):
+- **Standard GQA (8 KV heads, head dimension 128):**
+  ```text
+  Memory = 61 · (2 · 8 · 128) · 32,000 · 2 bytes
+         = 61 · 2,048 · 64,000 ≈ 7.99 GB per user session!
+  ```
+- **DeepSeek MLA (d_c = 512, d_R = 64):**
+  ```text
+  Memory = 61 · (512 + 64) · 32,000 · 2 bytes
+         = 61 · 576 · 64,000 ≈ 2.24 GB per user session!
+  ```
+
+**Senior Takeaway:** MLA achieves a **3.5x memory reduction over modern GQA** and a **56.9x reduction over classic MHA**, allowing a cluster to support 3.5x higher concurrent batch sizes without increasing GPU hardware expenditure.
+
+---
+
 ### Sizing 1 Billion Vectors in RAM vs. NVMe
 
 > **Question**: *"Our leadership wants to index 1 billion enterprise documents with 1536-dimensional embeddings for low-latency search. Can we do this in RAM with HNSW? What does the infrastructure look like?"*
