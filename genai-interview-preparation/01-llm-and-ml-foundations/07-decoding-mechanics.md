@@ -45,11 +45,11 @@ Every autoregressive generation step follows a strict mathematical pipeline:
 
 ```mermaid
 flowchart LR
-    L["1. Raw Logits\nz in R^V (~128k dims)"] --> T["2. Temperature\nz_i / T"]
-    T --> SM["3. Softmax\nP(w_i) in [0, 1]"]
-    SM --> TK["4. Top-K Filter\nKeep K highest"]
-    TK --> TP["5. Top-P (Nucleus)\nSum <= P"]
-    TP --> S["6. Sampling / Argmax\nEmit Token"]
+    L["📊 1. Raw Logits\nz in R^V (~128k dims)"] --> T["⚙️ 2. Temperature\nz_i / T"]
+    T --> SM["⚙️ 3. Softmax\nP(w_i) in #91;0, 1#93;"]
+    SM --> TK["🔍 4. Top-K Filter\nKeep K highest"]
+    TK --> TP["⚙️ 5. Top-P (Nucleus)\nSum <= P"]
+    TP --> S["🔤 6. Sampling / Argmax\nEmit Token"]
 
     style L fill:#e3f2fd,stroke:#1565c0,color:#0d47a1
     style T fill:#fff3e0,stroke:#e65100,color:#e65100

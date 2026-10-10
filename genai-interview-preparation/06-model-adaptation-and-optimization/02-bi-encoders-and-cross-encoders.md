@@ -47,29 +47,29 @@
 
 ```mermaid
 flowchart TD
-    subgraph BiEncoder ["Bi-Encoder Architecture (Offline Indexing + Online Fast ANN)"]
+    subgraph BiEncoder ["⚡ Bi-Encoder Architecture (Offline Indexing + Online Fast ANN)"]
         direction TB
-        BE_Doc["10,000,000 Documents"] -->|Offline Batch| BE_DocEnc["Document Encoder (BERT)"]
-        BE_DocEnc -->|Mean Pooling| BE_DocVecs["10M Vectors in HNSW Index<br/>(Precomputed in VRAM / SSD)"]
+        BE_Doc["📄 10,000,000 Documents"] -->|Offline Batch| BE_DocEnc["⚙️ Document Encoder (BERT)"]
+        BE_DocEnc -->|Mean Pooling| BE_DocVecs["🗄️ 10M Vectors in HNSW Index<br/>(Precomputed in VRAM / SSD)"]
         
-        BE_Query["User Query"] -->|Online| BE_QEnc["Query Encoder (BERT)"]
-        BE_QEnc -->|Mean Pooling| BE_QVec["1 Query Vector (1536-d)"]
+        BE_Query["👤 User Query"] -->|Online| BE_QEnc["⚙️ Query Encoder (BERT)"]
+        BE_QEnc -->|Mean Pooling| BE_QVec["🔢 1 Query Vector (1536-d)"]
         
-        BE_QVec & BE_DocVecs -->|Fast Dot Product O(log N)| BE_TopK["Top 50 Candidates (~5ms)"]
+        BE_QVec & BE_DocVecs -->|"Fast Dot Product O(log N)"| BE_TopK["🎯 Top 50 Candidates (~5ms)"]
     end
 
-    subgraph CrossEncoder ["Cross-Encoder Architecture (Stage 2 Precision Reranking)"]
+    subgraph CrossEncoder ["🎯 Cross-Encoder Architecture (Stage 2 Precision Reranking)"]
         direction TB
-        CE_Pair["Concatenated Tokens:<br/>[CLS] Query [SEP] Passage [SEP]"]
-        CE_Transformer["12-Layer Transformer Stack<br/>(Full Cross-Attention: Every token attends to every token)"]
-        CE_Head["Linear Classification Head on [CLS] + Sigmoid"]
-        CE_Score["Relevance Score: 0.0 to 1.0 (~0.6ms per pair)"]
+        CE_Pair["🔤 Concatenated Tokens:<br/>#91;CLS#93; Query #91;SEP#93; Passage #91;SEP#93;"]
+        CE_Transformer["🧠 12-Layer Transformer Stack<br/>(Full Cross-Attention: Every token attends to every token)"]
+        CE_Head["🏷️ Linear Classification Head on #91;CLS#93; + Sigmoid"]
+        CE_Score["📊 Relevance Score: 0.0 to 1.0 (~0.6ms per pair)"]
         
         CE_Pair --> CE_Transformer --> CE_Head --> CE_Score
     end
 
     BE_TopK -->|Feed Top 50 Candidates| CE_Pair
-    CE_Score -->|Sort & Extract Top 5| LLM_Context["Final LLM Context Grounding (Sub-50ms SLA)"]
+    CE_Score -->|Sort & Extract Top 5| LLM_Context["🤖 Final LLM Context Grounding (Sub-50ms SLA)"]
 
     style BiEncoder fill:#e8f5e9,stroke:#2e7d32,color:#1b5e20
     style CrossEncoder fill:#fff3e0,stroke:#e65100,color:#bf360c

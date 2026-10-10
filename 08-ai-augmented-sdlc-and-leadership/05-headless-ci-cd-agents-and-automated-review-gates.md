@@ -101,7 +101,7 @@ flowchart LR
 
 ```mermaid
 flowchart TD
-    Trigger["1. Webhook PR Trigger"] --> Linters["2. ⚡ Deterministic Linters & SAST<br>(Ruff, Semgrep, Actionlint)"]
+    Trigger["🚀 1. Webhook PR Trigger"] --> Linters["2. ⚡ Deterministic Linters & SAST<br>(Ruff, Semgrep, Actionlint)"]
     Linters --> AST["3. 🔍 AST & Symbol Investigation<br>(ast-grep maps cross-file callers)"]
     AST --> LLM["4. 🧠 Semantic LLM Synthesis<br>(Reviews logic against AGENT.md)"]
     LLM --> Gate{"5. ⚖️ Blocker Gate"}

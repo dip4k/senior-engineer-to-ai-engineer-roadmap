@@ -22,15 +22,15 @@ Enterprise LLMOps replaces vibe checks with **OpenTelemetry GenAI semantic conve
 
 ```mermaid
 flowchart TD
-    PR["1. Prompt / Model Pull Request"]
-    L1["2. Level 1 Deterministic Gate (Regex & Schema)"]
-    L2["3. Level 2 Binary LLM Judge (Golden Dataset)"]
-    Deploy["4. Production Deployment"]
-    Tracer["5. OTel GenAI Distributed Tracing"]
-    Flywheel["6. Level 3 Feedback Flywheel (Golden Set Update)"]
+    PR["📝 1. Prompt / Model Pull Request"]
+    L1["⚡ 2. Level 1 Deterministic Gate (Regex & Schema)"]
+    L2["⚖️ 3. Level 2 Binary LLM Judge (Golden Dataset)"]
+    Deploy["🚀 4. Production Deployment"]
+    Tracer["📊 5. OTel GenAI Distributed Tracing"]
+    Flywheel["🔄 6. Level 3 Feedback Flywheel (Golden Set Update)"]
 
     PR --> L1
-    L1 -- "Fail (<1s)" --> Block["Block PR"]
+    L1 -- "Fail (<1s)" --> Block["🛑 Block PR"]
     L1 -- "Pass" --> L2
     L2 -- "Pass Rate < 98%" --> Block
     L2 -- "Pass Rate >= 98%" --> Deploy
@@ -188,12 +188,12 @@ if __name__ == "__main__":
 ```mermaid
 sequenceDiagram
     autonumber
-    participant Dev as Engineer (Git PR)
-    participant CI as GitHub Actions Runner
-    participant L1 as Level 1: Deterministic Asserter
-    participant Judge as Level 2: Binary LLM Judge (Claude 3.7)
-    participant Golden as Golden Dataset (200 Edge Cases)
-    participant Deploy as CD Pipeline
+    participant Dev as 👨‍💻 Engineer (Git PR)
+    participant CI as ⚙️ GitHub Actions Runner
+    participant L1 as ⚡ Level 1: Deterministic Asserter
+    participant Judge as ⚖️ Level 2: Binary LLM Judge (Claude 3.7)
+    participant Golden as 📦 Golden Dataset (200 Edge Cases)
+    participant Deploy as 🚀 CD Pipeline
 
     Dev->>CI: git push (Update system prompt for RAG)
     CI->>L1: Run pytest tests/evals/test_deterministic.py

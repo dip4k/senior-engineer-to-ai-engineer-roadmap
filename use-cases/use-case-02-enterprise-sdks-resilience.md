@@ -22,16 +22,16 @@ To maintain 99.95% application availability and predictable cost ceilings, enter
 
 ```mermaid
 flowchart TD
-    App["1. Client Ingress (Web / Microservices)"]
-    Quota{"2. Token Bucket Quota (Redis Lua Script)"}
-    Primary["3. Primary Provider (Circuit Breaker)"]
-    Secondary["4. Fallback Provider (Gemini / vLLM)"]
-    Settle["5. Token Settlement (Actual vs Reserved)"]
-    OTel["6. OTel GenAI Spans (Telemetry Ledger)"]
+    App["🌐 1. Client Ingress (Web / Microservices)"]
+    Quota{"⚖️ 2. Token Bucket Quota (Redis Lua Script)"}
+    Primary["🧠 3. Primary Provider (Circuit Breaker)"]
+    Secondary["🔄 4. Fallback Provider (Gemini / vLLM)"]
+    Settle["💰 5. Token Settlement (Actual vs Reserved)"]
+    OTel["📊 6. OTel GenAI Spans (Telemetry Ledger)"]
 
     App --> Quota
     Quota -- "Tokens Reserved" --> Primary
-    Quota -- "Quota Exceeded" --> Err429["HTTP 429 Throttle"]
+    Quota -- "Quota Exceeded" --> Err429["🚨 HTTP 429 Throttle"]
     Primary -- "Healthy" --> Settle
     Primary -- "5xx / Timeout Trip" --> Secondary
     Secondary --> Settle
@@ -197,11 +197,11 @@ if __name__ == "__main__":
 ```mermaid
 sequenceDiagram
     autonumber
-    participant App as Client Microservice
-    participant Gateway as Resilient AI Gateway
-    participant Redis as Redis Token Bucket
-    participant P1 as Primary Provider (Claude 3.7)
-    participant P2 as Secondary Provider (Gemini 2.5)
+    participant App as 🌐 Client Microservice
+    participant Gateway as ⚡ Resilient AI Gateway
+    participant Redis as 🗄️ Redis Token Bucket
+    participant P1 as 🧠 Primary Provider (Claude 3.7)
+    participant P2 as 🧠 Secondary Provider (Gemini 2.5)
 
     App->>Gateway: POST /v1/chat (Est: 2,000 tokens)
     Gateway->>Redis: EVALSHA reserve_tokens(tenant_id, 2000)

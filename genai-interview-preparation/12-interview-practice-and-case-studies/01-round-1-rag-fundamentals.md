@@ -34,28 +34,28 @@
 
 ```mermaid
 flowchart TD
-    subgraph Ingestion["Asynchronous Document Ingestion Pipeline"]
-        RawDocs["Unstructured Docs (PDF, HTML, DOCX)"] --> Triage{"Format Triage & Layout Parser"}
-        Triage --> AST["Document AST (Tables preserved as HTML, Headings)"]
-        AST --> Chunker["Hierarchical Chunker (Parent-Child 1024/128 tokens)"]
-        Chunker --> Enrich["Metadata Enrichment (Tenant_ID, RBAC ACLs, Timestamp)"]
-        Enrich --> Embedder["Embedding Model (L2 Normalized Dense Vectors)"]
-        Embedder --> VectorDB[("Vector DB: HNSW Index (Child Chunks)")]
-        Enrich --> InvertedIndex[("Sparse BM25 Index (Lexical Tokens)")]
-        Enrich --> BlobStore[("Object Store (Parent Chunks)")]
+    subgraph Ingestion["🚀 Asynchronous Document Ingestion Pipeline"]
+        RawDocs["⚙️ Unstructured Docs (PDF, HTML, DOCX)"] --> Triage{"🤖 Format Triage & Layout Parser"}
+        Triage --> AST["🌳 Document AST (Tables preserved as HTML, Headings)"]
+        AST --> Chunker["🔤 Hierarchical Chunker (Parent-Child 1024/128 tokens)"]
+        Chunker --> Enrich["⚙️ Metadata Enrichment (Tenant_ID, RBAC ACLs, Timestamp)"]
+        Enrich --> Embedder["🧠 Embedding Model (L2 Normalized Dense Vectors)"]
+        Embedder --> VectorDB[("🗄️ Vector DB: HNSW Index (Child Chunks)")]
+        Enrich --> InvertedIndex[("🗄️ Sparse BM25 Index (Lexical Tokens)")]
+        Enrich --> BlobStore[("🗄️ Object Store (Parent Chunks)")]
     end
 
-    subgraph Serving["Synchronous Query Serving Pipeline"]
-        User["User Query + JWT Token"] --> Gateway["API Gateway: Auth & JWT Validation"]
-        Gateway --> PreFilter["Hard Security Pre-Filter (Tenant_ID + ACL Scope)"]
-        PreFilter --> Hybrid["Parallel Hybrid Search"]
-        Hybrid --> SearchDense["Dense HNSW Search (Top 50)"]
-        Hybrid --> SearchSparse["Sparse BM25 Search (Top 50)"]
-        SearchDense & SearchSparse --> RRF["Reciprocal Rank Fusion (RRF)"]
-        RRF --> Hydrate["Parent Chunk Hydration & Deduplication"]
-        Hydrate --> Rerank["Cross-Encoder Reranker (Top 5)"]
-        Rerank --> PromptAssemble["Prompt Assembler + Grounded Invariant"]
-        PromptAssemble --> Generator["LLM Inference Engine (SSE Streaming)"]
+    subgraph Serving["🔍 Synchronous Query Serving Pipeline"]
+        User["👤 User Query + JWT Token"] --> Gateway["📡 API Gateway: Auth & JWT Validation"]
+        Gateway --> PreFilter["🔍 Hard Security Pre-Filter (Tenant_ID + ACL Scope)"]
+        PreFilter --> Hybrid["🔍 Parallel Hybrid Search"]
+        Hybrid --> SearchDense["🔢 Dense HNSW Search (Top 50)"]
+        Hybrid --> SearchSparse["🔤 Sparse BM25 Search (Top 50)"]
+        SearchDense & SearchSparse --> RRF["🎯 Reciprocal Rank Fusion (RRF)"]
+        RRF --> Hydrate["⚙️ Parent Chunk Hydration & Deduplication"]
+        Hydrate --> Rerank["🧠 Cross-Encoder Reranker (Top 5)"]
+        Rerank --> PromptAssemble["⚖️ Prompt Assembler + Grounded Invariant"]
+        PromptAssemble --> Generator["🧠 LLM Inference Engine (SSE Streaming)"]
     end
 ```
 
@@ -120,7 +120,16 @@ flowchart TD
 **Candidate:**  
 > "Without deduplication, the system would inject four identical 1024-token parent blocks into the prompt, burning 4,000 redundant tokens, driving up API costs, and triggering the Lost-in-the-Middle attention dip. In our query pipeline, we implement **Parent Deduplication**: we group retrieved children by `parent_id`, sort parents by the maximum child similarity score, and hydrate each unique parent exactly once into the prompt."
 
-- **Interviewer Evaluation:** **Strong Pass**. Fluid mental model, understands the pooling bottleneck, and proactively brings up production parent deduplication.
+**Interviewer Second Follow-up (2026 Architectural Probe):**  
+> "Parent-child chunking works when evidence lives in local sections. What if the user asks a holistic corpus-wide thematic question across 500 policies—e.g., 'Summarize how our underwriting risk appetite for cyber claims changed across all commercial lines'? Child chunks fail to capture the high-level pattern, and retrieving 500 parents exceeds the context window. How do you solve this?"
+
+**Candidate:**  
+> "That is the boundary where Parent-Child chunking breaks and **Recursive Abstractive Processing (RAPTOR)** or **GraphRAG DRIFT** is required:
+> 1. **Parent-Child is Local**: It expands context strictly along linear document byte boundaries.
+> 2. **RAPTOR is Global & Thematic**: We run unsupervised Gaussian Mixture Model (GMM) soft clustering over all text chunks across all 500 policies, generate recursive LLM summaries for each cluster, and cluster the summaries iteratively into an abstraction tree.
+> 3. **Query Resolution**: The holistic question matches top-layer root and intermediate thematic summary nodes directly in vector space, returning the cross-policy synthesis in a single prompt without drowning the LLM in hundreds of raw policy pages."
+
+- **Interviewer Evaluation:** **Strong Pass (Staff Level)**. Candidate recognizes the structural limitations of local window expansion and fluently introduces RAPTOR tree abstraction for thematic queries.
 
 ---
 

@@ -10,35 +10,35 @@ All topics are unified into **twelve comprehensive interview domains**. There ar
 
 ```mermaid
 flowchart TD
-    subgraph Layer1 ["Domain 01 & 02: Foundations & Knowledge Retrieval"]
+    subgraph Layer1 ["🔍 Domain 01 & 02: Foundations & Knowledge Retrieval"]
         direction TB
-        D01["01. LLM & ML Foundations<br/>(Weights, Attention, Decoding, VRAM, RoPE)"]
-        D02["02. Embeddings, Search & RAG<br/>(Parsing, Chunking, HNSW, BM25, RRF, ColPali, GraphRAG)"]
+        D01["🧠 01. LLM & ML Foundations<br/>(Weights, Attention, Decoding, VRAM, RoPE)"]
+        D02["🔢 02. Embeddings, Search & RAG<br/>(Parsing, Chunking, HNSW, BM25, RRF, ColPali, GraphRAG)"]
         D01 --> D02
     end
 
-    subgraph Layer2 ["Domain 03, 04 & 05: Agents, Protocols & Orchestration"]
+    subgraph Layer2 ["⚙️ Domain 03, 04 & 05: Agents, Protocols & Orchestration"]
         direction TB
-        D03["03. AI Agents & Agentic AI<br/>(ReAct Loops, Tool Use, Memory, Bounded Autonomy, Evals)"]
-        D05["05. AI Protocols & Interoperability<br/>(MCP, A2A, AG-UI, Schemas, Transports, Security)"]
-        D04["04. Workflow Orchestration & Multi-Agent<br/>(DAGs, WAL, Sagas, Supervisors, Distributed State)"]
-        D03 --> D05
+        D03["🛠️ 03. AI Agents & Agentic AI<br/>(ReAct Loops, Tool Use, Memory, Bounded Autonomy, Evals)"]
+        D04["🤖 04. Workflow Orchestration & Multi-Agent<br/>(DAGs, WAL, Sagas, Supervisors, Distributed State)"]
+        D05["🛠️ 05. AI Protocols & Interoperability<br/>(MCP, A2A, AG-UI, Schemas, Transports, Security)"]
         D03 --> D04
+        D04 --> D05
     end
 
-    subgraph Layer3 ["Domain 06, 07, 08 & 09: Adaptation, Evals, Security & Platform"]
+    subgraph Layer3 ["⚙️ Domain 06, 07, 08 & 09: Adaptation, Evals, Security & Platform"]
         direction TB
-        D06["06. Model Adaptation & Optimization<br/>(BERT, Bi/Cross-Encoders, LoRA, SFT, Triplet Loss)"]
-        D08["08. AI Security, Safety & Governance<br/>(Prompt Injection, Quarantine, ABAC, PII, Compliance)"]
-        D07["07. Evaluation, Observability & Reliability<br/>(LLM-as-Judge, Trajectory Evals, OTel Tracing, Playbooks)"]
-        D09["09. AI Platform Engineering & LLMOps<br/>(AI Gateway, vLLM, Semantic Caching, Latency Slicing)"]
+        D06["🧠 06. Model Adaptation & Optimization<br/>(BERT, Bi/Cross-Encoders, LoRA, SFT, Triplet Loss)"]
+        D07["⚖️ 07. Evaluation, Observability & Reliability<br/>(LLM-as-Judge, Trajectory Evals, OTel Tracing, Playbooks)"]
+        D08["🚨 08. AI Security, Safety & Governance<br/>(Prompt Injection, Quarantine, ABAC, PII, Compliance)"]
+        D09["⚡ 09. AI Platform Engineering & LLMOps<br/>(AI Gateway, vLLM, Semantic Caching, Latency Slicing)"]
     end
 
-    subgraph Layer4 ["Domain 10, 11 & 12: Applied AI, System Design & Whiteboard Mocks"]
+    subgraph Layer4 ["⚙️ Domain 10, 11 & 12: Applied AI, System Design & Whiteboard Mocks"]
         direction TB
-        D10["10. Advanced Applied AI<br/>(VLMs, Speech Agents, Extraction, Cascades, Synthetic Data)"]
-        D11["11. AI System Design & Enterprise Architecture<br/>(50M RAG CDC, Agent Platform, Async Task Sagas, ADRs)"]
-        D12["12. Interview Practice & Case Studies<br/>(Live Mocks, Katas, 50 Bar-Raiser Probes, Scorecards)"]
+        D10["⚙️ 10. Advanced Applied AI<br/>(VLMs, Speech Agents, Extraction, Cascades, Synthetic Data)"]
+        D11["🤖 11. AI System Design & Enterprise Architecture<br/>(50M RAG CDC, Agent Platform, Async Task Sagas, ADRs)"]
+        D12["⚙️ 12. Interview Practice & Case Studies<br/>(Live Mocks, Katas, 50 Bar-Raiser Probes, Scorecards)"]
     end
 
     Layer1 --> Layer2
@@ -89,16 +89,16 @@ flowchart TD
 
 - **Directory:** `02-embeddings-search-and-rag/` (10 Modules)
 - **All Modules:**
-  - [`01-rag-architecture.md`](./02-embeddings-search-and-rag/01-rag-architecture.md): Offline ingestion vs online query serving lifecycles, immutable data boundaries, tenant isolation filters.
+  - [`01-rag-architecture.md`](./02-embeddings-search-and-rag/01-rag-architecture.md): Offline ingestion vs online query serving lifecycles, immutable data boundaries, tenant isolation filters, 2026 RAG taxonomy decision matrix, Bi-Temporal versioning, and Federated Cross-Silo retrieval.
   - [`02-document-parsing.md`](./02-embeddings-search-and-rag/02-document-parsing.md): Layout-aware extraction, table linearization (HTML/Markdown), bounding box header-cell association.
   - [`03-chunking-strategies.md`](./02-embeddings-search-and-rag/03-chunking-strategies.md): Fixed, recursive character, semantic, and parent-child chunking; precision vs recall boundary trade-offs.
   - [`04-embeddings-and-vector-search.md`](./02-embeddings-search-and-rag/04-embeddings-and-vector-search.md): Cosine similarity, Dot product, Euclidean distance geometry, L2 normalization, dimensional curse.
   - [`05-retrieval-and-ann.md`](./02-embeddings-search-and-rag/05-retrieval-and-ann.md): HNSW graph skip lists (M, efConstruction) vs IVF Voronoi cells; BM25 lexical search and Reciprocal Rank Fusion (RRF).
   - [`06-rag-troubleshooting.md`](./02-embeddings-search-and-rag/06-rag-troubleshooting.md): 7-stage root-cause failure attribution playbook for RAG incidents.
   - [`07-query-transformation.md`](./02-embeddings-search-and-rag/07-query-transformation.md): Pre-retrieval query rewriting, expansion, Hypothetical Document Embeddings (HyDE), Multi-Query, Step-Back prompting, and sub-question decomposition.
-  - [`08-advanced-rag.md`](./02-embeddings-search-and-rag/08-advanced-rag.md): Self-RAG reflection tokens, Corrective RAG (CRAG) with dual-threshold scoring, knowledge strip refinement, and web search fallback.
+  - [`08-advanced-rag.md`](./02-embeddings-search-and-rag/08-advanced-rag.md): Control-flow taxonomy (Iterative vs CRAG vs Agentic RAG), Self-RAG reflection tokens, Corrective RAG dual-threshold scoring, knowledge strip refinement, and web search fallback.
   - [`09-multimodal-colpali.md`](./02-embeddings-search-and-rag/09-multimodal-colpali.md): Multimodal RAG with ColPali; SigLIP + Gemma backbone, MaxSim late-interaction operator, patch-level multi-vector retrieval, and PLAID index compression.
-  - [`10-graphrag.md`](./02-embeddings-search-and-rag/10-graphrag.md): Graph-based retrieval and Microsoft GraphRAG; entity/relationship extraction with gleaning, Leiden community detection, hierarchical community summaries, and Global vs Local search.
+  - [`10-graphrag.md`](./02-embeddings-search-and-rag/10-graphrag.md): Graph-based retrieval and Microsoft GraphRAG; entity/relationship extraction with gleaning, Leiden community detection, DRIFT search, RAPTOR knowledge pyramids, and Tri-Way Hierarchy comparison.
 
 ---
 

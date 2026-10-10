@@ -10,19 +10,19 @@ The modern frontier centers on **Inference-Time Scaling (Test-Time Compute)**: a
 
 ```mermaid
 flowchart TD
-    subgraph Traditional ["1. Traditional Next-Token Autoregressive Generation"]
+    subgraph Traditional ["🔤 1. Traditional Next-Token Autoregressive Generation"]
         direction LR
-        P1["User Prompt"] --> M1["70B Model Pass (Greedy/Nucleus)"]
-        M1 --> Out1["Immediate Output Token Stream<br/>(Fixed Compute Budget: 1 Forward Pass / Token, 500ms TTFT)"]
+        P1["👤 User Prompt"] --> M1["✅ 70B Model Pass (Greedy/Nucleus)"]
+        M1 --> Out1["✅ Immediate Output Token Stream<br/>(Fixed Compute Budget: 1 Forward Pass / Token, 500ms TTFT)"]
     end
 
-    subgraph TestTime ["2. Test-Time Compute & Extended Reasoning (o1 / o3 / DeepSeek-R1)"]
+    subgraph TestTime ["🧠 2. Test-Time Compute & Extended Reasoning (o1 / o3 / DeepSeek-R1)"]
         direction TB
-        P2["User Prompt"] --> Loop["Dynamic Thinking & Verification Loop"]
-        Loop --> PRM["Process Reward Model (PRM) Step-by-Step Scoring"]
-        PRM --> MCTS["Tree Search / Branch Exploration & Backtracking"]
-        MCTS --> Tokens["Emits 1,000 to 10,000 Internal Reasoning Tokens `<think>`"]
-        Tokens --> Out2["Final Verified Output Solution<br/>(Variable Compute Budget: 5s to 60s, High Accuracy)"]
+        P2["👤 User Prompt"] --> Loop["🔄 Dynamic Thinking & Verification Loop"]
+        Loop --> PRM["🧠 Process Reward Model (PRM) Step-by-Step Scoring"]
+        PRM --> MCTS["🔍 Tree Search / Branch Exploration & Backtracking"]
+        MCTS --> Tokens["🧠 Emits 1,000 to 10,000 Internal Reasoning Tokens `<think>`"]
+        Tokens --> Out2["✅ Final Verified Output Solution<br/>(Variable Compute Budget: 5s to 60s, High Accuracy)"]
     end
 
     style Traditional fill:#ffebee,stroke:#c62828,color:#b71c1c
@@ -51,26 +51,28 @@ To solve this, systems evaluate intermediate candidate steps using reward models
 
 ```mermaid
 flowchart TD
-    subgraph ORM ["Outcome Reward Model (ORM): Flawed End-State Feedback"]
+    subgraph ORM ["🧠 Outcome Reward Model (ORM): Flawed End-State Feedback"]
         direction LR
-        S1["Step 1: Valid"] --> S2["Step 2: Flawed"]
-        S2 --> S3["Step 3: Nonsense"]
-        S3 --> Final1["Final Answer: 42 (Lucky Guess)"]
-        Final1 --> ORM_Eval["ORM Score: +1.0 (False Positive Reinforcement)"]
+        S1["✅ Step 1: Valid"] --> S2["⚙️ Step 2: Flawed"]
+        S2 --> S3["⚙️ Step 3: Nonsense"]
+        S3 --> Final1["⚙️ Final Answer: 42 (Lucky Guess)"]
+        Final1 --> ORM_Eval["📊 ORM Score: +1.0 (False Positive Reinforcement)"]
     end
 
-    subgraph PRM ["Process Reward Model (PRM): Step-by-Step Credit Assignment"]
+    subgraph PRM ["🧠 Process Reward Model (PRM): Step-by-Step Credit Assignment"]
         direction TB
-        P_S1["Step 1: Valid (Score: 0.98)"] --> P_S2["Step 2a: Error (Score: 0.12)"]
-        P_S2 -->|Prune Flawed Branch| Backtrack["Backtrack & Explore"]
-        Backtrack --> P_S2b["Step 2b: Valid (Score: 0.95)"]
-        P_S2b --> P_S3["Step 3: Valid (Score: 0.97)"]
-        P_S3 --> Final2["Final Verified Solution"]
+        P_S1["✅ Step 1: Valid (Score: 0.98)"] --> P_S2["📊 Step 2a: Error (Score: 0.12)"]
+        P_S2 -->|Prune Flawed Branch| Backtrack["⚙️ Backtrack & Explore"]
+        Backtrack --> P_S2b["✅ Step 2b: Valid (Score: 0.95)"]
+        P_S2b --> P_S3["✅ Step 3: Valid (Score: 0.97)"]
+        P_S3 --> Final2["✅ Final Verified Solution"]
     end
 
     style ORM fill:#ffebee,stroke:#c62828,color:#b71c1c
     style PRM fill:#e8f5e9,stroke:#2e7d32,color:#1b5e20
     style P_S2 fill:#ffcdd2,stroke:#b71c1c,color:#b71c1c
+
+    ORM ~~~ PRM
 ```
 
 ### Senior Spoken Answer (60–90 Seconds)

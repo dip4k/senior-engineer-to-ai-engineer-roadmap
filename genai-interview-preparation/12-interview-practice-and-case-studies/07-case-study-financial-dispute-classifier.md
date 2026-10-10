@@ -52,15 +52,15 @@ flowchart TD
     In["📄 Incoming Dispute Text\n(Web Form, Mobile App, Email)"] --> Pre["🧹 Feature Extraction & PII Scrubbing\n(Regex + Named Entity Recognition)"]
     Pre --> Model["⚙️ Fine-Tuned DeBERTa-v3-Large\n(Exported to TensorRT / ONNX Runtime)"]
     
-    Model --> Logits["📊 Raw Logits Output\n[z_std, z_inc, z_fraud]"]
+    Model --> Logits["📊 Raw Logits Output\n#91;z_std, z_inc, z_fraud#93;"]
     Logits --> Calib["📐 Platt Temperature Scaling\nP_i = Softmax(z_i / 1.38)"]
     
-    Calib --> CostGate{"Asymmetric Cost Gate\n& Selective Abstention"}
+    Calib --> CostGate{"⚖️ Asymmetric Cost Gate\n& Selective Abstention"}
     
-    CostGate -->|P(Fraud) >= 0.12| FraudQueue["🚨 High-Risk Fraud Queue\n(Immediate Account Freeze)"]
+    CostGate -->|"P(Fraud) >= 0.12"| FraudQueue["🚨 High-Risk Fraud Queue\n(Immediate Account Freeze)"]
     CostGate -->|Dispute Amount > $10,000| HighValQueue["💰 High-Value Adjuster Queue\n(Mandatory Human Review)"]
-    CostGate -->|Max Conf < 0.85\n(Ambiguous)| HumanQueue["👤 Standard Adjuster Queue\n(Selective Abstention)"]
-    CostGate -->|P(Std) >= 0.85 & Amt <= $10k| AutoApprove["✅ Straight-Through Processing\n(Auto-Refund Issued in 35ms)"]
+    CostGate -->|"Max Conf < 0.85\n(Ambiguous)"| HumanQueue["👤 Standard Adjuster Queue\n(Selective Abstention)"]
+    CostGate -->|"P(Std) >= 0.85 & Amt <= $10k"| AutoApprove["✅ Straight-Through Processing\n(Auto-Refund Issued in 35ms)"]
 
     style In fill:#e3f2fd,stroke:#1565c0,color:#0d47a1
     style Model fill:#fff3e0,stroke:#e65100,color:#e65100

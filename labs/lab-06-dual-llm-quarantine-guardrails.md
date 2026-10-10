@@ -22,13 +22,13 @@ flowchart TD
     classDef default fill:none,stroke:#4a5568,stroke-width:2px;
     classDef highlight fill:none,stroke:#3182ce,stroke-width:2px;
 
-    UntrustedPayload["Untrusted Payload<br>(Contains Indirect Prompt Injection)"]:::default --> DMZ["1. Quarantine DMZ: Ingestion LLM<br>• ZERO Tools • Output JSON Only"]:::highlight
-    DMZ --> SchemaValidation["2. Strict Pydantic Schema Validation<br>(Sanitize and Validate Types)"]:::default
-    SchemaValidation --> PrivilegedAgent["3. Privileged Orchestrator<br>(Receives typed data, NOT raw text)"]:::default
-    PrivilegedAgent --> PolicyGate["4. PolicyEngine.evaluate()<br>Check Tenant, Role & Tool Target"]:::highlight
-    PolicyGate --> Decision{"Tool Permitted?<br>(e.g. admin_drop_database)"}:::default
-    Decision -- "Denied" --> Halt["5. DENIED<br>(Block Execution & Alert)"]:::highlight
-    Decision -- "Permitted" --> SafeExec["6. Execute Authorized Tool"]:::default
+    UntrustedPayload["⚠️ Untrusted Payload<br>(Contains Indirect Prompt Injection)"]:::default --> DMZ["🛡️ 1. Quarantine DMZ: Ingestion LLM<br>• ZERO Tools • Output JSON Only"]:::highlight
+    DMZ --> SchemaValidation["📜 2. Strict Pydantic Schema Validation<br>(Sanitize and Validate Types)"]:::default
+    SchemaValidation --> PrivilegedAgent["🧠 3. Privileged Orchestrator<br>(Receives typed data, NOT raw text)"]:::default
+    PrivilegedAgent --> PolicyGate["⚖️ 4. PolicyEngine.evaluate()<br>Check Tenant, Role & Tool Target"]:::highlight
+    PolicyGate --> Decision{"🔒 Tool Permitted?<br>(e.g. admin_drop_database)"}:::default
+    Decision -- "Denied" --> Halt["🛑 5. DENIED<br>(Block Execution & Alert)"]:::highlight
+    Decision -- "Permitted" --> SafeExec["✅ 6. Execute Authorized Tool"]:::default
 ```
 
 #### Diagram Walkthrough:

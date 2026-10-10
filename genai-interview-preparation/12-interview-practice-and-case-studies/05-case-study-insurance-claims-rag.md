@@ -43,8 +43,8 @@ Apex Health Technologies provides automated claims adjudication and member suppo
 
 ```mermaid
 flowchart TD
-    subgraph Ingestion ["Asynchronous Ingestion Pipeline (Kafka Driven)"]
-        D["📄 50M Policy Pages"] --> Triage{"Format Triage"}
+    subgraph Ingestion ["🚀 Asynchronous Ingestion Pipeline (Kafka Driven)"]
+        D["📄 50M Policy Pages"] --> Triage{"🤖 Format Triage"}
         Triage -->|Digital| PyM["📐 Coordinate Parser\n(PyMuPDF)"]
         Triage -->|Scan / Table| Layout["🖼️ Layout-Aware Parser\n(LayoutLMv3 / Surya)"]
         
@@ -58,7 +58,7 @@ flowchart TD
         PC --> DStore[("📦 S3 Document Blob Store\n(Parent Chunks by UUID)")]
     end
 
-    subgraph Serving ["Synchronous Online Query Pipeline"]
+    subgraph Serving ["🔍 Synchronous Online Query Pipeline"]
         User["👤 Claims Examiner + JWT"] --> API["🌐 API Gateway / Auth Engine"]
         API --> SCache{"⚡ Semantic Cache\n(Redis VSS | τ >= 0.97)"}
         SCache -->|Hit| FastOut["💬 Instant Cached Response (15ms)"]
@@ -160,3 +160,14 @@ If any metric drops below the gate, the deployment is automatically rejected.
 > 1. **Sanitization:** Ingestion strips invisible fonts, zero-width spaces, and non-printable Unicode tag characters.
 > 2. **Context Demarcation:** Injected text is strictly encapsulated in `<untrusted_provider_bill>` tags with a system prompt invariant instructing the model to treat all imperatives as text descriptions.
 > 3. **Privilege Decoupling:** The LLM reading the bill has zero tool-calling permissions and cannot execute payments or database updates. Tool invocation is handled by a separate, deterministic rules engine that enforces mathematical spending limits."
+
+### Q3: "How do you handle retroactive policy amendments and ensure the claims assistant adjudicates based on the Date of Loss rather than today's policy version?"
+> **Candidate Defense:**  
+> "We implement **Bi-Temporal Version-Aware RAG**:
+> 1. **Bi-Temporal Metadata Schema:** Every policy chunk carries two distinct temporal intervals:
+>    - **Valid Time** (`[valid_from, valid_to)`): The real-world window when the clinical rider or deductible terms were legally enforceable.
+>    - **Transaction Time** (`[recorded_at, superseded_at)`): The audit timestamp when the amendment was recorded in our database.
+> 2. **Deterministic Pre-Filtering at Retrieval:** When an inquiry arrives for a claim occurring on `T_loss`, the query engine applies a hard boolean pre-filter to both the HNSW vector search and BM25 index:
+>    `WHERE valid_from <= T_loss AND valid_to > T_loss AND superseded_at = infinity`
+>    This ensures that 2026 policy updates can never leak into the prompt when evaluating a loss from November 2024.
+> 3. **Hierarchical RAPTOR Fallback for Complex Riders:** For holistic plan comparisons (e.g. comparing how a family out-of-pocket maximum transitioned across policy years), we query recursive RAPTOR summary nodes rather than raw child chunks to prevent context window fragmentation."

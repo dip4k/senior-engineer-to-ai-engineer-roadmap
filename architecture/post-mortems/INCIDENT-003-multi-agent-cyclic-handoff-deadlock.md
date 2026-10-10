@@ -50,9 +50,9 @@ Over the next **14 minutes**, the two agents executed **148 consecutive turns**,
 sequenceDiagram
     autonumber
     actor User as Customer
-    participant Triage as Triage Router
-    participant Billing as Billing Agent
-    participant Security as Security Agent
+    participant Triage as 🤖 Triage Router
+    participant Billing as 🤖 Billing Agent
+    participant Security as 🤖 Security Agent
     participant Governor as 🛡️ Action Hash Governor (NEW)
 
     User->>Triage: "Wrong bill and account locked"

@@ -79,13 +79,13 @@ Furthermore, naive runtimes pre-allocate contiguous memory for each request base
 
 ```mermaid
 flowchart TD
-    Root["<b>🌳 Radix Root</b><br/>Shared System Prompt (Tokens 0-512)<br/>Physical Blocks: [B1, B2, B3]"]
+    Root["<b>🌳 Radix Root</b><br/>Shared System Prompt (Tokens 0-512)<br/>Physical Blocks: #91;B1, B2, B3#93;"]
     
-    BranchA["<b>🌿 Branch A: Coding Agent</b><br/>Tool Schemas (Tokens 513-1024)<br/>Physical Blocks: [B4, B5]"]
-    BranchB["<b>🌿 Branch B: Support Bot</b><br/>Customer Profile (Tokens 513-800)<br/>Physical Blocks: [B6, B7]"]
+    BranchA["<b>🌿 Branch A: Coding Agent</b><br/>Tool Schemas (Tokens 513-1024)<br/>Physical Blocks: #91;B4, B5#93;"]
+    BranchB["<b>🌿 Branch B: Support Bot</b><br/>Customer Profile (Tokens 513-800)<br/>Physical Blocks: #91;B6, B7#93;"]
     
-    LeafA1["<b>🍃 Turn 1: User Query</b><br/>Physical Blocks: [B8, B9]"]
-    LeafA2["<b>🍃 Turn 2: Tool Output</b><br/>Physical Blocks: [B10, B11]"]
+    LeafA1["<b>🍃 Turn 1: User Query</b><br/>Physical Blocks: #91;B8, B9#93;"]
+    LeafA2["<b>🍃 Turn 2: Tool Output</b><br/>Physical Blocks: #91;B10, B11#93;"]
 
     Root --> BranchA
     Root --> BranchB
@@ -318,18 +318,18 @@ Prefill Savings: 4 tokens reused directly from VRAM (66.7% bypassed)!
 
 ```mermaid
 flowchart TD
-    subgraph Scheduler["Continuous Batching Scheduler"]
-        Admission["Request Queue"] --> BatchLoop["Iteration Scheduler"]
-        BatchLoop -->|"Active Batch (Prefill + Decode)"| ForwardPass["GPU Tensor Core GEMM"]
+    subgraph Scheduler["🔄 Continuous Batching Scheduler"]
+        Admission["⚙️ Request Queue"] --> BatchLoop["⚙️ Iteration Scheduler"]
+        BatchLoop -->|"Active Batch (Prefill + Decode)"| ForwardPass["🔢 GPU Tensor Core GEMM"]
     end
 
-    subgraph MemoryMgmt["PagedAttention Virtual Memory Manager"]
-        ForwardPass -->|"Request Token Page"| BlockMgr["Block Space Manager"]
-        BlockMgr -->|"Page Table Lookup"| PageTable[("Physical GPU VRAM<br/>16-Token Pages")]
+    subgraph MemoryMgmt["💾 PagedAttention Virtual Memory Manager"]
+        ForwardPass -->|"Request Token Page"| BlockMgr["🛑 Block Space Manager"]
+        BlockMgr -->|"Page Table Lookup"| PageTable[("💾 Physical GPU VRAM<br/>16-Token Pages")]
     end
 
-    subgraph PrefixTree["RadixAttention Prefix Cache"]
-        BatchLoop -.->|"Check Prefix Match"| Trie[("Radix Tree Index<br/>(System Prompts)")]
+    subgraph PrefixTree["⚡ RadixAttention Prefix Cache"]
+        BatchLoop -.->|"Check Prefix Match"| Trie[("🗄️ Radix Tree Index<br/>(System Prompts)")]
         Trie -.->|"Hit: Skip Prefill"| ForwardPass
     end
 

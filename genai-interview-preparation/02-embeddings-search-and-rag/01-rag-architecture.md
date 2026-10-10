@@ -119,7 +119,7 @@ In a relational database, `SELECT * WHERE id = 10` is **deterministic and boolea
 
 ```mermaid
 flowchart TD
-    subgraph Ingestion ["Offline Ingestion Pipeline"]
+    subgraph Ingestion ["🚀 Offline Ingestion Pipeline"]
         D1["📄 Raw Enterprise Docs"] --> P1["⚙️ Layout-Aware Parser"]
         P1 --> C1["✂️ Semantic Chunker"]
         C1 --> M1["🏷️ Metadata & ACL Tagging"]
@@ -127,7 +127,7 @@ flowchart TD
         E1 --> V1[("🗄️ Vector DB & BM25 Store")]
     end
 
-    subgraph Serving ["Online Query Serving Pipeline"]
+    subgraph Serving ["🔍 Online Query Serving Pipeline"]
         U1["👤 User Query + JWT"] --> Auth["🔒 AuthN / AuthZ Engine"]
         Auth --> Q1["🔄 Query Rewriter & HyDE"]
         Q1 --> E2["📐 Query Embedding"]
@@ -219,6 +219,23 @@ Suppose the engineer built a naive RAG system without **Metadata Pre-Filtering**
 | **Advanced RAG (Hybrid + Reranker + Guardrails)** | Highest (Minimal hallucinations; high precision) | Higher (800–1400ms) | High (GPU cross-encoder + dual index) | Real-time upsert; reranker model is frozen | Enterprise-grade; multi-tenant compliance |
 | **Full Model Fine-Tuning (SFT)** | High task alignment, poor factual retrieval | Fast (200–500ms) | Extreme (GPU training clusters + continuous retraining) | Intractable for daily changes (hours/days) | Impossible to enforce per-user dynamic document ACLs |
 
+### The 2026 RAG Architecture Decision Matrix
+
+In senior interviews, you must match the architecture to the empirical failure mode rather than defaulting to complex multi-agent setups:
+
+| Empirical Failure Mode / Requirement | Recommended Starting Architecture | Complexity | Key Engineering Driver |
+|---|---|:---:|---|
+| Alphanumeric IDs, exact policy codes, or rare acronyms miss | **Hybrid RAG (BM25 + Dense HNSW + RRF)** | Medium | Combines lexical exact matching with semantic embeddings via Reciprocal Rank Fusion. |
+| Relevant passages retrieved but buried below rank 10 | **Two-Stage Reranking (Cross-Encoder / Cohere)** | Medium | Full cross-attention scores query-candidate pairs before prompt assembly. |
+| Retrieved chunks lack context, definitions, or qualifiers | **Parent-Child RAG or Contextual RAG** | Medium–High | Indexes fine child chunks; hydrates parent sections or prepends document-level context. |
+| Question wording is conversational, ambiguous, or misaligned | **Query Rewriting / Multi-Query / HyDE** | Medium | Expands query into speculative answers or multi-angle sub-queries before search. |
+| Initial search evidence is weak, noisy, or empty | **Corrective RAG (CRAG)** | High | Evaluator scores confidence: routes to internal knowledge strips or external web fallback. |
+| Question requires numerical sums, counts, or table filters | **Structured SQL RAG (Text-to-SQL)** | Medium–High | Compiles query into read-only SQL against database; avoids chunk hallucinations. |
+| Question requires entity-relationship hops or corpus themes | **GraphRAG / DRIFT Search** | Very High | Traverses entity-relationship graphs; combines global community summaries with local subgraphs. |
+| Question requires multi-level abstraction (details to themes) | **RAPTOR (Recursive Abstractive Tree RAG)** | High | GMM clustering recursively summarizes chunks into multi-layer hierarchical trees. |
+| Answers depend on historical dates or policy supersession | **Bi-Temporal Version-Aware RAG** | High | Enforces `valid_from <= target_date < valid_to` pre-filters to prevent temporal hallucinations. |
+| Dynamic multi-source investigation across tools and APIs | **Agentic RAG with Bounded Turn Ceilings** | Very High | Autonomous agent uses retrieval as a tool with dynamic planning, loop breakers, and budget caps. |
+
 ---
 
 ## G. Senior-Engineer Perspective: Architecture, Security & Operations
@@ -304,6 +321,70 @@ Never deploy changes to chunking strategies, embedding models, or system prompts
   > 1. **Strict Context Demarcation:** Encapsulate retrieved text in distinct XML tags (e.g., `<evidence id='doc_1'>...</evidence>`) and instruct the LLM that anything within these tags is untrusted external data.
   > 2. **Dual-Model / Guardrail Checker:** Run a secondary lightweight classifier (or Llama-Guard) to scan retrieved text for imperative command patterns before prompt assembly.
   > 3. **Zero Privilege Generation:** Ensure the generating LLM has no tool-calling or network-egress capabilities while handling external retrieved context."
+
+### Follow-up 6: "In an insurance or legal RAG platform, policies are amended frequently and disputes require historical audits. Why does retrieving the 'most semantically similar' or 'newest' document fail, and how do you design a Bi-Temporal RAG architecture?"
+- **Interviewer's Goal:** Probing knowledge of temporal data modeling, supersession logic, and point-in-time correctness.
+- **Candidate Delivery:**
+  > "Standard RAG assumes knowledge is timeless or that latest equals best. In enterprise legal or insurance domains, a customer inquiring about a loss that occurred in March 2024 must be evaluated against the policy valid in March 2024—even if a new 2026 policy exists with closer semantic phrasing.
+  > 
+  > We solve this by modeling **Bi-Temporal Metadata** in our ingestion and query pipelines:
+  > 1. **Valid Time (Real-World Period):** The interval `[valid_from, valid_to]` indicating when the policy clause or amendment was legally active in the real world.
+  > 2. **Transaction Time (System Recording Period):** The timestamp `recorded_at` indicating when our system ingested or amended the text.
+  > 
+  > **Query Execution Pre-Filtering:**
+  > The query pipeline extracts the claim or event timestamp as `target_event_date` and enforces an immutable database pre-filter:
+  > ```text
+  > valid_from <= target_event_date AND (valid_to IS NULL OR valid_to > target_event_date)
+  > ```
+  > This guarantees that retrieval explores only legally active clauses at the time of the event, completely eliminating temporal hallucinations and superseded clause pollution."
+
+### Follow-up 7: "When a user asks: 'How many claims were denied in October 2025, and what policy exclusions were most frequently cited?', why does document RAG fail on the first part, and how do you architect a hybrid Text-to-SQL + doc pipeline?"
+- **Interviewer's Goal:** Testing understanding of structured data limitations in vector stores and hybrid retrieval orchestration.
+- **Candidate Delivery:**
+  > "Dense vector retrieval over unstructured text chunks cannot compute mathematical aggregations, sums, counts, or multi-table joins. If you retrieve 50 claim chunks and ask the LLM to count them, it will suffer from chunk truncation and hallucinate an arbitrary count.
+  > 
+  > We resolve this through **Query Decomposition and Separation of Concerns**:
+  > - **Unstructured Document RAG:** Best for qualitative, descriptive, and policy clauses ('Why is flood damage excluded?').
+  > - **Structured SQL RAG (Text-to-SQL):** Best for exact counts, sums, filters, and historical metrics ('How many claims were rejected in October?').
+  > - **Live APIs:** Best for transactional, mutable state of record ('What is the current approval status of claim #104?').
+  > 
+  > **The Production Pipeline:**
+  > 1. An **Intent Router** splits the composite question into a quantitative query (`COUNT(claims) WHERE status='DENIED' AND date BETWEEN ...`) and a qualitative query (`policy exclusion clauses for denial`).
+  > 2. The quantitative sub-query is compiled into SQL, validated against a strict read-only schema AST (rejecting mutations, enforcing query timeouts and `LIMIT 1000`), and executed against the analytics warehouse.
+  > 3. The qualitative sub-query queries the policy document store via Hybrid RAG.
+  > 4. The LLM prompt synthesizes the exact deterministic count with the retrieved policy explanations."
+
+### Follow-up 8: "Deconstruct the Total Cost of Ownership (TCO) formula for an enterprise RAG system. How does architecture selection shift costs between offline ingestion and online query serving?"
+- **Interviewer's Goal:** Testing cost modeling, token economics, and financial pragmatism.
+- **Candidate Delivery:**
+  > "The comprehensive RAG total cost model is governed by:
+  > ```text
+  > C_total = C_ingestion + C_storage + (N_queries * C_query) + C_operations + C_evaluation
+  > ```
+  > Where:
+  > - `C_ingestion`: Parsing (OCR/Vision), chunking, LLM contextual enrichment (Anthropic contextual retrieval), graph/entity extraction (GraphRAG), and embedding generation.
+  > - `C_storage`: Vector DB hosting (RAM for HNSW vs NVMe/DiskANN), BM25 inverted indexes, and graph DB storage.
+  > - `C_query`: Query embedding, vector/keyword search compute, cross-encoder reranking GPU latency, and LLM input/output generation tokens.
+  > - `C_operations`: OpenTelemetry distributed tracing, egress network, and logging infrastructure.
+  > - `C_evaluation`: Golden dataset regression testing in CI/CD and production judge sampling.
+  > 
+  > **Architectural Cost Shifts:**
+  > - **Contextual RAG & RAPTOR:** Front-load cost to **Ingestion** (calling LLMs during indexing to generate chunk context or tree summaries), which slashes runtime retrieval failures without adding token latency at query time.
+  > - **GraphRAG:** Has extreme costs at both **Ingestion** (entity/community extraction) and **Query** (global community report aggregation).
+  > - **Agentic RAG:** Low ingestion cost, but high, variable `C_query` because multi-turn tool calling multiplies input/output tokens exponentially.
+  > 
+  > Senior rule: Measure query volume `N_queries`. If traffic is high (> 100k queries/day), spend compute at ingestion to keep `C_query` lean."
+
+### Follow-up 9: "Explain Federated Cross-Silo RAG. How do you design retrieval across multiple enterprise repositories without dumping all data into a single vector database?"
+- **Interviewer's Goal:** Testing enterprise distributed architectures, heterogeneous index orchestration, and permission boundary preservation.
+- **Candidate Delivery:**
+  > "Enterprises rarely have all knowledge in one repository; data is fragmented across SharePoint, Confluence, Jira, ServiceNow, and PostgreSQL. Forcing all departments to sync into a monolithic vector index breaks departmental ACL governance and creates synchronization nightmares.
+  > 
+  > **Federated RAG Architecture:**
+  > 1. **Central Query Gateway:** Authenticates the caller, extracts OAuth2/OIDC group claims, and rewrites the query for downstream systems.
+  > 2. **Federated Fan-Out:** Queries local search endpoints in parallel across each silo using the user's delegated identity token (on-behalf-of flow).
+  > 3. **Heterogeneous Ranking & Fusion:** Each source returns native candidates with incomparable score scales. We apply **Federated Reciprocal Rank Fusion (RRF)** or a centralized lightweight Cross-Encoder reranker to normalize relevance across disparate candidate pools.
+  > 4. **Resilience & Partial Availability:** The gateway enforces circuit breakers and deadline timeouts (e.g. max 400ms fan-out). If Jira is down, the system responds with available SharePoint and Confluence documents while appending an explicit partial-coverage notice."
 
 ---
 

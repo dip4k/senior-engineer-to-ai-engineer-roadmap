@@ -12,10 +12,10 @@ In high-throughput enterprise deployments, raw client requests must never bind d
 flowchart TD
     Client["👤 Client Application<br/>(Web / Mobile / Desktop)"] --> GW["⚡ Enterprise AI Gateway"]
     
-    subgraph GatewayPerimeter["Gateway Perimeter Pipeline"]
-        Limiter["1. Two-Phase Token Bucket<br/>(Upfront TPM/RPM Reservation)"]
-        Cache["2. Dual-Tier Cache<br/>(Exact SHA-256 + Semantic Vector)"]
-        Router["3. Resilience Router<br/>(Circuit Breakers & Retries with Jitter)"]
+    subgraph GatewayPerimeter["🚀 Gateway Perimeter Pipeline"]
+        Limiter["🔤 1. Two-Phase Token Bucket<br/>(Upfront TPM/RPM Reservation)"]
+        Cache["🔢 2. Dual-Tier Cache<br/>(Exact SHA-256 + Semantic Vector)"]
+        Router["⚙️ 3. Resilience Router<br/>(Circuit Breakers & Retries with Jitter)"]
     end
 
     GW --> Limiter

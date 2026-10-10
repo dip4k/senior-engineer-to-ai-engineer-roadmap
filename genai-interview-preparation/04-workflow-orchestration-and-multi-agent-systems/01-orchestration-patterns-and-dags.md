@@ -250,9 +250,9 @@ flowchart TD
 
     subgraph Guardrails ["🛡️ Production Graph Guardrails"]
         direction TB
-        G1["Hard Recursion Limit: 10 Steps"]
-        G2["State Hash Ring: Detect Oscillations"]
-        G3["Token Ceiling: Max 50k Tokens"]
+        G1["⚙️ Hard Recursion Limit: 10 Steps"]
+        G2["⚙️ State Hash Ring: Detect Oscillations"]
+        G3["🔤 Token Ceiling: Max 50k Tokens"]
     end
 ```
 

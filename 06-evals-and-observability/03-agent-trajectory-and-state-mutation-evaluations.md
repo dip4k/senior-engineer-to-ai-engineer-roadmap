@@ -60,12 +60,12 @@ Think of agent trajectory evaluation as **profiling an execution trace in an ope
 
 ```mermaid
 flowchart TD
-    User["User Goal Specification"] --> Agent["Autonomous Agent"]
-    Agent --> Trajectory["Execution Trajectory<br/>Step Planning, Tool Calls, Arguments"]
+    User["👤 User Goal Specification"] --> Agent["🤖 Autonomous Agent"]
+    Agent --> Trajectory["📋 Execution Trajectory<br/>Step Planning, Tool Calls, Arguments"]
     
-    Trajectory --> EvalHarness["Trajectory Audit Harness"]
+    Trajectory --> EvalHarness["🔍 Trajectory Audit Harness"]
     
-    EvalHarness --> M1["1. Tool Precision and Recall"]
+    EvalHarness --> M1["🎯 1. Tool Precision and Recall"]
     EvalHarness --> M2["2. Step Count Efficiency"]
     EvalHarness --> M3["3. Loop Thrashing Detection"]
     EvalHarness --> M4["4. State Mutation Check"]
@@ -360,11 +360,11 @@ Below is the distributed architecture showing how an agent's execution spans are
 
 ```mermaid
 flowchart TD
-    Orchestrator["Agent Orchestrator"] --> ToolSpans["Tool Execution Spans"]
-    ToolSpans --> OTel["OpenTelemetry Collector"]
+    Orchestrator["🤖 Agent Orchestrator"] --> ToolSpans["📦 Tool Execution Spans"]
+    ToolSpans --> OTel["📊 OpenTelemetry Collector"]
     
-    OTel --> AuditEngine["Trajectory Audit Engine<br/>Precision, Recall, Loops"]
-    DB[("Target PostgreSQL Database")] --> Verifier["State Mutation Verifier"]
+    OTel --> AuditEngine["🔍 Trajectory Audit Engine<br/>Precision, Recall, Loops"]
+    DB[("🗄️ Target PostgreSQL Database")] --> Verifier["State Mutation Verifier"]
     
     AuditEngine --> Report["CI/CD Evaluation Report"]
     Verifier --> Report

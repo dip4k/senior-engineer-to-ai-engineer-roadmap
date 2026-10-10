@@ -184,7 +184,7 @@ STATIC MEMORY BASELINE:       16 bytes per parameter (before activations & KV ca
 
 ```mermaid
 flowchart TD
-    subgraph MultiTenant ["Multi-Tenant LoRA Serving Architecture"]
+    subgraph MultiTenant ["⚙️ Multi-Tenant LoRA Serving Architecture"]
         direction TB
         Base["🧠 Shared Frozen Base Model (LLaMA-3-8B in VRAM: ~16 GB)"]
         
@@ -192,7 +192,7 @@ flowchart TD
         A2["📁 Tenant B Adapter: Legal Contracts (40 MB)"]
         A3["📁 Tenant C Adapter: SQL Generation (40 MB)"]
 
-        ReqA["👤 Tenant A Request"] --> Router{"Dynamic Batch Router\n(e.g., S-LoRA / Punica)"}
+        ReqA["👤 Tenant A Request"] --> Router{"⚙️ Dynamic Batch Router\n(e.g., S-LoRA / Punica)"}
         ReqB["👤 Tenant B Request"] --> Router
         
         Router --> Base

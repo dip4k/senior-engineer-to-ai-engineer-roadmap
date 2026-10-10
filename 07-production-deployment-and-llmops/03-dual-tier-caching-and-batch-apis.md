@@ -82,10 +82,10 @@ Engineers frequently confuse gateway caching with provider prompt caching. They 
 flowchart TD
     Client(["👤 Client Request"]) -->|1. Raw Prompt| GW["🛡️ Gateway Normalizer"]
     GW -->|2. Exact Hash| T1{"🗄️ Tier 1 Exact Hash<br/>SHA-256 in Redis?"}
-    T1 -->|Hit (< 5ms)| Return1["⚡ Return Cached Response"]
+    T1 -->|"Hit (< 5ms)"| Return1["⚡ Return Cached Response"]
     T1 -->|Miss| Embed["🧠 Embed Prompt Vector"]
     Embed -->|3. Vector Query| T2{"🔍 Tier 2 Vector Match<br/>Cosine >= 0.92?"}
-    T2 -->|Hit (< 45ms)| Return2["⚡ Return Cached Response"]
+    T2 -->|"Hit (< 45ms)"| Return2["⚡ Return Cached Response"]
     T2 -->|Miss| Upstream["🔌 Upstream LLM / Batch API"]
 
     style Client stroke:#2563eb,stroke-width:2px,fill:none

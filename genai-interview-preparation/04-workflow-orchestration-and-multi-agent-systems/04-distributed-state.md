@@ -233,30 +233,30 @@ P_conflict = 1 - e^(-λ · Δt · (N - 1))
 
 ```mermaid
 flowchart TD
-    subgraph ClientLayer["Client & Supervisor"]
-        U["User Loan Request"] --> O["Supervisor Orchestrator"]
-        O -->|"Project Scoped State (V=1)"| SP1["Projection 1: Financials"]
-        O -->|"Project Scoped State (V=1)"| SP2["Projection 2: Collateral"]
+    subgraph ClientLayer["👤 Client & Supervisor"]
+        U["👤 User Loan Request"] --> O["🤖 Supervisor Orchestrator"]
+        O -->|"Project Scoped State (V=1)"| SP1["⚙️ Projection 1: Financials"]
+        O -->|"Project Scoped State (V=1)"| SP2["⚙️ Projection 2: Collateral"]
     end
 
-    subgraph ConcurrentWorkers["Concurrent Stochastic Reasoning"]
-        SP1 --> A1["Financial Analyst Agent"]
-        SP2 --> A2["Collateral Assessor Agent"]
-        A1 -->|"Propose Delta 1"| W1["Write Gate (CAS V=1)"]
-        A2 -->|"Propose Delta 2"| W2["Write Gate (CAS V=1)"]
+    subgraph ConcurrentWorkers["🧠 Concurrent Stochastic Reasoning"]
+        SP1 --> A1["🤖 Financial Analyst Agent"]
+        SP2 --> A2["🤖 Collateral Assessor Agent"]
+        A1 -->|"Propose Delta 1"| W1["⚖️ Write Gate (CAS V=1)"]
+        A2 -->|"Propose Delta 2"| W2["⚖️ Write Gate (CAS V=1)"]
     end
 
-    subgraph StateStorage["Central State Store (OCC)"]
-        W1 -->|"First to Commit (Success)"| BB[("Global Blackboard (Version=2)")]
-        W2 -->|"Stale Read Detected (Conflict)"| OCC{"CAS Check: Expected V=1, Found V=2"}
-        OCC -->|"Reject Write"| REPLAY["Reload V=2 Projection & Merge"]
+    subgraph StateStorage["🗄️ Central State Store (OCC)"]
+        W1 -->|"First to Commit (Success)"| BB[("⚙️ Global Blackboard (Version=2)")]
+        W2 -->|"Stale Read Detected (Conflict)"| OCC{"🔍 CAS Check: Expected V=1, Found V=2"}
+        OCC -->|"Reject Write"| REPLAY["⚙️ Reload V=2 Projection & Merge"]
         REPLAY --> A2
     end
 
-    subgraph DistributedToolGate["Shared Tool Execution Layer"]
-        A1 -.->|"Acquire Mutex"| DL["Distributed Lock (Redis Redlock)"]
-        DL -->|"Execute Mutation"| TOOL["Reserve Underwriter Slot"]
-        TOOL -->|"Release Mutex"| DL
+    subgraph DistributedToolGate["🛠️ Shared Tool Execution Layer"]
+        A1 -.->|"Acquire Mutex"| DL["🗄️ Distributed Lock (Redis Redlock)"]
+        DL -->|"Execute Mutation"| TOOL["⚙️ Reserve Underwriter Slot"]
+        TOOL -->|"Release Mutex"| DL_Free["✅ Mutex Released"]
     end
 
     classDef store fill:#f0f4f8,stroke:#3b82f6,stroke-width:2px;

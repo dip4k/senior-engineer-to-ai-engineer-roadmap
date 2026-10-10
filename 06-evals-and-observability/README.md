@@ -15,10 +15,10 @@ This causes three catastrophic failure modes in production:
 
 ```mermaid
 flowchart TD
-    A["CONTINUOUS EVALUATION FLYWHEEL<br/>Trace Logs and Edge Cases<br/>Versioned Golden Sets"]
+    A["🔄 CONTINUOUS EVALUATION FLYWHEEL<br/>Trace Logs and Edge Cases<br/>Versioned Golden Sets"]
     
-    A --> B["OBSERVABILITY PLANE<br/>OpenTelemetry GenAI Spans<br/>TTFT and Prefix Cache Hits"]
-    A --> C["EVALUATION PLANE<br/>Level 1 Unit Code Tests<br/>Level 2 Binary Judge Rubrics"]
+    A --> B["📊 OBSERVABILITY PLANE<br/>OpenTelemetry GenAI Spans<br/>TTFT and Prefix Cache Hits"]
+    A --> C["⚖️ EVALUATION PLANE<br/>Level 1 Unit Code Tests<br/>Level 2 Binary Judge Rubrics"]
     
     B --> D["DETERMINISTIC CONFIDENCE<br/>Zero-Regression Deploys<br/>Enforced Cost and Quality SLAs"]
     C --> D

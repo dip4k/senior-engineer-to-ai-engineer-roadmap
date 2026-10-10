@@ -241,12 +241,12 @@ flowchart TD
     MutDepth --> Teacher["🧠 Teacher Execution Engine\n(Generates Chain-of-Thought + Answer)"]
     MutBreadth --> Teacher
 
-    Teacher --> Gate1{"Level 1: Heuristic Filter\n(Length, Repetition Loops, PII)"}
+    Teacher --> Gate1{"🔍 Level 1: Heuristic Filter\n(Length, Repetition Loops, PII)"}
     Gate1 -->|Failed Loop/Length| Drop1["🗑️ Prune"]
     Gate1 -->|Pass| MinHash["🔍 Level 2: MinHash LSH Deduplication\n(b=8 bands, r=4 rows)"]
 
     MinHash -->|Jaccard s >= 0.70| Drop2["🗑️ Prune Near-Duplicate"]
-    MinHash -->|Unique Pair| Gate3{"Level 3: Execution / Schema Validator\n(Pydantic / Sandboxed Compiler)"}
+    MinHash -->|Unique Pair| Gate3{"⚙️ Level 3: Execution / Schema Validator\n(Pydantic / Sandboxed Compiler)"}
 
     Gate3 -->|Syntax / Test Failure| Drop3["🗑️ Prune"]
     Gate3 -->|Executable Pass| Judge["⚖️ Level 4: LLM-as-a-Judge Gate\n(Rubric Score >= 4.0 / 5.0)"]

@@ -200,9 +200,9 @@ Step 5: Orphan Reclamation (The Cancellation Invariant)
 sequenceDiagram
     autonumber
     actor Client as Browser / Mobile Client
-    participant GW as API Streaming Gateway
-    participant Cache as Redis Token Buffer (TTL: 60s)
-    participant Engine as LLM Inference Engine (vLLM)
+    participant GW as 📡 API Streaming Gateway
+    participant Cache as 💾 Redis Token Buffer (TTL: 60s)
+    participant Engine as 🧠 LLM Inference Engine (vLLM)
 
     Client->>GW: GET /v1/chat/stream (Prompt)
     GW->>Engine: Submit Request (request_id="req_981")

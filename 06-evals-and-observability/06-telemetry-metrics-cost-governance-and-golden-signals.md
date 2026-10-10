@@ -55,10 +55,10 @@ Senior systems architects monitor generative AI platforms across **Six Golden Si
 
 ```mermaid
 flowchart TD
-    Root["THE SIX GOLDEN SIGNALS OF GENAI"]
+    Root["📊 THE SIX GOLDEN SIGNALS OF GENAI"]
     
-    Root --> S1["1. TTFT<br/>Time To First Token<br/>(Perceived human responsiveness)"]
-    Root --> S2["2. TPS<br/>Tokens Per Second<br/>(Generation throughput and velocity)"]
+    Root --> S1["⏱️ 1. TTFT<br/>Time To First Token<br/>(Perceived human responsiveness)"]
+    Root --> S2["⚡ 2. TPS<br/>Tokens Per Second<br/>(Generation throughput and velocity)"]
     Root --> S3["3. CACHE HIT RATIO<br/>Prefix Cache Efficiency<br/>(75 to 90 percent input cost reduction)"]
     Root --> S4["4. TOKEN RATIO<br/>Input vs Output Inflation<br/>(Detects RAG and context bloat)"]
     Root --> S5["5. FALLBACK RATE<br/>Provider 429 Failovers<br/>(Quota and rate-limit resilience)"]
@@ -343,11 +343,11 @@ Below is the streaming metrics collection pipeline linking the client, reverse p
 ```mermaid
 sequenceDiagram
     autonumber
-    participant Browser as Client Browser (UI)
-    participant Gateway as API Gateway / Reverse Proxy
-    participant Service as Agent Execution Service
-    participant CloudLLM as Cloud Provider (Anthropic/OpenAI)
-    participant OTel as OpenTelemetry Collector
+    participant Browser as 💻 Client Browser (UI)
+    participant Gateway as 🌐 API Gateway / Reverse Proxy
+    participant Service as ⚙️ Agent Execution Service
+    participant CloudLLM as 🧠 Cloud Provider (Anthropic/OpenAI)
+    participant OTel as 📊 OpenTelemetry Collector
 
     Browser->>Gateway: POST /stream (Task Request)
     Gateway->>Service: Forward request (Pass traceparent)

@@ -62,21 +62,23 @@
 
 ```mermaid
 flowchart LR
-    subgraph Unoptimized["Unoptimized Pipeline (p95 = 4,600ms)"]
+    subgraph Unoptimized["🚀 Unoptimized Pipeline (p95 = 4,600ms)"]
         direction TB
-        U1["CPU Embed (120ms)"] --> U2["Serial Retrieval (150ms)"]
-        U2 --> U3["Serial Cross-Encoder (750ms)"]
-        U3 --> U4["Prefill 10k Tokens (1,400ms)"]
-        U4 --> U5["Full Decode Wait (2,180ms)"]
+        U1["⚙️ CPU Embed (120ms)"] --> U2["🔍 Serial Retrieval (150ms)"]
+        U2 --> U3["🧠 Serial Cross-Encoder (750ms)"]
+        U3 --> U4["🔤 Prefill 10k Tokens (1,400ms)"]
+        U4 --> U5["⚙️ Full Decode Wait (2,180ms)"]
     end
 
-    subgraph Optimized["Optimized Pipeline (Total = 1,125ms / Perceived TTFT = 350ms)"]
+    subgraph Optimized["📊 Optimized Pipeline (Total = 1,125ms / Perceived TTFT = 350ms)"]
         direction TB
-        O1["GPU Tensor Embed (20ms)"] --> O2["Async Fan-Out HNSW + BM25 (40ms)"]
-        O2 --> O3["Batched Rerank 40 Chunks (45ms)"]
-        O3 --> O4["Prefill 1.5k Tokens (245ms)"]
-        O4 --> O5["SSE Streaming (First token perceived at 350ms)"]
+        O1["🔢 GPU Tensor Embed (20ms)"] --> O2["🔢 Async Fan-Out HNSW + BM25 (40ms)"]
+        O2 --> O3["🎯 Batched Rerank 40 Chunks (45ms)"]
+        O3 --> O4["🔤 Prefill 1.5k Tokens (245ms)"]
+        O4 --> O5["🔤 SSE Streaming (First token perceived at 350ms)"]
     end
+
+    Unoptimized -.->|"4.1x Speedup (Sub-350ms TTFT)"| Optimized
 ```
 
 #### End-to-End Latency Waterfall Breakdown:
@@ -155,23 +157,23 @@ flowchart LR
 
 ```mermaid
 flowchart TD
-    subgraph Ingestion["Untrusted Data Layer"]
-        Doc["External File / Email / Invoice<br/>(Contains Hidden Prompt Injection)"]
+    subgraph Ingestion["⚙️ Untrusted Data Layer"]
+        Doc["🚨 External File / Email / Invoice<br/>(Contains Hidden Prompt Injection)"]
     end
 
-    subgraph QuarantineZone["Quarantined Worker Perimeter (Zero Privileges)"]
-        Doc --> Parser["Layout Parser & XML Encapsulation<br/>&lt;untrusted_document&gt;...&lt;/untrusted_document&gt;"]
-        Parser --> WorkerLLM["Worker LLM (Quarantined Sandbox)<br/>Task: Extract Structured Claims<br/>Zero Access to APIs, Tools, or DB"]
-        WorkerLLM --> Proposal["Structured Action Proposal<br/>(JSON Data Only)"]
+    subgraph QuarantineZone["🤖 Quarantined Worker Perimeter (Zero Privileges)"]
+        Doc --> Parser["⚙️ Layout Parser & XML Encapsulation<br/>&lt;untrusted_document&gt;...&lt;/untrusted_document&gt;"]
+        Parser --> WorkerLLM["🤖 Worker LLM (Quarantined Sandbox)<br/>Task: Extract Structured Claims<br/>Zero Access to APIs, Tools, or DB"]
+        WorkerLLM --> Proposal["🛠️ Structured Action Proposal<br/>(JSON Data Only)"]
     end
 
-    subgraph TrustPerimeter["Privileged Controller & Security Perimeter"]
-        Proposal --> Validator["Deterministic Policy Engine & Schema Validator"]
-        Validator --> JudgeLLM{"Dual-LLM Guardrail<br/>Inspects Proposal for Jailbreaks"}
-        JudgeLLM -- "Malicious" --> Drop["Log Security Alert & Drop Action"]
-        JudgeLLM -- "Approved" --> Gate{"Approval Gate<br/>Financial Impact > $500?"}
-        Gate -- "Yes" --> HITL["Human-in-the-Loop Approval"]
-        Gate -- "No" --> ABAC["Privileged Tool / API Execution<br/>(Scoped OAuth2 / IAM Credentials)"]
+    subgraph TrustPerimeter["⚙️ Privileged Controller & Security Perimeter"]
+        Proposal --> Validator["⚖️ Deterministic Policy Engine & Schema Validator"]
+        Validator --> JudgeLLM{"🛡️ Dual-LLM Guardrail<br/>Inspects Proposal for Jailbreaks"}
+        JudgeLLM -- "Malicious" --> Drop["🚨 Log Security Alert & Drop Action"]
+        JudgeLLM -- "Approved" --> Gate{"⚖️ Approval Gate<br/>Financial Impact > $500?"}
+        Gate -- "Yes" --> HITL["👤 Human-in-the-Loop Approval"]
+        Gate -- "No" --> ABAC["🛠️ Privileged Tool / API Execution<br/>(Scoped OAuth2 / IAM Credentials)"]
     end
 ```
 

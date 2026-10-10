@@ -168,34 +168,41 @@ To prevent downstream 429 cascades when model providers throttle traffic:
 
 ```mermaid
 flowchart TD
-    subgraph Ingress ["1. Surge Ingress & Buffer Layer"]
-        CLI["📤 Client Surge (100k Jobs)"] --> GW["🛡️ Ingress API Gateway"]
-        GW -->|"Token Bucket Rate Limit"| SQS["📦 Amazon SQS Priority Queue"]
+    subgraph Ingress ["💾 1. Surge Ingress & Buffer Layer"]
+        direction LR
+        CLI["📤 Client Surge<br/>(100k Jobs)"] --> GW["🛡️ Ingress API Gateway"]
+        GW -->|"Token Bucket"| SQS["📦 Amazon SQS Priority Queue"]
         SQS -.->|"Exceeded Retries (3x)"| DLQ["☠️ Dead-Letter Queue (DLQ)"]
     end
 
-    subgraph Processing ["2. Worker Pool & Saga Coordinator"]
-        SQS -->|"Pull Task (Visibility Timeout)"| SAGA["⚙️ Distributed Saga Orchestrator"]
-        SAGA -->|"Step 1: OCR / Chunk"| W_OCR["📄 Document Parser Pod"]
-        SAGA -->|"Step 2: Reserve Credits"| S_BILL["💳 Billing Microservice"]
-        SAGA -->|"Step 3: Model Inference"| CB{"⚡ Circuit Breaker"}
-        CB -->|"Closed (Healthy)"| LLM["🤖 Frontier LLM API"]
-        CB -->|"Open (Throttled)"| BACKOFF["⏳ Jittered Backoff & Re-Queue"]
-        SAGA -->|"Step 4: Upsert"| VDB[("🗄️ Vector Database")]
+    subgraph Processing ["⚙️ 2. Distributed Saga Orchestration & Execution"]
+        direction LR
+        SAGA["⚙️ Saga Orchestrator"]
+        SAGA -->|"Step 1"| W_OCR["📄 Document Parser Pod"]
+        SAGA -->|"Step 2"| S_BILL["💳 Billing Microservice"]
+        SAGA -->|"Step 3"| CB{"⚡ Circuit Breaker"}
+        CB -->|"Closed"| LLM["🤖 Frontier LLM API"]
+        CB -->|"Open"| BACKOFF["⏳ Jittered Backoff"]
+        SAGA -->|"Step 4"| VDB[("🗄️ Vector Database")]
     end
 
-    subgraph Persistence ["3. Checkpoint & State Stores"]
-        SAGA <-->|"Distributed Lock & Rate Limit"| REDIS[("⚡ Redis Cluster")]
-        SAGA -->|"Durable State Transitions"| DDB[("🗃️ DynamoDB Checkpointer")]
-        W_OCR -->|"Payload > 350KB"| S3[("🪣 Amazon S3 Offload")]
+    subgraph Persistence ["🗄️ 3. Multi-Tier Checkpointing & State Persistence"]
+        direction LR
+        REDIS[("⚡ Redis Cluster<br/>(Locks & Rate Limits)")]
+        DDB[("🗃️ DynamoDB Checkpointer<br/>(State Transitions)")]
+        S3[("🪣 Amazon S3 Offload<br/>(Payload > 350KB)")]
     end
 
-    subgraph Rollback ["4. Failure Compensation Path"]
-        VDB -.->|"Timeout / Error"| COMP["🚨 Saga Rollback Handler"]
-        COMP -->|"Compensate: Refund Credits"| S_BILL
-        COMP -->|"Tombstone Chunks"| VDB
-        COMP -->|"Audit Failure Log"| DDB
+    subgraph Rollback ["🚨 4. Failure Compensation & Rollback Handler"]
+        direction LR
+        COMP["🚨 Saga Rollback Handler"]
+        COMP -->|"Compensate: Refund"| R_BILL["💳 Credit Refund"]
+        COMP -->|"Compensate: Invalidate"| R_VDB["🗄️ Tombstone Chunks"]
     end
+
+    Ingress ==>|"Pull Task (Visibility Timeout)"| Processing
+    Processing <==>|"State & Locking"| Persistence
+    Processing -.->|"On Step Failure"| Rollback
 
     style Ingress fill:#e3f2fd,stroke:#1565c0,color:#0d47a1
     style Processing fill:#fff3e0,stroke:#e65100,color:#bf360c

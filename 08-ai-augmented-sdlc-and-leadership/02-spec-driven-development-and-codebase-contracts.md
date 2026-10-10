@@ -49,7 +49,7 @@ Imagine the kitchen of a three-star restaurant with twelve line cooks:
 
 ```mermaid
 flowchart TD
-    subgraph SDD["SPEC-DRIVEN DEVELOPMENT ARCHITECTURE"]
+    subgraph SDD["📄 SPEC-DRIVEN DEVELOPMENT ARCHITECTURE"]
         Root["📄 Root AGENT.md<br>(The Station Handbook: &lt;150 lines)"]
         Build["⚡ CLI Verification Commands<br>(Build, test, lint matrix)"]
         Pointers["🔗 Contract Pointers<br>(OpenAPI 3.1, ADRs, schemas)"]

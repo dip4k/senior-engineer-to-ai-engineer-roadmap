@@ -90,7 +90,7 @@ flowchart LR
 
 ```mermaid
 flowchart TD
-    AI["⚡ AI Adoption (The Amplifier)"] --> Check{"Existing Engineering Discipline"}
+    AI["⚡ AI Adoption (The Amplifier)"] --> Check{"⚙️ Existing Engineering Discipline"}
     Check -->|"Disciplined (CI/CD, Invariants, Small PRs)"| Elite["🏆 Elite Delivery: High Throughput & Low CFR"]
     Check -->|"Undisciplined (Manual QA, Large PRs)"| Fragile["💥 Amplified Debt: High Churn & Frequent SEV-1s"]
 

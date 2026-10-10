@@ -8,61 +8,46 @@ This document maps the architectural dependencies, technical prerequisites, and 
 
 ```mermaid
 flowchart TD
-    subgraph FoundationRound ["Level 1: Core Technical Screen (Foundations & Math)"]
+    subgraph L1 ["Level 1: Core Technical Foundations"]
         direction LR
-        D01["Domain 01: LLM & ML Foundations<br/>(Weights, Attention, Decoding, VRAM)"]
-        D02["Domain 02: Embeddings, Search & RAG<br/>(Parsing, Chunking, HNSW, BM25, RRF)"]
+        D01["🧠 Domain 01: LLM & ML Foundations<br/>(Weights, Attention, Decoding, VRAM)"]
+        D02["🔢 Domain 02: Embeddings, Search & RAG<br/>(Chunking, HNSW, BM25, RRF)"]
+        D01 --> D02
     end
 
-    subgraph DeepDiveRound ["Level 2: Systems & Adaptation Deep Dive"]
+    subgraph L2 ["Level 2: Autonomous Agents & Protocols"]
         direction LR
-        D06["Domain 06: Model Adaptation & Optimization<br/>(Bi/Cross-Encoders, LoRA, SFT, Triplet Loss)"]
-        D03["Domain 03: AI Agents & Agentic AI<br/>(ReAct Loops, Tool Use, Memory, Bounded Autonomy)"]
-        D05["Domain 05: AI Protocols & Interoperability<br/>(MCP, A2A, AG-UI, Schemas, Transports)"]
+        D03["🛠️ Domain 03: AI Agents & Agentic AI<br/>(ReAct Loops, Tool Use, Memory)"]
+        D04["🤖 Domain 04: Workflow Orchestration<br/>(DAGs, WAL, Sagas, Supervisors)"]
+        D05["🔌 Domain 05: AI Protocols & MCP/A2A<br/>(Wire Protocols, Schemas, Transports)"]
+        D03 --> D04 --> D05
     end
 
-    subgraph OpsRound ["Level 3: Production Operations, Security & Reliability"]
+    subgraph L3 ["Level 3: Production Operations, Security & Reliability"]
         direction LR
-        D04["Domain 04: Workflow Orchestration & Multi-Agent<br/>(DAGs, WAL, Sagas, Supervisors, Handoffs)"]
-        D08["Domain 08: AI Security, Safety & Governance<br/>(Prompt Injection, Quarantine, ABAC, Guardrails)"]
-        D07["Domain 07: Evaluation, Observability & Reliability<br/>(Ragas, OTel GenAI Tracing, Latency Profiling)"]
-        D09["Domain 09: AI Platform Engineering & LLMOps<br/>(AI Gateway, vLLM, Semantic Caching, CI/CD)"]
+        D06["⚖️ Domain 06: Model Adaptation & LoRA<br/>(Bi/Cross-Encoders, SFT, VRAM)"]
+        D07["📊 Domain 07: Evals & Observability<br/>(Ragas, OTel GenAI Spans)"]
+        D08["🛡️ Domain 08: AI Security & Guardrails<br/>(Prompt Injection, Quarantine, ABAC)"]
+        D09["⚡ Domain 09: Platform & LLMOps<br/>(AI Gateway, vLLM, Semantic Cache)"]
+        D06 --> D07 --> D08 --> D09
     end
 
-    subgraph SystemDesignRound ["Level 4: Staff-Level Whiteboard System Design & Capstone"]
+    subgraph L4 ["Level 4: Staff-Level Enterprise System Design & Capstone"]
         direction LR
-        D10["Domain 10: Advanced Applied AI<br/>(Multimodal, GraphRAG, Test-Time Compute, Abstention)"]
-        D11["Domain 11: AI System Design & Enterprise Architecture<br/>(High-Scale APIs, Multi-Tenant Platforms, ADRs)"]
-        D12["Domain 12: Interview Practice & Case Studies<br/>(Mock Simulations, Postmortems, 50 Bar-Raiser Probes)"]
+        D10["⚙️ Domain 10: Advanced Applied AI<br/>(Multimodal, GraphRAG, Abstention)"]
+        D11["🏢 Domain 11: AI System Design<br/>(High-Scale APIs, Multi-Tenant Platforms)"]
+        D12["🎯 Domain 12: Interview Practice<br/>(Mock Simulations, 50 Bar-Raiser Probes)"]
+        D10 --> D11 --> D12
     end
 
-    FoundationRound --> DeepDiveRound
-    DeepDiveRound --> OpsRound
-    OpsRound --> SystemDesignRound
+    L1 ==>|Builds Into| L2
+    L2 ==>|Hardened By| L3
+    L3 ==>|Synthesized In| L4
 
-    D01 --> D02
-    D01 --> D06
-    D02 --> D03
-    D06 --> D03
-    D03 --> D05
-    D03 --> D04
-    D05 --> D04
-    D04 --> D08
-    D03 --> D08
-    D02 --> D07
-    D08 --> D09
-    D07 --> D09
-    D02 --> D10
-    D04 --> D11
-    D09 --> D11
-    D08 --> D11
-    D10 --> D12
-    D11 --> D12
-
-    style FoundationRound fill:#eceff1,stroke:#455a64,color:#263238
-    style DeepDiveRound fill:#e8f5e9,stroke:#2e7d32,color:#1b5e20
-    style OpsRound fill:#e3f2fd,stroke:#1565c0,color:#0d47a1
-    style SystemDesignRound fill:#fff3e0,stroke:#e65100,color:#bf360c
+    style L1 fill:#f8f9fa,stroke:#455a64,stroke-width:2px,color:#263238
+    style L2 fill:#f1f8e9,stroke:#2e7d32,stroke-width:2px,color:#1b5e20
+    style L3 fill:#e8eaf6,stroke:#1565c0,stroke-width:2px,color:#0d47a1
+    style L4 fill:#fff8e1,stroke:#e65100,stroke-width:2px,color:#bf360c
 ```
 
 ---
@@ -104,6 +89,17 @@ Candidate recommends fine-tuning for domain jargon
         │           └── Follow-up: "What is the GPU memory breakdown for AdamW in full fine-tuning?" (Domain 06: VRAM)
         └── Candidate proposes: "LoRA parameter-efficient fine-tuning."
               └── Interviewer probes: "How does LoRA guarantee zero added serving latency?" (Domain 06: Weight Folding)
+```
+
+### Probe Sequence 4: The 2026 RAG Hierarchy & Temporal Governance
+```text
+Candidate proposes Hybrid RAG (HNSW + BM25 + RRF)
+  └── Interviewer: "User asks a corpus-wide thematic summary across 1,000 files." (Domain 02: Hierarchy)
+        ├── Candidate proposes: "RAPTOR tree abstraction or GraphRAG DRIFT search." (Domain 02: 10-GraphRAG)
+        │     └── Interviewer probes: "How do you justify GraphRAG's 10x offline indexing cost?" (Domain 02: TCO Model)
+        │           └── Candidate calculates: "C_total = C_ingestion + C_storage + (N_queries * C_query)..."
+        └── Interviewer probes: "Policy was amended retroactively last week. How do you adjudicate claims as of loss date?"
+              └── Candidate proposes: "Bi-Temporal RAG with Valid Time vs Transaction Time interval pre-filters." (Domain 02: 01-RAG)
 ```
 
 ---

@@ -124,22 +124,22 @@
 
 ```mermaid
 flowchart TD
-    Start["Enterprise AI Adaptation Decision"] --> NeedKnowledge{"Does task require private,<br/>frequently updated factual knowledge?"}
+    Start["⚙️ Enterprise AI Adaptation Decision"] --> NeedKnowledge{"📄 Does task require private,<br/>frequently updated factual knowledge?"}
     
-    NeedKnowledge -- Yes --> RAG["Implement Hybrid RAG<br/>(Keep weights frozen; retrieve external facts)"]
-    NeedKnowledge -- No --> NeedBehavior{"Does task require specialized style,<br/>syntax, or reasoning behavior?"}
+    NeedKnowledge -- Yes --> RAG["🔍 Implement Hybrid RAG<br/>(Keep weights frozen; retrieve external facts)"]
+    NeedKnowledge -- No --> NeedBehavior{"🧠 Does task require specialized style,<br/>syntax, or reasoning behavior?"}
     
-    NeedBehavior -- No --> PromptEng["Few-Shot Prompt Engineering<br/>(In-Context Learning)"]
-    NeedBehavior -- Yes --> DataScale{"Do you have > 1,000 verified<br/>demonstrations and GPU budget?"}
+    NeedBehavior -- No --> PromptEng["📄 Few-Shot Prompt Engineering<br/>(In-Context Learning)"]
+    NeedBehavior -- Yes --> DataScale{"✅ Do you have > 1,000 verified<br/>demonstrations and GPU budget?"}
     
-    DataScale -- No --> FewShotICL["In-Context Few-Shot / Prompt Tuning"]
-    DataScale -- Yes --> QuantBudget{"Tight VRAM Budget (< 24GB VRAM)<br/>or Multi-Task Serving?"}
+    DataScale -- No --> FewShotICL["📄 In-Context Few-Shot / Prompt Tuning"]
+    DataScale -- Yes --> QuantBudget{"💾 Tight VRAM Budget (< 24GB VRAM)<br/>or Multi-Task Serving?"}
     
-    QuantBudget -- Yes --> QLoRA["QLoRA / LoRA (Rank r=8..16)<br/>Frozen 4-bit/16-bit Base + Low-Rank Adapters"]
-    QuantBudget -- No --> FullTune{"Altering fundamental world model<br/>or core pretraining domain?"}
+    QuantBudget -- Yes --> QLoRA["🎯 QLoRA / LoRA (Rank r=8..16)<br/>Frozen 4-bit/16-bit Base + Low-Rank Adapters"]
+    QuantBudget -- No --> FullTune{"🧠 Altering fundamental world model<br/>or core pretraining domain?"}
     
-    FullTune -- Yes --> FullSFT["Full Parameter Fine-Tuning (FP16/BF16)<br/>Requires Distributed DeepSpeed ZeRO-3"]
-    FullTune -- No --> LoRA["Standard LoRA + Zero-Latency Weight Folding"]
+    FullTune -- Yes --> FullSFT["⚙️ Full Parameter Fine-Tuning (FP16/BF16)<br/>Requires Distributed DeepSpeed ZeRO-3"]
+    FullTune -- No --> LoRA["⚡ Standard LoRA + Zero-Latency Weight Folding"]
 ```
 
 #### Parameter-Efficient Adaptation Architecture Comparison:

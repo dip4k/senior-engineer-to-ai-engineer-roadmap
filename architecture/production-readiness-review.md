@@ -18,13 +18,13 @@ In **AI-Native Systems (Software 3.0)**, traditional testing is insufficient. Be
 
 ```mermaid
 flowchart TD
-    G1["1. Resilience & Latency SLAs"]
-    G2["2. Cost & Token Governance"]
-    G3["3. Security & Privilege Quarantine"]
-    G4["4. State Durability & Sagas"]
-    G5["5. Telemetry & OTel Spans"]
-    G6["6. Evals & EU AI Act Compliance"]
-    Audit{"All 50 Points Verified?"}
+    G1["⚡ 1. Resilience & Latency SLAs"]
+    G2["🔤 2. Cost & Token Governance"]
+    G3["🛡️ 3. Security & Privilege Quarantine"]
+    G4["⚙️ 4. State Durability & Sagas"]
+    G5["📊 5. Telemetry & OTel Spans"]
+    G6["⚙️ 6. Evals & EU AI Act Compliance"]
+    Audit{"✅ All 50 Points Verified?"}
 
     G1 --> Audit
     G2 --> Audit
@@ -32,8 +32,8 @@ flowchart TD
     G4 --> Audit
     G5 --> Audit
     G6 --> Audit
-    Audit -- "Yes (100% P0, >=90% P1)" --> Prod["Approved for Production"]
-    Audit -- "No (P0 Blocker Found)" --> Halt["Deployment Halted"]
+    Audit -- "Yes (100% P0, >=90% P1)" --> Prod["✅ Approved for Production"]
+    Audit -- "No (P0 Blocker Found)" --> Halt["🚀 Deployment Halted"]
 
     classDef default fill:none,stroke:#3b82f6,stroke-width:2px;
     classDef gate fill:none,stroke:#ef4444,stroke-width:2px;

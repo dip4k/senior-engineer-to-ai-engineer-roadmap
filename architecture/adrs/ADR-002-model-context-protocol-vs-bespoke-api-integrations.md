@@ -46,26 +46,26 @@ This fragmentation caused:
 
 ```mermaid
 flowchart LR
-    subgraph ClientHost["AI Host / Orchestrator"]
-        LLM["Reasoning Model<br>(Claude / o3 / Gemini)"]
-        Host["MCP Client Engine"]
+    subgraph ClientHost["🤖 AI Host / Orchestrator"]
+        LLM["🧠 Reasoning Model<br>(Claude / o3 / Gemini)"]
+        Host["👤 MCP Client Engine"]
         LLM <--> Host
     end
 
-    subgraph Transports["Stateless Transports"]
-        SSE["Streamable HTTP / SSE<br>(Port 8080)"]
+    subgraph Transports["⚙️ Stateless Transports"]
+        SSE["📡 Streamable HTTP / SSE<br>(Port 8080)"]
     end
 
-    subgraph MCPServer["Containerized MCP Server"]
-        Router["JSON-RPC 2.0 Dispatcher"]
-        Tools["Tools: execute_sql()<br>update_ticket()"]
-        Resources["Resources: schema://db<br>logs://live"]
+    subgraph MCPServer["🛠️ Containerized MCP Server"]
+        Router["📡 JSON-RPC 2.0 Dispatcher"]
+        Tools["🛠️ Tools: execute_sql()<br>update_ticket()"]
+        Resources["⚙️ Resources: schema://db<br>logs://live"]
         Router --> Tools
         Router --> Resources
     end
 
-    subgraph Sandbox["Hardware Sandbox"]
-        MicroVM["Firecracker MicroVM / E2B"]
+    subgraph Sandbox["⚙️ Hardware Sandbox"]
+        MicroVM["⚙️ Firecracker MicroVM / E2B"]
         Tools --> MicroVM
     end
 

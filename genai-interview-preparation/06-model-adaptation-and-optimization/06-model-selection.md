@@ -45,16 +45,16 @@
 
 ```mermaid
 flowchart TD
-    Start["🎯 New Enterprise AI Use Case"] --> B["Step 1: Baseline Prototype\nFoundation Model + Prompt Engineering"]
+    Start["🎯 New Enterprise AI Use Case"] --> B["🧠 Step 1: Baseline Prototype\nFoundation Model + Prompt Engineering"]
     
-    B --> Q1{"Does it require dynamic, private,\nor changing enterprise facts?"}
+    B --> Q1{"⚙️ Does it require dynamic, private,\nor changing enterprise facts?"}
     Q1 -->|YES| RAG["📚 Architecture: RAG Pipeline\n(Vector DB + Hybrid Search)"]
-    Q1 -->|NO| Q2{"Does it require strict format/style,\nproprietary syntax, or sub-50ms latency?"}
+    Q1 -->|NO| Q2{"⚡ Does it require strict format/style,\nproprietary syntax, or sub-50ms latency?"}
     
     Q2 -->|YES| FT["⚙️ Architecture: Fine-Tuning\n(LoRA / SFT on 8B Model)"]
     Q2 -->|NO| ProdPrompt["💬 Architecture: Prompted Foundation Model\n(Few-Shot + Grammar Masking)"]
 
-    RAG --> Q3{"Does the RAG pipeline need specialized\nquery parsing or high-speed classification?"}
+    RAG --> Q3{"🔍 Does the RAG pipeline need specialized\nquery parsing or high-speed classification?"}
     Q3 -->|YES| Hybrid["🚀 Architecture: Hybrid System\n(Fine-Tuned Small Model + RAG)"]
     Q3 -->|NO| StandardRAG["✅ Standard Enterprise RAG"]
 

@@ -318,11 +318,11 @@ If you have limited time and need to maximize your architectural ROI, study thes
 
 ```mermaid
 flowchart TD
-    Step1["1. Building Effective Agents (Anthropic)<br>Master workflows vs autonomous loops"] --> Step2
-    Step2["2. MCP Specification (JSON-RPC 2.0)<br>Understand open tool and resource standards"] --> Step3
-    Step3["3. Late Chunking Paper (Jina AI)<br>Solve boundary degradation in RAG"] --> Step4
-    Step4["4. Creating LLM Judges (Hamel Husain)<br>Calibrate automated binary evaluation gates"] --> Step5
-    Step5["5. PagedAttention & RadixAttention (vLLM/SGLang)<br>Master GPU memory physics and inference scale"]
+    Step1["⚙️ 1. Building Effective Agents (Anthropic)<br>Master workflows vs autonomous loops"] --> Step2
+    Step2["🛠️ 2. MCP Specification (JSON-RPC 2.0)<br>Understand open tool and resource standards"] --> Step3
+    Step3["🔍 3. Late Chunking Paper (Jina AI)<br>Solve boundary degradation in RAG"] --> Step4
+    Step4["🧠 4. Creating LLM Judges (Hamel Husain)<br>Calibrate automated binary evaluation gates"] --> Step5
+    Step5["💾 5. PagedAttention & RadixAttention (vLLM/SGLang)<br>Master GPU memory physics and inference scale"]
 
     classDef default fill:none,stroke:#3b82f6,stroke-width:2px;
 ```

@@ -54,10 +54,10 @@ Think of agent observability as a **hierarchical span tree** governed by the **O
 
 ```mermaid
 flowchart TD
-    Root["Root Trace: Agent Orchestrator<br/>W3C traceparent: 00-4bf92f...-01"] --> Router["Span: intent_router<br/>gen_ai.system: anthropic"]
-    Root --> Turn1["Span: agent_turn_1"]
+    Root["🌳 Root Trace: Agent Orchestrator<br/>W3C traceparent: 00-4bf92f...-01"] --> Router["🧭 Span: intent_router<br/>gen_ai.system: anthropic"]
+    Root --> Turn1["🔄 Span: agent_turn_1"]
     
-    Turn1 --> LLM1["Span: chat_completion<br/>gen_ai.request.model: claude-3-7-sonnet"]
+    Turn1 --> LLM1["🧠 Span: chat_completion<br/>gen_ai.request.model: claude-3-7-sonnet"]
     Turn1 --> Tool1["Span: tool_execution<br/>gen_ai.tool.name: db_query"]
     
     Root --> Turn2["Span: agent_turn_2<br/>Sub-Agent Delegation"]
@@ -346,10 +346,10 @@ Below is the distributed trace context propagation flow across microservice and 
 ```mermaid
 sequenceDiagram
     autonumber
-    participant Client as Web Ingress / API Gateway
-    participant Orchestrator as Agent Orchestrator
-    participant LLM as Frontier Model API
-    participant MCP as MCP Tool Server (stdio/SSE)
+    participant Client as 🌐 Web Ingress / API Gateway
+    participant Orchestrator as 🤖 Agent Orchestrator
+    participant LLM as 🧠 Frontier Model API
+    participant MCP as 🛠️ MCP Tool Server (stdio/SSE)
 
     Client->>Orchestrator: POST /task (Generate trace_id: 4bf92f...)
     activate Orchestrator

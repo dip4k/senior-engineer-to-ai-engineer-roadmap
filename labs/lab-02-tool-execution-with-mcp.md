@@ -24,17 +24,17 @@ flowchart TD
     classDef default fill:none,stroke:#4a5568,stroke-width:2px;
     classDef highlight fill:none,stroke:#3182ce,stroke-width:2px;
 
-    UserReq["Agent Model Decision<br>(Tool: 'payment_issue_refund', Args)"]:::default --> Gate["PolicyEngine.evaluate()<br>(Tenant, User, Tool, Arguments)"]:::highlight
+    UserReq["🤖 Agent Model Decision<br>(Tool: 'payment_issue_refund', Args)"]:::default --> Gate["⚖️ PolicyEngine.evaluate()<br>(Tenant, User, Tool, Arguments)"]:::highlight
     
-    Gate --> CheckAdmin{"Administrative /<br>Destructive Tool?"}:::default
-    CheckAdmin -- "Yes" --> Denied["Status: DENIED<br>(Halt Execution)"]:::highlight
+    Gate --> CheckAdmin{"🚨 Administrative /<br>Destructive Tool?"}:::default
+    CheckAdmin -- "Yes" --> Denied["🛑 Status: DENIED<br>(Halt Execution)"]:::highlight
     
-    CheckAdmin -- "No" --> CheckLimit{"Amount <= Limit?<br>(e.g. <= $100.0)"}:::default
-    CheckLimit -- "Yes" --> Permitted["Status: PERMITTED<br>(Auto-execute)"]:::highlight
-    CheckLimit -- "No" --> HITL["Status: REQUIRES_APPROVAL<br>(Suspend execution)"]:::highlight
+    CheckAdmin -- "No" --> CheckLimit{"💰 Amount <= Limit?<br>(e.g. <= $100.0)"}:::default
+    CheckLimit -- "Yes" --> Permitted["✅ Status: PERMITTED<br>(Auto-execute)"]:::highlight
+    CheckLimit -- "No" --> HITL["👤 Status: REQUIRES_APPROVAL<br>(Suspend execution)"]:::highlight
     
-    Permitted --> Execute["PaymentMCPServer.execute()<br>JSON-RPC 2.0 Response"]:::default
-    HITL --> OperatorReview{"Human Controller Approves?"}:::default
+    Permitted --> Execute["🛠️ PaymentMCPServer.execute()<br>JSON-RPC 2.0 Response"]:::default
+    HITL --> OperatorReview{"👤 Human Controller Approves?"}:::default
     OperatorReview -- "Yes" --> Execute
     OperatorReview -- "No" --> Denied
 ```

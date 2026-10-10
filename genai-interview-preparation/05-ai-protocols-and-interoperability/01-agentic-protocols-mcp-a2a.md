@@ -13,15 +13,15 @@
 
 ### 1. Executive Definition & Invariant
 > "Enterprise AI architectures have evolved from isolated conversational chatbots into **composable multi-agent systems**. This transformation is enabled by the **Tri-Protocol Stack**:
-> 1. **Model Context Protocol (MCP)** for Agent-to-Tool integration,
+> 1. **AG-UI / Generative UI** for agent-to-human streaming and steering,
 > 2. **Agent-to-Agent (A2A)** for inter-agent discovery and task delegation, and
-> 3. **AG-UI / Generative UI** for agent-to-human streaming and steering."
+> 3. **Model Context Protocol (MCP)** for Agent-to-Tool integration."
 
 ### 2. Architectural & Hardware Mechanism
 > "Each layer solves a distinct integration and trust boundary:
-> - **MCP (Layer 1 - Agent-to-Tool):** Connects an agent to microservices and databases over JSON-RPC 2.0 (stdio/SSE), exposing typed Tools, Resources, and Prompts under strict least-privilege ABAC authorization.
+> - **AG-UI (Layer 1 - Agent-to-Human):** Transports streaming Server-Sent Events (SSE) emitting dynamic UI components (approval cards, metric waterfalls, interactive tables) into client viewports, replacing unformatted text.
 > - **A2A (Layer 2 - Agent-to-Agent):** Enables heterogeneous multi-agent swarms. Agents publish machine-readable manifests at `/.well-known/agent-card.json` advertising capabilities, schemas, and OAuth2/mTLS endpoints, allowing a Supervisor to negotiate and delegate tasks without shared in-memory state.
-> - **AG-UI (Layer 3 - Agent-to-Human):** Transports streaming Server-Sent Events (SSE) emitting dynamic UI components (approval cards, metric waterfalls, interactive tables) into client viewports, replacing unformatted text."
+> - **MCP (Layer 3 - Agent-to-Tool):** Connects an agent to microservices and databases over JSON-RPC 2.0 (stdio/SSE), exposing typed Tools, Resources, and Prompts under strict least-privilege ABAC authorization."
 
 ### 3. Production Latency & Cost Trade-Offs
 > "Without protocol standards, connecting `N` agents to `M` enterprise tools requires `N × M` brittle point-to-point integrations. With MCP, complexity drops to `N + M`. Furthermore, protocol boundaries establish blast radius isolation: if a specialized worker fails or hallucinates, the supervisor catches the typed JSON-RPC error without poisoning the main conversation context."
@@ -37,39 +37,39 @@
 
 ```mermaid
 flowchart TD
-    subgraph Layer3 ["Layer 3: Agent-to-Human (AG-UI & Generative UI Stream)"]
+    subgraph Layer1 ["👤 Layer 1: Agent-to-Human (AG-UI & Generative UI Stream)"]
         direction TB
-        Human["Human Operator / Executive"]
-        WebUI["Web/Enterprise Frontend (React / Lit / Flutter)"]
-        GenUI["Generative UI Components<br/>(Approval Modals, Data Grids, Risk Waterfalls)"]
+        Human["👤 Human Operator / Executive"]
+        WebUI["🔄 Web/Enterprise Frontend (React / Lit / Flutter)"]
+        GenUI["⚙️ Generative UI Components<br/>(Approval Modals, Data Grids, Risk Waterfalls)"]
         Human <--> WebUI <--> GenUI
     end
 
-    subgraph Layer2 ["Layer 2: Agent-to-Agent Coordination (A2A Protocol)"]
+    subgraph Layer2 ["🤖 Layer 2: Agent-to-Agent Coordination (A2A Protocol)"]
         direction TB
-        Supervisor["Primary Supervisor Agent<br/>(Stateful DAG Orchestrator)"]
-        Discovery["Discovery via /.well-known/agent-card.json<br/>(Capabilities, Auth, Endpoints)"]
+        Supervisor["🤖 Primary Supervisor Agent<br/>(Stateful DAG Orchestrator)"]
+        Discovery["🤖 Discovery via /.well-known/agent-card.json<br/>(Capabilities, Auth, Endpoints)"]
         
-        SubAgent1["Specialized SQL Analyst Agent"]
-        SubAgent2["Specialized Compliance Auditor Agent"]
+        SubAgent1["🤖 Specialized SQL Analyst Agent"]
+        SubAgent2["🤖 Specialized Compliance Auditor Agent"]
         
         Supervisor --> Discovery
         Discovery --> SubAgent1 & SubAgent2
     end
 
-    subgraph Layer1 ["Layer 1: Agent-to-Tool Execution (Model Context Protocol)"]
+    subgraph Layer3 ["🛠️ Layer 3: Agent-to-Tool Execution (Model Context Protocol)"]
         direction TB
-        MCP_Client1["MCP Client (DB)"]
-        MCP_Client2["MCP Client (Audit)"]
+        MCP_Client1["👤 MCP Client (DB)"]
+        MCP_Client2["⚖️ MCP Client (Audit)"]
         
-        MCP_Server1["MCP Server (PostgreSQL/pgvector)"]
-        MCP_Server2["MCP Server (Regulatory Vault)"]
+        MCP_Server1["🛠️ MCP Server (PostgreSQL/pgvector)"]
+        MCP_Server2["🛠️ MCP Server (Regulatory Vault)"]
         
         SubAgent1 --> MCP_Client1 -->|JSON-RPC 2.0| MCP_Server1
         SubAgent2 --> MCP_Client2 -->|JSON-RPC 2.0| MCP_Server2
         
-        BackendDB[("Enterprise PostgreSQL")]
-        BackendVault[("Compliance WORM Archive")]
+        BackendDB[("🗄️ Enterprise PostgreSQL")]
+        BackendVault[("⚙️ Compliance WORM Archive")]
         
         MCP_Server1 --> BackendDB
         MCP_Server2 --> BackendVault
@@ -78,9 +78,9 @@ flowchart TD
     GenUI <-->|AG-UI SSE Event Stream| Supervisor
     Supervisor <-->|A2A Task Delegation & Resumption| SubAgent1 & SubAgent2
 
-    style Layer3 fill:#fff3e0,stroke:#e65100,color:#bf360c
+    style Layer1 fill:#fff3e0,stroke:#e65100,color:#bf360c
     style Layer2 fill:#e8f5e9,stroke:#2e7d32,color:#1b5e20
-    style Layer1 fill:#e3f2fd,stroke:#1565c0,color:#0d47a1
+    style Layer3 fill:#e3f2fd,stroke:#1565c0,color:#0d47a1
 ```
 
 ---

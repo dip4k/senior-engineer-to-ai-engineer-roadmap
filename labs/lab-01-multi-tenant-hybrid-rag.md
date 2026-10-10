@@ -21,20 +21,20 @@ flowchart TD
     classDef default fill:none,stroke:#4a5568,stroke-width:2px;
     classDef highlight fill:none,stroke:#3182ce,stroke-width:2px;
 
-    UserQuery["User Query + Tenant ID<br>(e.g. 'SKU-9942', Tenant: 'tenant_a')"]:::default --> Ingestion["Pre-Filtering and Dispatch"]:::highlight
+    UserQuery["👤 User Query + Tenant ID<br>(e.g. 'SKU-9942', Tenant: 'tenant_a')"]:::default --> Ingestion["🛡️ Pre-Filtering and Dispatch"]:::highlight
     
-    subgraph IsolatedSearch ["Tenant-Isolated Search Execution"]
-        Ingestion --> SparseSearch["1. Sparse BM25 Search<br>(Exact Keyword Matching)"]:::default
-        Ingestion --> DenseSearch["2. Dense Vector Search<br>(Semantic Similarity)"]:::default
+    subgraph IsolatedSearch ["🔒 Tenant-Isolated Search Execution"]
+        Ingestion --> SparseSearch["🔤 1. Sparse BM25 Search<br>(Exact Keyword Matching)"]:::default
+        Ingestion --> DenseSearch["🔢 2. Dense Vector Search<br>(Semantic Similarity)"]:::default
     end
     
-    SparseSearch --> SparseRanks["Sparse Candidates<br>(doc_a: Rank 1, doc_c: Rank 2)"]:::default
-    DenseSearch --> DenseRanks["Dense Candidates<br>(doc_a: Rank 2, doc_d: Rank 1)"]:::default
+    SparseSearch --> SparseRanks["📄 Sparse Candidates<br>(doc_a: Rank 1, doc_c: Rank 2)"]:::default
+    DenseSearch --> DenseRanks["📄 Dense Candidates<br>(doc_a: Rank 2, doc_d: Rank 1)"]:::default
     
-    SparseRanks --> RRF["3. Reciprocal Rank Fusion<br>Score(d) = Σ [ 1 / (60 + rank_m) ]"]:::highlight
+    SparseRanks --> RRF["🎯 3. Reciprocal Rank Fusion<br>Score(d) = Σ #91; 1 / (60 + rank_m) #93;"]:::highlight
     DenseRanks --> RRF
     
-    RRF --> TopResults["Top-K Deduplicated Results<br>(Strict Tenant Filter Enforced)"]:::highlight
+    RRF --> TopResults["🏆 Top-K Deduplicated Results<br>(Strict Tenant Filter Enforced)"]:::highlight
 
     style IsolatedSearch fill:none,stroke:#4a5568,stroke-width:2px;
 ```

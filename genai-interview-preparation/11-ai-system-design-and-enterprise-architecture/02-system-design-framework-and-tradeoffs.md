@@ -17,14 +17,14 @@ Senior candidates do not jump straight into drawing boxes. They manage the inter
 
 ```mermaid
 flowchart TD
-    subgraph Framework["6-Step Senior AI System Design Delivery Framework (60 Mins)"]
+    subgraph Framework["🚀 6-Step Senior AI System Design Delivery Framework (60 Mins)"]
         direction TB
-        S1["Step 1 (5 Min)<br/>Clarify Requirements, Scale & Constraints<br/>(Peak QPS, p99 Latency SLA, Corpus Size, Tenancy Model)"]
-        S2["Step 2 (5 Min)<br/>Define Technical & Business Metrics<br/>(Context Recall/Precision, TTFT/TPOT, Cost per 1K Queries)"]
-        S3["Step 3 (15 Min)<br/>End-to-End Data Architecture<br/>(Decoupled Ingestion Path vs Synchronous Serving Path)"]
-        S4["Step 4 (20 Min)<br/>Deep Dive on Critical Trade-Offs<br/>(Storage engines, batching schedulers, caching tiers, quantization)"]
-        S5["Step 5 (10 Min)<br/>Failure Modes, Security & Governance<br/>(Circuit breakers, prompt injection quarantine, ABAC/ACLs)"]
-        S6["Step 6 (5 Min)<br/>Capacity Planning & Total Cost of Ownership<br/>(VRAM sizing, GPU counts, monthly run-rate vs API break-even)"]
+        S1["🧠 Step 1 (5 Min)<br/>Clarify Requirements, Scale & Constraints<br/>(Peak QPS, p99 Latency SLA, Corpus Size, Tenancy Model)"]
+        S2["🔍 Step 2 (5 Min)<br/>Define Technical & Business Metrics<br/>(Context Recall/Precision, TTFT/TPOT, Cost per 1K Queries)"]
+        S3["⚙️ Step 3 (15 Min)<br/>End-to-End Data Architecture<br/>(Decoupled Ingestion Path vs Synchronous Serving Path)"]
+        S4["💾 Step 4 (20 Min)<br/>Deep Dive on Critical Trade-Offs<br/>(Storage engines, batching schedulers, caching tiers, quantization)"]
+        S5["🚨 Step 5 (10 Min)<br/>Failure Modes, Security & Governance<br/>(Circuit breakers, prompt injection quarantine, ABAC/ACLs)"]
+        S6["💾 Step 6 (5 Min)<br/>Capacity Planning & Total Cost of Ownership<br/>(VRAM sizing, GPU counts, monthly run-rate vs API break-even)"]
         
         S1 --> S2 --> S3 --> S4 --> S5 --> S6
     end
@@ -131,25 +131,25 @@ In senior interviews, there is no single "correct" answer; every architectural d
 
 ```mermaid
 flowchart TD
-    subgraph Intake["Ingress & Semantic Layer (25k-60k QPS)"]
-        User["User Request<br/>(Text / Photo Upload)"] --> GW["User Intake Gateway<br/>(Rate Limiting, Auth, ViT Preprocess)"]
-        GW --> Cache{"In-Memory Semantic Cache<br/>(ANN on Popular Queries, tau >= 0.96)"}
+    subgraph Intake["📡 Ingress & Semantic Layer (25k-60k QPS)"]
+        User["👤 User Request<br/>(Text / Photo Upload)"] --> GW["👤 User Intake Gateway<br/>(Rate Limiting, Auth, ViT Preprocess)"]
+        GW --> Cache{"💾 In-Memory Semantic Cache<br/>(ANN on Popular Queries, tau >= 0.96)"}
     end
 
-    Cache -- "Cache Hit (35%)<br/>[< 15ms]" --> FastReturn["Instant Cached Response Stream"]
+    Cache -- "Cache Hit (35%)<br/>[< 15ms]" --> FastReturn["⚡ Instant Cached Response Stream"]
 
-    subgraph RetrievalPipeline["Multi-Modal Hybrid Retrieval Engine"]
-        Cache -- "Cache Miss (65%)" --> Fork{"Multi-Modal Router"}
-        Fork --> Dense["Dense Path<br/>128-dim ColBERT PLAID Index"]
-        Fork --> Sparse["Sparse Path<br/>BM25 Inverted Index"]
-        Fork --> Image["Visual Path<br/>ViT Patch Projection (HNSW)"]
-        Dense & Sparse & Image --> RRF["Reciprocal Rank Fusion (RRF)<br/>Top 100 Fused Candidates"]
+    subgraph RetrievalPipeline["🔍 Multi-Modal Hybrid Retrieval Engine"]
+        Cache -- "Cache Miss (65%)" --> Fork{"⚙️ Multi-Modal Router"}
+        Fork --> Dense["🗄️ Dense Path<br/>128-dim ColBERT PLAID Index"]
+        Fork --> Sparse["🗄️ Sparse Path<br/>BM25 Inverted Index"]
+        Fork --> Image["🔢 Visual Path<br/>ViT Patch Projection (HNSW)"]
+        Dense & Sparse & Image --> RRF["🎯 Reciprocal Rank Fusion (RRF)<br/>Top 100 Fused Candidates"]
     end
 
-    subgraph PrecisionLayer["Reranking & Inference"]
-        RRF --> Rerank["Cross-Encoder Reranker<br/>(Availability, Margin, Semantic Relevance)<br/>Top 10 Products"]
-        Rerank --> LLM["Streaming Generation Engine<br/>(Fine-Tuned 8B SLM on 2x A10G GPUs)"]
-        LLM --> Stream["SSE Streaming Stream<br/>(Sub-400ms TTFT Side-by-Side Comparison)"]
+    subgraph PrecisionLayer["⚙️ Reranking & Inference"]
+        RRF --> Rerank["🧠 Cross-Encoder Reranker<br/>(Availability, Margin, Semantic Relevance)<br/>Top 10 Products"]
+        Rerank --> LLM["🧠 Streaming Generation Engine<br/>(Fine-Tuned 8B SLM on 2x A10G GPUs)"]
+        LLM --> Stream["📊 SSE Streaming Stream<br/>(Sub-400ms TTFT Side-by-Side Comparison)"]
     end
 ```
 
@@ -172,27 +172,27 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-    subgraph IngressLayer["Tenant Perimeter & Access Control"]
-        TenantReq["Tenant Request<br/>(Clause Analysis / Risk Query)"] --> Gateway["Tenant Gateway & ACL Propagator<br/>(Injects Signed Tenant_ID & RBAC Token)"]
+    subgraph IngressLayer["⚙️ Tenant Perimeter & Access Control"]
+        TenantReq["🔍 Tenant Request<br/>(Clause Analysis / Risk Query)"] --> Gateway["🔤 Tenant Gateway & ACL Propagator<br/>(Injects Signed Tenant_ID & RBAC Token)"]
     end
 
-    subgraph RetrievalEngine["GraphRAG Hybrid Retrieval Layer"]
-        Gateway --> Router["Query Analyzer & Decomposition"]
-        Router --> VectorDB["Dense Vector Store<br/>(Hard Tenant_ID Pre-Filter)"]
-        Router --> GraphDB["Legal Property Knowledge Graph<br/>(Clauses, Parties, Liabilities, Dates)"]
-        VectorDB & GraphDB --> LeidenMerge["Local Traversal + Leiden Community Summaries"]
+    subgraph RetrievalEngine["🔍 GraphRAG Hybrid Retrieval Layer"]
+        Gateway --> Router["🔍 Query Analyzer & Decomposition"]
+        Router --> VectorDB["🗄️ Dense Vector Store<br/>(Hard Tenant_ID Pre-Filter)"]
+        Router --> GraphDB["⚙️ Legal Property Knowledge Graph<br/>(Clauses, Parties, Liabilities, Dates)"]
+        VectorDB & GraphDB --> LeidenMerge["⚙️ Local Traversal + Leiden Community Summaries"]
     end
 
-    subgraph AgenticCore["Multi-Agent Coordination Engine"]
-        LeidenMerge --> LeadAgent["Primary Legal Analyst Agent<br/>(Bounded Max 4 Hops)"]
-        LeadAgent <--> MCP["Model Context Protocol (MCP)<br/>Structured Clause Verification Tool"]
-        LeadAgent <--> A2A["Agent-to-Agent (A2A)<br/>Specialized Sanctions/Reg Agent"]
+    subgraph AgenticCore["🤖 Multi-Agent Coordination Engine"]
+        LeidenMerge --> LeadAgent["🤖 Primary Legal Analyst Agent<br/>(Bounded Max 4 Hops)"]
+        LeadAgent <--> MCP["🧠 Model Context Protocol (MCP)<br/>Structured Clause Verification Tool"]
+        LeadAgent <--> A2A["🤖 Agent-to-Agent (A2A)<br/>Specialized Sanctions/Reg Agent"]
     end
 
-    subgraph GovernanceGate["Output Verification & Abstention"]
-        LeadAgent --> Verify{"Calibrated Confidence Gate<br/>Uncertainty > 0.15?"}
-        Verify -- Yes --> Abstain["Abstain with Diagnostic Audit Log<br/>Route to Senior Human Counsel"]
-        Verify -- No --> StreamCard["Generate Interactive Clause Matrix<br/>with Cryptographic Bounding Box Citations"]
+    subgraph GovernanceGate["⚙️ Output Verification & Abstention"]
+        LeadAgent --> Verify{"⚖️ Calibrated Confidence Gate<br/>Uncertainty > 0.15?"}
+        Verify -- Yes --> Abstain["⚖️ Abstain with Diagnostic Audit Log<br/>Route to Senior Human Counsel"]
+        Verify -- No --> StreamCard["⚙️ Generate Interactive Clause Matrix<br/>with Cryptographic Bounding Box Citations"]
     end
 ```
 

@@ -195,11 +195,11 @@ flowchart TD
     HyDEEngine --> EmbedHyp["📐 Embed Candidate Document<br/>v_hyp = E(d_hyp)"]
     EmbedHyp --> SymSearch["🎯 Symmetric Dense Search<br/>(Doc-to-Doc Nearest Neighbor)"]
     
-    Decomp --> Hop1["1️⃣ Hop 1: Find Bridge Entity<br/>'Who acquired Figma and when?'"]
+    Decomp --> Hop1["📡 1️⃣ Hop 1: Find Bridge Entity<br/>'Who acquired Figma and when?'"]
     Hop1 --> RetHop1[("🗄️ Index Retrieval")]
     RetHop1 --> Extractor["🧩 Entity Extractor<br/>Entity: Adobe, Year: 2022"]
     
-    Extractor --> Hop2["2️⃣ Hop 2: Parameterized Query<br/>'Adobe total revenue FY2022'"]
+    Extractor --> Hop2["🔍 2️⃣ Hop 2: Parameterized Query<br/>'Adobe total revenue FY2022'"]
     Hop2 --> RetHop2[("🗄️ Index Retrieval")]
     
     SymSearch --> RRF["⚖️ Reciprocal Rank Fusion"]

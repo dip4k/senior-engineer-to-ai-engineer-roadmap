@@ -22,16 +22,16 @@ flowchart TD
     classDef default fill:none,stroke:#4a5568,stroke-width:2px;
     classDef highlight fill:none,stroke:#3182ce,stroke-width:2px;
 
-    Data["Applicant Data"]:::default --> Model["Deterministic Tabular Model"]:::default
-    Model --> Predictions["Prediction Probabilities (0.50)"]:::default
-    Predictions --> FairlearnAudit["1. Fairlearn Bias Audit<br>(80% Four-Fifths Rule)"]:::highlight
-    FairlearnAudit --> FairCheck{"Fairness Passed?"}:::default
-    FairCheck -- "Fail" --> Mitigate["Halt Deployment"]:::highlight
-    FairCheck -- "Pass" --> SHAP_Engine["2. SHAP Attribution Engine<br>(Local Feature Attributions)"]:::default
-    SHAP_Engine --> LLM_Gen["3. LLM Explainability Generator<br>(Adverse Action Notice)"]:::highlight
-    LLM_Gen --> Guardrail{"4. Groundedness Guardrail"}:::default
-    Guardrail -- "Verified" --> CompliantNotice["Issue Regulated Notice"]:::highlight
-    Guardrail -- "Hallucinated" --> Quarantined["Fallback to Rule Template"]:::highlight
+    Data["📋 Applicant Data"]:::default --> Model["⚙️ Deterministic Tabular Model"]:::default
+    Model --> Predictions["📊 Prediction Probabilities (0.50)"]:::default
+    Predictions --> FairlearnAudit["⚖️ 1. Fairlearn Bias Audit<br>(80% Four-Fifths Rule)"]:::highlight
+    FairlearnAudit --> FairCheck{"🔍 Fairness Passed?"}:::default
+    FairCheck -- "Fail" --> Mitigate["🛑 Halt Deployment"]:::highlight
+    FairCheck -- "Pass" --> SHAP_Engine["🔬 2. SHAP Attribution Engine<br>(Local Feature Attributions)"]:::default
+    SHAP_Engine --> LLM_Gen["📝 3. LLM Explainability Generator<br>(Adverse Action Notice)"]:::highlight
+    LLM_Gen --> Guardrail{"🛡️ 4. Groundedness Guardrail"}:::default
+    Guardrail -- "Verified" --> CompliantNotice["✅ Issue Regulated Notice"]:::highlight
+    Guardrail -- "Hallucinated" --> Quarantined["🚨 Fallback to Rule Template"]:::highlight
 ```
 
 #### Diagram Walkthrough:

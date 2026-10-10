@@ -29,12 +29,12 @@ Phase 05 accommodates two distinct engineering learning tracks:
 
 ```mermaid
 flowchart TD
-    L00["Lesson 00: Security Fundamentals<br/>Attention Plane vs Control Plane"] --> L01["Lesson 01: Threat Modeling<br/>OWASP Top 10 & Agentic ASI"]
-    L01 --> L02["Lesson 02: Injection Defenses<br/>Delimiters & Honeytokens"]
-    L02 --> L04["Lesson 04: Guardrail Pipelines<br/>Multi-Tier Latency Architecture"]
-    L04 --> L05["Lesson 05: Defensive Agents<br/>Dual-LLM & Sandboxed Tools"]
-    L05 --> L07["Lesson 07: AI Red Teaming<br/>Automated CI/CD Fuzzing Gates"]
-    L07 --> Capstone["Capstone: Secure Gateway<br/>20-Vector Adversarial Suite"]
+    L00["⚙️ Lesson 00: Security Fundamentals<br/>Attention Plane vs Control Plane"] --> L01["🚨 Lesson 01: Threat Modeling<br/>OWASP Top 10 & Agentic ASI"]
+    L01 --> L02["🚨 Lesson 02: Injection Defenses<br/>Delimiters & Honeytokens"]
+    L02 --> L04["🛡️ Lesson 04: Guardrail Pipelines<br/>Multi-Tier Latency Architecture"]
+    L04 --> L05["🛡️ Lesson 05: Defensive Agents<br/>Dual-LLM & Sandboxed Tools"]
+    L05 --> L07["🚀 Lesson 07: AI Red Teaming<br/>Automated CI/CD Fuzzing Gates"]
+    L07 --> Capstone["🔢 Capstone: Secure Gateway<br/>20-Vector Adversarial Suite"]
 
     style L00 stroke:#16a34a,stroke-width:2px
     style L01 stroke:#2563eb,stroke-width:2px
@@ -56,11 +56,11 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-    L00_B["Lesson 00: Security Fundamentals<br/>Deterministic Trust Boundaries"] --> L01_B["Lesson 01: Threat Modeling<br/>STRIDE for AI Systems"]
-    L01_B --> L03["Lesson 03: Hallucination Mitigation<br/>Active Grounding & CFG Decoders"]
-    L03 --> L06["Lesson 06: Regulated AI & XAI<br/>CI/CD Fairness & TreeSHAP"]
-    L06 --> L07_B["Lesson 07: AI Red Teaming<br/>Regression Assertions"]
-    L07_B --> Capstone_B["Capstone: Secure Gateway<br/>Production Deployment"]
+    L00_B["⚙️ Lesson 00: Security Fundamentals<br/>Deterministic Trust Boundaries"] --> L01_B["🚨 Lesson 01: Threat Modeling<br/>STRIDE for AI Systems"]
+    L01_B --> L03["⚙️ Lesson 03: Hallucination Mitigation<br/>Active Grounding & CFG Decoders"]
+    L03 --> L06["⚖️ Lesson 06: Regulated AI & XAI<br/>CI/CD Fairness & TreeSHAP"]
+    L06 --> L07_B["⚙️ Lesson 07: AI Red Teaming<br/>Regression Assertions"]
+    L07_B --> Capstone_B["🚀 Capstone: Secure Gateway<br/>Production Deployment"]
 
     style L00_B stroke:#16a34a,stroke-width:2px
     style L01_B stroke:#2563eb,stroke-width:2px

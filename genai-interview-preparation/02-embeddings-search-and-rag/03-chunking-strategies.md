@@ -112,7 +112,7 @@ Chunking establishes an unavoidable fundamental trade-off:
 ```mermaid
 flowchart TD
     Doc["📄 Document: Section 4.2 Outpatient Care (1024 Tokens)"]
-    Doc --> P1["📦 Parent Chunk [UUID: p_101] (1024 Tokens)"]
+    Doc --> P1["📦 Parent Chunk #91;UUID: p_101#93; (1024 Tokens)"]
     
     P1 --> C1["🔹 Child 1 (128 Tok)\nVector Indexed"]
     P1 --> C2["🔹 Child 2 (128 Tok)\nVector Indexed"]

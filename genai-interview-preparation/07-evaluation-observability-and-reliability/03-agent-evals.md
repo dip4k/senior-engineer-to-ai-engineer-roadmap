@@ -195,29 +195,29 @@ flowchart TD
     classDef eval fill:#e8f5e9,stroke:#388e3c,stroke-width:2px,color:#1b5e20;
     classDef fail fill:#ffebee,stroke:#d32f2f,stroke-width:2px,color:#b71c1c;
 
-    Trigger["CI/CD PR Trigger"]:::init --> InitBox["Initialize Ephemeral Docker Container<br/>Seed DB Fixtures & WireMock Proxy"]:::init
+    Trigger["🚀 CI/CD PR Trigger"]:::init --> InitBox["⚙️ Initialize Ephemeral Docker Container<br/>Seed DB Fixtures & WireMock Proxy"]:::init
     
-    InitBox --> LoopStart["Agent Step t: LLM Generates Thought + Tool Call"]:::loop
+    InitBox --> LoopStart["🤖 Agent Step t: LLM Generates Thought + Tool Call"]:::loop
     
-    LoopStart --> SchemaCheck{"Schema Valid?<br/>(Pydantic v2)"}:::check
-    SchemaCheck -- "No" --> RecordSchemaFail["Record Schema Error<br/>Inject Error into Context"]:::fail
-    SchemaCheck -- "Yes" --> ExecMock["Execute Against Deterministic Mock API"]:::loop
+    LoopStart --> SchemaCheck{"✅ Schema Valid?<br/>(Pydantic v2)"}:::check
+    SchemaCheck -- "No" --> RecordSchemaFail["📄 Record Schema Error<br/>Inject Error into Context"]:::fail
+    SchemaCheck -- "Yes" --> ExecMock["⚙️ Execute Against Deterministic Mock API"]:::loop
     
-    RecordSchemaFail --> TurnCheck{"Turn Cap > 10 OR<br/>Duplicate Loop?"}:::check
-    ExecMock --> StateCapture["Capture State Transition & Trace"]:::loop
+    RecordSchemaFail --> TurnCheck{"🔄 Turn Cap > 10 OR<br/>Duplicate Loop?"}:::check
+    ExecMock --> StateCapture["⚙️ Capture State Transition & Trace"]:::loop
     StateCapture --> TurnCheck
     
-    TurnCheck -- "Limit Exceeded" --> TerminateFail["Terminate Trajectory: FAILED"]:::fail
+    TurnCheck -- "Limit Exceeded" --> TerminateFail["🛑 Terminate Trajectory: FAILED"]:::fail
     TurnCheck -- "Continue & Not Done" --> LoopStart
-    TurnCheck -- "Agent Emits Final Answer" --> OracleVerify["Run Deterministic Environment Oracle<br/>(Unit Tests / DB Assertions)"]:::eval
+    TurnCheck -- "Agent Emits Final Answer" --> OracleVerify["⚙️ Run Deterministic Environment Oracle<br/>(Unit Tests / DB Assertions)"]:::eval
     
-    OracleVerify --> MetricCalc["Calculate Metrics:<br/>1. Goal Achievement (0/1)<br/>2. Step Precision & Schema Validity<br/>3. Dead-End Rate & Path Efficiency"]:::eval
+    OracleVerify --> MetricCalc["📊 Calculate Metrics:<br/>1. Goal Achievement (0/1)<br/>2. Step Precision & Schema Validity<br/>3. Dead-End Rate & Path Efficiency"]:::eval
     
-    MetricCalc --> Rollback["Execute State Rollback & Tear Down Container"]:::init
-    Rollback --> CIGate{"Meets Quality Gates?<br/>Success ≥ 90%, PER ≥ 0.70"}:::check
+    MetricCalc --> Rollback["🛑 Execute State Rollback & Tear Down Container"]:::init
+    Rollback --> CIGate{"✅ Meets Quality Gates?<br/>Success ≥ 90%, PER ≥ 0.70"}:::check
     
-    CIGate -- "Pass" --> ApprovePR["Certify PR Merge"]:::eval
-    CIGate -- "Fail" --> RejectPR["Block PR & Upload Trajectory Diff"]:::fail
+    CIGate -- "Pass" --> ApprovePR["🚀 Certify PR Merge"]:::eval
+    CIGate -- "Fail" --> RejectPR["🛑 Block PR & Upload Trajectory Diff"]:::fail
 ```
 
 #### Diagram Walkthrough

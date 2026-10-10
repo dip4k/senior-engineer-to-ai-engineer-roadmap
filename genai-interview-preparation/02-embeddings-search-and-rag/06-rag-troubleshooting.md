@@ -47,28 +47,28 @@ A production RAG failure is rarely monolithic. It maps to exactly one of seven d
 
 ```mermaid
 flowchart TD
-    Start["🚨 Bug Report: Bad Answer"] --> Q1{"Is Correct Evidence in the LLM Prompt?"}
+    Start["🚨 Bug Report: Bad Answer"] --> Q1{"🧠 Is Correct Evidence in the LLM Prompt?"}
     
     Q1 -->|NO: Retrieval Failure| RetTree["🔍 Trace Backward in Retrieval Stack"]
     Q1 -->|YES: Generation Failure| GenTree["🤖 Inspect Generation & Prompt"]
 
-    RetTree --> R1{"Did Vector DB retrieve chunk in Top 50?"}
+    RetTree --> R1{"🔢 Did Vector DB retrieve chunk in Top 50?"}
     R1 -->|YES| Pruned["⚠️ Stage 6: Reranker Pruning (False Negative)"]
-    R1 -->|NO| R2{"Did Hard Pre-Filter exclude it?"}
+    R1 -->|NO| R2{"🔢 Does Exact k-NN find it while HNSW misses?"}
     
-    R2 -->|YES| Filter["⚠️ Stage 3: Metadata / ACL Filtering Trap"]
-    R2 -->|NO| R3{"Does Exact k-NN find it while HNSW misses?"}
+    R2 -->|YES| ANN["⚠️ Stage 5: ANN Index Recall Loss (Low efSearch)"]
+    R2 -->|NO| R3{"🔍 Did Hard Pre-Filter exclude it?"}
     
-    R3 -->|YES| ANN["⚠️ Stage 5: ANN Index Recall Loss (Low efSearch)"]
-    R3 -->|NO| R4{"Is Cosine Similarity between Query & Chunk < 0.65?"}
+    R3 -->|YES| Filter["⚠️ Stage 3: Metadata / ACL Filtering Trap"]
+    R3 -->|NO| R4{"🔍 Is Cosine Similarity between Query & Chunk < 0.65?"}
     
     R4 -->|YES| Embed["⚠️ Stage 4: Embedding Semantic Gap / OOV Term"]
-    R4 -->|NO| R5{"Is Chunk Text Severed or Missing Table Header?"}
+    R4 -->|NO| R5{"🗄️ Is Chunk Text Severed or Missing Table Header?"}
     
     R5 -->|YES| Chunk["⚠️ Stage 2: Chunking Boundary Truncation"]
     R5 -->|NO| Parse["⚠️ Stage 1: Document OCR / Parsing Corruption"]
 
-    GenTree --> G1{"Did LLM invent facts not in context?"}
+    GenTree --> G1{"🧠 Did LLM invent facts not in context?"}
     G1 -->|YES| Hallucinate["⚠️ Stage 7a: Hallucination / Missing Refusal Rule"]
     G1 -->|NO| Middle["⚠️ Stage 7b: Lost-in-the-Middle / Context Overflow"]
 

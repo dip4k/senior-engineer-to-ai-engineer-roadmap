@@ -165,19 +165,19 @@ flowchart TD
     CD -- "YES" --> ROLLBACK["⚡ Action: Instant Rollback Canary<br/>Revert Git commit to last known good"]
     CD -- "NO" --> GOLDEN["🧪 Step 2: Golden Dataset Evaluation<br/>Run 50 canonical queries through live pipeline"]
 
-    GOLDEN --> RECALL{"Evaluate Context Recall<br/>Threshold: >= 0.90"}
+    GOLDEN --> RECALL{"🔍 Evaluate Context Recall<br/>Threshold: >= 0.90"}
 
-    RECALL -- "FAILED (< 0.90)" --> EMB_CHECK{"Step 3A: Check Embedding Drift<br/>Compute MACS on 50 Anchor Vectors"}
+    RECALL -- "FAILED (< 0.90)" --> EMB_CHECK{"🔢 Step 3A: Check Embedding Drift<br/>Compute MACS on 50 Anchor Vectors"}
     EMB_CHECK -- "MACS < 0.99" --> EMB_DRIFT["💥 Root Cause: Embedding Model Drift<br/>Action: Pin embedding model / rebuild index"]
     EMB_CHECK -- "MACS >= 0.99" --> INGEST_CHECK["💥 Root Cause: Ingestion / Index Corruption<br/>Action: Check parser OCR, chunk boundaries, DB tombstones"]
 
-    RECALL -- "PASSED (>= 0.90)" --> FAITH{"Evaluate Faithfulness<br/>Threshold: >= 0.95"}
+    RECALL -- "PASSED (>= 0.90)" --> FAITH{"⚙️ Evaluate Faithfulness<br/>Threshold: >= 0.95"}
 
-    FAITH -- "FAILED (< 0.85)" --> MODEL_TEST{"Step 3B: Model Drift Test<br/>Compare Live Alias vs Pinned Snapshot"}
+    FAITH -- "FAILED (< 0.85)" --> MODEL_TEST{"🧠 Step 3B: Model Drift Test<br/>Compare Live Alias vs Pinned Snapshot"}
     MODEL_TEST -- "Pinned Snapshot Passes" --> PROV_DRIFT["💥 Root Cause: Silent Provider Model Drift<br/>Action: Pin model to immutable snapshot tag"]
     MODEL_TEST -- "Both Fail" --> PROMPT_CHECK["💥 Root Cause: Context Overflow / Attention Degradation<br/>Action: Truncate context / clamp max tokens"]
 
-    FAITH -- "PASSED (>= 0.95)" --> REFUSAL{"Check Refusal Rate<br/>Threshold: > 5%"}
+    FAITH -- "PASSED (>= 0.95)" --> REFUSAL{"🔍 Check Refusal Rate<br/>Threshold: > 5%"}
     REFUSAL -- "YES" --> GUARD_TRIP["💥 Root Cause: Guardrail False Positive<br/>Action: Relax overly aggressive safety regex / filter"]
     REFUSAL -- "NO" --> CACHE_POLLUTE["💥 Root Cause: Semantic Cache Pollution<br/>Action: Invalidate and purge semantic cache"]
 

@@ -71,7 +71,7 @@ Imagine constructing a high-speed transit network across multiple cities:
 
 ```mermaid
 flowchart TD
-    subgraph Governance["THE FOUR PILLARS OF HYBRID AI GOVERNANCE"]
+    subgraph Governance["⚙️ THE FOUR PILLARS OF HYBRID AI GOVERNANCE"]
         P1["📜 1. Machine Contracts<br>(AGENT.md & OpenAPI 3.1)"]
         P2["⚖️ 2. Contractual Eval Gates<br>(Automated CI validation before payout)"]
         P3["🏛️ 3. Executable ADRs<br>(Architecture decisions tracked in Git)"]
@@ -127,7 +127,7 @@ ENTERPRISE CAPABILITY ACCELERATOR INTERFACE CONTRACT
 
 ```mermaid
 flowchart TD
-    subgraph Accelerator["ENTERPRISE CAPABILITY ACCELERATOR"]
+    subgraph Accelerator["⚙️ ENTERPRISE CAPABILITY ACCELERATOR"]
         Core["⚙️ Shared Cognitive Platform Core<br>(Ingestion, Hybrid Search, OTel, Caching)"]
         Legal["⚖️ Legal Adapter<br>(Contract Schemas)"]
         HR["👥 HR Adapter<br>(Resume Rules)"]

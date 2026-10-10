@@ -118,17 +118,17 @@ Engineers frequently attempt to patch prompt injection by writing:
 
 ```mermaid
 flowchart TD
-    subgraph Ingestion ["Ingestion & Retrieval"]
+    subgraph Ingestion ["🔍 Ingestion & Retrieval"]
         Doc["📄 Untrusted Retrieved Docs"] --> Sanitize["🧹 Content Sanitizer\n(Strip Micro-fonts & Zero-Width)"]
     end
 
-    subgraph SecurityGateway ["Security Guardrail Gateway"]
+    subgraph SecurityGateway ["🛡️ Security Guardrail Gateway"]
         Sanitize --> GuardLLM["🛡️ Dual-LLM Guardrail Checker\n(Scans for Imperative Injection)"]
         GuardLLM -->|Injection Detected| Block["🛑 Quarantine Document\nAlert Security Operations"]
         GuardLLM -->|Clean| XML["📦 XML Context Encapsulation\n<untrusted_evidence>"]
     end
 
-    subgraph Synthesis ["Sandboxed Synthesis"]
+    subgraph Synthesis ["⚙️ Sandboxed Synthesis"]
         XML --> LLM["🤖 Stateless Generator LLM\n(Zero Tool-Calling Privileges)"]
         LLM --> OutCheck["🔍 Fact & Hallucination Guardrail"]
         OutCheck --> User["💬 Verified Response"]

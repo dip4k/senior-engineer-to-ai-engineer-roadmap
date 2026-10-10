@@ -237,28 +237,28 @@ flowchart TD
     classDef external fill:#1f2937,stroke:#f59e0b,stroke-width:2px,color:#f8fafc;
 
     subgraph Pod1 ["💻 Worker Pod 1 (Active)"]
-        W1_Plan["1. LLM Generates Action Plan"]:::worker1
-        W1_Intent["2. Write Intent to WAL"]:::worker1
-        W1_Mutate["3. Dispatch Mutation (Idempotency Key)"]:::worker1
+        W1_Plan["🧠 1. LLM Generates Action Plan"]:::worker1
+        W1_Intent["💾 2. Write Intent to WAL"]:::worker1
+        W1_Mutate["🔒 3. Dispatch Mutation (Idempotency Key)"]:::worker1
         W1_Crash["💥 Pod Dies (OOM / SIGKILL)"]:::crash
     end
 
     subgraph Store ["🗄️ Durable Event Store (WAL / DB)"]
-        WAL_E1["Seq 1: LLM_COMPLETED"]:::walStore
-        WAL_E2["Seq 2: ACTION_INTENT (ik_wire_99)"]:::walStore
-        WAL_E3["Seq 3: ACTION_COMMITTED (Missing!)"]:::walStore
+        WAL_E1["⚙️ Seq 1: LLM_COMPLETED"]:::walStore
+        WAL_E2["⚙️ Seq 2: ACTION_INTENT (ik_wire_99)"]:::walStore
+        WAL_E3["⚙️ Seq 3: ACTION_COMMITTED (Missing!)"]:::walStore
     end
 
     subgraph Downstream ["🏦 External Payment Gateway"]
-        Stripe["Stripe / Core Banking Ledger (Processed ik_wire_99)"]:::external
+        Stripe["⚙️ Stripe / Core Banking Ledger (Processed ik_wire_99)"]:::external
     end
 
     subgraph Pod2 ["🔄 Worker Pod 2 (Recovery)"]
-        W2_Claim["4. Acquire Fencing Lease"]:::worker2
-        W2_Replay["5. Replay Events (Zero LLM Invocations)"]:::worker2
-        W2_Reconcile["6. Reconcile ik_wire_99 with Bank"]:::worker2
-        W2_Commit["7. Write ACTION_COMMITTED to WAL"]:::worker2
-        W2_Resume["8. Resume Live Workflow Steps"]:::worker2
+        W2_Claim["⚙️ 4. Acquire Fencing Lease"]:::worker2
+        W2_Replay["🧠 5. Replay Events (Zero LLM Invocations)"]:::worker2
+        W2_Reconcile["⚖️ 6. Reconcile ik_wire_99 with Bank"]:::worker2
+        W2_Commit["💾 7. Write ACTION_COMMITTED to WAL"]:::worker2
+        W2_Resume["⚙️ 8. Resume Live Workflow Steps"]:::worker2
     end
 
     W1_Plan -->|"Sync Write"| WAL_E1

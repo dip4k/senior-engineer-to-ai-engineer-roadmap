@@ -185,7 +185,7 @@ q_3 ("2024")  [  0.10   |  0.05   |  0.91   |  0.14   ] ──► 0.91 (Patch 3:
 
 ```mermaid
 flowchart TD
-    subgraph INGESTION["Offline Ingestion Lifecycle (Direct Visual Indexing)"]
+    subgraph INGESTION["⚡ Offline Ingestion Lifecycle (Direct Visual Indexing)"]
         P1["📄 PDF Page"] --> P2["🖼️ High-Res Image<br/>(448x448 RGB)"]
         P2 --> P3["👁️ SigLIP Vision Encoder<br/>(14x14 Patches → 1,024 Tokens)"]
         P3 --> P4["🧠 Gemma-2B Backbone<br/>(Visual Contextualization)"]
@@ -193,7 +193,7 @@ flowchart TD
         P5 --> P6["💾 Document Multi-Vector Index<br/>(1,024 x 128 per page)"]
     end
 
-    subgraph QUERY["Online Query Lifecycle (Late Interaction)"]
+    subgraph QUERY["🔍 Online Query Lifecycle (Late Interaction)"]
         Q1["🔍 User Query String"] --> Q2["🔤 Tokenizer & Gemma LM"]
         Q2 --> Q3["📐 Projection Head<br/>(m x 128 Dim Vectors)"]
         Q3 --> Q4["⚡ MaxSim Scoring Engine"]

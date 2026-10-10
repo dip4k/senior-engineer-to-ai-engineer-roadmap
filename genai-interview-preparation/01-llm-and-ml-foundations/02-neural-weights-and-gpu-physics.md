@@ -126,26 +126,28 @@ Using **Activation Checkpointing (Gradient Checkpointing)**, we discard intermed
 ### 6. Memory Layout Diagram
 
 ```mermaid
-flowchart TD
-    subgraph InferenceGPU ["Inference Memory Allocation (e.g., 24 GB GPU)"]
+flowchart LR
+    subgraph InferenceGPU ["💾 Inference Memory Allocation (e.g., 24 GB GPU)"]
         direction TB
-        IW["Model Weights (FP16)<br/>8B * 2 bytes = 16 GB"]
-        IKV["KV-Cache Buffer<br/>(Concurrent Users * Context) ≈ 4-6 GB"]
-        IACT["Temporary Forward Activations<br/>≈ 1-2 GB"]
-        ICUDA["CUDA Runtime & PyTorch Overhead<br/>≈ 1 GB"]
+        IW["🧠 Model Weights (FP16)<br/>8B * 2 bytes = 16 GB"]
+        IKV["💾 KV-Cache Buffer<br/>(Concurrent Users * Context) ≈ 4-6 GB"]
+        IACT["⚙️ Temporary Forward Activations<br/>≈ 1-2 GB"]
+        ICUDA["⚙️ CUDA Runtime & PyTorch Overhead<br/>≈ 1 GB"]
         IW --> IKV --> IACT --> ICUDA
     end
 
-    subgraph TrainingGPU ["Full Fine-Tuning Memory Allocation (e.g., 2 x 80 GB A100s)"]
+    subgraph TrainingGPU ["💾 Full Fine-Tuning Memory Allocation (e.g., 2 x 80 GB A100s)"]
         direction TB
-        TW["Weights (BF16): 16 GB"]
-        TG["Gradients (BF16): 16 GB"]
-        TM["Master Weights (FP32): 32 GB"]
-        TOPT1["Momentum m_t (FP32): 32 GB"]
-        TOPT2["Variance v_t (FP32): 32 GB"]
-        TACT["Backward Pass Activations: 20-30 GB"]
+        TW["⚙️ Weights (BF16): 16 GB"]
+        TG["⚙️ Gradients (BF16): 16 GB"]
+        TM["⚙️ Master Weights (FP32): 32 GB"]
+        TOPT1["⚙️ Momentum m_t (FP32): 32 GB"]
+        TOPT2["⚙️ Variance v_t (FP32): 32 GB"]
+        TACT["✅ Backward Pass Activations: 20-30 GB"]
         TW --> TG --> TM --> TOPT1 --> TOPT2 --> TACT
     end
+
+    InferenceGPU ~~~ TrainingGPU
 
     style InferenceGPU fill:#e8f5e9,stroke:#2e7d32,color:#1b5e20
     style TrainingGPU fill:#fff3e0,stroke:#e65100,color:#bf360c

@@ -68,7 +68,7 @@ A production ingestion pipeline constructs a **Document Semantic AST** through f
 
 ```mermaid
 flowchart LR
-    A["📄 Raw PDF"] --> B{"Digital or Scanned?"}
+    A["📄 Raw PDF"] --> B{"⚙️ Digital or Scanned?"}
     B -->|Digital| C["📐 Coordinate Extraction"]
     B -->|Scanned| D["👁️ OCR Engine"]
     C --> E["🖼️ Visual Layout Analysis"]

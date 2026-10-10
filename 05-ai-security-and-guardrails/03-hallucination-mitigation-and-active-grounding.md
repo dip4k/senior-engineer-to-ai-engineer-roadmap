@@ -61,8 +61,8 @@ Hallucinations in production LLM systems fall into two distinct engineering cate
 
 ```mermaid
 flowchart TD
-    H["Production Hallucinations"] --> EXT["Extrinsic: Factuality Failure<br/>Model invents non-existent facts<br/>Solution: RAG Knowledge Injection"]
-    H --> INT["Intrinsic: Faithfulness Failure<br/>Model contradicts provided context<br/>Solution: Offset Citations and NLI Gates"]
+    H["🚀 Production Hallucinations"] --> EXT["🚨 Extrinsic: Factuality Failure<br/>Model invents non-existent facts<br/>Solution: RAG Knowledge Injection"]
+    H --> INT["🛑 Intrinsic: Faithfulness Failure<br/>Model contradicts provided context<br/>Solution: Offset Citations and NLI Gates"]
 
     style H stroke:#2563eb,stroke-width:2px
     style EXT stroke:#dc2626,stroke-width:2px
@@ -109,10 +109,10 @@ When answers require synthesis rather than direct quotation, enterprise pipeline
 
 ```mermaid
 flowchart TD
-    Output["Generated LLM Output"] --> NLI{"NLI Evaluator<br/>Premise vs Hypothesis"}
-    NLI -->|Entailment Score >= 0.90| Deliver["Deliver Verified Output"]
-    NLI -->|Contradiction Detected| Critic["Self-Correction Agent<br/>Reconcile Discrepancy"]
-    Critic --> Regen["Regenerate Answer"]
+    Output["🧠 Generated LLM Output"] --> NLI{"⚙️ NLI Evaluator<br/>Premise vs Hypothesis"}
+    NLI -->|Entailment Score >= 0.90| Deliver["✅ Deliver Verified Output"]
+    NLI -->|Contradiction Detected| Critic["⚖️ Self-Correction Agent<br/>Reconcile Discrepancy"]
+    Critic --> Regen["⚙️ Regenerate Answer"]
     Regen --> Output
 
     style Output stroke:#2563eb,stroke-width:2px
@@ -136,10 +136,10 @@ For structured data extraction (JSON, SQL, code), probabilistic token generation
 
 ```mermaid
 flowchart LR
-    Logits["Raw Vocabulary Logits<br/>128,000 Tokens"] --> Masker{"FSM Grammar Masker<br/>Evaluate Parse State"}
-    Masker -->|Invalid Next Tokens| Masked["Mask Logits to -Infinity<br/>Disallow Letters"]
-    Masker -->|Valid Next Tokens| Valid["Allow Logits<br/>Allow Comma or Bracket"]
-    Valid --> Softmax["Softmax and Token Selection"]
+    Logits["🔤 Raw Vocabulary Logits<br/>128,000 Tokens"] --> Masker{"⚙️ FSM Grammar Masker<br/>Evaluate Parse State"}
+    Masker -->|Invalid Next Tokens| Masked["📊 Mask Logits to -Infinity<br/>Disallow Letters"]
+    Masker -->|Valid Next Tokens| Valid["📊 Allow Logits<br/>Allow Comma or Bracket"]
+    Valid --> Softmax["🔤 Softmax and Token Selection"]
 
     style Logits stroke:#2563eb,stroke-width:2px
     style Masker stroke:#7c3aed,stroke-width:2px

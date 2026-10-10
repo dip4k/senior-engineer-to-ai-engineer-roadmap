@@ -80,28 +80,28 @@ Attention(Q, K, V) = Softmax( (Q * K^T) / sqrt(d_k) ) * V
 
 ```mermaid
 flowchart TD
-    subgraph Bidirectional ["BERT: Full Bidirectional Attention Matrix"]
+    subgraph Bidirectional ["🧠 BERT: Full Bidirectional Attention Matrix"]
         direction TB
-        B_Input["Input Tokens: [T1, T2, T3, T4]"]
-        B_Mat["Full Pairwise Attention N x N<br/>T1 attends to: T1, T2, T3, T4<br/>T2 attends to: T1, T2, T3, T4<br/>T3 attends to: T1, T2, T3, T4<br/>T4 attends to: T1, T2, T3, T4"]
-        B_Out["Context-Enriched Vectors<br/>(Every position observes entire sequence)"]
+        B_Input["🔤 Input Tokens: #91;T1, T2, T3, T4#93;"]
+        B_Mat["⚙️ Full Pairwise Attention N x N<br/>T1 attends to: T1, T2, T3, T4<br/>T2 attends to: T1, T2, T3, T4<br/>T3 attends to: T1, T2, T3, T4<br/>T4 attends to: T1, T2, T3, T4"]
+        B_Out["📄 Context-Enriched Vectors<br/>(Every position observes entire sequence)"]
         B_Input --> B_Mat --> B_Out
     end
 
-    subgraph Causal ["GPT / Llama: Causal Masked Attention Matrix"]
+    subgraph Causal ["🧠 GPT / Llama: Causal Masked Attention Matrix"]
         direction TB
-        C_Input["Input Tokens: [T1, T2, T3, T4]"]
-        C_Mat["Lower-Triangular Mask (Upper Tri = -inf)<br/>T1 attends to: T1 only<br/>T2 attends to: T1, T2<br/>T3 attends to: T1, T2, T3<br/>T4 attends to: T1, T2, T3, T4"]
-        C_Out["Autoregressive Representations<br/>(Guarantees zero future-token leakage)"]
+        C_Input["🔤 Input Tokens: #91;T1, T2, T3, T4#93;"]
+        C_Mat["⚙️ Lower-Triangular Mask (Upper Tri = -inf)<br/>T1 attends to: T1 only<br/>T2 attends to: T1, T2<br/>T3 attends to: T1, T2, T3<br/>T4 attends to: T1, T2, T3, T4"]
+        C_Out["🔤 Autoregressive Representations<br/>(Guarantees zero future-token leakage)"]
         C_Input --> C_Mat --> C_Out
     end
 
-    subgraph Cross ["T5 / BART: Encoder-Decoder Cross Attention"]
+    subgraph Cross ["🧠 T5 / BART: Encoder-Decoder Cross Attention"]
         direction TB
-        E_Tokens["Encoder Outputs (K, V)"]
-        D_Tokens["Decoder Queries (Q)"]
-        Cross_Mat["Decoder Queries cross-attend to ALL Encoder Keys/Values"]
-        Cross_Out["Generated Output Sequence"]
+        E_Tokens["🧠 Encoder Outputs (K, V)"]
+        D_Tokens["🧠 Decoder Queries (Q)"]
+        Cross_Mat["🧠 Decoder Queries cross-attend to ALL Encoder Keys/Values"]
+        Cross_Out["⚙️ Generated Output Sequence"]
         E_Tokens & D_Tokens --> Cross_Mat --> Cross_Out
     end
 

@@ -29,21 +29,21 @@ To mitigate these risks, enterprise architectures deploy the **Dual-LLM Privileg
 
 ```mermaid
 flowchart TD
-    Ingress["1. Untrusted Document (Canary Token Tagged)"]
-    Reader["2. Unprivileged Reader LLM (Zero Tools)"]
-    Canary{"3. Canary & Schema Gate (Intact & Clean?)"}
-    Governor["4. State-Hash Loop Governor (Cycle Detection)"]
-    Controller["5. Privileged Controller LLM (Authorized Tools)"]
-    Egress["6. Egress Sanitizer (Strip Markdown Exfiltration)"]
+    Ingress["📥 1. Untrusted Document (Canary Token Tagged)"]
+    Reader["🔍 2. Unprivileged Reader LLM (Zero Tools)"]
+    Canary{"🛡️ 3. Canary & Schema Gate (Intact & Clean?)"}
+    Governor["🔄 4. State-Hash Loop Governor (Cycle Detection)"]
+    Controller["🧠 5. Privileged Controller LLM (Authorized Tools)"]
+    Egress["🧹 6. Egress Sanitizer (Strip Markdown Exfiltration)"]
 
     Ingress --> Reader
     Reader --> Canary
-    Canary -- "Compromised / Lost" --> Quarantine["Quarantine to SOC"]
+    Canary -- "Compromised / Lost" --> Quarantine["🚨 Quarantine to SOC"]
     Canary -- "Clean DTO" --> Governor
-    Governor -- "Deadlock Detected" --> Halt["Halt & Escalate"]
+    Governor -- "Deadlock Detected" --> Halt["🛑 Halt & Escalate"]
     Governor -- "Valid State" --> Controller
     Controller --> Egress
-    Egress --> SafeOutput["Safe Execution Result"]
+    Egress --> SafeOutput["✅ Safe Execution Result"]
 
     classDef default fill:none,stroke:#3b82f6,stroke-width:2px;
     classDef gate fill:none,stroke:#ef4444,stroke-width:2px;
@@ -217,17 +217,17 @@ if __name__ == "__main__":
 ```mermaid
 sequenceDiagram
     autonumber
-    participant Attacker as Untrusted Source (Email / Web)
-    participant Gateway as Quarantine Ingress Gateway
-    participant Reader as Unprivileged Reader LLM (0 Tools)
-    participant Asserter as Canary and Schema Asserter
-    participant Controller as Privileged Controller LLM
-    participant Tools as Enterprise Tools (MCP)
+    participant Attacker as 🚨 Untrusted Source (Email / Web)
+    participant Gateway as 🛡️ Quarantine Ingress Gateway
+    participant Reader as 🔍 Unprivileged Reader LLM (0 Tools)
+    participant Asserter as ⚖️ Canary and Schema Asserter
+    participant Controller as 🧠 Privileged Controller LLM
+    participant Tools as 🛠️ Enterprise Tools (MCP)
 
     Attacker->>Gateway: Submit Document with embedded injection
     Gateway->>Gateway: Inject Ephemeral Canary: CANARY_9f1a2
     Gateway->>Reader: Parse input into strict JSON schema
-    Note over Reader: Reader has zero tools; cannot execute commands
+    Note over Reader: Reader has zero tools, cannot execute commands
     
     Reader-->>Asserter: Output Raw JSON DTO
     

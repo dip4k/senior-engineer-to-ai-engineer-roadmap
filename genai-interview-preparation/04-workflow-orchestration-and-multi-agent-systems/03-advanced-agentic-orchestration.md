@@ -13,18 +13,22 @@ In senior and staff technical interviews for Artificial Intelligence Engineering
 
 ```mermaid
 flowchart TD
-    subgraph Overview["Advanced Agentic Orchestration & Next-Gen Serving Architecture"]
+    subgraph Overview["⚙️ Advanced Agentic Orchestration & Next-Gen Serving Architecture"]
         direction TB
-        subgraph ToolOrch["1. Dynamic Tool RAG & Hierarchical Agent Routing"]
-            Query["User Query"] --> Intent["Intent Classifier"]
-            Intent --> VectorDB[("Tool Vector Index (100+ Schemas)")]
-            VectorDB -- "Top-3 Filtered Schemas" --> SubAgent["Specialized Sub-Agent"]
-            SubAgent --> Action["Executes Isolated Tool Action"]
+        subgraph ToolOrch["🤖 1. Dynamic Tool RAG & Hierarchical Agent Routing"]
+            direction LR
+            Query["👤 User Query"] --> Intent["🧠 Intent Classifier"]
+            Intent --> VectorDB[("🛠️ Tool Vector Index (100+ Schemas)")]
+            VectorDB -- "Top-3 Filtered Schemas" --> SubAgent["🤖 Specialized Sub-Agent"]
+            SubAgent --> Action["🛠️ Executes Isolated Tool Action"]
         end
 
-        subgraph DisaggregatedServing["2. Disaggregated GPU Serving Cluster (Splitwise / Mooncake)"]
-            Prefill["Compute-Bound Prefill Nodes (GEMM)<br/>Saturates Tensor Cores for Prompt"] -- "KV-Cache over RDMA" --> Decode["Memory-Bound Decode Nodes (GEMV)<br/>Maintains Stable 15ms TPOT Streams"]
+        subgraph DisaggregatedServing["⚙️ 2. Disaggregated GPU Serving Cluster (Splitwise / Mooncake)"]
+            direction LR
+            Prefill["🔢 Compute-Bound Prefill Nodes (GEMM)<br/>Saturates Tensor Cores for Prompt"] -- "KV-Cache over RDMA" --> Decode["💾 Memory-Bound Decode Nodes (GEMV)<br/>Maintains Stable 15ms TPOT Streams"]
         end
+
+        ToolOrch ~~~ DisaggregatedServing
     end
 ```
 
@@ -48,20 +52,26 @@ Instead of hardcoding every tool schema into the system prompt, we implement **D
 
 ```mermaid
 flowchart TD
-    subgraph Offline["Offline Tool Registration & Indexing"]
-        Specs["OpenAPI 3.1 Specs (80+ Microservice APIs)"] --> Summaries["Semantic Tool Descriptions & Constraints"]
-        Summaries --> ToolEmbed["Embedding Model"]
-        ToolEmbed --> ToolStore[("In-Memory Tool Vector Store")]
+    subgraph Offline ["🛠️ Phase 1: Offline Tool Registration & Vector Indexing"]
+        direction LR
+        Specs["⚙️ OpenAPI 3.1 Specs<br/>(80+ Microservice APIs)"] --> Summaries["🛠️ Semantic Descriptions<br/>& Parameter Constraints"]
+        Summaries --> ToolEmbed["🧠 Embedding Model"]
+        ToolEmbed --> ToolStore[("🛠️ In-Memory Tool<br/>Vector Store")]
     end
 
-    subgraph Runtime["Runtime Query-Time Tool Resolution"]
-        UserQ["User Query: 'Can I get my money back for order 9821?'"] --> QEmbed["Query Embedder"]
-        QEmbed --> Search["ANN Cosine Similarity Search"]
-        ToolStore --> Search
-        Search --> TopTools["Top-3 Relevant Tool Schemas Retrieved:<br/>1. issue_refund(order_id, reason)<br/>2. fetch_order_status(order_id)<br/>3. calculate_cancellation_fee(order_id)"]
-        TopTools --> Inject["Dynamic Context Binding:<br/>Inject only Top-3 schemas into LLM turn"]
-        Inject --> LLM["LLM Generates Strongly-Typed Tool Call"]
+    subgraph Runtime ["🛠️ Phase 2: Runtime Dynamic Tool Resolution"]
+        direction LR
+        UserQ["👤 User Query:<br/>'Refund order 9821'"] --> QEmbed["🔍 Query Embedder"]
+        QEmbed --> Search["🔍 ANN Cosine Similarity Search"]
+        Search --> TopTools["🛠️ Top-3 Relevant Schemas<br/>(issue_refund, fetch_status)"]
+        TopTools --> Inject["🧠 Dynamic Context Binding<br/>(Inject into prompt)"]
+        Inject --> LLM["🧠 Strongly-Typed Tool Call"]
     end
+
+    Offline ==>|"Pre-Computed Vector Embeddings"| Runtime
+
+    style Offline fill:#f5f5f5,stroke:#757575,color:#212121
+    style Runtime fill:#e8f5e9,stroke:#2e7d32,color:#1b5e20
 ```
 
 ### Senior Spoken Answer (60–90 Seconds)
@@ -89,27 +99,34 @@ As tasks become complex, a single "God Agent" suffers from **context pollution**
 
 ```mermaid
 flowchart TD
-    subgraph Topologies["Multi-Agent Collaboration Topologies"]
+    subgraph Topologies["🤖 Multi-Agent Collaboration Topologies"]
         direction TB
         
-        subgraph Pipeline["1. Sequential Pipeline (Deterministic DAG)"]
+        subgraph Pipeline["🚀 1. Sequential Pipeline (Deterministic DAG)"]
             direction LR
-            P1["Ingestion Agent"] --> P2["Analysis Agent"] --> P3["Verification Agent"] --> P4["Formatter Agent"]
+            P1["🤖 Ingestion Agent"] --> P2["🤖 Analysis Agent"] --> P3["🤖 Verification Agent"] --> P4["🤖 Formatter Agent"]
         end
 
-        subgraph HubSpoke["2. Supervisor-Worker (Hierarchical Hub-and-Spoke)"]
-            Supervisor["Supervisor Planner Agent"]
-            Supervisor <--> W1["Research Specialist"]
-            Supervisor <--> W2["Coding Specialist"]
-            Supervisor <--> W3["Testing Specialist"]
+        subgraph HubSpoke["🤖 2. Supervisor-Worker (Hierarchical Hub-and-Spoke)"]
+            direction LR
+            Supervisor["🤖 Supervisor Planner Agent"]
+            Supervisor <--> W1["⚙️ Research Specialist"]
+            Supervisor <--> W2["⚙️ Coding Specialist"]
+            Supervisor <--> W3["⚙️ Testing Specialist"]
         end
 
-        subgraph Swarm["3. Peer-to-Peer Consensus / Debate (Swarm)"]
+        subgraph Swarm["🤖 3. Peer-to-Peer Consensus / Debate (Swarm)"]
             direction LR
-            Red["Red Team Agent"] <--> Blue["Blue Team Agent"]
-            Red & Blue --> Arbiter["Arbiter / Judge Agent"]
+            Red["🤖 Red Team Agent"] <--> Blue["🤖 Blue Team Agent"]
+            Red & Blue --> Arbiter["⚖️ Arbiter / Judge Agent"]
         end
+
+        Pipeline ~~~ HubSpoke ~~~ Swarm
     end
+
+    style Pipeline fill:#e8f5e9,stroke:#2e7d32,color:#1b5e20
+    style HubSpoke fill:#e3f2fd,stroke:#1565c0,color:#0d47a1
+    style Swarm fill:#fff3e0,stroke:#e65100,color:#bf360c
 ```
 
 ### Comparison Matrix: Multi-Agent Topologies
@@ -143,11 +160,11 @@ This architecture fails catastrophically in production:
 sequenceDiagram
     autonumber
     actor User as User / Client
-    participant Agent as Agent Orchestrator
-    participant Policy as ABAC Policy Engine
-    participant Store as EventStore / PostgreSQL WAL
+    participant Agent as 🤖 Agent Orchestrator
+    participant Policy as ⚖️ ABAC Policy Engine
+    participant Store as 💾 EventStore / PostgreSQL WAL
     actor Human as Human Supervisor
-    participant Tool as Atomic Execution Tool
+    participant Tool as 🛠️ Atomic Execution Tool
 
     User->>Agent: "Transfer $5,000 to Account X"
     Agent->>Policy: Validate Balance & Limit
@@ -194,21 +211,21 @@ In modern transformer architectures, inference consists of two mathematically in
 
 ```mermaid
 flowchart TD
-    subgraph Colocated["Co-Located Serving Contention (Standard Engine)"]
+    subgraph Colocated["⚙️ Co-Located Serving Contention (Standard Engine)"]
         direction TB
-        ActiveD["Active User Decode Streams<br/>(Target TPOT = 15ms)"]
-        BurstP["Burst of 16k Prompt Prefill Arrives"]
-        Contention{"Resource Collision:<br/>Tensor Cores locked by Prefill GEMM for 450ms"}
+        ActiveD["👤 Active User Decode Streams<br/>(Target TPOT = 15ms)"]
+        BurstP["📄 Burst of 16k Prompt Prefill Arrives"]
+        Contention{"🔢 Resource Collision:<br/>Tensor Cores locked by Prefill GEMM for 450ms"}
         ActiveD & BurstP --> Contention
-        Contention --> Jitter["Decode Streams STARVE!<br/>TPOT Spikes to 450ms (User sees stuttering stream)"]
+        Contention --> Jitter["👤 Decode Streams STARVE!<br/>TPOT Spikes to 450ms (User sees stuttering stream)"]
     end
 
-    subgraph Disaggregated["Prefill-Decode Disaggregation (Splitwise / Mooncake)"]
+    subgraph Disaggregated["⚙️ Prefill-Decode Disaggregation (Splitwise / Mooncake)"]
         direction TB
-        Req["Incoming User Requests"] --> Router["Disaggregated Gateway Router"]
-        Router --> PCluster["Dedicated Prefill GPU Pool<br/>(H100/Blackwell Tensor Cores - Compute Bound GEMM)"]
-        PCluster -- "Asynchronous KV-Cache Transfer over 800 Gbps RDMA" --> DCluster["Dedicated Decode GPU Pool<br/>(HBM3e Memory Bandwidth Bound GEMV)"]
-        DCluster --> Smooth["Jitter-Free Steady 15ms TPOT Token Stream"]
+        Req["👤 Incoming User Requests"] --> Router["📡 Disaggregated Gateway Router"]
+        Router --> PCluster["🔢 Dedicated Prefill GPU Pool<br/>(H100/Blackwell Tensor Cores - Compute Bound GEMM)"]
+        PCluster -- "Asynchronous KV-Cache Transfer over 800 Gbps RDMA" --> DCluster["💾 Dedicated Decode GPU Pool<br/>(HBM3e Memory Bandwidth Bound GEMV)"]
+        DCluster --> Smooth["🔤 Jitter-Free Steady 15ms TPOT Token Stream"]
     end
 ```
 

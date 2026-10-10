@@ -15,15 +15,15 @@ flowchart TD
     classDef default fill:none,stroke:#4a5568,stroke-width:2px;
     classDef highlight fill:none,stroke:#3182ce,stroke-width:2px;
 
-    Candidate["Candidate Preparation"]:::default --> Track1["1. Technical System Design<br>(80/20 Prep Sheet)"]:::highlight
-    Candidate --> Track2["2. Platform & Storage Internals<br>(Platform Engineer Handbook)"]:::highlight
-    Candidate --> Track3["3. Leadership & War Stories<br>(Behavioral & Scenario Guide)"]:::highlight
+    Candidate["🎯 Candidate Preparation"]:::default --> Track1["⚙️ 1. Technical System Design<br>(80/20 Prep Sheet)"]:::highlight
+    Candidate --> Track2["👤 2. Platform & Storage Internals<br>(Platform Engineer Handbook)"]:::highlight
+    Candidate --> Track3["⚙️ 3. Leadership & War Stories<br>(Behavioral & Scenario Guide)"]:::highlight
 
-    Track1 --> Round1["System Design Round<br>(RAG, MCP, Swarms, Gateways)"]:::default
-    Track2 --> Round2["Coding & Platform Deep-Dive<br>(KV-Cache Math, Live Coding, WAL)"]:::default
-    Track3 --> Round3["Director & Bar Raiser Round<br>(CARL+S Outages, Drift, Hype Pushback)"]:::default
+    Track1 --> Round1["🛠️ System Design Round<br>(RAG, MCP, Swarms, Gateways)"]:::default
+    Track2 --> Round2["💾 Coding & Platform Deep-Dive<br>(KV-Cache Math, Live Coding, WAL)"]:::default
+    Track3 --> Round3["⚙️ Director & Bar Raiser Round<br>(CARL+S Outages, Drift, Hype Pushback)"]:::default
 
-    Round1 --> Offer["Offer: Senior / Staff AI Engineer"]:::highlight
+    Round1 --> Offer["👤 Offer: Senior / Staff AI Engineer"]:::highlight
     Round2 --> Offer
     Round3 --> Offer
 ```

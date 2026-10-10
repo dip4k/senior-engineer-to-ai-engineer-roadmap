@@ -31,13 +31,13 @@ To safely harness autonomous developer agents, enterprise architects must establ
 
 ```mermaid
 flowchart TD
-    Issue["1. Task Ingress (Issue & AST Repo Map)"]
-    Contract["2. Contract Guard (AGENT.md & Hooks)"]
-    Planner["3. Autonomous Planner (TDD Spec & Tests)"]
-    Coder["4. Code Synthesizer (Minimal Code Diff)"]
-    Sandbox["5. Ephemeral Sandbox (gVisor Pytest Run)"]
-    Gate{"6. Audit Gate (Pass Coverage & Zero AST Violations?)"}
-    PR["7. Verified Pull Request (Human Tech Lead Review)"]
+    Issue["📥 1. Task Ingress (Issue & AST Repo Map)"]
+    Contract["📜 2. Contract Guard (AGENT.md & Hooks)"]
+    Planner["📋 3. Autonomous Planner (TDD Spec & Tests)"]
+    Coder["💻 4. Code Synthesizer (Minimal Code Diff)"]
+    Sandbox["📦 5. Ephemeral Sandbox (gVisor Pytest Run)"]
+    Gate{"⚖️ 6. Audit Gate (Pass Coverage & Zero AST Violations?)"}
+    PR["🚀 7. Verified Pull Request (Human Tech Lead Review)"]
 
     Issue --> Contract
     Contract --> Planner
@@ -169,11 +169,11 @@ if __name__ == "__main__":
 ```mermaid
 sequenceDiagram
     autonumber
-    participant Dev as Human Engineer
-    participant Agent as Coding Agent (Claude Code)
-    participant Linter as AST and Contract Auditor
-    participant Sandbox as Micro-VM Runner (gVisor)
-    participant GitHub as GitHub Enterprise PR
+    participant Dev as 👤 Human Engineer
+    participant Agent as 🤖 Coding Agent (Claude Code)
+    participant Linter as ⚖️ AST and Contract Auditor
+    participant Sandbox as 📦 Micro-VM Runner (gVisor)
+    participant GitHub as 🐙 GitHub Enterprise PR
 
     Dev->>Agent: Submit Issue: "Add tenant rate limiting to Payment Gateway"
     Agent->>Agent: Ingest AGENT.md rules and call graph

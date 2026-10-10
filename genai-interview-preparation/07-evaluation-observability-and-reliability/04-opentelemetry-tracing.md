@@ -188,32 +188,32 @@ Where:
 
 ```mermaid
 flowchart TD
-    subgraph TraceTree ["Distributed Trace: agent_turn_9a4f (Total: 2,450ms)"]
+    subgraph TraceTree ["⚙️ Distributed Trace: agent_turn_9a4f (Total: 2,450ms)"]
         direction TB
 
-        ROOT["📦 agent.turn [Session: user_104] (0ms - 2450ms)"]
+        ROOT["📦 agent.turn #91;Session: user_104#93; (0ms - 2450ms)"]
 
-        subgraph S1 ["1. Retrieval Pipeline (0ms - 320ms)"]
+        subgraph S1 ["🔍 1. Retrieval Pipeline (0ms - 320ms)"]
             EMB["🔍 gen_ai.embeddings (15ms - 65ms)<br/>model: text-embedding-3-large | 45 tokens"]
             VEC["🗄️ db.vector.search (68ms - 240ms)<br/>db.system: qdrant | k: 10 | HNSW"]
             RRF["⚖️ rag.rerank (242ms - 315ms)<br/>RRF top 3 selected"]
             EMB --> VEC --> RRF
         end
 
-        subgraph S2 ["2. Reasoner LLM Call (325ms - 1520ms)"]
-            LLM1["🧠 gen_ai.chat [Tool Calling] (325ms - 1520ms)<br/>model: gpt-4o | tokens: 1,420in / 85out"]
+        subgraph S2 ["🧠 2. Reasoner LLM Call (325ms - 1520ms)"]
+            LLM1["🧠 gen_ai.chat #91;Tool Calling#93; (325ms - 1520ms)<br/>model: gpt-4o | tokens: 1,420in / 85out"]
             TTFT1["⚡ TTFT Event: 410ms (Queue: 35ms + Prefill: 375ms)"]
             TPOT1["⚙️ TPOT: 13.2ms/token (Decode: 1,110ms for 84 tokens)"]
             LLM1 -.-> TTFT1
             LLM1 -.-> TPOT1
         end
 
-        subgraph S3 ["3. Deterministic Tool Execution (1525ms - 1710ms)"]
-            TOOL["🛠️ tool.execute [portfolio_db_query] (1525ms - 1710ms)<br/>status: OK | duration: 185ms"]
+        subgraph S3 ["🛠️ 3. Deterministic Tool Execution (1525ms - 1710ms)"]
+            TOOL["🛠️ tool.execute #91;portfolio_db_query#93; (1525ms - 1710ms)<br/>status: OK | duration: 185ms"]
         end
 
-        subgraph S4 ["4. Final Synthesis LLM Call (1715ms - 2445ms)"]
-            LLM2["📝 gen_ai.chat [Streaming Synthesis] (1715ms - 2445ms)<br/>model: gpt-4o | tokens: 2,150in / 120out"]
+        subgraph S4 ["🧠 4. Final Synthesis LLM Call (1715ms - 2445ms)"]
+            LLM2["📝 gen_ai.chat #91;Streaming Synthesis#93; (1715ms - 2445ms)<br/>model: gpt-4o | tokens: 2,150in / 120out"]
             TTFT2["⚡ TTFT Event: 380ms (Queue: 10ms + Prefill: 370ms)"]
             TPOT2["⚙️ TPOT: 2.9ms/token (Decode: 350ms for 119 tokens)"]
             LLM2 -.-> TTFT2
@@ -221,9 +221,9 @@ flowchart TD
         end
 
         ROOT --> S1
-        ROOT --> S2
-        ROOT --> S3
-        ROOT --> S4
+        S1 -->|"320ms"| S2
+        S2 -->|"1520ms"| S3
+        S3 -->|"1710ms"| S4
     end
 
     style TraceTree fill:#f8f9fa,stroke:#343a40,color:#212529

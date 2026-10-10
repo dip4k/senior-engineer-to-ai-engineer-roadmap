@@ -8,13 +8,13 @@
 
 ```mermaid
 flowchart TD
-    A["1. Root AGENT.md Directives"] --> B["2. Feature User Story"]
-    B --> C["3. Red-Green-Refactor Loop"]
-    C --> D["4. CLI Verification (Build & Test)"]
-    D --> E["5. AI PR Review Bot"]
-    E --> F{"6. Blocker Check"}
-    F -->|"Blocker"| G["7. Block CI and Post Diff"]
-    F -->|"Clean"| H["8. Pass to Human Lead"]
+    A["🤖 1. Root AGENT.md Directives"] --> B["👤 2. Feature User Story"]
+    B --> C["🔄 3. Red-Green-Refactor Loop"]
+    C --> D["⚙️ 4. CLI Verification (Build & Test)"]
+    D --> E["🤖 5. AI PR Review Bot"]
+    E --> F{"🔍 6. Blocker Check"}
+    F -->|"Blocker"| G["🛑 7. Block CI and Post Diff"]
+    F -->|"Clean"| H["✅ 8. Pass to Human Lead"]
 ```
 
 ### Visual Walkthrough of the Capstone Flow

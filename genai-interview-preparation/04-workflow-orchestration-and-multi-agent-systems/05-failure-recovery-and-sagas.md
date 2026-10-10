@@ -223,19 +223,19 @@ Full Jitter minimizes queue contention and client collision by reducing the expe
 
 ```mermaid
 flowchart TD
-    subgraph ForwardPhase["Forward Saga Execution"]
-        S0["Start Saga (wf_deploy_7721)"] --> W1["Step 1: Reserve Cloud Quota"]
-        W1 -->|"Success (Register C1)"| W2["Step 2: Allocate DNS Record"]
-        W2 -->|"Timeout 504 -> Retry with IdemKey (Success)"| W3["Step 3: Provision Database"]
-        W3 -->|"Success (Register C3)"| W4["Step 4: Authorize Billing"]
-        W4 -->|"FATAL: Credit Limit Exceeded"| FAIL{"Step 4 Failure Gate"}
+    subgraph ForwardPhase["⚙️ Forward Saga Execution"]
+        S0["⚙️ Start Saga (wf_deploy_7721)"] --> W1["⚙️ Step 1: Reserve Cloud Quota"]
+        W1 -->|"Success (Register C1)"| W2["⚙️ Step 2: Allocate DNS Record"]
+        W2 -->|"Timeout 504 -> Retry with IdemKey (Success)"| W3["🗄️ Step 3: Provision Database"]
+        W3 -->|"Success (Register C3)"| W4["⚙️ Step 4: Authorize Billing"]
+        W4 -->|"FATAL: Credit Limit Exceeded"| FAIL{"🛑 Step 4 Failure Gate"}
     end
 
-    subgraph CompensationPhase["Backward Semantic Rollback (Reverse WAL)"]
-        FAIL -->|"Trigger Compensation"| C3["Compensate Step 3: Deprovision Database"]
-        C3 -->|"Success"| C2["Compensate Step 2: Delete DNS Record"]
-        C2 -->|"Success"| C1["Compensate Step 1: Release Cloud Quota"]
-        C1 -->|"All Cleaned"| SAGA_FAIL["Saga Status: ROLLED_BACK (Blast Radius Zero)"]
+    subgraph CompensationPhase["🛑 Backward Semantic Rollback (Reverse WAL)"]
+        FAIL -->|"Trigger Compensation"| C3["🗄️ Compensate Step 3: Deprovision Database"]
+        C3 -->|"Success"| C2["⚙️ Compensate Step 2: Delete DNS Record"]
+        C2 -->|"Success"| C1["🚀 Compensate Step 1: Release Cloud Quota"]
+        C1 -->|"All Cleaned"| SAGA_FAIL["⚙️ Saga Status: ROLLED_BACK (Blast Radius Zero)"]
     end
 
     classDef success fill:#dcfce7,stroke:#22c55e,stroke-width:2px;

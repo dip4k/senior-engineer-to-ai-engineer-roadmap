@@ -42,11 +42,11 @@ In production, these are not two separate disciplines. They are **two halves of 
 
 ```mermaid
 flowchart TD
-    subgraph ClientPlane ["1. Ingress and Traffic Control"]
+    subgraph ClientPlane ["📡 1. Ingress and Traffic Control"]
         User(["👤 Client / SDK / UI"]) --> Gateway["🚪 Resilient AI Gateway<br>(Rate Limits • Semantic Cache • Prefix Cache)"]
     end
 
-    subgraph PlatformPlane ["2. Unified Platform Core"]
+    subgraph PlatformPlane ["⚙️ 2. Unified Platform Core"]
         Gateway --> Orchestrator["🔄 Durable Agent Runtime<br>(Event Sourcing • Tool Repair • Checkpointing)"]
         
         Orchestrator <--> ContextMgr["🧠 Context and Memory Manager<br>(Scratchpad • Working • Long-Term Vector)"]
@@ -54,7 +54,7 @@ flowchart TD
         Orchestrator <--> HybridRAG["🔍 Hybrid Retrieval Engine<br>(BM25 + HNSW/ACORN + RRF)"]
     end
 
-    subgraph ObservabilityPlane ["3. Cross-Cutting Infrastructure"]
+    subgraph ObservabilityPlane ["⚙️ 3. Cross-Cutting Infrastructure"]
         Orchestrator -.-> OTel["📊 OpenTelemetry GenAI Spans"]
         ToolEngine -.-> OTel
         HybridRAG -.-> OTel
@@ -120,7 +120,7 @@ flowchart LR
     P05 --> P06["📊 P06: Evals and OTel Tracing"]
     P06 --> P07 --> P08
 
-    subgraph ScaleOps["Scale and SDLC"]
+    subgraph ScaleOps["⚙️ Scale and SDLC"]
         P07["⚡ P07: High-Throughput Serving"]
         P08["🏛️ P08: Enterprise Platform and SDLC"]
     end
@@ -282,10 +282,10 @@ The platform core (`agent_forge/runtime/event_store.py`) records every turn to a
 sequenceDiagram
     autonumber
     actor User as Client
-    participant Orch as Durable Orchestrator
-    participant WAL as Event Store (WAL)
-    participant Model as LLM Reasoning Engine
-    participant MCP as MCP Tool Server
+    participant Orch as 🤖 Durable Orchestrator
+    participant WAL as 💾 Event Store (WAL)
+    participant Model as 🧠 LLM Reasoning Engine
+    participant MCP as 🛠️ MCP Tool Server
 
     User->>Orch: "Refund order #9182"
     Orch->>WAL: AppendEvent(UserMessageReceived)
@@ -343,7 +343,7 @@ Before any MCP tool executes, it must pass through the Zero-Trust Policy Engine 
 flowchart LR
     PR["📦 PR / Model Version Update"] --> EvalRunner["🧪 Automated Evaluation Gate"]
     
-    subgraph GateSuite ["CI/CD Verification Suite"]
+    subgraph GateSuite ["🚀 CI/CD Verification Suite"]
         T1["🔄 Trajectory Match Assertion<br>(agent_forge.evals.trajectory_eval)"]
         T2["📜 Groundedness Verifier<br>(agent_forge.evals.groundedness)"]
         T3["⏱️ Latency and Cost Thresholds<br>(P99 < 2.5s, Cost < $0.03)"]
@@ -394,11 +394,11 @@ The full production scenario demonstrated in `agent-forge/demo.py` ties the enti
 sequenceDiagram
     autonumber
     actor Customer as User
-    participant GW as AI Gateway
-    participant Agent as Durable Orchestrator
-    participant RAG as Hybrid Retrieval (BM25 + ACORN)
-    participant MCP as MCP Tool Servers (Orders & Payments)
-    participant Policy as Policy Engine (Auto-Refund Cap: $100)
+    participant GW as 📡 AI Gateway
+    participant Agent as 🤖 Durable Orchestrator
+    participant RAG as 🔤 Hybrid Retrieval (BM25 + ACORN)
+    participant MCP as 🛠️ MCP Tool Servers (Orders & Payments)
+    participant Policy as ⚖️ Policy Engine (Auto-Refund Cap: $100)
 
     Customer->>GW: "Order 9182 was charged twice ($49.00). Refund please?"
     GW->>Agent: Route request with tenant context

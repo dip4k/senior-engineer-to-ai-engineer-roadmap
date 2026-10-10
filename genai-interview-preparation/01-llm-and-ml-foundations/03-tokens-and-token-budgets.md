@@ -175,29 +175,29 @@ During decoding, the model generates one token at a time. To generate a single t
 
 ```mermaid
 flowchart TD
-    subgraph TokenizerPipeline ["Byte-Level BPE Tokenization Pipeline"]
+    subgraph TokenizerPipeline ["🔤 Byte-Level BPE Tokenization Pipeline"]
         direction TB
-        RawInput["Raw String:<br/>'def add(x, y):\n    return x + y'"]
-        RegexSplit["Pre-Tokenization Regex<br/>(Split words, numbers, whitespace)"]
-        ByteStream["UTF-8 Byte Stream<br/>[0x64, 0x65, 0x66, 0x20, 0x20, 0x20, 0x20, ...]"]
-        BPEMerges["Priority Merge Table Lookup<br/>Merge 'd'+'e'+'f' -> 'def'<br/>Merge 4 spaces -> '[4_SPACES]'"]
-        TokenIDs["Discrete Token IDs<br/>[842, 1024, 78, 12, 1890]"]
+        RawInput["🔤 Raw String:<br/>'def add(x, y):\n    return x + y'"]
+        RegexSplit["⚙️ Pre-Tokenization Regex<br/>(Split words, numbers, whitespace)"]
+        ByteStream["🔤 UTF-8 Byte Stream<br/>#91;0x64, 0x65, 0x66, 0x20, 0x20, 0x20, 0x20, ...#93;"]
+        BPEMerges["🗄️ Priority Merge Table Lookup<br/>Merge 'd'+'e'+'f' -> 'def'<br/>Merge 4 spaces -> '#91;4_SPACES#93;'"]
+        TokenIDs["🔤 Discrete Token IDs<br/>#91;842, 1024, 78, 12, 1890#93;"]
         RawInput --> RegexSplit --> ByteStream --> BPEMerges --> TokenIDs
     end
 
-    subgraph PrefillRegime ["1. Prompt Prefill (Compute-Bound)"]
+    subgraph PrefillRegime ["📄 1. Prompt Prefill (Compute-Bound)"]
         direction TB
-        AllTokens["All T_in Tokens Processed in Parallel"]
-        GEMM["GEMM Matrix-Matrix Multiply<br/>(Tensor Cores Saturated)"]
-        TTFTMetric["Metric: Time-To-First-Token (TTFT)<br/>Scaling: O(T_in) compute / O(T_in^2) attention"]
+        AllTokens["🔤 All T_in Tokens Processed in Parallel"]
+        GEMM["🔢 GEMM Matrix-Matrix Multiply<br/>(Tensor Cores Saturated)"]
+        TTFTMetric["🔤 Metric: Time-To-First-Token (TTFT)<br/>Scaling: O(T_in) compute / O(T_in^2) attention"]
         AllTokens --> GEMM --> TTFTMetric
     end
 
-    subgraph DecodeRegime ["2. Autoregressive Decode (Bandwidth-Bound)"]
+    subgraph DecodeRegime ["⚙️ 2. Autoregressive Decode (Bandwidth-Bound)"]
         direction TB
-        OneToken["Generate 1 Token Autoregressively"]
-        HBMStream["Stream ALL Weights from DRAM to SRAM<br/>(140 GB per step for 70B FP16)"]
-        TPOTMetric["Metric: Time-Per-Output-Token (TPOT)<br/>Scaling: O(1) step latency, O(T_out) total time"]
+        OneToken["🔤 Generate 1 Token Autoregressively"]
+        HBMStream["📡 Stream ALL Weights from DRAM to SRAM<br/>(140 GB per step for 70B FP16)"]
+        TPOTMetric["🔤 Metric: Time-Per-Output-Token (TPOT)<br/>Scaling: O(1) step latency, O(T_out) total time"]
         OneToken --> HBMStream --> TPOTMetric
     end
 

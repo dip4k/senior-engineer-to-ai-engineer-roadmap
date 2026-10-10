@@ -12,14 +12,14 @@ Architect and implement an enterprise-grade **Resilient Multi-Provider AI Gatewa
 
 ```mermaid
 flowchart TD
-    Scope["CAPSTONE ARCHITECTURAL SCOPE"]
+    Scope["⚙️ CAPSTONE ARCHITECTURAL SCOPE"]
     
-    C1["1. Dual-Tier Cache<br/>Exact SHA-256 + Semantic Vector"]
-    C2["2. Distributed Rate Limiter<br/>Two-Phase Token-Bucket (TPM / RPM)"]
-    C3["3. Tiered Model Fallback<br/>Primary -> Secondary -> Degraded"]
-    C4["4. SSE Token Streaming<br/>Server-Sent Events Protocol"]
-    C5["5. Cancellation Propagation<br/>Client Disconnect Aborts Upstream"]
-    C6["6. OpenTelemetry Tracing<br/>GenAI SemConv Spans & Metrics"]
+    C1["🔢 1. Dual-Tier Cache<br/>Exact SHA-256 + Semantic Vector"]
+    C2["🔤 2. Distributed Rate Limiter<br/>Two-Phase Token-Bucket (TPM / RPM)"]
+    C3["🧠 3. Tiered Model Fallback<br/>Primary -> Secondary -> Degraded"]
+    C4["🔤 4. SSE Token Streaming<br/>Server-Sent Events Protocol"]
+    C5["👤 5. Cancellation Propagation<br/>Client Disconnect Aborts Upstream"]
+    C6["📊 6. OpenTelemetry Tracing<br/>GenAI SemConv Spans & Metrics"]
     
     Scope --> C1
     Scope --> C2

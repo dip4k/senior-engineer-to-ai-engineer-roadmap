@@ -469,12 +469,12 @@
 
 ```mermaid
 flowchart TD
-    User["1. User Request (Angular / BFF)"]
-    Gateway["2. Security Gateway (Entra ID + PII Filter)"]
-    Router["3. AI Orchestrator (LangGraph Router)"]
-    RAG["4. RAG Engine (Azure AI Search)"]
-    MCP["5. MCP Tool Service (Enterprise APIs)"]
-    Review{"6. HITL Gate (Refund > \$500?)"}
+    User["👤 1. User Request (Angular / BFF)"]
+    Gateway["🔍 2. Security Gateway (Entra ID + PII Filter)"]
+    Router["🤖 3. AI Orchestrator (LangGraph Router)"]
+    RAG["🔍 4. RAG Engine (Azure AI Search)"]
+    MCP["🛠️ 5. MCP Tool Service (Enterprise APIs)"]
+    Review{"⚖️ 6. HITL Gate (Refund > \$500?)"}
 
     User --> Gateway
     Gateway --> Router

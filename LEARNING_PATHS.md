@@ -13,9 +13,9 @@ flowchart LR
     Start --> F["⚡ Fast Track<br/>~20 hrs · Tier 1 only"]
     Start --> E["🔧 Engineer Track<br/>~50 hrs · Tier 1 and 2"]
     Start --> A["🏛️ Architect Track<br/>~100 hrs · All tiers"]
-    F --> FG["Ship your first<br/>production AI feature"]
-    E --> EG["Own end-to-end AI<br/>platform engineering"]
-    A --> AG["Lead AI system design<br/>and pass system-design interviews"]
+    F --> FG["🚀 Ship your first<br/>production AI feature"]
+    E --> EG["⚙️ Own end-to-end AI<br/>platform engineering"]
+    A --> AG["✅ Lead AI system design<br/>and pass system-design interviews"]
 
     style Start stroke:#2563eb,stroke-width:2px
     style F stroke:#16a34a,stroke-width:2px
@@ -105,14 +105,14 @@ Reading phases out of order is possible but will leave gaps. Here is the minimal
 
 ```mermaid
 flowchart LR
-    P00["Phase 00<br/>Foundations"] --> P01["Phase 01<br/>Context"]
-    P01 --> P02["Phase 02<br/>Retrieval"]
-    P02 --> P03["Phase 03<br/>Tools"]
-    P03 --> P04["Phase 04<br/>Agents"]
-    P04 --> P05["Phase 05<br/>Security"]
-    P04 --> P06["Phase 06<br/>Evals"]
-    P06 --> P07["Phase 07<br/>Serving"]
-    P07 --> P08["Phase 08<br/>SDLC"]
+    P00["⚙️ Phase 00<br/>Foundations"] --> P01["📄 Phase 01<br/>Context"]
+    P01 --> P02["🔍 Phase 02<br/>Retrieval"]
+    P02 --> P03["🛠️ Phase 03<br/>Tools"]
+    P03 --> P04["⚙️ Phase 04<br/>Agents"]
+    P04 --> P05["⚙️ Phase 05<br/>Security"]
+    P04 --> P06["⚙️ Phase 06<br/>Evals"]
+    P06 --> P07["⚙️ Phase 07<br/>Serving"]
+    P07 --> P08["⚙️ Phase 08<br/>SDLC"]
 
     style P00 stroke:#2563eb,stroke-width:2px
     style P04 stroke:#7c3aed,stroke-width:2px

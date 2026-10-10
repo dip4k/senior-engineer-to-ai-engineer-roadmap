@@ -178,23 +178,23 @@ Modern vector databases (Qdrant, Milvus, Weaviate, Pinecone, Faiss) bypass coord
 
 ```mermaid
 flowchart TD
-    subgraph Ingestion ["Offline Ingestion Pipeline"]
-        RawDoc["Raw Document Text"] --> EmbedModel["Embedding Model<br/>(e.g., text-embedding-3-small)"]
-        EmbedModel --> RawVec["Raw Vector v<br/>[1536-dim, ||v|| != 1.0]"]
-        RawVec --> L2Norm["L2 Normalization Stage<br/>v_norm = v / sqrt(Σ v_i^2)"]
-        L2Norm --> UnitVec["Unit Vector v_norm<br/>[1536-dim, ||v_norm|| == 1.0]"]
-        UnitVec --> IndexHNSW["HNSW Graph Index<br/>(Stores Unit Vectors)"]
+    subgraph Ingestion ["🚀 Offline Ingestion Pipeline"]
+        RawDoc["📄 Raw Document Text"] --> EmbedModel["🧠 Embedding Model<br/>(e.g., text-embedding-3-small)"]
+        EmbedModel --> RawVec["🔢 Raw Vector v<br/>#91;1536-dim, ||v|| != 1.0#93;"]
+        RawVec --> L2Norm["⚙️ L2 Normalization Stage<br/>v_norm = v / sqrt(Σ v_i^2)"]
+        L2Norm --> UnitVec["🔢 Unit Vector v_norm<br/>#91;1536-dim, ||v_norm|| == 1.0#93;"]
+        UnitVec --> IndexHNSW["🗄️ HNSW Graph Index<br/>(Stores Unit Vectors)"]
     end
 
-    subgraph QueryPath ["Online Low-Latency Query Execution"]
-        Query["User Query"] --> EmbedQuery["Embedding Model"]
-        EmbedQuery --> RawQ["Raw Query Vector q"]
-        RawQ --> L2NormQ["L2 Normalization<br/>q_norm = q / ||q||"]
-        L2NormQ --> SIMD["SIMD / Tensor Core FMA Engine"]
+    subgraph QueryPath ["🔍 Online Low-Latency Query Execution"]
+        Query["👤 User Query"] --> EmbedQuery["🧠 Embedding Model"]
+        EmbedQuery --> RawQ["🔢 Raw Query Vector q"]
+        RawQ --> L2NormQ["⚙️ L2 Normalization<br/>q_norm = q / ||q||"]
+        L2NormQ --> SIMD["🔢 SIMD / Tensor Core FMA Engine"]
         IndexHNSW --> SIMD
-        SIMD -->|"Dot Product: q_norm · v_norm<br/>(Single FMA Instruction)"| Scores["Similarity Scores<br/>Range: [-1.0, 1.0]"]
-        Scores --> MathEquiv["Mathematical Equivalence Gate<br/>||u - v||^2 = 2 - 2(u · v)"]
-        MathEquiv --> TopK["Top-K Ranked Results<br/>(Identical L2, Cosine, & IP Rank)"]
+        SIMD -->|"Dot Product: q_norm · v_norm<br/>(Single FMA Instruction)"| Scores["📊 Similarity Scores<br/>Range: #91;-1.0, 1.0#93;"]
+        Scores --> MathEquiv["⚖️ Mathematical Equivalence Gate<br/>||u - v||^2 = 2 - 2(u · v)"]
+        MathEquiv --> TopK["🎯 Top-K Ranked Results<br/>(Identical L2, Cosine, & IP Rank)"]
     end
 
     style Ingestion fill:#f3e5f5,stroke:#7b1fa2,color:#4a148c

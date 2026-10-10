@@ -325,6 +325,19 @@ Employer contributions count directly toward the annual statutory maximum limit.
 └─────────────────────────┴──────────────┴──────────────┴──────────────┴──────────────┴──────────────┴──────────────┘
 ```
 
+#### 8.1 Control-Flow Taxonomy: Iterative RAG vs. Corrective RAG (CRAG) vs. Agentic RAG
+
+In senior architectural discussions, candidates must clearly decouple how retrieval control flow is executed:
+
+| Architectural Dimension | Iterative / Recursive RAG | Corrective RAG (CRAG) | Agentic RAG |
+|---|---|---|---|
+| **Control Flow** | **Predefined Sequential Loop:** Fixed multi-pass pipeline (retrieve A → extract entity B → retrieve B). | **Evaluator-Gated Branching:** Deterministic dual-threshold confidence gates (Correct / Ambiguous / Incorrect). | **Dynamic Tool Loop:** Open-ended reasoning loop where retrieval is an invoked tool among many. |
+| **Retrieval Steps** | Repeated according to static pipeline code until a stopping condition is reached. | Triggered only if initial retrieval confidence drops below `alpha`. | Decided dynamically at runtime based on intermediate scratchpad observations. |
+| **Source Selection** | Typically pre-configured (internal vector index). | Internal index with calibrated external web or secondary fallback. | Dynamic across document search, SQL warehouses, web APIs, and knowledge graphs. |
+| **Predictability & SLAs** | **High:** Bounded number of hops (e.g., max 2–3 passes); predictable p95 latency. | **High:** Max 1 retrieval pass plus 1 optional fallback pass. | **Low:** Non-deterministic execution paths; variable latency and token spend. |
+| **Budget & Cost Control** | Easy to bound via static loop counters. | Bounded by evaluator evaluation compute + fallback call. | Requires explicit runtime guardrails: token budget decay, max turn limits, loop circuit breakers. |
+| **Optimal Enterprise Fit** | Known multi-hop document chains (e.g., Contract → Amendment → Exception rider). | Mission-critical QA where internal coverage might be incomplete or ambiguous. | Open-ended investigation tasks (e.g., Fraud triage across CRM, bank logs, and policies). |
+
 ---
 
 ### 9. Common Misconceptions

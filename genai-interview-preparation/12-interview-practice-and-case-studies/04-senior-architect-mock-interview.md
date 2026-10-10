@@ -94,17 +94,17 @@
 > Embedding tokenizers break these strings into fragmented subwords, scattering their semantic vector representations into generic financial concept clusters.
 >
 > **The Solution: Parallel Hybrid Search Architecture**:
->
-> ```mermaid
-> flowchart LR
->     Query["User Query + JWT"] --> PreFilter["Hard Metadata Pre-Filter\n(Tenant_ID + ACL + Active_Version)"]
->     PreFilter --> Dense["📐 Dense Vector Search\n(HNSW Cluster, efSearch=64)"]
->     PreFilter --> Sparse["🔤 Sparse Lexical Search\n(OpenSearch BM25 Cluster)"]
->     Dense --> Fused["🎯 Reciprocal Rank Fusion (RRF, k=60)\nMerge Top 100 Candidates"]
->     Sparse --> Fused
->     Fused --> Rerank["🔬 Cross-Encoder Reranker\n(Top 40 Candidates -> Top 3)"]
-> ```
->
+
+```mermaid
+flowchart LR
+    Query["👤 User Query + JWT"] --> PreFilter["🔍 Hard Metadata Pre-Filter<br/>(Tenant_ID + ACL + Active_Version)"]
+    PreFilter --> Dense["📐 Dense Vector Search<br/>(HNSW Cluster, efSearch=64)"]
+    PreFilter --> Sparse["🔤 Sparse Lexical Search<br/>(OpenSearch BM25 Cluster)"]
+    Dense --> Fused["🎯 Reciprocal Rank Fusion (RRF, k=60)<br/>Merge Top 100 Candidates"]
+    Sparse --> Fused
+    Fused --> Rerank["🔬 Cross-Encoder Reranker<br/>(Top 40 Candidates -> Top 3)"]
+```
+
 > **Index Topology & Parameter Tuning:**
 > 1. **Tenant-Partitioned HNSW:** The vector cluster is partitioned by `tenant_id`. Public regulations reside on a shared read-replica shard; private corporate policies reside on isolated tenant shards. Queries route only to the tenant's specific partition and the public shard, scaling cluster QPS linearly.
 > 2. **HNSW Parameter Tuning:** We set `M = 32` (build-time edges per node) and `efConstruction = 200`. At query time, we set **`efSearch = 64`**, which delivers **~97% search recall in ~8ms**, leaving ample latency budget for reranking.

@@ -127,13 +127,13 @@ Why is vector search alone inadequate for enterprise workloads?
 flowchart TD
     Q["🔍 User Query"] --> Dense["📐 Dense Vector Search (HNSW)"]
     Q --> Sparse["🔤 Sparse Lexical Search (BM25)"]
-    Dense --> TopDense["Top 100 Dense Candidates"]
-    Sparse --> TopSparse["Top 100 Sparse Candidates"]
+    Dense --> TopDense["🎯 Top 100 Dense Candidates"]
+    Sparse --> TopSparse["🎯 Top 100 Sparse Candidates"]
     TopDense --> RRF["🔀 Reciprocal Rank Fusion (RRF)"]
     TopSparse --> RRF
-    RRF --> TopFused["Top 50 Fused Candidates"]
+    RRF --> TopFused["🎯 Top 50 Fused Candidates"]
     TopFused --> Rerank["🎯 Cross-Encoder Reranker"]
-    Rerank --> TopFinal["Top 5 Precision Contexts"]
+    Rerank --> TopFinal["🎯 Top 5 Precision Contexts"]
 
     style Q fill:#e8f5e9,stroke:#2e7d32,color:#1b5e20
     style Dense fill:#e3f2fd,stroke:#1565c0,color:#0d47a1

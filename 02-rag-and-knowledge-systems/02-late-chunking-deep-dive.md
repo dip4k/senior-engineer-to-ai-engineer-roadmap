@@ -98,7 +98,7 @@ flowchart TD
     subgraph Late_Chunking["✨ LATE CHUNKING: DOCUMENT-LEVEL CONTEXTUALIZATION"]
         Doc["📄 Full Document (8,192 tokens)<br>'OmniCorp is Vendor ... Vendor indemnifies Client'"]
         Doc --> FullEncoder["🧠 Single Long-Context Forward Pass<br>(Full Bidirectional Attention across all tokens)"]
-        FullEncoder --> TokenMatrix["📊 Contextualized Token Matrix H<br>Shape: [Seq_Length x Dimension]"]
+        FullEncoder --> TokenMatrix["📊 Contextualized Token Matrix H<br>Shape: #91;Seq_Length x Dimension#93;"]
         
         TokenMatrix --> Span1["📐 Span 1: Tokens 0–142<br>(Entity Definitions)"]
         TokenMatrix --> Span2["📐 Span 2: Tokens 143–310<br>(Indemnity Clause)"]

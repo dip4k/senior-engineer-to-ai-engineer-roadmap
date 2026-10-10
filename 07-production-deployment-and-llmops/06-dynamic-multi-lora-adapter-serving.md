@@ -122,11 +122,11 @@ flowchart TD
 
 ```mermaid
 flowchart LR
-    Batch["Input Batch X"] --> BaseGEMM["1. Unified Base GEMM<br/>Y_base = X × W_0"]
-    Batch --> SegGEMM["2. Segmented LoRA GEMM<br/>Y_lora = X_i × (B_i × A_i)"]
-    BaseGEMM --> Add["3. Additive Sum<br/>Y = Y_base + Y_lora"]
+    Batch["📄 Input Batch X"] --> BaseGEMM["🔢 1. Unified Base GEMM<br/>Y_base = X × W_0"]
+    Batch --> SegGEMM["🔢 2. Segmented LoRA GEMM<br/>Y_lora = X_i × (B_i × A_i)"]
+    BaseGEMM --> Add["⚙️ 3. Additive Sum<br/>Y = Y_base + Y_lora"]
     SegGEMM --> Add
-    Add --> Out["Output Tokens"]
+    Add --> Out["🔤 Output Tokens"]
 
     style Batch stroke:#2563eb,stroke-width:2px,fill:none
     style BaseGEMM stroke:#16a34a,stroke-width:2px,fill:none

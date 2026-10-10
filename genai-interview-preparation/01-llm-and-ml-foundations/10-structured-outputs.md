@@ -185,24 +185,24 @@ Instead of running GPU forward passes (which consume 15–25ms per token on mode
 
 ```mermaid
 flowchart TD
-    subgraph AOT ["1. Ahead-of-Time Schema Compilation"]
-        P["Pydantic Schema\n(Type Contract)"] --> C["Schema-to-Grammar\nCompiler (EBNF)"]
-        C --> A["Pushdown Automaton\n(State Machine Graph)"]
-        A --> B["Vocabulary Bitmask Index\n(128k Token Bitmaps)"]
+    subgraph AOT ["⚙️ 1. Ahead-of-Time Schema Compilation"]
+        P["📄 Pydantic Schema\n(Type Contract)"] --> C["⚙️ Schema-to-Grammar\nCompiler (EBNF)"]
+        C --> A["⚙️ Pushdown Automaton\n(State Machine Graph)"]
+        A --> B["🗄️ Vocabulary Bitmask Index\n(128k Token Bitmaps)"]
     end
 
-    subgraph Runtime ["2. Runtime Generation & Token Jumping"]
-        S["Current Automaton State s_t"] --> J{"Deterministic\nTransition?"}
-        J -- "Yes (Literal String)" --> TJ["TOKEN JUMPING\nDirect KV-Cache Append (0ms)"]
-        TJ --> UpState["Advance State s_{t+1}"]
+    subgraph Runtime ["🔤 2. Runtime Generation & Token Jumping"]
+        S["⚙️ Current Automaton State s_t"] --> J{"⚙️ Deterministic\nTransition?"}
+        J -- "Yes (Literal String)" --> TJ["🔤 TOKEN JUMPING\nDirect KV-Cache Append (0ms)"]
+        TJ --> UpState["⚙️ Advance State s_{t+1}"]
         
-        J -- "No (Probabilistic Value)" --> FWD["LLM Forward Pass\nRaw Logits z in R^V"]
-        FWD --> MASK["Apply Bitmask Kernel\nz'_i = -inf for invalid"]
-        MASK --> SM["Constrained Softmax\n& Token Sampling"]
+        J -- "No (Probabilistic Value)" --> FWD["✅ LLM Forward Pass\nRaw Logits z in R^V"]
+        FWD --> MASK["⚙️ Apply Bitmask Kernel\nz'_i = -inf for invalid"]
+        MASK --> SM["🔤 Constrained Softmax\n& Token Sampling"]
         SM --> UpState
-        UpState --> Term{"Terminal State\nReached?"}
+        UpState --> Term{"⚙️ Terminal State\nReached?"}
         Term -- "No" --> S
-        Term -- "Yes" --> Emit["Emit 100% Valid JSON Object"]
+        Term -- "Yes" --> Emit["✅ Emit 100% Valid JSON Object"]
     end
 
     style AOT fill:#e3f2fd,stroke:#1565c0,color:#0d47a1

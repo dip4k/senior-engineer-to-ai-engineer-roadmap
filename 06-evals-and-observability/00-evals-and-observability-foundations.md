@@ -112,10 +112,10 @@ Production teams evaluate AI applications across three distinct planes:
 
 ```mermaid
 flowchart TD
-    subgraph Planes["Three Testing Planes"]
-        P1["Plane 1: Deterministic Code Gate<br/>CPU Assertions • Cost: $0.00 • Latency: &lt;1ms"]
-        P2["Plane 2: Semantic Model Eval<br/>LLM-as-a-Judge • Binary Rubrics • G-Eval"]
-        P3["Plane 3: Production Telemetry<br/>Distributed Traces • Token Golden Signals • Drift"]
+    subgraph Planes["🛡️ Three Testing Planes"]
+        P1["⚡ Plane 1: Deterministic Code Gate<br/>CPU Assertions • Cost: $0.00 • Latency: &lt;1ms"]
+        P2["⚖️ Plane 2: Semantic Model Eval<br/>LLM-as-a-Judge • Binary Rubrics • G-Eval"]
+        P3["📊 Plane 3: Production Telemetry<br/>Distributed Traces • Token Golden Signals • Drift"]
         
         P1 -->|"Passes Schema"| P2
         P2 -->|"Passes Rubrics"| P3
@@ -137,10 +137,10 @@ Evaluation is not a one-time gate before launch. It is a continuous operational 
 
 ```mermaid
 flowchart LR
-    A["1. Production Traces<br/>Logs • Thumbs Down • Spans"] --> B["2. Anomaly Harvesting<br/>Quarantine Outliers"]
-    B --> C["3. Golden Dataset<br/>Versioned JSONL Benchmarks"]
-    C --> D["4. CI/CD Eval Gate<br/>Block Regressing PRs"]
-    D --> E["5. Production Release<br/>Monitored Live Traffic"]
+    A["📡 1. Production Traces<br/>Logs • Thumbs Down • Spans"] --> B["🔍 2. Anomaly Harvesting<br/>Quarantine Outliers"]
+    B --> C["📦 3. Golden Dataset<br/>Versioned JSONL Benchmarks"]
+    C --> D["🛑 4. CI/CD Eval Gate<br/>Block Regressing PRs"]
+    D --> E["🚀 5. Production Release<br/>Monitored Live Traffic"]
     E --> A
 
     classDef default stroke:#4b5563,stroke-width:2px,fill:none;

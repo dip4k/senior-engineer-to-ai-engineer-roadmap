@@ -153,22 +153,22 @@ logits_masked(v) = -infinity   if v not in ValidNextTokens(State_t, CFG)
 
 ```mermaid
 flowchart TD
-    subgraph Ingestion_Build_Time["Build-Time: Schema Compilation & Catalog Indexing"]
-        A["Enterprise OpenAPI 3.1 Spec"] --> B["Recursive $ref Dereferencer\n& Cycle Breaker"]
-        B --> C["Strictness Compiler\n(additionalProperties: false, required, nullable)"]
-        C --> D["Parameter Location Map\n(Path, Query, Header, Body)"]
-        C --> E["Tool Catalog Store\n(Hybrid BM25 + Vector Index)"]
+    subgraph Ingestion_Build_Time["🗄️ Build-Time: Schema Compilation & Catalog Indexing"]
+        A["📄 Enterprise OpenAPI 3.1 Spec"] --> B["🔄 Recursive $ref Dereferencer\n& Cycle Breaker"]
+        B --> C["⚙️ Strictness Compiler\n(additionalProperties: false, required, nullable)"]
+        C --> D["🔍 Parameter Location Map\n(Path, Query, Header, Body)"]
+        C --> E["🛠️ Tool Catalog Store\n(Hybrid BM25 + Vector Index)"]
     end
 
-    subgraph Runtime_Query_Loop["Runtime: Tool RAG & Execution Loop"]
-        U["User Prompt / Goal"] --> F["Intent Embedder & Hybrid Retriever"]
+    subgraph Runtime_Query_Loop["🛠️ Runtime: Tool RAG & Execution Loop"]
+        U["👤 User Prompt / Goal"] --> F["⚙️ Intent Embedder & Hybrid Retriever"]
         E -.->|Index Search| F
-        F -->|Top-5 Schemas| G["LLM Request Payload\n(~1,750 tokens)"]
-        G --> H["LLM Inference Engine\n(CFG Logit-Masked Sampling)"]
-        H -->|Validated JSON Arguments| I["Parameter Marshaller"]
+        F -->|Top-5 Schemas| G["🧠 LLM Request Payload\n(~1,750 tokens)"]
+        G --> H["🧠 LLM Inference Engine\n(CFG Logit-Masked Sampling)"]
+        H -->|Validated JSON Arguments| I["⚙️ Parameter Marshaller"]
         D -.->|Location Rules| I
-        I -->|HTTP Request\nPath + Query + JSON Body| J["Enterprise Microservice"]
-        J -->|JSON Response| K["Observation Formatter"]
+        I -->|HTTP Request\nPath + Query + JSON Body| J["⚙️ Enterprise Microservice"]
+        J -->|JSON Response| K["⚙️ Observation Formatter"]
         K -->|Context Append| G
     end
 

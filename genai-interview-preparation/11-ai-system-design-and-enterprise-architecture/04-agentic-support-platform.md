@@ -216,13 +216,13 @@ When escalation is triggered (frustration detected, complex multi-item return, o
 
 ```mermaid
 flowchart TD
-    subgraph Ingestion ["Omnichannel Ingestion & Security DMZ"]
+    subgraph Ingestion ["🛡️ Omnichannel Ingestion & Security DMZ"]
         C1["📱 Customer (Web/App/Email)"] -->|"WebSocket / HTTPS"| GW["🛡️ API Gateway & Auth Guard"]
         GW -->|"Untrusted Text & Attachments"| QR["🔒 Quarantined Reader LLM"]
         QR -->|"Strict JSON Extraction"| PVAL["✅ Pydantic v2 Schema Validator"]
     end
 
-    subgraph Orchestration ["Agent Core & Policy Gate"]
+    subgraph Orchestration ["⚖️ Agent Core & Policy Gate"]
         PVAL -->|"Sanitized Context"| PLAN["🧠 Privileged Action Planner"]
         PLAN -->|"Proposed Tool Call"| POL{"⚖️ ABAC Policy Engine"}
         POL -->|"Safe Read (CRM)"| T_READ["📖 CRM / Order Read Service"]
@@ -232,13 +232,13 @@ flowchart TD
         T_WRITE --> PLAN
     end
 
-    subgraph State ["Durable Distributed Persistence"]
+    subgraph State ["⚙️ Durable Distributed Persistence"]
         GW <-->|"Fast Session Cache"| REDIS[("⚡ Redis Cluster")]
         PLAN -->|"WAL Event Log"| PG[("🐘 PostgreSQL WAL Store")]
         HITL <-->|"Resume with Auth Token"| PG
     end
 
-    subgraph Egress ["Client Delivery & Escalation"]
+    subgraph Egress ["👤 Client Delivery & Escalation"]
         PLAN -->|"Grounded Stream"| GW
         HITL -->|"Live Human Takeover"| C1
     end

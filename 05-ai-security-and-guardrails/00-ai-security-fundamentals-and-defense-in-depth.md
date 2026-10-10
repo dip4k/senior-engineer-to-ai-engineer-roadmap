@@ -70,15 +70,15 @@ The cook reads the scroll from top to bottom. The cook does not know who wrote w
 
 ```mermaid
 flowchart LR
-    subgraph Traditional["Deterministic System"]
-        Code["Compiled Program (Code)"] --> CPU["CPU Execution"]
-        Data["User Data (Passive)"] --> CPU
+    subgraph Traditional["⚙️ Deterministic System"]
+        Code["📄 Compiled Program (Code)"] --> CPU["⚙️ CPU Execution"]
+        Data["👤 User Data (Passive)"] --> CPU
     end
 
-    subgraph Transformer["Language Model"]
-        Prompt["System Prompt (Code)"] --> Stream["Unified Token Stream"]
-        Input["User Input (Data)"] --> Stream
-        Stream --> Attention["Self-Attention Matrix"]
+    subgraph Transformer["🧠 Language Model"]
+        Prompt["📄 System Prompt (Code)"] --> Stream["🔤 Unified Token Stream"]
+        Input["👤 User Input (Data)"] --> Stream
+        Stream --> Attention["⚙️ Self-Attention Matrix"]
     end
 
     style Code stroke:#2563eb,stroke-width:2px

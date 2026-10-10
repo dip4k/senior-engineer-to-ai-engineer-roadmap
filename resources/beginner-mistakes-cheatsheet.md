@@ -6,7 +6,7 @@
 
 ```mermaid
 flowchart TD
-    subgraph PrototypePit["The Prototype Pit"]
+    subgraph PrototypePit["⚙️ The Prototype Pit"]
         P1["⚠️ Unbounded ReAct Agent Loops"]
         P2["💸 Uncached \$30k Monthly Token Invoices"]
         P3["🔓 Free-form SQL Prompt Injection"]
@@ -15,7 +15,7 @@ flowchart TD
 
     PrototypePit -- "ENGINEERING HARNESS AND DISCIPLINE" --> ProdReady
 
-    subgraph ProdReady["PRODUCTION-GRADE AI ARCHITECTURE"]
+    subgraph ProdReady["🚀 PRODUCTION-GRADE AI ARCHITECTURE"]
         R1["⚙️ Deterministic DAGs and State Machines"]
         R2["⚡ KV-Cache Breakpoints and Discipline"]
         R3["🔒 AST Parameterized Queries and Replicas"]
@@ -105,12 +105,12 @@ Anthropic's seminal paper *"Building Effective Agents"* demonstrates that 90% of
 
 ```mermaid
 flowchart TD
-    subgraph AnthropicPatterns["The 5 Core Workflow Patterns"]
-        P1["1. Prompt Chaining\nStep A -> Step B -> Step C"]
-        P2["2. Routing\nClassifier -> Specialized Prompt A or B"]
-        P3["3. Parallelization\nSectioning or Voting across workers"]
-        P4["4. Orchestrator-Workers\nDynamic subtask dispatch with fixed gather"]
-        P5["5. Evaluator-Optimizer\nGenerator creates -> Critic reviews -> Loop (max N)"]
+    subgraph AnthropicPatterns["⚙️ The 5 Core Workflow Patterns"]
+        P1["📄 1. Prompt Chaining\nStep A -> Step B -> Step C"]
+        P2["📄 2. Routing\nClassifier -> Specialized Prompt A or B"]
+        P3["⚙️ 3. Parallelization\nSectioning or Voting across workers"]
+        P4["🤖 4. Orchestrator-Workers\nDynamic subtask dispatch with fixed gather"]
+        P5["🔄 5. Evaluator-Optimizer\nGenerator creates -> Critic reviews -> Loop (max N)"]
     end
 ```
 
@@ -256,8 +256,8 @@ Imagine you have a giant 500-page book with a golden bookmark at page 450. But b
 
 ```mermaid
 flowchart LR
-    subgraph TaintedCache["PREFIX TAINT (0% Cache Hit Rate)"]
-        T1["⏱️ [Dynamic Time/UUID]\n(Token 0-15) ❌ Changes every ms"] --> T2["📄 [Static 20,000 Token Docs]\n(Token 16-20,000) 💥 Entire Cache Miss!"]
+    subgraph TaintedCache["✅ PREFIX TAINT (0% Cache Hit Rate)"]
+        T1["⏱️ #91;Dynamic Time/UUID#93;\n(Token 0-15) ❌ Changes every ms"] --> T2["📄 #91;Static 20,000 Token Docs#93;\n(Token 16-20,000) 💥 Entire Cache Miss!"]
     end
 ```
 
@@ -278,8 +278,8 @@ Always structure prompts into two immutable zones:
 
 ```mermaid
 flowchart LR
-    subgraph CleanCache["Optimized Prefix (90% Cache Hit)"]
-        C1["📄 [Static 20,000 Token Docs]\n(Token 0-20,000) ✅ 100% Cache HIT"] --> C2["⚡ [Dynamic Date and User Query]\n(Tail Tokens) ⚡ Only prefill delta"]
+    subgraph CleanCache["✅ Optimized Prefix (90% Cache Hit)"]
+        C1["📄 #91;Static 20,000 Token Docs#93;\n(Token 0-20,000) ✅ 100% Cache HIT"] --> C2["⚡ #91;Dynamic Date and User Query#93;\n(Tail Tokens) ⚡ Only prefill delta"]
     end
 ```
 
@@ -493,7 +493,7 @@ Imagine you are building a bridge for cars. To test if the bridge is safe, the b
 
 ```mermaid
 flowchart TD
-    subgraph EvalPyramid["The Production Evaluation Pyramid"]
+    subgraph EvalPyramid["🚀 The Production Evaluation Pyramid"]
         E1["⚡ Tier 1: Deterministic Assertions\nSchema validation, regex, latency < 800ms, token limits, banned words"]
         E2["🧠 Tier 2: Model-Graded Evals\nG-Eval rubrics, answer relevance, hallucination detection, citation faithfulness"]
         E3["📊 Tier 3: Production Telemetry and HITL\nUser thumbs up/down, retry rates, latency P99, CSAT correlation"]
@@ -572,12 +572,12 @@ Use an abstracted gateway router (or tools like LiteLLM / Portkey) with automati
 
 ```mermaid
 flowchart LR
-    AppRequest["Application Request"] --> Router{"Resilience Gateway"}
-    Router -- "Primary (Try 1)" --> OpenAI["Provider 1: OpenAI (GPT-4.5 / o3)"]
+    AppRequest["⚙️ Application Request"] --> Router{"📡 Resilience Gateway"}
+    Router -- "Primary (Try 1)" --> OpenAI["🧠 Provider 1: OpenAI (GPT-4.5 / o3)"]
     OpenAI -. "503 Outage / 429 Limit" .-> Router
-    Router -- "Failover (150ms)" --> Anthropic["Provider 2: Anthropic (Claude 3.5)"]
+    Router -- "Failover (150ms)" --> Anthropic["🧠 Provider 2: Anthropic (Claude 3.5)"]
     Anthropic -. "Circuit Trip" .-> Router
-    Router -- "Emergency Fallback" --> Gemini["Provider 3: Google (Gemini Flash)"]
+    Router -- "Emergency Fallback" --> Gemini["🧠 Provider 3: Google (Gemini Flash)"]
 ```
 
 ```python
@@ -718,7 +718,7 @@ Research by Liu et al. (*"Lost in the Middle: How Language Models Use Long Conte
 
 ```mermaid
 xychart-beta
-    title "LLM Retrieval Accuracy across Prompt Positions (The U-Curve)"
+    title "📉 LLM Retrieval Accuracy across Prompt Positions (The U-Curve)"
     x-axis ["Start (0-10%)", "Early (20%)", "Middle (50%)", "Late (80%)", "End (90-100%)"]
     y-axis "Accuracy %" 0 --> 100
     line [94, 82, 48, 76, 92]
@@ -791,10 +791,10 @@ Imagine you want your student to know today's weather forecast.
 
 ```mermaid
 flowchart TD
-    Decision{"What are you trying to accomplish?"}
-    Decision -- "Teach facts, fresh documents, access-controlled data" --> RAG["Use RAG\n(Vector Search + Keyword Hybrid)"]
-    Decision -- "Enforce rare output syntax or custom vocabulary" --> FT["Fine-Tune a Small Model\n(LoRA / QLoRA)"]
-    Decision -- "Both: Complex syntax over private enterprise data" --> Hybrid["Hybrid Architecture:\nFine-Tune for Style/Tool Syntax\n+ RAG for Factual Grounding"]
+    Decision{"⚙️ What are you trying to accomplish?"}
+    Decision -- "Teach facts, fresh documents, access-controlled data" --> RAG["🔢 Use RAG\n(Vector Search + Keyword Hybrid)"]
+    Decision -- "Enforce rare output syntax or custom vocabulary" --> FT["🧠 Fine-Tune a Small Model\n(LoRA / QLoRA)"]
+    Decision -- "Both: Complex syntax over private enterprise data" --> Hybrid["🛠️ Hybrid Architecture:\nFine-Tune for Style/Tool Syntax\n+ RAG for Factual Grounding"]
 ```
 
 ### 📌 One-Liner Takeaway
@@ -838,12 +838,12 @@ def get_answer(query: str):
 
 ```mermaid
 flowchart TD
-    UserQuery["User Query\n'How do I change my password?'"] --> Embed["Fast Embedding Model (5ms)"]
-    Embed --> VectorCache[("Redis Vector Semantic Cache")]
+    UserQuery["👤 User Query\n'How do I change my password?'"] --> Embed["🧠 Fast Embedding Model (5ms)"]
+    Embed --> VectorCache[("🗄️ Redis Vector Semantic Cache")]
     VectorCache -- "Cosine Similarity >= 0.94 (CACHE HIT)" --> ReturnCached["⚡ Return Cached Answer\n(12ms latency, 0 USD token cost)"]
-    VectorCache -- "Cosine Similarity < 0.94 (CACHE MISS)" --> CallLLM["Call Upstream LLM (1,500ms)"]
-    CallLLM --> SaveCache["Write Response to Semantic Cache (TTL: 24h)"]
-    SaveCache --> ReturnFresh["Return Fresh Answer to User"]
+    VectorCache -- "Cosine Similarity < 0.94 (CACHE MISS)" --> CallLLM["🧠 Call Upstream LLM (1,500ms)"]
+    CallLLM --> SaveCache["⚡ Write Response to Semantic Cache (TTL: 24h)"]
+    SaveCache --> ReturnFresh["👤 Return Fresh Answer to User"]
 ```
 
 ```python
@@ -898,7 +898,7 @@ Research shows that LLM tool selection accuracy degrades precipitously when an a
 
 ```mermaid
 xychart-beta
-    title "Agent Tool Selection Accuracy vs Tool Count"
+    title "📉 Agent Tool Selection Accuracy vs Tool Count"
     x-axis ["5 Tools", "10 Tools", "20 Tools", "50 Tools", "100+ Tools"]
     y-axis "Selection Accuracy %" 0 --> 100
     line [98, 94, 78, 42, 18]
@@ -912,9 +912,9 @@ Instead of passing 100 tools on every request:
 
 ```mermaid
 flowchart TD
-    UserPrompt["User: 'Restart container pod-xyz'"] --> ToolRAG["Tool Vector Index (150 tools)"]
-    ToolRAG -- "Semantic Retrieval (Top 3)" --> FilteredTools["Injected Tools:\n1. restart_pod\n2. get_pod_status\n3. view_pod_logs"]
-    FilteredTools --> Agent["Focused Agent Execution\n(98% Tool Accuracy, Low Prefill Cost)"]
+    UserPrompt["👤 User: 'Restart container pod-xyz'"] --> ToolRAG["🛠️ Tool Vector Index (150 tools)"]
+    ToolRAG -- "Semantic Retrieval (Top 3)" --> FilteredTools["🛠️ Injected Tools:\n1. restart_pod\n2. get_pod_status\n3. view_pod_logs"]
+    FilteredTools --> Agent["🤖 Focused Agent Execution\n(98% Tool Accuracy, Low Prefill Cost)"]
 ```
 
 ```python
@@ -976,7 +976,7 @@ Treat your context window as a **strictly allocated financial budget**:
 
 ```mermaid
 flowchart TD
-    subgraph ContextBudget["128k Context Window Allocation"]
+    subgraph ContextBudget["📄 128k Context Window Allocation"]
         B1["⚙️ 1. System Prompt and Tool Schemas: 15% (19,200 tokens)"]
         B2["📚 2. Retrieved RAG Context: 45% (57,600 tokens)"]
         B3["💬 3. Sliding Conversation History: 25% (32,000 tokens)"]
@@ -1041,9 +1041,9 @@ Instead of physically hunting down every vector fragment across multiple storage
 sequenceDiagram
     autonumber
     actor User as EU Customer
-    participant App as AI Memory Service
-    participant KMS as AWS KMS / Key Vault
-    participant VectorDB as Shared Vector Store
+    participant App as 💾 AI Memory Service
+    participant KMS as 🔒 AWS KMS / Key Vault
+    participant VectorDB as 🗄️ Shared Vector Store
 
     User->>App: "Right to be Forgotten" Request (GDPR Art. 17)
     App->>KMS: Permanently Destroy User DEK (Key ID: user_dek_9981)
@@ -1113,11 +1113,11 @@ All production AI integrations must implement:
 
 ```mermaid
 stateDiagram-v2
-    [*] --> Closed
-    Closed --> Open: Failure Rate > 50%
-    Open --> HalfOpen: Cooldown Timer (30s)
-    HalfOpen --> Closed: Probe Request Succeeds
-    HalfOpen --> Open: Probe Request Fails
+    [*] --> Closed: 🟢 Normal Health
+    Closed --> Open: 🚨 Failure Rate > 50%
+    Open --> HalfOpen: ⏳ Cooldown Timer (30s)
+    HalfOpen --> Closed: ✅ Probe Request Succeeds
+    HalfOpen --> Open: ❌ Probe Request Fails
 ```
 
 #### Production Python Implementation (using `tenacity`)

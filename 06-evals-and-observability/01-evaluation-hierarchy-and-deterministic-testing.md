@@ -56,7 +56,7 @@ Think of evaluation as an **inverted filtering funnel** or a **multi-stage compi
 
 ```mermaid
 flowchart TD
-    Raw["Raw Model Generation Output"] --> L1["Level 1: Deterministic Code Gate<br/>• Pydantic v2 Schemas<br/>• Regex Bounds<br/>• Latency and Token Ceilings<br/>• Code/SQL AST Parse"]
+    Raw["📄 Raw Model Generation Output"] --> L1["⚡ Level 1: Deterministic Code Gate<br/>• Pydantic v2 Schemas<br/>• Regex Bounds<br/>• Latency and Token Ceilings<br/>• Code/SQL AST Parse"]
     
     L1 -->|"Passes Level 1 (Cost: $0.00, Latency: &lt;1ms)"| L2["Level 2: Model-Based Evals (LLM Judge)<br/>• Binary Groundedness Rubrics<br/>• G-Eval CoT Reasoning<br/>• Pairwise Calibration"]
     
@@ -339,11 +339,11 @@ In a production evaluation pipeline, Level 1 assertions emit standardized metric
 ```mermaid
 sequenceDiagram
     autonumber
-    participant CI as CI/CD Test Runner
-    participant Agent as Target AI Agent
-    participant L1 as Level 1 Assertion Gate
-    participant OTel as OpenTelemetry Collector
-    participant L2 as Level 2 LLM Judge
+    participant CI as ⚙️ CI/CD Test Runner
+    participant Agent as 🤖 Target AI Agent
+    participant L1 as ⚡ Level 1 Assertion Gate
+    participant OTel as 📊 OpenTelemetry Collector
+    participant L2 as ⚖️ Level 2 LLM Judge
 
     CI->>Agent: Execute test case (Prompt + Tools)
     Agent-->>CI: Return Raw Output + Latency + Token Usage

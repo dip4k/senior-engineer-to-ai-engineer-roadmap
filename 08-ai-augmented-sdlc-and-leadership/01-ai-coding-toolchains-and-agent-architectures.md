@@ -45,7 +45,7 @@ To understand modern AI coding toolchains, compare their physical deployment loc
 
 ```mermaid
 flowchart TD
-    subgraph FormFactors["THREE AI CODING FORM FACTORS"]
+    subgraph FormFactors["⚙️ THREE AI CODING FORM FACTORS"]
         IDE["✈️ 1. IDE Shadow Workspace<br>(Cursor, Windsurf)"]
         CLI["🔧 2. Standalone Terminal CLI<br>(Claude Code)"]
         Cloud["🏭 3. Ephemeral Cloud Sandbox<br>(OpenAI Codex, Copilot Agent)"]
@@ -71,7 +71,7 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-    User["👤 Developer Prompt"] --> Engine{"Form Factor Router"}
+    User["👤 Developer Prompt"] --> Engine{"⚙️ Form Factor Router"}
     Engine -->|"In-Editor Diff"| IDE_Node["💻 IDE Shadow Workspace<br>Stages virtual buffers before disk write"]
     Engine -->|"Shell Autonomy"| CLI_Node["⚡ Standalone CLI Agent<br>Runs local bash, git, compilers in loop"]
     Engine -->|"Background PR"| Cloud_Node["☁️ Cloud VM Sandbox<br>Ephemeral container clones repo & runs CI"]

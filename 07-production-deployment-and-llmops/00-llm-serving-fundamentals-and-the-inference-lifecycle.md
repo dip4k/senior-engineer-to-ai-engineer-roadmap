@@ -79,16 +79,16 @@ This naive implementation triggers three critical production failures:
 
 ```mermaid
 flowchart LR
-    subgraph Prefill["1. Prefill Phase (Prompt)"]
+    subgraph Prefill["📄 1. Prefill Phase (Prompt)"]
         direction TB
-        P_In["Input Tokens<br/>[Prompt Context]"] --> P_GEMM["Parallel Matrix Math<br/>(Compute-Bound)"]
-        P_GEMM --> P_KV["Populate Initial<br/>KV Cache"]
+        P_In["🔤 Input Tokens<br/>#91;Prompt Context#93;"] --> P_GEMM["🔢 Parallel Matrix Math<br/>(Compute-Bound)"]
+        P_GEMM --> P_KV["💾 Populate Initial<br/>KV Cache"]
     end
 
-    subgraph Decode["2. Decode Phase (Generation)"]
+    subgraph Decode["⚙️ 2. Decode Phase (Generation)"]
         direction TB
-        D_Tok["Generate Token N"] --> D_HBM["Stream Model Weights<br/>From HBM to SRAM"]
-        D_HBM --> D_Next["Append to KV Cache<br/>(Memory-Bound)"]
+        D_Tok["🔤 Generate Token N"] --> D_HBM["🧠 Stream Model Weights<br/>From HBM to SRAM"]
+        D_HBM --> D_Next["💾 Append to KV Cache<br/>(Memory-Bound)"]
     end
 
     Prefill -->|TTFT Achieved| Decode

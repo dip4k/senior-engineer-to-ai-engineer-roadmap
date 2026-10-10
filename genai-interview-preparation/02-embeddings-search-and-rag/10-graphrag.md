@@ -168,13 +168,32 @@ For every community node cluster at every level of the hierarchy:
    - Key Findings (with severity/importance scores and citations to source chunks).
 3. These community summaries are stored in a vector index for retrieval.
 
+### Stage 5: Online Query Serving Modes (Global, Local & DRIFT Search)
+Microsoft GraphRAG supports three distinct query paradigms depending on the query scope:
+1. **Global Search (Corpus-Wide Thematic Sensemaking):**
+   - Ideal for queries like *"What are the top 5 macroeconomic risks across all portfolio companies?"*
+   - Executes a parallel Map-Reduce over hierarchical community summaries:
+     - **Map Phase:** High-level community reports (Level 1 / Level 2) are distributed across parallel LLM workers. Each worker scores the community's relevance to the query (0–10) and extracts key findings.
+     - **Reduce Phase:** High-scoring findings are aggregated, deduplicated, and synthesized into a structured executive report.
+2. **Local Search (Entity-Centric Fact & Relationship Retrieval):**
+   - Ideal for queries like *"Who authorized the wire transfer from Acme to Director Martinez?"*
+   - Vector search locates seed entities matching the query.
+   - The engine extracts the 1-hop or 2-hop entity neighborhood (connected nodes, relationship edge weights, and covariates).
+   - Injects the localized subgraph and associated raw text chunks into the context window for precise generation.
+3. **DRIFT Search (Dynamic Reasoning and Inference with Flexible Traversal):**
+   - Addresses multi-faceted inquiries where the answer requires starting broad and drilling deep (e.g., *"Identify the offshore vehicles used for tax avoidance and explain how each transferred funds"*).
+   - Operates in three continuous phases:
+     - **Primer Phase:** Scores the user query against top community reports to generate an initial broad answer and identify prospective follow-up sub-questions.
+     - **Follow-Up Phase:** Uses local search across specific entity neighborhoods to retrieve granular evidence for each follow-up question.
+     - **Output Hierarchy Phase:** Integrates findings into a hierarchical response that balances macro-level thematic insights with micro-level entity citations.
+
 ---
 
 ## 6. Diagram or Workflow
 
 ```mermaid
 flowchart TD
-    subgraph INGESTION["Offline Ingestion Lifecycle (Knowledge Compilation)"]
+    subgraph INGESTION["⚙️ Offline Ingestion Lifecycle (Knowledge Compilation)"]
         D1["📄 Raw Documents"] --> D2["✂️ 600-Token Chunks"]
         D2 --> D3["🤖 LLM Extraction & Gleaning"]
         D3 --> D4["🕸️ Deduplicated Knowledge Graph"]
@@ -184,8 +203,8 @@ flowchart TD
         D7 --> D8["💾 Community Summary Index"]
     end
 
-    subgraph QUERY["Online Serving Lifecycle (Dual Search Modes)"]
-        Q["🔍 User Inquiry"] --> Router{"Classify Query Intent"}
+    subgraph QUERY["🔍 Online Serving Lifecycle (Dual Search Modes)"]
+        Q["🔍 User Inquiry"] --> Router{"🔍 Classify Query Intent"}
         Router -->|Global Sensemaking / Themes| GS["🌐 Global Search Engine"]
         Router -->|Entity Specific / Fact Lookup| LS["📍 Local Search Engine"]
         
@@ -254,6 +273,42 @@ No single chunk mentions the word *"liability shift"* or *"off-balance-sheet fra
 | **Query Latency (p95)** | **15 – 30 ms** | 80 – 250 ms | 50 – 500 ms (Cypher query + LLM) | **4,000 – 8,000 ms** (Parallel Map-Reduce LLM calls) |
 | **Query Cost per Request** | **<\$0.001** | <\$0.002 | \$0.005 – \$0.01 | **\$0.05 – \$0.20** (Multiple LLM calls per search) |
 | **Index Updates (Dynamic Data)** | **O(1) Real-time** (Insert chunk into HNSW) | O(1) Real-time | Moderate (Add node/edge) | **Complex & Costly** (Requires community re-clustering) |
+
+### 8.1 Tri-Way Hierarchy Matrix: GraphRAG vs. RAPTOR vs. Parent-Child RAG
+
+When questions require information spanning multiple abstraction levels, senior engineers evaluate three hierarchical architectures:
+
+| Architectural Dimension | GraphRAG (Microsoft) | RAPTOR / Tree RAG (Stanford) | Parent-Child RAG |
+|---|---|---|---|
+| **Core Representation** | Entity-relationship graph with Leiden community reports | Hierarchical summary tree built via recursive clustering | Small child chunks linked to larger parent sections |
+| **Primary Sweet Spot** | Relational cross-document reasoning and global corpus themes | Multi-level abstraction (queries spanning high-level themes to atomic details) | Pinpoint retrieval precision with local contextual completeness |
+| **Ingestion Algorithm** | LLM entity/edge extraction + Leiden modularity partitioning | Gaussian Mixture Model (GMM) clustering + recursive LLM summarization | Deterministic document parsing and hierarchical text chunking |
+| **Indexing Compute Cost** | **Very High** (hundreds of LLM extraction calls + gleaning) | **High** (recursive LLM summarization passes across tree levels) | **Low–Medium** (embedding generation only; no LLM extraction) |
+| **Index Update Burden** | **Very High** (new documents require edge rewiring & community re-clustering) | **High** (new documents require rebuilding affected cluster branches) | **Low** (O(1) chunk insert into vector index and parent blob store) |
+| **Runtime Query Latency** | **4,000–8,000 ms** (Map-Reduce over community summaries) | **200–800 ms** (Tree traversal or collapsed flat tree search) | **80–250 ms** (Vector lookup on child + parent hydration) |
+| **Runtime Query Cost** | **High** (\$0.05–\$0.20 per query) | **Medium** (\$0.005–\$0.02 per query) | **Low** (<\$0.003 per query) |
+
+### 8.2 Deep Dive: RAPTOR (Recursive Abstractive Processing for Tree-Organized Retrieval)
+
+Introduced by Sarthi et al. (ICLR 2024), **RAPTOR** solves the problem that text chunks contain information at a single, fixed scale of detail. When answering questions like *"How did company strategy change from 2021 to 2024?"*, retrieving isolated 500-token chunks misses the forest for the trees.
+
+```text
+RAPTOR KNOWLEDGE PYRAMID:
+Level 2 (Root):   [       Corpus-Wide Strategic Synthesis Report       ]
+                                    ▲                       ▲
+Level 1 (Meso):   [ Cluster Summary Alpha ]     [ Cluster Summary Beta  ]
+                        ▲            ▲                ▲           ▲
+Level 0 (Leaves): [ Chunk 1 ]   [ Chunk 2 ]      [ Chunk 3 ] [ Chunk 4 ]
+```
+
+#### RAPTOR Construction Pipeline:
+1. **Leaf Chunking & Embedding:** Unstructured text is split into short, 100-token chunks and embedded using a dense embedding model.
+2. **Soft Clustering via Gaussian Mixture Models (GMM):** Chunks are projected into reduced dimensional space via UMAP and clustered using GMMs. Because GMMs support soft clustering, a single chunk can belong to multiple clusters if it bridges multiple topics.
+3. **Cluster Summarization:** An LLM generates a cohesive summary for each cluster.
+4. **Recursive Tree Growth:** The generated summaries are embedded, clustered, and summarized recursively until further clustering is no longer possible, forming a hierarchical tree.
+5. **Tree Retrieval Modes:**
+   - **Tree Traversal:** Top-down pruning: the query compares against high-level summaries and drills into relevant child branches.
+   - **Flattened Tree Search (Collapsed Search):** All nodes across all tree layers (raw chunks + Level 1 summaries + Level 2 roots) are indexed in a single vector store. The retriever naturally pulls both high-level summaries and granular evidence based on query specificity.
 
 ---
 

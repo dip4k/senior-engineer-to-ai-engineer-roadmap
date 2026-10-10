@@ -190,10 +190,10 @@ sequenceDiagram
         Agent->>STM: Fetch last 3 turns of active thread
         STM-->>Agent: [Thread History]
     and
-        Agent->>LTM: Query Episodic ("billing service deployment last Tuesday")
+        Agent->>LTM: Query Episodic ("🚀 billing service deployment last Tuesday")
         LTM-->>Agent: [Decrypted Episodic Record: Ran script deploy_v2.sh with args --canary]
     and
-        Agent->>LTM: Query Semantic ("billing service configuration policies")
+        Agent->>LTM: Query Semantic ("⚙️ billing service configuration policies")
         LTM-->>Agent: [Decrypted Fact: Billing service requires US-East region]
     end
 
@@ -400,7 +400,7 @@ Traditional RAG retrieves isolated chunks. But human memory does not work like a
 ```mermaid
 flowchart LR
     subgraph HIPPORAG["🧠 HIPPORAG ASSOCIATIVE MEMORY ACTIVATION"]
-        Q["👤 Query: 'Who solved the caching bug in Project Titan?'"] --> Seed["🌱 Seed Entity Recognition<br/>['Project Titan', 'Caching Bug']"]
+        Q["👤 Query: 'Who solved the caching bug in Project Titan?'"] --> Seed["🌱 Seed Entity Recognition<br/>#91;'Project Titan', 'Caching Bug'#93;"]
         Seed --> Graph["🕸️ Knowledge Graph Personalized PageRank (PPR)"]
         
         Graph --> N1["📦 Node: Project Titan"]

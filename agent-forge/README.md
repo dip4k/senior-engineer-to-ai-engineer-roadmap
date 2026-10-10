@@ -34,25 +34,25 @@ flowchart TD
     classDef default fill:none,stroke:#4a5568,stroke-width:2px;
     classDef highlight fill:none,stroke:#3182ce,stroke-width:2px;
 
-    subgraph Ingress ["1. Ingress and Gateway"]
-        Query["Client Query"]:::default --> Gateway["AI Gateway<br>(Limiter • Semantic Cache)"]:::highlight
+    subgraph Ingress ["📡 1. Ingress and Gateway"]
+        Query["👤 Client Query"]:::default --> Gateway["⚡ AI Gateway<br>(Limiter • Semantic Cache)"]:::highlight
     end
 
-    subgraph CorePlatform ["2. Durable Execution and Engine"]
-        Gateway --> Orchestrator["Durable Orchestrator<br>(Turn Loop • WAL • Checkpoints)"]:::highlight
-        Orchestrator <--> WAL[("Event Store WAL<br>Append-Only Ledger")]:::default
-        Orchestrator <--> HybridEngine["Hybrid Retriever<br>(Dense HNSW • BM25 • RRF)"]:::default
+    subgraph CorePlatform ["⚙️ 2. Durable Execution and Engine"]
+        Gateway --> Orchestrator["🤖 Durable Orchestrator<br>(Turn Loop • WAL • Checkpoints)"]:::highlight
+        Orchestrator <--> WAL[("💾 Event Store WAL<br>Append-Only Ledger")]:::default
+        Orchestrator <--> HybridEngine["🔢 Hybrid Retriever<br>(Dense HNSW • BM25 • RRF)"]:::default
     end
 
-    subgraph MCPPlane ["3. Zero-Trust MCP Tool Plane"]
-        Orchestrator --> PolicyEngine{"Policy Engine<br>(Auto-Cap: $100)"}:::highlight
-        PolicyEngine -->|"Permitted"| MCPClient["MCP 2026 Client"]:::default
-        MCPClient --> Tools["Order • Payment • Policy Servers"]:::default
+    subgraph MCPPlane ["🛠️ 3. Zero-Trust MCP Tool Plane"]
+        Orchestrator --> PolicyEngine{"⚖️ Policy Engine<br>(Auto-Cap: $100)"}:::highlight
+        PolicyEngine -->|"Permitted"| MCPClient["👤 MCP 2026 Client"]:::default
+        MCPClient --> Tools["⚖️ Order • Payment • Policy Servers"]:::default
     end
 
-    subgraph Governance ["4. Observability and CI Gates"]
-        Orchestrator -.-> OTel["OTel GenAI Tracer"]:::default
-        OTel -.-> EvalGate["CI Quality Gate<br>(Trajectory Diff • Groundedness)"]:::highlight
+    subgraph Governance ["⚙️ 4. Observability and CI Gates"]
+        Orchestrator -.-> OTel["📊 OTel GenAI Tracer"]:::default
+        OTel -.-> EvalGate["⚖️ CI Quality Gate<br>(Trajectory Diff • Groundedness)"]:::highlight
     end
 
     style Ingress fill:none,stroke:#4a5568,stroke-width:2px;

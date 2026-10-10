@@ -69,28 +69,28 @@ OPTIMIZED PRODUCTION WATERFALL (p95: ~1,150ms | Perceived TTFT: ~420ms):
 
 ```mermaid
 flowchart TD
-    Alert["🚨 Production Latency Spike (p95 > 2.0s)"] --> SpanCheck{"OpenTelemetry Trace Analysis:\nWhere is >50% of the latency spent?"}
+    Alert["🚨 Production Latency Spike (p95 > 2.0s)"] --> SpanCheck{"📊 OpenTelemetry Trace Analysis:\nWhere is >50% of the latency spent?"}
     
-    SpanCheck -->|"Retrieval & Rerank Spans"| RetSpan["Retriever Bottleneck"]
-    SpanCheck -->|"LLM Prefill Span (TTFT)"| TTFTSpan["Prefill Bottleneck"]
-    SpanCheck -->|"LLM Decode Span (TPOT)"| DecodeSpan["Decode Bottleneck"]
+    SpanCheck -->|"Retrieval & Rerank Spans"| RetSpan["⚙️ Retriever Bottleneck"]
+    SpanCheck -->|"LLM Prefill Span (TTFT)"| TTFTSpan["⚙️ Prefill Bottleneck"]
+    SpanCheck -->|"LLM Decode Span (TPOT)"| DecodeSpan["⚙️ Decode Bottleneck"]
     
-    RetSpan --> R1{"Are Dense and Sparse searches running sequentially?"}
-    R1 -->|YES| FixR1["Fix: Parallelize via asyncio.gather() / concurrent futures"]
-    R1 -->|NO| R2{"Is Cross-Encoder evaluating > 50 chunks?"}
-    R2 -->|YES| FixR2["Fix: Reduce reranker candidate window to 30 chunks on GPU"]
-    R2 -->|NO| FixR3["Fix: Add SQ8 quantization to HNSW or tune ef_search"]
+    RetSpan --> R1{"⚙️ Are Dense and Sparse searches running sequentially?"}
+    R1 -->|YES| FixR1["⚙️ Fix: Parallelize via asyncio.gather() / concurrent futures"]
+    R1 -->|NO| R2{"🧠 Is Cross-Encoder evaluating > 50 chunks?"}
+    R2 -->|YES| FixR2["🎯 Fix: Reduce reranker candidate window to 30 chunks on GPU"]
+    R2 -->|NO| FixR3["🔢 Fix: Add SQ8 quantization to HNSW or tune ef_search"]
     
-    TTFTSpan --> T1{"Is prompt context > 3,000 tokens?"}
-    T1 -->|YES| FixT1["Fix: Enforce parent-child deduplication & chunk budget"]
-    T1 -->|NO| T2{"Is prefix cache miss rate high?"}
-    T2 -->|YES| FixT2["Fix: Align system prompt and tools to static prefix"]
+    TTFTSpan --> T1{"🔤 Is prompt context > 3,000 tokens?"}
+    T1 -->|YES| FixT1["⚙️ Fix: Enforce parent-child deduplication & chunk budget"]
+    T1 -->|NO| T2{"📊 Is prefix cache miss rate high?"}
+    T2 -->|YES| FixT2["🛠️ Fix: Align system prompt and tools to static prefix"]
     
-    DecodeSpan --> D1{"Are tokens generated without streaming?"}
-    D1 -->|YES| FixD1["Fix: Enable Server-Sent Events (SSE) streaming immediately"]
-    D1 -->|NO| D2{"Is GPU memory bandwidth saturated?"}
-    D2 -->|YES| FixD2["Fix: Enable continuous batching (vLLM) & FP8 KV cache"]
-    D2 -->|NO| FixD3["Fix: Evaluate speculative decoding (EAGLE / Medusa)"]
+    DecodeSpan --> D1{"🔤 Are tokens generated without streaming?"}
+    D1 -->|YES| FixD1["📡 Fix: Enable Server-Sent Events (SSE) streaming immediately"]
+    D1 -->|NO| D2{"💾 Is GPU memory bandwidth saturated?"}
+    D2 -->|YES| FixD2["💾 Fix: Enable continuous batching (vLLM) & FP8 KV cache"]
+    D2 -->|NO| FixD3["🧠 Fix: Evaluate speculative decoding (EAGLE / Medusa)"]
 
     style Alert fill:#ffebee,stroke:#c62828,color:#b71c1c
     style RetSpan fill:#fff3e0,stroke:#e65100,color:#bf360c

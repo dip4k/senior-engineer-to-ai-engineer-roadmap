@@ -58,9 +58,9 @@ Below is the distributed architecture showing how classical ML and generative AI
 
 ```mermaid
 flowchart TD
-    Ingress["1. Production Ingress<br/>User Transaction Event"]
-    Scorer["2. Classical Scorer<br/>XGBoost Risk Model<br/>(MLflow Model Registry)"]
-    Bridge["3. Telemetry Bridge<br/>Injects ml.model and score<br/>into W3C traceparent"]
+    Ingress["🌐 1. Production Ingress<br/>User Transaction Event"]
+    Scorer["⚙️ 2. Classical Scorer<br/>XGBoost Risk Model<br/>(MLflow Model Registry)"]
+    Bridge["🌉 3. Telemetry Bridge<br/>Injects ml.model and score<br/>into W3C traceparent"]
     Agent["4. Agent Orchestrator<br/>Autonomous Remediation<br/>(OTel Root Span)"]
     LLM["5. Cloud LLM Endpoint<br/>Model Generation Span<br/>(OTel Child Span)"]
     Drift["6. Drift Monitor<br/>PSI, Centroids, and Canaries"]
@@ -370,11 +370,11 @@ Below is the automated hourly canary audit loop that protects production systems
 ```mermaid
 sequenceDiagram
     autonumber
-    participant Cron as Canary Scheduler (Hourly)
-    participant Worker as Canary Probe Worker
-    participant Provider as Cloud Model API
-    participant OTel as OpenTelemetry Collector
-    participant Alert as PagerDuty Alerting
+    participant Cron as ⏰ Canary Scheduler (Hourly)
+    participant Worker as ⚙️ Canary Probe Worker
+    participant Provider as 🧠 Cloud Model API
+    participant OTel as 📊 OpenTelemetry Collector
+    participant Alert as 🚨 PagerDuty Alerting
 
     Cron->>Worker: Trigger hourly probe run (20 golden prompts)
     activate Worker

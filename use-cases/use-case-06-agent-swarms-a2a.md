@@ -24,20 +24,20 @@ To address these challenges, enterprise architectures adopt the **Google Agent2A
 
 ```mermaid
 flowchart TD
-    User["1. Customer Request (Multi-Intent Query)"]
-    Triage["2. Triage Agent (Intent & Account Scoping)"]
-    Broker["3. A2A Broker (Capability Cards)"]
-    Billing["4. Billing Agent (MCP ERP Tool Calls)"]
-    SecAgent["5. Security Agent (MCP Identity Calls)"]
-    Governor{"6. Hop Governor (Hops < 3?)"}
+    User["👤 1. Customer Request (Multi-Intent Query)"]
+    Triage["🤖 2. Triage Agent (Intent & Account Scoping)"]
+    Broker["📡 3. A2A Broker (Capability Cards)"]
+    Billing["💳 4. Billing Agent (MCP ERP Tool Calls)"]
+    SecAgent["🔒 5. Security Agent (MCP Identity Calls)"]
+    Governor{"⚖️ 6. Hop Governor (Hops < 3?)"}
 
     User --> Triage
     Triage --> Broker
     Broker --> Billing
     Billing --> SecAgent
     SecAgent --> Governor
-    Governor -- "Resolved" --> Response["Synthesized Customer Response"]
-    Governor -- "Hop Limit >= 3" --> Escalate["Halt Loop & Escalate to Human"]
+    Governor -- "Resolved" --> Response["✅ Synthesized Customer Response"]
+    Governor -- "Hop Limit >= 3" --> Escalate["🚨 Halt Loop & Escalate to Human"]
 
     classDef default fill:none,stroke:#3b82f6,stroke-width:2px;
     classDef gate fill:none,stroke:#ef4444,stroke-width:2px;
@@ -223,12 +223,12 @@ if __name__ == "__main__":
 ```mermaid
 sequenceDiagram
     autonumber
-    participant Client as End User
-    participant Triage as Triage Classifier (Fast SLM)
-    participant Broker as A2A Mesh Broker
-    participant Billing as Billing Specialist Agent
-    participant Sec as Identity Specialist Agent
-    participant WAL as Write-Ahead Log (EventStore)
+    participant Client as 👤 End User
+    participant Triage as 🤖 Triage Classifier (Fast SLM)
+    participant Broker as 📡 A2A Mesh Broker
+    participant Billing as 💳 Billing Specialist Agent
+    participant Sec as 🔒 Identity Specialist Agent
+    participant WAL as 💾 Write-Ahead Log (EventStore)
 
     Client->>Triage: "Incorrect invoice #8912 and my account is locked"
     Triage->>WAL: Append Event: InboundRequestReceived

@@ -9,11 +9,11 @@ Architect and build an end-to-end, production-grade **Secure Agent Gateway** tha
 
 ```mermaid
 flowchart LR
-    Req["Incoming Request<br/>(Canary, PII)"] --> Pre["Pre-Guard Pipeline<br/>(Regex + Embeddings)"]
-    Pre --> Reader["Quarantined Reader LLM<br/>(Zero Tools, Strict Extraction)"]
-    Reader --> Orch["Privileged Orchestrator LLM<br/>(Scoped Tools + Sandboxed Runtimes)"]
-    Orch --> Post["Post-Guard Pipeline<br/>(Canary + Llama Guard)"]
-    Post --> Client["Client Delivery<br/>(Audit Verified)"]
+    Req["🔒 Incoming Request<br/>(Canary, PII)"] --> Pre["🛡️ Pre-Guard Pipeline<br/>(Regex + Embeddings)"]
+    Pre --> Reader["🧠 Quarantined Reader LLM<br/>(Zero Tools, Strict Extraction)"]
+    Reader --> Orch["🤖 Privileged Orchestrator LLM<br/>(Scoped Tools + Sandboxed Runtimes)"]
+    Orch --> Post["🛡️ Post-Guard Pipeline<br/>(Canary + Llama Guard)"]
+    Post --> Client["✅ Client Delivery<br/>(Audit Verified)"]
 ```
 
 ---

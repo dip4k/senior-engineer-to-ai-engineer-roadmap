@@ -25,7 +25,7 @@ Across enterprise software engineering organizations, developer adoption of AI c
 
 ```mermaid
 flowchart TD
-    subgraph TrustGap["THE 2025 DEVELOPER TRUST GAP"]
+    subgraph TrustGap["👤 THE 2025 DEVELOPER TRUST GAP"]
         Adopt["📈 84% Developer Adoption<br>Universal usage in daily coding"]
         Drain["⚠️ 66% Report Primary Bottleneck:<br>'Almost right, but subtly wrong' logic bugs"]
         Trust["📉 29% True Code Trust<br>Only 29% trust output without manual auditing"]
@@ -84,11 +84,11 @@ flowchart LR
 
 ```mermaid
 flowchart TD
-    subgraph CircularTrap["CIRCULAR AGENTIC TESTING TRAP"]
-        Impl["1. Agent Writes Implementation<br>(Contains unhandled race condition)"]
-        Mock["2. Agent Writes Unit Tests<br>(Mocks mimic agent's assumptions)"]
-        Pass["3. Tests Run Against Mocks<br>(100% Green / All Pass)"]
-        Outage["4. Production Deployment<br>(Real database drops connection)"]
+    subgraph CircularTrap["🛑 CIRCULAR AGENTIC TESTING TRAP"]
+        Impl["🤖 1. Agent Writes Implementation<br>(Contains unhandled race condition)"]
+        Mock["🤖 2. Agent Writes Unit Tests<br>(Mocks mimic agent's assumptions)"]
+        Pass["✅ 3. Tests Run Against Mocks<br>(100% Green / All Pass)"]
+        Outage["🗄️ 4. Production Deployment<br>(Real database drops connection)"]
 
         Impl --> Mock --> Pass --> Outage
     end

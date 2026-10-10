@@ -177,12 +177,12 @@ flowchart TD
     
     Trie["🌲 Vocabulary Trie\n(|V| = 128,000 tokens)"] --> Precomp{"⚡ Precomputation Engine"}
     DFA --> Precomp
-    Precomp --> BitmaskTable["💾 Precomputed Bitmask Table\nState_ID ➔ Bitset[128k bits]"]
+    Precomp --> BitmaskTable["💾 Precomputed Bitmask Table\nState_ID ➔ Bitset#91;128k bits#93;"]
     
     LLM["🧠 LLM Autoregressive Step"] --> Logits["📊 Raw Unnormalized Logits\nz in R^{128k}"]
     
     State["📍 Current Engine State\n(e.g., IN_FIELD_VALUE)"] --> BitmaskTable
-    BitmaskTable --> Bitmask["01001... Bitset"]
+    BitmaskTable --> Bitmask["⚙️ 01001... Bitset"]
     
     Logits --> MaskKernel["🚀 CUDA Logit Masking Kernel\nz_masked = (bit == 1) ? z : -inf"]
     Bitmask --> MaskKernel

@@ -51,7 +51,7 @@ Imagine asking a robotic vacuum to clean a room:
 
 ```mermaid
 flowchart TD
-    subgraph Workshop["THE AI-FRIENDLY CODEBASE"]
+    subgraph Workshop["⚙️ THE AI-FRIENDLY CODEBASE"]
         Types["🏷️ Strict Types<br>(Pydantic schemas eliminate guessing)"]
         Hex["🛡️ Hexagonal Boundaries<br>(Domain decoupled from infrastructure)"]
         Sizing["📏 Modular Sizing<br>(&lt;300 LOC per file avoids truncation)"]
@@ -98,7 +98,7 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-    subgraph HexLayers["HEXAGONAL ARCHITECTURE BOUNDARIES"]
+    subgraph HexLayers["⚙️ HEXAGONAL ARCHITECTURE BOUNDARIES"]
         API["🌐 API Layer<br>(FastAPI routes, controllers)"] --> Core["🧠 Core Domain<br>(Pure entities, business rules)"]
         Infra["🗄️ Infrastructure Layer<br>(PostgreSQL, Stripe, Kafka)"] -->|"Implements Ports"| Core
     end

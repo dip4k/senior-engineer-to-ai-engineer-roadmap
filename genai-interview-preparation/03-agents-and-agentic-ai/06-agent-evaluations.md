@@ -238,14 +238,14 @@ flowchart TD
     
     Ingest --> LoadDAG["🗺️ Load Golden Action DAG<br/>& Prerequisite Rules"]
     
-    LoadDAG --> StepLoop{"Iterate Each<br/>Step in Trajectory"}
+    LoadDAG --> StepLoop{"⚙️ Iterate Each<br/>Step in Trajectory"}
     
-    StepLoop --> ArgCheck{"Argument Valid?<br/>(No Schema Errors)"}
+    StepLoop --> ArgCheck{"✅ Argument Valid?<br/>(No Schema Errors)"}
     ArgCheck -- "❌ Error" --> MarkDeadEnd["⚠️ Flag Step: Schema Failure<br/>Increment Dead-End Count"]
-    ArgCheck -- "✅ Valid" --> DupCheck{"Action Hash Seen?<br/>(Duplicate Call)"}
+    ArgCheck -- "✅ Valid" --> DupCheck{"🛠️ Action Hash Seen?<br/>(Duplicate Call)"}
     
     DupCheck -- "❌ Yes" --> MarkRedundant["🔄 Flag Step: Redundant Call<br/>Increment Redundancy Count"]
-    DupCheck -- "✅ No" --> PrereqCheck{"Prerequisites Met<br/>in Action DAG?"}
+    DupCheck -- "✅ No" --> PrereqCheck{"🛠️ Prerequisites Met<br/>in Action DAG?"}
     
     PrereqCheck -- "❌ No" --> MarkOutOrder["⛔ Flag Step: Out of Order<br/>Increment Dead-End Count"]
     PrereqCheck -- "✅ Yes" --> MarkNecessary["✅ Flag Step: Valid & Necessary"]

@@ -221,18 +221,18 @@ Because the JSON header explicitly specifies the byte offset of each tensor, the
 
 ```mermaid
 flowchart TD
-    User["1. User Request / Deletion\nGDPR Art 17 / Inference"] --> Gateway["2. Compliance Gateway\nJWT Claims & Trace ID"]
+    User["👤 1. User Request / Deletion\nGDPR Art 17 / Inference"] --> Gateway["📡 2. Compliance Gateway\nJWT Claims & Trace ID"]
     
-    Gateway --> WAL["3. Hash-Chained WAL\nSHA256 Chaining -> WORM"]
+    Gateway --> WAL["💾 3. Hash-Chained WAL\nSHA256 Chaining -> WORM"]
     
-    Gateway --> Mode{"4. Action Type?"}
+    Gateway --> Mode{"🛠️ 4. Action Type?"}
     
-    Mode -- "Inference Query" --> ModelGate["5. Model Provenance Check\nVerify Sigstore Signature"]
-    ModelGate --> SafeTen["6. SafeTensors Engine\nZero-Copy mmap (No Pickle!)"]
-    SafeTen --> EUAct["7. EU AI Act Guardrail\nArticle 14 Stop Button & Watermark"]
+    Mode -- "Inference Query" --> ModelGate["🧠 5. Model Provenance Check\nVerify Sigstore Signature"]
+    ModelGate --> SafeTen["⚙️ 6. SafeTensors Engine\nZero-Copy mmap (No Pickle!)"]
+    SafeTen --> EUAct["🛡️ 7. EU AI Act Guardrail\nArticle 14 Stop Button & Watermark"]
     
-    Mode -- "GDPR Erasure" --> Tombstone["8. Instant Tombstone Bitset\nFilter Vector in < 5ms"]
-    Tombstone --> Compaction["9. Async Compaction Job\nRebuild HNSW Segment & Purge"]
+    Mode -- "GDPR Erasure" --> Tombstone["🔢 8. Instant Tombstone Bitset\nFilter Vector in < 5ms"]
+    Tombstone --> Compaction["🔢 9. Async Compaction Job\nRebuild HNSW Segment & Purge"]
 
     style User fill:#e1f5fe,stroke:#0277bd,color:#01579b
     style Gateway fill:#ede7f6,stroke:#512da8,color:#311b92

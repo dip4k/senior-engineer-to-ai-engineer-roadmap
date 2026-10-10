@@ -206,29 +206,29 @@ flowchart TD
     classDef decision fill:#e8f5e9,stroke:#388e3c,stroke-width:2px,color:#1b5e20;
     classDef reject fill:#ffebee,stroke:#d32f2f,stroke-width:2px,color:#b71c1c;
 
-    PR["PR Commit: Candidate Model"]:::trigger --> Split["Curate Golden Evaluation Set (200 Queries)"]:::process
+    PR["🧠 PR Commit: Candidate Model"]:::trigger --> Split["⚙️ Curate Golden Evaluation Set (200 Queries)"]:::process
     
-    Split --> DualPass["Dual-Pass Pairwise Fork"]:::process
-    DualPass --> RunFwd["Pass 1: Prompt [A = Candidate, B = Baseline]"]:::process
-    DualPass --> RunRev["Pass 2: Prompt [A = Baseline, B = Candidate]"]:::process
+    Split --> DualPass["✅ Dual-Pass Pairwise Fork"]:::process
+    DualPass --> RunFwd["✅ Pass 1: Prompt #91;A = Candidate, B = Baseline#93;"]:::process
+    DualPass --> RunRev["✅ Pass 2: Prompt #91;A = Baseline, B = Candidate#93;"]:::process
     
-    RunFwd --> ParseFwd["Extract CoT & JSON Verdict 1"]:::process
-    RunRev --> ParseRev["Extract CoT & JSON Verdict 2"]:::process
+    RunFwd --> ParseFwd["⚙️ Extract CoT & JSON Verdict 1"]:::process
+    RunRev --> ParseRev["⚙️ Extract CoT & JSON Verdict 2"]:::process
     
-    ParseFwd & ParseRev --> Consistency{"Position Inversion Check?"}:::check
+    ParseFwd & ParseRev --> Consistency{"🔍 Position Inversion Check?"}:::check
     
-    Consistency -- "Flipped Preference" --> Tie["Mark as Inconsistent / Tie"]:::process
-    Consistency -- "Consistent Preference" --> AcceptVerdict["Record Valid Win / Loss"]:::process
+    Consistency -- "Flipped Preference" --> Tie["⚙️ Mark as Inconsistent / Tie"]:::process
+    Consistency -- "Consistent Preference" --> AcceptVerdict["✅ Record Valid Win / Loss"]:::process
     
-    Tie & AcceptVerdict --> LengthReg["Length-Controlled Margin Adjustment"]:::process
+    Tie & AcceptVerdict --> LengthReg["⚙️ Length-Controlled Margin Adjustment"]:::process
     
-    LengthReg --> CalibCheck{"Cohen's Kappa vs Human Baseline ≥ 0.70?"}:::check
+    LengthReg --> CalibCheck{"👤 Cohen's Kappa vs Human Baseline ≥ 0.70?"}:::check
     
-    CalibCheck -- "No: Judge Drift Detected" --> RejectPR["Block PR & Alert ML Platform Team"]:::reject
-    CalibCheck -- "Yes: Calibrated" --> WinRateCheck{"Debiased Win Rate ≥ Baseline Win Rate?"}:::decision
+    CalibCheck -- "No: Judge Drift Detected" --> RejectPR["🚨 Block PR & Alert ML Platform Team"]:::reject
+    CalibCheck -- "Yes: Calibrated" --> WinRateCheck{"📊 Debiased Win Rate ≥ Baseline Win Rate?"}:::decision
     
-    WinRateCheck -- "Yes" --> ApproveMerge["Approve CI/CD Build & Certify Deploy"]:::decision
-    WinRateCheck -- "No" --> BlockPR["Block PR: Quality Regression Detected"]:::reject
+    WinRateCheck -- "Yes" --> ApproveMerge["🚀 Approve CI/CD Build & Certify Deploy"]:::decision
+    WinRateCheck -- "No" --> BlockPR["🛑 Block PR: Quality Regression Detected"]:::reject
 ```
 
 #### Diagram Walkthrough

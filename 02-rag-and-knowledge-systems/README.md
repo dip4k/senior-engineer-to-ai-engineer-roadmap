@@ -77,6 +77,55 @@ flowchart TD
 
 ---
 
+## 🧭 The 2026 RAG Architecture Taxonomy & Quick Decision Matrix
+
+Senior AI Engineers do not default to complex agentic loops or simple naive vectors; they match the architecture to the exact failure mode and operational constraints:
+
+| RAG Architecture Type | Primary Problem Solved | Relative Cost | Complexity | When to Deploy |
+|---|---|:---:|:---:|---|
+| **Naive / Basic Vector RAG** | Baseline document Q&A | Low | Low | Simple prototypes, non-critical FAQs. |
+| **Keyword / Sparse RAG** | Exact identifiers, policy codes, SKUs | Low | Low | Regulated documents with strict alphanumeric IDs. |
+| **Hybrid RAG (Dense + BM25 + RRF)** | Meaning and exact terms together | Medium | Medium | **Enterprise baseline** for mixed search. |
+| **Reranking RAG (Cross-Encoder)** | Relevant chunks buried in top-50 results | Medium | Medium | High-precision domain clauses. |
+| **Parent-Child / Hierarchical RAG** | Chunk context too narrow for interpretation | Medium | Medium–High | Legal contracts, technical manuals. |
+| **Contextual RAG (Anthropic)** | Chunks lose parent document context | Medium–High | Medium–High | Repeated clauses across distinct policies. |
+| **Multi-Query / HyDE RAG** | Paraphrased or brief user queries miss evidence| Medium | Medium | Conversational customer support. |
+| **Corrective RAG (CRAG)** | Initial retrieval returns low confidence | Medium–High | High | Mission-critical QA with external web fallback. |
+| **Self-RAG** | Unneeded retrieval or ungrounded claims | Medium–High | High | Research agents with reflection token decoding. |
+| **Structured SQL RAG (Text-to-SQL)**| Exact counts, sums, filters, aggregations | Low–High | Medium–High | Quantitative analytics databases. |
+| **GraphRAG & DRIFT Search** | Entity relationships and corpus-wide themes | High | Very High | Cross-document investigations, forensic audits. |
+| **RAPTOR (Recursive Tree RAG)** | Multi-level abstraction (details to themes) | Medium–High | High | Long report collections and strategic summaries. |
+| **Multimodal RAG (ColPali/Vision)** | Information embedded in tables, forms, charts | Medium–High | High | Visual PDFs, complex financial tables. |
+| **Bi-Temporal Version-Aware RAG** | Superseded policies and historical audits | Medium–High | High | Legal dispute and claims compliance systems. |
+| **Federated Cross-Silo RAG** | Data distributed across separate enterprise repos| High | Very High | Cross-department search with native ACLs. |
+| **Agentic RAG** | Dynamic, multi-source investigation | High | Very High | Complex investigative workflows with tool calling. |
+
+### Quick Decision Flowchart: Which RAG Should You Start With?
+
+```text
+1. Are you querying exact numbers, counts, or table aggregates?
+   ├── YES ──► Structured SQL RAG (Text-to-SQL over read-only DB)
+   └── NO  ──► Continue
+
+2. Does the answer depend on historical effective dates or superseding versions?
+   ├── YES ──► Bi-Temporal Version-Aware RAG (Metadata Valid-Time pre-filter)
+   └── NO  ──► Continue
+
+3. Does the inquiry span relationships across documents or global corpus themes?
+   ├── Cross-document entity links? ──► GraphRAG / DRIFT Search
+   ├── Multi-level thematic summaries? ──► RAPTOR (Recursive Tree RAG)
+   └── NO ──► Continue
+
+4. Does the query contain alphanumeric codes, exact names, or technical terms?
+   ├── YES ──► Hybrid Search (BM25 + Dense Vectors + RRF) + Cross-Encoder Reranker
+   └── NO  ──► Dense Vector Search + Cross-Encoder Reranker
+
+5. Are retrieved chunks losing surrounding definitions or preconditions?
+   └── YES ──► Parent-Child Hierarchical RAG or Contextual RAG
+```
+
+---
+
 ## 🔍 Explaining Every Block (The Story & The Engineering)
 
 ### Block 1: Contextual Chunking (Cutting Books into Sticky Notes)
@@ -139,10 +188,10 @@ The ingestion flow is a decoupled, asynchronous ETL pipeline triggered whenever 
 
 ```mermaid
 flowchart LR
-    A["1. Multi-Source Ingestion<br>(PDFs, Markdown, DB Records)"] --> B["2. Layout Analysis<br>(Tables, Reading Order)"]
-    B --> C["3. Advanced Chunking<br>(Parent-Child, Late Chunking)"]
-    C --> D["4. Dual-Index Storage<br>(HNSW Dense + BM25 Sparse)"]
-    D --> E["5. Security & RBAC<br>(Tenant Pre-Filtering)"]
+    A["⚙️ 1. Multi-Source Ingestion<br>(PDFs, Markdown, DB Records)"] --> B["⚙️ 2. Layout Analysis<br>(Tables, Reading Order)"]
+    B --> C["⚙️ 3. Advanced Chunking<br>(Parent-Child, Late Chunking)"]
+    C --> D["💾 4. Dual-Index Storage<br>(HNSW Dense + BM25 Sparse)"]
+    D --> E["⚙️ 5. Security & RBAC<br>(Tenant Pre-Filtering)"]
 ```
 
 ### Ingestion Pipeline Walkthrough:
@@ -160,8 +209,8 @@ Modern AI systems engineering categorizes RAG into three distinct evolutionary p
 
 ```mermaid
 flowchart TD
-    P1["1. Naive RAG<br>(Embed → Vector Top-K → Direct Prompt Stuffing)"] -->|Keyword Blindness| P2["2. Advanced Hybrid RAG<br>(BM25 + Dense + RRF + Cross-Encoder)"]
-    P2 -->|Multi-Hop Gaps| P3["3. Agentic & Adaptive RAG<br>(Adaptive Routing + CRAG + Verification)"]
+    P1["🔢 1. Naive RAG<br>(Embed → Vector Top-K → Direct Prompt Stuffing)"] -->|Keyword Blindness| P2["🧠 2. Advanced Hybrid RAG<br>(BM25 + Dense + RRF + Cross-Encoder)"]
+    P2 -->|Multi-Hop Gaps| P3["🔍 3. Agentic & Adaptive RAG<br>(Adaptive Routing + CRAG + Verification)"]
 ```
 
 ### Evolutionary Paradigms Walkthrough:

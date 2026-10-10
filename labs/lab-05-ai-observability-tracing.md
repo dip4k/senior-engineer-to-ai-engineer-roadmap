@@ -24,11 +24,11 @@ flowchart TD
     classDef default fill:none,stroke:#4a5568,stroke-width:2px;
     classDef highlight fill:none,stroke:#3182ce,stroke-width:2px;
 
-    Req["Agent Turn Execution Started"]:::default --> StartSpan["1. GenAITracer.start_span('agent_turn')<br>Records Start Timestamp (t0)"]:::highlight
-    StartSpan --> SetAttrs["2. Set OTel GenAI Attributes<br>• gen_ai.request.model = 'claude-3-7-sonnet'<br>• gen_ai.usage.prompt_tokens = 142"]:::default
-    SetAttrs --> ChildSpan["3. Execute Sub-Operations<br>(Child span: retrieval / tool_call)"]:::default
-    ChildSpan --> EndSpan["4. GenAITracer.end_span(span)<br>Records Duration in ms"]:::highlight
-    EndSpan --> TraceBuffer["5. Root Spans Committed<br>(Ready for OTel Collector Export)"]:::highlight
+    Req["🚀 Agent Turn Execution Started"]:::default --> StartSpan["⏱️ 1. GenAITracer.start_span('agent_turn')<br>Records Start Timestamp (t0)"]:::highlight
+    StartSpan --> SetAttrs["🏷️ 2. Set OTel GenAI Attributes<br>• gen_ai.request.model = 'claude-3-7-sonnet'<br>• gen_ai.usage.prompt_tokens = 142"]:::default
+    SetAttrs --> ChildSpan["⚙️ 3. Execute Sub-Operations<br>(Child span: retrieval / tool_call)"]:::default
+    ChildSpan --> EndSpan["🏁 4. GenAITracer.end_span(span)<br>Records Duration in ms"]:::highlight
+    EndSpan --> TraceBuffer["📊 5. Root Spans Committed<br>(Ready for OTel Collector Export)"]:::highlight
 ```
 
 #### Diagram Walkthrough:

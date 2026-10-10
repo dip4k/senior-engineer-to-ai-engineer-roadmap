@@ -84,7 +84,7 @@ Images are not "free" in context windows. Foundation models decompose images int
 
 ```mermaid
 xychart-beta
-    title "Token Consumption: High-Res Document by Resolution"
+    title "📊 Token Consumption: High-Res Document by Resolution"
     x-axis ["512x512", "1024x1024", "1536x1536", "2048x2048", "4096x4096 (Raw Scan)"]
     y-axis "Token Count" 0 --> 5000
     bar [350, 1400, 3100, 4800, 4800]

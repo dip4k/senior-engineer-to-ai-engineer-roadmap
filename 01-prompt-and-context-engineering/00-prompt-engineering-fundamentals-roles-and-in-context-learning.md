@@ -82,7 +82,7 @@ When the `Judge` instructs the courtroom: *"Do not discuss this case outside thi
 
 ```mermaid
 flowchart TD
-    JSON["📋 Client Message Array<br>[System, User]"] --> Tok["🔤 Tokenizer Injects<br>Special Control Tokens"]
+    JSON["📋 Client Message Array<br>#91;System, User#93;"] --> Tok["🔤 Tokenizer Injects<br>Special Control Tokens"]
     Tok --> Wire["🌊 ChatML Token Stream<br>&lt;|im_start|&gt;system...&lt;|im_end|&gt;"]
     Wire --> GPU["🧠 GPU Attention Layers<br>(System tokens carry authority)"]
 

@@ -132,10 +132,10 @@ flowchart TD
     Claim["📄 Incoming Claim Record"] --> Model["⚙️ Fine-Tuned Classifier\n(DistilBERT / LLaMA-LoRA)"]
     Model --> Calib["📐 Temperature Calibration\n(Platt Scaling: z / T_cal)"]
     
-    Calib --> Check{"Decision Logic & Cost Gate"}
+    Calib --> Check{"⚖️ Decision Logic & Cost Gate"}
     
-    Check -->|P(Std) >= 0.95 & Amt < $10k| Auto["✅ Path 1: Auto-Approve\n(85% of volume | sub-50ms)"]
-    Check -->|P(Fraud) >= 0.30| Fraud["🚨 Path 2: Fraud Investigation Unit\n(Immediate freeze & audit)"]
+    Check -->|"P(Std) >= 0.95 & Amt < $10k"| Auto["✅ Path 1: Auto-Approve\n(85% of volume | sub-50ms)"]
+    Check -->|"P(Fraud) >= 0.30"| Fraud["🚨 Path 2: Fraud Investigation Unit\n(Immediate freeze & audit)"]
     Check -->|Ambiguous: 0.30 < Conf < 0.95\nOR Dollar Amount > $25k| Abstain["👤 Path 3: Human Adjuster Queue\n(Selective Abstention)"]
 
     style Claim fill:#e3f2fd,stroke:#1565c0,color:#0d47a1

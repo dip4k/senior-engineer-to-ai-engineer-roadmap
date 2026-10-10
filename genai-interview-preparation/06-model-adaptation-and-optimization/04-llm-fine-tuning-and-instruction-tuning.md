@@ -43,9 +43,9 @@
 
 ```mermaid
 flowchart LR
-    P["1. Pretraining\n(Trillions of Unlabeled Tokens)\nSelf-Supervised Causal Loss"] --> CP["2. Continual Pretraining\n(Domain Raw Corpus)\nUnsupervised Vocabulary Shift"]
-    CP --> IT["3. SFT / Instruction Tuning\n(Prompt-Response Pairs)\nTask & Behavioral Alignment"]
-    IT --> AL["4. Preference Alignment\n(DPO / RLHF)\nSafety & Tone Optimization"]
+    P["🔤 1. Pretraining\n(Trillions of Unlabeled Tokens)\nSelf-Supervised Causal Loss"] --> CP["⚙️ 2. Continual Pretraining\n(Domain Raw Corpus)\nUnsupervised Vocabulary Shift"]
+    CP --> IT["📄 3. SFT / Instruction Tuning\n(Prompt-Response Pairs)\nTask & Behavioral Alignment"]
+    IT --> AL["⚙️ 4. Preference Alignment\n(DPO / RLHF)\nSafety & Tone Optimization"]
 
     style P fill:#e8f5e9,stroke:#2e7d32,color:#1b5e20
     style CP fill:#e3f2fd,stroke:#1565c0,color:#0d47a1

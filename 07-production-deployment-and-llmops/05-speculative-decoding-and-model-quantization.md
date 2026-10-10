@@ -63,12 +63,12 @@ Modern high-throughput serving systems combine two complementary techniques:
 
 ```mermaid
 flowchart LR
-    Prompt["Input Context"] --> Draft["⚡ Draft Model (1B-3B)<br/>Autoregressive Loop"]
-    Draft --> Candidates["5 Draft Tokens<br/>[T1, T2, T3, T4, T5]"]
+    Prompt["📄 Input Context"] --> Draft["⚡ Draft Model (1B-3B)<br/>Autoregressive Loop"]
+    Draft --> Candidates["🔤 5 Draft Tokens<br/>#91;T1, T2, T3, T4, T5#93;"]
     Candidates --> Verifier["🧠 Target Model (70B)<br/>Single Parallel Forward Pass"]
     Verifier --> Test{"🛡️ Rejection Sampling<br/>Passes Target Logits?"}
-    Test -->|Accepted| Output["Commit Tokens to KV Cache<br/>(Up to 5x Speedup!)"]
-    Test -->|Rejected at T3| Correct["Commit T1, T2 + Correction<br/>Resume Draft Loop"]
+    Test -->|Accepted| Output["💾 Commit Tokens to KV Cache<br/>(Up to 5x Speedup!)"]
+    Test -->|Rejected at T3| Correct["🔄 Commit T1, T2 + Correction<br/>Resume Draft Loop"]
 
     style Prompt stroke:#2563eb,stroke-width:2px,fill:none
     style Draft stroke:#d97706,stroke-width:2px,fill:none
@@ -112,19 +112,19 @@ flowchart LR
 
 ```mermaid
 flowchart TD
-    subgraph Medusa["Medusa Architecture"]
-        M_Base["Frozen 70B Base Model"]
-        M_H1["Head 1: Predicts t+1"]
-        M_H2["Head 2: Predicts t+2"]
-        M_H3["Head 3: Predicts t+3"]
+    subgraph Medusa["🧠 Medusa Architecture"]
+        M_Base["🧠 Frozen 70B Base Model"]
+        M_H1["🧠 Head 1: Predicts t+1"]
+        M_H2["🧠 Head 2: Predicts t+2"]
+        M_H3["🧠 Head 3: Predicts t+3"]
         M_Base --> M_H1
         M_Base --> M_H2
         M_Base --> M_H3
     end
 
-    subgraph EAGLE["EAGLE-2 Dynamic Tree"]
-        E_Base["Base Embeddings"]
-        E_Tree["Dynamic Draft Tree<br/>(Confidence-Guided Branching)"]
+    subgraph EAGLE["🧠 EAGLE-2 Dynamic Tree"]
+        E_Base["🔢 Base Embeddings"]
+        E_Tree["🌳 Dynamic Draft Tree<br/>(Confidence-Guided Branching)"]
         E_Base --> E_Tree
     end
 

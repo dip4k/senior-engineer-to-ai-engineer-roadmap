@@ -69,12 +69,12 @@ Think of an LLM judge not as a creative critic, but as a **strict automated comp
 ```mermaid
 flowchart TD
     subgraph Ingestion["1. Ingestion"]
-        Q["User Query and Context"]
-        R["Candidate Agent Response"]
+        Q["👤 User Query and Context"]
+        R["🤖 Candidate Agent Response"]
     end
 
     subgraph JudgeEngine["2. Calibrated Evaluation Harness"]
-        Rubric["Binary Rubric<br/>Discrete FAIL conditions"]
+        Rubric["📜 Binary Rubric<br/>Discrete FAIL conditions"]
         CoT["G-Eval CoT Reasoning<br/>Extract and verify claims"]
         Mitigation["Bias Mitigations<br/>Order-swapped double scoring"]
     end
@@ -343,13 +343,13 @@ Below is the distributed trace topology for an automated model-based evaluation 
 
 ```mermaid
 flowchart TD
-    Runner["Pairwise Runner"] --> PairA["Order 1: (Candidate A, Candidate B)"]
-    Runner --> PairB["Order 2: (Candidate B, Candidate A)"]
+    Runner["⚙️ Pairwise Runner"] --> PairA["📋 Order 1: (Candidate A, Candidate B)"]
+    Runner --> PairB["📋 Order 2: (Candidate B, Candidate A)"]
     
-    PairA --> Judge["LLM Judge (temperature=0.0)"]
+    PairA --> Judge["⚖️ LLM Judge (temperature=0.0)"]
     PairB --> Judge
     
-    Judge --> Reconcile{"Position Bias Check"}
+    Judge --> Reconcile{"🔍 Position Bias Check"}
     
     Reconcile -->|"Both Agree Winner"| Decisive["Decisive Win Recorded"]
     Reconcile -->|"Winner Flips on Swap"| Tie["Mark as Tie (Bias Detected)"]

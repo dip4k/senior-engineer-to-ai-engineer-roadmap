@@ -102,28 +102,28 @@ Think of an autonomous artificial intelligence agent like an **Operating System 
 
 ```mermaid
 flowchart TD
-    subgraph Controller ["Deterministic Agent Runtime Harness (Host Application)"]
+    subgraph Controller ["🤖 Deterministic Agent Runtime Harness (Host Application)"]
         direction TB
-        Goal["User Goal & Task Input"] --> Context["Context Window & System Prompt"]
-        Context --> LLM_Call["LLM Inference Call<br/>(Temperature = 0.0, Schema Constrained)"]
+        Goal["👤 User Goal & Task Input"] --> Context["📄 Context Window & System Prompt"]
+        Context --> LLM_Call["🧠 LLM Inference Call<br/>(Temperature = 0.0, Schema Constrained)"]
         
-        LLM_Call --> Decision{"Model Decision"}
-        Decision -->|"Final Answer"| Complete["Return Output to User"]
-        Decision -->|"Tool Proposed"| Guardrail{"Policy & Safety Gate<br/>(Turn Limit, Token Budget, Action Hash)"}
+        LLM_Call --> Decision{"🧠 Model Decision"}
+        Decision -->|"Final Answer"| Complete["👤 Return Output to User"]
+        Decision -->|"Tool Proposed"| Guardrail{"⚖️ Policy & Safety Gate<br/>(Turn Limit, Token Budget, Action Hash)"}
         
-        Guardrail -->|"Exceeded Budget / Loop"| CircuitBreaker["Halt & Trigger Escalation"]
-        Guardrail -->|"Mutating / Sensitive Tool"| HITL["Suspend State & Dispatch HITL Approval"]
-        Guardrail -->|"Safe / Approved Tool"| ExecTool["Serialize Action to WAL Event Store"]
+        Guardrail -->|"Exceeded Budget / Loop"| CircuitBreaker["🛑 Halt & Trigger Escalation"]
+        Guardrail -->|"Mutating / Sensitive Tool"| HITL["⚙️ Suspend State & Dispatch HITL Approval"]
+        Guardrail -->|"Safe / Approved Tool"| ExecTool["🛠️ Serialize Action to WAL Event Store"]
     end
 
-    subgraph MCP_Boundary ["MCP Trust Perimeter (JSON-RPC 2.0 / stdio / SSE)"]
+    subgraph MCP_Boundary ["🛠️ MCP Trust Perimeter (JSON-RPC 2.0 / stdio / SSE)"]
         direction TB
-        ExecTool --> MCP_Client["MCP Host Client"]
-        MCP_Client -->|JSON-RPC Request| MCP_Server["Remote MCP Server Microservice"]
-        MCP_Server -->|Execute side effect| DB_API["Database / External CRM / Tool Sandbox"]
+        ExecTool --> MCP_Client["👤 MCP Host Client"]
+        MCP_Client -->|JSON-RPC Request| MCP_Server["🛠️ Remote MCP Server Microservice"]
+        MCP_Server -->|Execute side effect| DB_API["🛠️ Database / External CRM / Tool Sandbox"]
         DB_API -->|Result Payload| MCP_Server
         MCP_Server -->|JSON-RPC Response| MCP_Client
-        MCP_Client --> Intercept["Append Tool Result to State History"]
+        MCP_Client --> Intercept["🛠️ Append Tool Result to State History"]
     end
 
     HITL -.->|Human Approved| ExecTool

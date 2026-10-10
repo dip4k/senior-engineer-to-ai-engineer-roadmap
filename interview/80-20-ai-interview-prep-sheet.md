@@ -23,14 +23,14 @@ flowchart TD
     classDef default fill:none,stroke:#4a5568,stroke-width:2px;
     classDef highlight fill:none,stroke:#3182ce,stroke-width:2px;
 
-    subgraph Triad ["The AI Architect Interview Triad"]
-        Title["System Design • Hardware Reality • Defensive Controls"]:::highlight
+    subgraph Triad ["⚙️ The AI Architect Interview Triad"]
+        Title["🛡️ System Design • Hardware Reality • Defensive Controls"]:::highlight
     end
     
-    Triad --> PC["PHYSICAL CONSTRAINTS<br>• KV-Cache VRAM Math<br>• TTFT vs. TPS Latency<br>• Token Asymmetry Cost"]:::default
-    Triad --> SDP["SYSTEM DESIGN PATTERNS<br>• Hybrid RAG & RRF<br>• ReAct vs. Workflows<br>• MCP & A2A Federation"]:::default
+    Triad --> PC["💾 PHYSICAL CONSTRAINTS<br>• KV-Cache VRAM Math<br>• TTFT vs. TPS Latency<br>• Token Asymmetry Cost"]:::default
+    Triad --> SDP["🛠️ SYSTEM DESIGN PATTERNS<br>• Hybrid RAG & RRF<br>• ReAct vs. Workflows<br>• MCP & A2A Federation"]:::default
     
-    PC --> DPH["DETERMINISTIC HARNESS<br>• Binary Evals • OTel Traces • Strict FSM Grammars"]:::highlight
+    PC --> DPH["📊 DETERMINISTIC HARNESS<br>• Binary Evals • OTel Traces • Strict FSM Grammars"]:::highlight
     SDP --> DPH
 
     style Triad fill:none,stroke:#4a5568,stroke-width:2px;
@@ -106,7 +106,7 @@ In a Senior or Staff AI Engineer interview, interviewers do not care if you can 
 flowchart TD
     UserQuery["👤 User Query + RBAC Tenant JWT"] --> Rewriter["🔍 Query Reformulation and Decomposition"]
     
-    subgraph ParallelSearch["Stage 1: Parallel Retrieval"]
+    subgraph ParallelSearch["🔍 Stage 1: Parallel Retrieval"]
         Rewriter -->|"Sparse BM25 Search"| SparseDB[("🔤 Elasticsearch / OpenSearch BM25")]
         Rewriter -->|"Dense Embedding"| DenseDB[("🧠 pgvector / Azure AI Search / Qdrant")]
     end
@@ -142,7 +142,7 @@ flowchart TD
     L2Semantic -->|"Semantic Hit"| SemanticReturn["✅ Immediate Cached Return"]
     L2Semantic -->|"Cache Miss"| Router["🔀 Circuit Breaker and Fallback Router"]
     
-    subgraph MultiProviderCluster["Provider Tiering and Failover"]
+    subgraph MultiProviderCluster["⚙️ Provider Tiering and Failover"]
         Router -->|"Primary: Claude 3.5 Sonnet"| AnthropicAPI["☁️ Anthropic Endpoint"]
         Router -.->|"429 / Outage Failover"| GoogleAPI["☁️ Google Gemini 2.0 Flash"]
         Router -.->|"Tertiary Failover"| AzureAPI["☁️ Azure OpenAI GPT-4o"]
@@ -162,7 +162,7 @@ flowchart TD
 flowchart TD
     PR["📋 Incoming GitHub PR / Issue"] --> Orchestrator["🤖 Orchestrator Agent (Claude 3.7 / GPT-4o)"]
     
-    subgraph MCPArchitecture["MCP Protocol Integration"]
+    subgraph MCPArchitecture["🛠️ MCP Protocol Integration"]
         Orchestrator <-->|"JSON-RPC 2.0 (stdio / SSE)"| MCPHost["🔌 MCP Host Controller"]
         MCPHost <-->|"Inspect Repo Files"| GitMCP["📁 Git and File System MCP Server"]
         MCPHost <-->|"Read Database DDL"| PostgresMCP["💾 PostgreSQL MCP Server"]
@@ -205,13 +205,13 @@ flowchart TD
 sequenceDiagram
     autonumber
     actor Client as Client / Microservice
-    participant Triage as Triage Agent (Active)
-    participant Governor as Cycle and Token Governor
-    participant Broker as A2A Event Broker (Kafka / Redis)
-    participant Billing as Billing Specialist (Active)
-    participant HITL as HITL Approval Interceptor
-    participant Saga as Distributed Saga Coordinator
-    participant Store as Durable State Store (PostgreSQL)
+    participant Triage as 🤖 Triage Agent (Active)
+    participant Governor as ⚖️ Cycle and Token Governor
+    participant Broker as 🗄️ A2A Event Broker (Kafka / Redis)
+    participant Billing as ⚙️ Billing Specialist (Active)
+    participant HITL as ⚙️ HITL Approval Interceptor
+    participant Saga as ⚙️ Distributed Saga Coordinator
+    participant Store as 🗄️ Durable State Store (PostgreSQL)
 
     Client->>Triage: Submit Task (Correlation ID: #corr-9021)
     activate Triage
@@ -257,19 +257,19 @@ sequenceDiagram
 
 ```mermaid
 stateDiagram-v2
-    [*] --> SUBMITTED: Envelope Created
-    SUBMITTED --> ACK: Signature and Schema Validated
-    SUBMITTED --> FAILED: Auth / Schema Invariant Violation
+    [*] --> SUBMITTED: 📥 Envelope Created
+    SUBMITTED --> ACK: ✅ Signature and Schema Validated
+    SUBMITTED --> FAILED: 🚨 Auth / Schema Invariant Violation
     
-    ACK --> PROCESSING: Worker Node Allocated
+    ACK --> PROCESSING: ⚙️ Worker Node Allocated
     
-    PROCESSING --> AWAITING_INPUT: Sub-agent Call or HITL Approval Gate
-    AWAITING_INPUT --> PROCESSING: Webhook Resumed with Signed Token
-    AWAITING_INPUT --> CANCELLED: Timeout / Operator Abort
+    PROCESSING --> AWAITING_INPUT: 👤 Sub-agent Call or HITL Approval Gate
+    AWAITING_INPUT --> PROCESSING: 🔄 Webhook Resumed with Signed Token
+    AWAITING_INPUT --> CANCELLED: 🛑 Timeout / Operator Abort
     
-    PROCESSING --> COMPLETED: Goal Verified against Plan
-    PROCESSING --> FAILED: Unrecoverable Tool Error / Budget Exhausted
-    PROCESSING --> CANCELLED: Client Ingress Cancellation
+    PROCESSING --> COMPLETED: 🏆 Goal Verified against Plan
+    PROCESSING --> FAILED: 💥 Unrecoverable Tool Error / Budget Exhausted
+    PROCESSING --> CANCELLED: 🛑 Client Ingress Cancellation
     
     COMPLETED --> [*]
     FAILED --> [*]

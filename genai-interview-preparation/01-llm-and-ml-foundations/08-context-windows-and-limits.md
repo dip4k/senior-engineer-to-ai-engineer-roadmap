@@ -213,28 +213,28 @@ Consider Llama-3-70B architecture:
 
 ```mermaid
 flowchart TD
-    subgraph Ingestion ["Long-Context Token Stream"]
-        InputTokens["Input Tokens (1 to 128,000)"] --> QKVProj["Q, K, V Linear Projections"]
+    subgraph Ingestion ["🔤 Long-Context Token Stream"]
+        InputTokens["🔤 Input Tokens (1 to 128,000)"] --> QKVProj["⚙️ Q, K, V Linear Projections"]
     end
 
-    subgraph RoPEEngine ["RoPE 2D Pair Rotation Engine"]
-        QKVProj --> Split2D["Split Heads into 2D Subvectors<br/>(x_2i, x_2i+1)"]
-        Split2D --> FreqCalc["Compute Angles: m · θ_i<br/>θ_i = base^(-2i/d)"]
-        FreqCalc --> RotMatrix["Apply 2D Rotations to Q & K<br/>(Preserves Vector Norms)"]
+    subgraph RoPEEngine ["⚙️ RoPE 2D Pair Rotation Engine"]
+        QKVProj --> Split2D["⚙️ Split Heads into 2D Subvectors<br/>(x_2i, x_2i+1)"]
+        Split2D --> FreqCalc["⚙️ Compute Angles: m · θ_i<br/>θ_i = base^(-2i/d)"]
+        FreqCalc --> RotMatrix["🔢 Apply 2D Rotations to Q & K<br/>(Preserves Vector Norms)"]
     end
 
-    subgraph AttnDist ["Softmax Self-Attention Dynamics"]
-        RotMatrix --> ScaledScores["Scaled Dot-Product: (Q · K^T) / sqrt(d_k)"]
-        ScaledScores --> Softmax["Softmax Normalization across 128k Keys"]
-        Softmax --> Sink["Token 0: Attention Sink<br/>(Dumps 25% excess mass)"]
-        Softmax --> Dilution["Tokens 10k-90k: Lost in Middle<br/>(Signal diluted across distractors)"]
-        Softmax --> Recency["Tokens 120k-128k: Recency Bias<br/>(Strong local gradient coupling)"]
+    subgraph AttnDist ["⚙️ Softmax Self-Attention Dynamics"]
+        RotMatrix --> ScaledScores["⚙️ Scaled Dot-Product: (Q · K^T) / sqrt(d_k)"]
+        ScaledScores --> Softmax["🔒 Softmax Normalization across 128k Keys"]
+        Softmax --> Sink["🔤 Token 0: Attention Sink<br/>(Dumps 25% excess mass)"]
+        Softmax --> Dilution["🔤 Tokens 10k-90k: Lost in Middle<br/>(Signal diluted across distractors)"]
+        Softmax --> Recency["🔤 Tokens 120k-128k: Recency Bias<br/>(Strong local gradient coupling)"]
     end
 
-    subgraph ServingMem ["PagedAttention Memory Layout"]
-        RotMatrix --> KVExtract["Extract K and V Tensors"]
-        KVExtract --> PagedManager["PagedAttention Block Allocator<br/>(16 tokens per physical page)"]
-        PagedManager --> GPURAM["GPU High-Bandwidth Memory (HBM)<br/>40 GB per stream @ 128k tokens"]
+    subgraph ServingMem ["💾 PagedAttention Memory Layout"]
+        RotMatrix --> KVExtract["⚙️ Extract K and V Tensors"]
+        KVExtract --> PagedManager["🛑 PagedAttention Block Allocator<br/>(16 tokens per physical page)"]
+        PagedManager --> GPURAM["💾 GPU High-Bandwidth Memory (HBM)<br/>40 GB per stream @ 128k tokens"]
     end
 
     style Ingestion fill:#ede7f6,stroke:#512da8,color:#311b92

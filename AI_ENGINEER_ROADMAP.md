@@ -29,6 +29,7 @@
   - [2.5 Pre-Retrieval Query Engineering & Advanced Retrieval](#25-pre-retrieval-query-engineering--advanced-retrieval)
   - [2.6 Real-Time Streaming RAG, Change Data Capture (CDC) & Ingestion Pipelines](#26-real-time-streaming-rag-change-data-capture-cdc--ingestion-pipelines)
   - [2.7 Multi-Tenant Isolation & Enterprise Data Partitioning](#27-multi-tenant-isolation--enterprise-data-partitioning)
+  - [2.8 RAG Total Cost of Ownership (TCO) & Architecture Decision Matrix](#28-rag-total-cost-of-ownership-tco--architecture-decision-matrix)
 - [Phase 03: Tools & Model Context Protocol (MCP)](#phase-03-tools--model-context-protocol-mcp)
   - [3.1 Function Calling & Foreign-Function Interfaces](#31-function-calling--foreign-function-interfaces)
   - [3.2 The Model Context Protocol Standard](#32-the-model-context-protocol-standard)
@@ -273,8 +274,12 @@ flowchart TD
 - **2.5.3 Sub-Query Decomposition** -> Decomposing complex comparative or multi-hop prompts into parallel atomic sub-queries, querying vector stores independently, and synthesizing candidate pools using Reciprocal Rank Fusion.
 - **2.5.4 Step-Back Prompting** -> Generating an abstract high-level conceptual query to retrieve foundational architecture documentation and system principles during root-cause analysis.
 - **2.5.5 Contextual Retrieval (Anthropic)** -> Prepending document-level context to each chunk before embedding, cutting retrieval failures by 35% to 67%.
-- **2.5.6 GraphRAG (Microsoft / Neo4j)** -> Extracting entities, relationships, and Leiden community summaries to answer complex multi-hop questions across global themes.
+- **2.5.6 GraphRAG & DRIFT Search (Microsoft / Neo4j)** -> Extracting entities, relationships, and Leiden community summaries to answer complex multi-hop questions across global themes, using DRIFT to dynamically transition from macro-community reports to micro-entity neighborhoods.
 - **2.5.7 Late Interaction / ColBERT** -> Storing multi-vector token representations to compute fine-grained token alignments instead of single compressed vectors.
+- **2.5.8 RAPTOR: Recursive Abstractive Tree RAG** -> Clustering chunks with Gaussian Mixture Models (GMM) and recursively generating abstractive summaries to build a multi-level knowledge pyramid, enabling retrieval across varying abstraction scales.
+- **2.5.9 Bi-Temporal & Version-Aware RAG** -> Decoupling Valid Time (real-world applicability window) from Transaction Time (system ingestion timestamp) using metadata pre-filters to prevent temporal hallucinations and superseded policy citations in audit-heavy domains.
+- **2.5.10 Structured SQL RAG vs. Document RAG vs. APIs** -> Routing numerical aggregates, sums, and counts to deterministic Text-to-SQL over read-only schemas, while reserving vector search for descriptive knowledge and live APIs for transactional state.
+- **2.5.11 Federated & Distributed Cross-Silo RAG** -> Coordinating parallel retrieval across disparate enterprise knowledge repositories (SharePoint, Jira, databases) using delegated user identity tokens and Federated Reciprocal Rank Fusion.
 
 ### 2.6 **Real-Time Streaming RAG, Change Data Capture (CDC) & Ingestion Pipelines**
 > Stream live mutations from transactional databases into vector stores without locking tables or degrading search quality.
@@ -291,6 +296,16 @@ flowchart TD
 
 - **2.7.1 Tenant Pre-Filtering** -> Restricting search at the index boundary before scoring, preventing unauthorized data from ever leaking into results.
 - **2.7.2 Document-Level RBAC** -> Checking retrieved chunks against user security permissions before sending context to the model.
+
+### 2.8 **RAG Total Cost of Ownership (TCO) & Architecture Decision Matrix**
+> Balance one-time offline ingestion compute against online runtime latency and token expenditures.
+
+- **2.8.1 The RAG Total Cost Equation** -> Calculating comprehensive expenditure across lifecycles:
+  ```text
+  C_total = C_ingestion + C_storage + (N_queries * C_query) + C_operations + C_evaluation
+  ```
+- **2.8.2 Ingestion vs. Serving Asymmetry** -> Understanding architectural cost shifts: Contextual RAG and RAPTOR front-load compute during ingestion to minimize runtime search failures; GraphRAG has high costs at both ingestion and query time; Agentic RAG incurs low ingestion cost but multiplies query token spend.
+- **2.8.3 The 2026 RAG Architecture Decision Matrix** -> Formulating a failure-mode-driven selection tree (Hybrid RAG for exact IDs, Rerankers for rank starvation, Parent-Child for context loss, CRAG for low confidence, GraphRAG for entity hops, RAPTOR for multi-level themes, Text-to-SQL for aggregates, Bi-Temporal for historical audits).
 
 ---
 

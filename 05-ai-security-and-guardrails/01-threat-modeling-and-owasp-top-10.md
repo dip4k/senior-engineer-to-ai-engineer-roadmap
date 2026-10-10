@@ -139,11 +139,11 @@ When models gain loops, tools, and memory, single-turn threat models fall short.
 
 ```mermaid
 flowchart TD
-    Core["🤖 Autonomous Agent Core<br/>ReAct Loop and State"] --> ASI1["ASI01: Agent Goal Hijack<br/>Mission Redirection"]
-    Core --> ASI2["ASI02: Tool Misuse<br/>Dangerous Parameter Execution"]
-    Core --> ASI3["ASI03: Identity Abuse<br/>Ambient Credential Misuse"]
-    Core --> ASI6["ASI06: Memory Poisoning<br/>Write-Ahead Log Corruption"]
-    Core --> ASI8["ASI08: Cascading Failure<br/>Runaway Swarm Escalation"]
+    Core["🤖 Autonomous Agent Core<br/>ReAct Loop and State"] --> ASI1["🤖 ASI01: Agent Goal Hijack<br/>Mission Redirection"]
+    Core --> ASI2["🛠️ ASI02: Tool Misuse<br/>Dangerous Parameter Execution"]
+    Core --> ASI3["🔒 ASI03: Identity Abuse<br/>Ambient Credential Misuse"]
+    Core --> ASI6["💾 ASI06: Memory Poisoning<br/>Write-Ahead Log Corruption"]
+    Core --> ASI8["🛑 ASI08: Cascading Failure<br/>Runaway Swarm Escalation"]
 
     style Core stroke:#2563eb,stroke-width:2px
     style ASI1 stroke:#dc2626,stroke-width:2px

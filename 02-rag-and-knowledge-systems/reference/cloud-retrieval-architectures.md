@@ -41,7 +41,7 @@ flowchart TD
 ```mermaid
 flowchart TD
     subgraph Stage2["🎯 STAGE 2: RRF FUSION & SEMANTIC RERANKING"]
-        Top50["📄 Top 50 Lexical & Dense Candidates"] --> RRF["🎯 Reciprocal Rank Fusion<br>Score = sum [ 1 / (60 + rank) ]"]
+        Top50["📄 Top 50 Lexical & Dense Candidates"] --> RRF["🎯 Reciprocal Rank Fusion<br>Score = sum #91; 1 / (60 + rank) #93;"]
         RRF --> Turing["🧠 Microsoft Turing Semantic Reranker<br>• Full Cross-Attention Scoring<br>• Extractive Captions & Highlights"]
         Turing --> Top5["📄 Top 5 High-Precision Chunks"]
         Top5 --> LLM["🧠 To LLM Generator"]

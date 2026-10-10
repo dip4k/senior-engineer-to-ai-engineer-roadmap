@@ -114,10 +114,10 @@ Step 6: Final Synthesis (LLM Engine -> User)
 sequenceDiagram
     autonumber
     actor User
-    participant Runtime as Application Host Runtime
-    participant ABAC as Policy & Auth Engine
-    participant Model as LLM Inference Engine
-    participant Tool as Backend Microservice / DB
+    participant Runtime as ⚙️ Application Host Runtime
+    participant ABAC as ⚖️ Policy & Auth Engine
+    participant Model as 🧠 LLM Inference Engine
+    participant Tool as ⚙️ Backend Microservice / DB
 
     User->>Runtime: "Refund $50 for Order ORD-441"
     Runtime->>Model: POST /v1/chat/completions (Prompt + Tool Schemas)

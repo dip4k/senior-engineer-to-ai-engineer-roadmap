@@ -17,12 +17,12 @@ Rather than authoring brittle, point-to-point custom connectors for each PaaS pl
 
 ```mermaid
 flowchart TD
-    User["1. User Query (Copilot Studio / Teams)"]
-    Auth["2. Entra ID (OBO Token Exchange)"]
-    Gateway["3. Azure APIM (JWT & SSE Stream Guard)"]
-    Bridge["4. Container App MCP Server (FastMCP / .NET 9)"]
-    Search["5. Azure AI Search (Hybrid + Reranker)"]
-    ERP["6. Systems of Record (SAP S/4HANA / ServiceNow)"]
+    User["👤 1. User Query (Copilot Studio / Teams)"]
+    Auth["🔑 2. Entra ID (OBO Token Exchange)"]
+    Gateway["🛡️ 3. Azure APIM (JWT & SSE Stream Guard)"]
+    Bridge["🌉 4. Container App MCP Server (FastMCP / .NET 9)"]
+    Search["🔍 5. Azure AI Search (Hybrid + Reranker)"]
+    ERP["🗄️ 6. Systems of Record (SAP S/4HANA / ServiceNow)"]
 
     User --> Auth
     Auth --> Gateway

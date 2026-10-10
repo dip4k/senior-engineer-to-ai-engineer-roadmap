@@ -159,42 +159,42 @@ Think of modern model serving like an **Elevator in a High-Rise Office Tower**:
 
 ```mermaid
 flowchart TD
-    subgraph Gateway ["Enterprise AI Gateway (Traffic Management)"]
+    subgraph Gateway ["📡 Enterprise AI Gateway (Traffic Management)"]
         direction TB
-        Incoming["Client Traffic (Prompts / Completions)"] --> RateLimiter["Token-Bucket Limiter (RPM & TPM Reservation)"]
-        RateLimiter --> CacheCheck{"Semantic Cache Check"}
-        CacheCheck -->|"Cache Hit (<15ms)"| FastReturn["Return Cached Response"]
-        CacheCheck -->|"Cache Miss"| EngineQueue["vLLM Engine Waiting Queue"]
+        Incoming["👤 Client Traffic (Prompts / Completions)"] --> RateLimiter["🔤 Token-Bucket Limiter (RPM & TPM Reservation)"]
+        RateLimiter --> CacheCheck{"🔍 Semantic Cache Check"}
+        CacheCheck -->|"Cache Hit (<15ms)"| FastReturn["⚡ Return Cached Response"]
+        CacheCheck -->|"Cache Miss"| EngineQueue["⚙️ vLLM Engine Waiting Queue"]
     end
 
-    subgraph Scheduler ["Continuous Batching Scheduler (Iteration-Level)"]
+    subgraph Scheduler ["🔄 Continuous Batching Scheduler (Iteration-Level)"]
         direction TB
-        EngineQueue --> IterationLoop["Iteration Step Scheduler"]
-        IterationLoop --> RunningBatch["Active Running Batch Slots"]
-        RunningBatch --> CheckEOS{"Emit <EOS> Token?"}
-        CheckEOS -->|"Yes"| Evict["Evict Sequence & Free VRAM Blocks"]
-        Evict --> NewReq["Inject New Request from Queue"]
+        EngineQueue --> IterationLoop["⚙️ Iteration Step Scheduler"]
+        IterationLoop --> RunningBatch["⚙️ Active Running Batch Slots"]
+        RunningBatch --> CheckEOS{"🔤 Emit <EOS> Token?"}
+        CheckEOS -->|"Yes"| Evict["💾 Evict Sequence & Free VRAM Blocks"]
+        Evict --> NewReq["⚙️ Inject New Request from Queue"]
         NewReq --> RunningBatch
     end
 
-    subgraph MemoryMgmt ["PagedAttention Memory Manager"]
+    subgraph MemoryMgmt ["💾 PagedAttention Memory Manager"]
         direction TB
-        Logical["Logical Token Positions: [0-15], [16-31], [32-47]"]
-        BlockTable["Block Table: Logical -> Physical Address"]
-        PhysicalVRAM[("Physical GPU VRAM KV Blocks<br/>Non-Contiguous Allocation (Block #4, #12, #2)")]
+        Logical["🔤 Logical Token Positions: #91;0-15#93;, #91;16-31#93;, #91;32-47#93;"]
+        BlockTable["🛑 Block Table: Logical -> Physical Address"]
+        PhysicalVRAM[("🛑 Physical GPU VRAM KV Blocks<br/>Non-Contiguous Allocation (Block #4, #12, #2)")]
         Logical --> BlockTable --> PhysicalVRAM
     end
 
-    subgraph GPU_Execution ["Physical GPU Compute Engine"]
+    subgraph GPU_Execution ["⚙️ Physical GPU Compute Engine"]
         direction TB
-        Weights["Frozen Base Model Weights (FP16 / BF16 / AWQ INT4)"]
-        PrefillWorkers["Compute-Bound Prefill Workers (GEMM Tensor Cores)"]
-        DecodeWorkers["Memory-Bound Decode Workers (GEMV HBM Bus)"]
+        Weights["🧠 Frozen Base Model Weights (FP16 / BF16 / AWQ INT4)"]
+        PrefillWorkers["🔢 Compute-Bound Prefill Workers (GEMM Tensor Cores)"]
+        DecodeWorkers["💾 Memory-Bound Decode Workers (GEMV HBM Bus)"]
         Weights & PhysicalVRAM --> PrefillWorkers & DecodeWorkers
     end
 
     RunningBatch --> Logical
-    PrefillWorkers & DecodeWorkers --> StreamOut["Server-Sent Events (SSE) Stream to Client"]
+    PrefillWorkers & DecodeWorkers --> StreamOut["👤 Server-Sent Events (SSE) Stream to Client"]
 
     style Gateway fill:#e8f5e9,stroke:#2e7d32,color:#1b5e20
     style Scheduler fill:#e3f2fd,stroke:#1565c0,color:#0d47a1

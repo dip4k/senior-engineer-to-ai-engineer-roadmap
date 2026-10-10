@@ -120,40 +120,40 @@ Given an input sequence matrix `X` of shape `[N, d_model]` (where `N` is sequenc
 
 ```mermaid
 flowchart TD
-    subgraph Inputs ["Input Token Sequence"]
-        X["Input Matrix X<br/>[N x d_model]"]
+    subgraph Inputs ["🔤 Input Token Sequence"]
+        X["📄 Input Matrix X<br/>#91;N x d_model#93;"]
     end
 
-    subgraph Projections ["Linear Projections (Learned Weights)"]
-        WQ["W_Q<br/>[d_model x d_k]"]
-        WK["W_K<br/>[d_model x d_k]"]
-        WV["W_V<br/>[d_model x d_v]"]
+    subgraph Projections ["⚙️ Linear Projections (Learned Weights)"]
+        WQ["⚙️ W_Q<br/>#91;d_model x d_k#93;"]
+        WK["⚙️ W_K<br/>#91;d_model x d_k#93;"]
+        WV["⚙️ W_V<br/>#91;d_model x d_v#93;"]
         X -->|Multiply| WQ
         X -->|Multiply| WK
         X -->|Multiply| WV
-        WQ --> Q["Queries Q<br/>[N x d_k]"]
-        WK --> K["Keys K<br/>[N x d_k]"]
-        WV --> V["Values V<br/>[N x d_v]"]
+        WQ --> Q["⚙️ Queries Q<br/>#91;N x d_k#93;"]
+        WK --> K["🔒 Keys K<br/>#91;N x d_k#93;"]
+        WV --> V["⚙️ Values V<br/>#91;N x d_v#93;"]
     end
 
-    subgraph AttentionCore ["Scaled Dot-Product Core"]
-        KT["K Transpose<br/>[d_k x N]"]
+    subgraph AttentionCore ["⚙️ Scaled Dot-Product Core"]
+        KT["⚙️ K Transpose<br/>#91;d_k x N#93;"]
         K --> KT
-        Q --> MatMul1["Matrix Multiply<br/>(Q · K^T)"]
+        Q --> MatMul1["⚙️ Matrix Multiply<br/>(Q · K^T)"]
         KT --> MatMul1
-        MatMul1 --> RawScores["Raw Affinity Scores<br/>[N x N]"]
-        RawScores --> Scale["Scale Division<br/>÷ sqrt(d_k)"]
-        Scale --> Mask["Optional Causal Mask<br/>(Set future to -inf)"]
-        Mask --> Softmax["Softmax<br/>(Row-wise probabilities)"]
-        Softmax --> AttnWeights["Attention Weights A<br/>[N x N]"]
+        MatMul1 --> RawScores["📊 Raw Affinity Scores<br/>#91;N x N#93;"]
+        RawScores --> Scale["⚙️ Scale Division<br/>÷ sqrt(d_k)"]
+        Scale --> Mask["⚙️ Optional Causal Mask<br/>(Set future to -inf)"]
+        Mask --> Softmax["⚙️ Softmax<br/>(Row-wise probabilities)"]
+        Softmax --> AttnWeights["⚙️ Attention Weights A<br/>#91;N x N#93;"]
     end
 
-    subgraph OutputGen ["Value Aggregation & Projection"]
-        AttnWeights --> MatMul2["Matrix Multiply<br/>(A · V)"]
+    subgraph OutputGen ["⚙️ Value Aggregation & Projection"]
+        AttnWeights --> MatMul2["⚙️ Matrix Multiply<br/>(A · V)"]
         V --> MatMul2
-        MatMul2 --> HeadOut["Head Context Output<br/>[N x d_v]"]
-        HeadOut --> ConcatProj["Concat Heads & Multiply W_O"]
-        ConcatProj --> FinalOut["Attention Layer Output<br/>[N x d_model]"]
+        MatMul2 --> HeadOut["🧠 Head Context Output<br/>#91;N x d_v#93;"]
+        HeadOut --> ConcatProj["⚙️ Concat Heads & Multiply W_O"]
+        ConcatProj --> FinalOut["⚙️ Attention Layer Output<br/>#91;N x d_model#93;"]
     end
 
     style Inputs fill:#eceff1,stroke:#455a64,color:#263238

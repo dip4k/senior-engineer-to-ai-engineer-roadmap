@@ -107,7 +107,7 @@ Total Request Duration: 8,240ms [CRITICAL SLA BREACH]
 
 ```mermaid
 flowchart LR
-    subgraph Safeguards ["Permanent Production Invariants"]
+    subgraph Safeguards ["🚀 Permanent Production Invariants"]
         I1["🔒 Invariant 1: Compound Cache Key\nHash(Tenant + Role + Version)"]
         I2["🛡️ Invariant 2: Single-Stage Filtered HNSW\n(Strict Pre-Filter)"]
         I3["📦 Invariant 3: Parent Deduplication\n(Max 3 Unique Parents <= 1.5k tok)"]

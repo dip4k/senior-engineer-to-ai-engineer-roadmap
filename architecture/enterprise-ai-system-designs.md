@@ -92,20 +92,20 @@ A two-stage grounded search system combining **Late Chunking** and **Contextual 
 
 ```mermaid
 flowchart TD
-    UserQuery["User Query + JWT Token"] --> AuthGate["RBAC / ACL Identity Extraction"]
-    AuthGate --> Router{"Query Intent Classifier"}
+    UserQuery["👤 User Query + JWT Token"] --> AuthGate["⚙️ RBAC / ACL Identity Extraction"]
+    AuthGate --> Router{"🧠 Query Intent Classifier"}
     
-    Router -- "Local Query" --> Hybrid["Dense HNSW + BM25 Lexical (Filtered by Tenant ID)"]
-    Router -- "Global Synthesis" --> Graph["GraphRAG Leiden Community Summaries"]
+    Router -- "Local Query" --> Hybrid["🔢 Dense HNSW + BM25 Lexical (Filtered by Tenant ID)"]
+    Router -- "Global Synthesis" --> Graph["⚙️ GraphRAG Leiden Community Summaries"]
     
-    Hybrid --> RRF["Reciprocal Rank Fusion (RRF)"]
-    RRF --> CrossEncoder["Cross-Encoder Reranker (Top-5)"]
-    Graph --> Synthesis["Grounded Synthesis Engine"]
+    Hybrid --> RRF["🎯 Reciprocal Rank Fusion (RRF)"]
+    RRF --> CrossEncoder["🧠 Cross-Encoder Reranker (Top-5)"]
+    Graph --> Synthesis["⚙️ Grounded Synthesis Engine"]
     CrossEncoder --> Synthesis
     
-    Synthesis --> Verify{"Citation Offset Asserter"}
-    Verify -- "Pass" --> Response["Response + Verified Citations"]
-    Verify -- "Hallucinated" --> Fallback["Abstain / Refine Query"]
+    Synthesis --> Verify{"⚙️ Citation Offset Asserter"}
+    Verify -- "Pass" --> Response["✅ Response + Verified Citations"]
+    Verify -- "Hallucinated" --> Fallback["🔍 Abstain / Refine Query"]
 ```
 
 #### Architectural Walkthrough:
@@ -347,7 +347,7 @@ A CI/CD quality gate implementing the Hamel Husain 3-level evaluation methodolog
 flowchart TD
     PR["📝 Prompt / RAG / Model Update PR"] --> CI_Runner["⚙️ CI/CD Evaluation Runner"]
     
-    subgraph Level1["Level 1: Deterministic Gates (<1s)"]
+    subgraph Level1["⚙️ Level 1: Deterministic Gates (<1s)"]
         CI_Runner --> Schema["📋 JSON Schema Validation"]
         CI_Runner --> Regex["🔍 Regex Format Asserters"]
         CI_Runner --> Latency["💰 Token and Budget Thresholds"]
@@ -356,7 +356,7 @@ flowchart TD
     Level1 --> L1_Check{"⚖️ All L1 Passed?"}
     L1_Check -- "Fail" --> BlockPR["🛑 Block PR (Deterministic Defect)"]
     
-    subgraph Level2["Level 2: Binary LLM Judges"]
+    subgraph Level2["🧠 Level 2: Binary LLM Judges"]
         L1_Check -- "Pass" --> GoldenSet["💾 Load Curated Golden Test Set (200 Cases)"]
         GoldenSet --> JudgeModel["🧠 Evaluator LLM (Claude 3.7 Sonnet / o3)"]
         JudgeModel --> BinaryRubric["⚖️ Binary Chain-of-Thought Assertions"]
@@ -366,7 +366,7 @@ flowchart TD
     ScoreCheck -- "No" --> BlockPR
     ScoreCheck -- "Yes" --> Deploy["🚀 Deploy to Staging / Production"]
     
-    subgraph Level3["Level 3: Online Observability"]
+    subgraph Level3["⚙️ Level 3: Online Observability"]
         Deploy --> LiveTraffic["👥 Live Inference Traffic"]
         LiveTraffic --> OTelSpans["📊 OpenTelemetry GenAI Spans"]
         OTelSpans --> DriftDetector["🔍 Drift and Anomaly Detection (Langfuse)"]
@@ -578,29 +578,29 @@ All mutations to transactional ERPs are strictly mediated via the **Model Contex
 
 ```mermaid
 flowchart TD
-    subgraph Inbound["Multi-Channel Intake Layer"]
+    subgraph Inbound["⚙️ Multi-Channel Intake Layer"]
         Req["👤 User Requisition<br>(Slack / Teams / Copilot Studio / Portal)"]
     end
 
-    subgraph MeshCore["Autonomous Procurement Agent Mesh"]
+    subgraph MeshCore["🤖 Autonomous Procurement Agent Mesh"]
         IntakeAgent["🤖 1. Intake and Routing Agent<br>(Taxonomy Mapping and Policy FSM)"]
         CompareAgent["⚖️ 2. Compare Agent<br>(RFP Evaluation and Benchmarking)"]
         SourceIQ["📊 3. SourceIQ Agent<br>(Spend Analytics and Arbitrage)"]
     end
 
-    subgraph SemanticLayer["Authoritative Semantic Layer"]
+    subgraph SemanticLayer["⚙️ Authoritative Semantic Layer"]
         Taxonomy["🏷️ Taxonomy and Catalog Mapping<br>(UNSPSC / eCl@ss Harmonization)"]
         MetricModels["📈 Standardized Metric Models<br>(Committed Spend, YTD Budget, SLA Metrics)"]
         AccessControl["🔒 Governance and Row-Level Security"]
     end
 
-    subgraph DataPlane["Data and Storage Plane"]
+    subgraph DataPlane["💾 Data and Storage Plane"]
         ERPs[("🏢 Transactional ERPs<br>(SAP Ariba / Coupa / NetSuite)")]
         ContractRAG[("📚 Contract Knowledge Graph<br>(GraphRAG + Leiden Summaries)")]
         InvoiceStream[("📡 Real-Time Invoice Telemetry<br>(Kafka / Event Hub)")]
     end
 
-    subgraph ExecutionPlane["Governance and Execution Plane"]
+    subgraph ExecutionPlane["⚙️ Governance and Execution Plane"]
         HITL{"⚖️ Policy and Spend Threshold<br>(Spend > $10k or Risk > 0.4?)"}
         SignOff["✍️ Procurement and Budget Owner<br>(HMAC Nonce Approval)"]
         MCP_Gateway["⚙️ Stateless MCP Gateway<br>(Idempotent ERP Mutation Tools)"]

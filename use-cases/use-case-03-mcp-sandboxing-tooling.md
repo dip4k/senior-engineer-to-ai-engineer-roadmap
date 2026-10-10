@@ -24,21 +24,21 @@ To address these vulnerabilities, enterprise architectures combine three decoupl
 
 ```mermaid
 flowchart TD
-    Agent["1. Agent Tool Call Intent (JSON-RPC)"]
-    Policy["2. ABAC Policy Engine (Role & Dollar Limit)"]
-    Gate{"3. Risk & Value Gate (Amount > \$100?)"}
-    HITL["4. Human Sign-Off (Step-Up Approval)"]
-    MCP["5. MCP Server (Streamable HTTP/SSE or stdio)"]
-    Sandbox["6. gVisor Micro-Sandbox (Zero-Trust Kernel)"]
+    Agent["🤖 1. Agent Tool Call Intent (JSON-RPC)"]
+    Policy["📜 2. ABAC Policy Engine (Role & Dollar Limit)"]
+    Gate{"⚖️ 3. Risk & Value Gate (Amount > \$100?)"}
+    HITL["👤 4. Human Sign-Off (Step-Up Approval)"]
+    MCP["🛠️ 5. MCP Server (Streamable HTTP/SSE or stdio)"]
+    Sandbox["📦 6. gVisor Micro-Sandbox (Zero-Trust Kernel)"]
 
     Agent --> Policy
     Policy --> Gate
     Gate -- "Permitted (<= \$100)" --> MCP
     Gate -- "Requires Approval" --> HITL
     HITL -- "Approved" --> MCP
-    Gate -- "Destructive / Prohibited" --> Deny["Execution Denied"]
+    Gate -- "Destructive / Prohibited" --> Deny["🛑 Execution Denied"]
     MCP --> Sandbox
-    Sandbox --> Result["Sanitized Tool Response"]
+    Sandbox --> Result["✅ Sanitized Tool Response"]
 
     classDef default fill:none,stroke:#3b82f6,stroke-width:2px;
     classDef gate fill:none,stroke:#ef4444,stroke-width:2px;
@@ -218,12 +218,12 @@ if __name__ == "__main__":
 ```mermaid
 sequenceDiagram
     autonumber
-    participant Agent as Autonomous Agent
-    participant Policy as ABAC Policy Engine
-    participant Slack as Operator Slack / Teams
-    participant Operator as Finance Lead (Human)
-    participant MCP as MCP Tool Server
-    participant Sandbox as gVisor Container Sandbox
+    participant Agent as 🤖 Autonomous Agent
+    participant Policy as 📜 ABAC Policy Engine
+    participant Slack as 💬 Operator Slack / Teams
+    participant Operator as 👤 Finance Lead (Human)
+    participant MCP as 🛠️ MCP Tool Server
+    participant Sandbox as 📦 gVisor Container Sandbox
 
     Agent->>Policy: tools/call('payment_issue_refund', amount=$450)
     Policy->>Policy: Amount > $100 ⟹ Generate HMAC Approval Token

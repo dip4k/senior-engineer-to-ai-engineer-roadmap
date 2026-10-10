@@ -31,13 +31,13 @@ flowchart TD
     classDef default fill:none,stroke:#4a5568,stroke-width:2px;
     classDef highlight fill:none,stroke:#3182ce,stroke-width:2px;
 
-    Client["Ingress Request"]:::default --> Lab04["Lab 04: Gateway Defense<br>(Streaming Token Bucket Limiter)"]:::highlight
-    Lab04 --> Lab06["Lab 06: Dual-LLM DMZ<br>(Unprivileged Ingestion Quarantine)"]:::default
-    Lab06 --> Lab01["Lab 01: Hybrid RAG<br>(Dense + BM25 + RRF + Pre-Filter)"]:::default
-    Lab01 --> Lab03["Lab 03: Durable Orchestrator<br>(Write-Ahead Log & Event Store)"]:::highlight
-    Lab03 --> Lab02["Lab 02: MCP Tool Engine<br>(JSON-RPC & ABAC Policy Gates)"]:::default
-    Lab03 --> Lab07["Lab 07: Fairness & XAI<br>(SHAP Attributions & Bias Audit)"]:::default
-    Lab03 -.-> Lab05["Lab 05: OTel GenAI Tracer<br>(Span Trees & Cost Telemetry)"]:::highlight
+    Client["🌐 Ingress Request"]:::default --> Lab04["🛡️ Lab 04: Gateway Defense<br>(Streaming Token Bucket Limiter)"]:::highlight
+    Lab04 --> Lab06["🔒 Lab 06: Dual-LLM DMZ<br>(Unprivileged Ingestion Quarantine)"]:::default
+    Lab06 --> Lab01["🔍 Lab 01: Hybrid RAG<br>(Dense + BM25 + RRF + Pre-Filter)"]:::default
+    Lab01 --> Lab03["💾 Lab 03: Durable Orchestrator<br>(Write-Ahead Log & Event Store)"]:::highlight
+    Lab03 --> Lab02["🛠️ Lab 02: MCP Tool Engine<br>(JSON-RPC & ABAC Policy Gates)"]:::default
+    Lab03 --> Lab07["⚖️ Lab 07: Fairness & XAI<br>(SHAP Attributions & Bias Audit)"]:::default
+    Lab03 -.-> Lab05["📊 Lab 05: OTel GenAI Tracer<br>(Span Trees & Cost Telemetry)"]:::highlight
 
     style Client fill:none,stroke:#4a5568,stroke-width:2px;
 ```

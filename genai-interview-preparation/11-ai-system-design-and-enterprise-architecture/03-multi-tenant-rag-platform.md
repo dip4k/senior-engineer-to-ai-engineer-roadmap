@@ -170,7 +170,7 @@ Standard HNSW graphs fail under high delete churn: removing a node requires find
 
 ```mermaid
 flowchart TD
-    subgraph Ingestion ["Asynchronous Real-Time CDC Ingestion Pipeline"]
+    subgraph Ingestion ["🚀 Asynchronous Real-Time CDC Ingestion Pipeline"]
         PG["🐘 PostgreSQL (Primary OLTP)"] -->|"Logical Decoding (WAL)"| DEB["⚡ Debezium Connector"]
         DEB -->|"Partition Key: tenant_id"| KAF["📦 Apache Kafka Topic"]
         KAF --> CON["⚙️ Ingestion Worker Cluster"]
@@ -178,7 +178,7 @@ flowchart TD
         EMB -->|"Upsert Vectors + ACLs"| VDB[("🗄️ Sharded Vector Engine")]
     end
 
-    subgraph Serving ["Online Synchronous Serving Pipeline"]
+    subgraph Serving ["🚀 Online Synchronous Serving Pipeline"]
         USR["👤 Client Query + Okta JWT"] --> GW["🛡️ API Gateway & Auth Guard"]
         GW -->|"Validate JWT Claims"| ACL["🔑 ACL Token Generator"]
         ACL -->|"Build Permitted Bitset"| BIT["🧮 Roaring Bitmap Mask"]
@@ -190,7 +190,7 @@ flowchart TD
         LLM --> RESP["💬 Grounded Response"]
     end
 
-    subgraph Maintenance ["Storage & Mutation Engine"]
+    subgraph Maintenance ["💾 Storage & Mutation Engine"]
         VDB -->|"Soft Delete Flag"| TOMB["🏷️ Tombstone Bitset"]
         TOMB -->|"Tombstone Ratio > 15%"| VAC["🧹 Background Compaction"]
         VAC -->|"Rebuild & Merge Segments"| VDB

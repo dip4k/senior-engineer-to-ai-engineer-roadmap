@@ -76,11 +76,11 @@ To guarantee mathematical parity and hallucination-free explanations, systems se
 
 ```mermaid
 flowchart TD
-    Data["1. Training & Validation Data<br/>Features X + Protected Group A"] --> Train["2. Train Tabular Classifier<br/>Gradient Boosted Decision Trees"]
-    Train --> Audit["3. Automated Fairness Suite<br/>Compute DIR & Equalized Odds"]
-    Audit --> Gate{"4. Passes Parity<br/>Thresholds?"}
-    Gate -->|DIR < 0.80 or Odds Gap > 0.08| Reject["5. Halt CI/CD Build<br/>Block Model Deployment"]
-    Gate -->|Meets Parity Standards| Pass["6. Sign & Register Model<br/>Publish Artifact to Registry"]
+    Data["⚙️ 1. Training & Validation Data<br/>Features X + Protected Group A"] --> Train["🧠 2. Train Tabular Classifier<br/>Gradient Boosted Decision Trees"]
+    Train --> Audit["⚖️ 3. Automated Fairness Suite<br/>Compute DIR & Equalized Odds"]
+    Audit --> Gate{"⚙️ 4. Passes Parity<br/>Thresholds?"}
+    Gate -->|DIR < 0.80 or Odds Gap > 0.08| Reject["🛑 5. Halt CI/CD Build<br/>Block Model Deployment"]
+    Gate -->|Meets Parity Standards| Pass["🧠 6. Sign & Register Model<br/>Publish Artifact to Registry"]
 
     style Data stroke:#64748b,stroke-width:2px
     style Train stroke:#2563eb,stroke-width:2px
@@ -104,11 +104,11 @@ flowchart TD
 
 ```mermaid
 flowchart LR
-    App["1. Live Applicant Data<br/>Income, DTI, Credit Score"] --> Model["2. Approved Tabular Model<br/>Computes Risk Score"]
-    Model --> XAI["3. Local Feature Attributor<br/>Calculates Shapley Values"]
-    XAI --> Dict["4. Statutory Code Dictionary<br/>Maps Features to ECOA Codes"]
-    Dict --> LLM["5. Constrained Generator<br/>Pydantic Schema Enclosure"]
-    LLM --> Notice["6. Audited Adverse Action Letter<br/>Guaranteed Zero Hallucinations"]
+    App["📊 1. Live Applicant Data<br/>Income, DTI, Credit Score"] --> Model["✅ 2. Approved Tabular Model<br/>Computes Risk Score"]
+    Model --> XAI["🔢 3. Local Feature Attributor<br/>Calculates Shapley Values"]
+    XAI --> Dict["⚖️ 4. Statutory Code Dictionary<br/>Maps Features to ECOA Codes"]
+    Dict --> LLM["⚙️ 5. Constrained Generator<br/>Pydantic Schema Enclosure"]
+    LLM --> Notice["🛠️ 6. Audited Adverse Action Letter<br/>Guaranteed Zero Hallucinations"]
 
     style App stroke:#64748b,stroke-width:2px
     style Model stroke:#2563eb,stroke-width:2px
@@ -299,11 +299,11 @@ To stop language model hallucinations, production architectures enforce a determ
 
 ```mermaid
 flowchart LR
-    Features["1. Applicant Features<br/>DTI, Revolving Balances"] --> Tree["2. Feature Attributor<br/>Calculates Shapley Values"]
-    Tree --> Extract["3. Rank Risk Drivers<br/>Identify Top Adverse Features"]
-    Extract --> Codes["4. CFPB Reason Table<br/>Map Features to Official Codes"]
-    Codes --> Prompt["5. Constrained System Prompt<br/>Enclose Mandatory Codes"]
-    Prompt --> Output["6. Validated Legal Notice<br/>Zero Hallucinated Reasons"]
+    Features["⚙️ 1. Applicant Features<br/>DTI, Revolving Balances"] --> Tree["🔢 2. Feature Attributor<br/>Calculates Shapley Values"]
+    Tree --> Extract["🎯 3. Rank Risk Drivers<br/>Identify Top Adverse Features"]
+    Extract --> Codes["⚖️ 4. CFPB Reason Table<br/>Map Features to Official Codes"]
+    Codes --> Prompt["📄 5. Constrained System Prompt<br/>Enclose Mandatory Codes"]
+    Prompt --> Output["⚙️ 6. Validated Legal Notice<br/>Zero Hallucinated Reasons"]
 
     style Features stroke:#64748b,stroke-width:2px
     style Tree stroke:#2563eb,stroke-width:2px

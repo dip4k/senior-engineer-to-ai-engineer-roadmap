@@ -179,18 +179,18 @@ When scanning tool arguments and LLM prompts, any continuous alphanumeric token 
 
 ```mermaid
 flowchart TD
-    LLM["1. LLM Tool Proposal\nTool: 'run_sql' or 'run_python'"] --> Guard["2. Pre-Execution Guardrail\nPydantic Bounds & NeMo"]
-    Guard --> ABAC["3. ABAC Policy Engine\nSubject, Resource, Action, Env"]
+    LLM["🧠 1. LLM Tool Proposal\nTool: 'run_sql' or 'run_python'"] --> Guard["🛡️ 2. Pre-Execution Guardrail\nPydantic Bounds & NeMo"]
+    Guard --> ABAC["⚖️ 3. ABAC Policy Engine\nSubject, Resource, Action, Env"]
     
-    ABAC -- "Deny / Risk > 0.7" --> Block["4a. Reject Tool Call\nRaise SecurityException"]
-    ABAC -- "Amount > $500" --> HITL["4b. Step-Up Approval\nAsynchronous Human Gate"]
-    ABAC -- "Authorized" --> AST["5. AST Safety Inspector\nDisallow DDL/DML & Syscalls"]
+    ABAC -- "Deny / Risk > 0.7" --> Block["🛑 4a. Reject Tool Call\nRaise SecurityException"]
+    ABAC -- "Amount > $500" --> HITL["⚖️ 4b. Step-Up Approval\nAsynchronous Human Gate"]
+    ABAC -- "Authorized" --> AST["🌳 5. AST Safety Inspector\nDisallow DDL/DML & Syscalls"]
     
     AST -- "Forbidden Node" --> Block
-    AST -- "Passed AST" --> Exec["6. Sandboxed Execution\nFirecracker MicroVM / gVisor"]
+    AST -- "Passed AST" --> Exec["⚙️ 6. Sandboxed Execution\nFirecracker MicroVM / gVisor"]
     
-    Exec --> Scrub["7. Secret Scrubber\nShannon Entropy Scan"]
-    Scrub --> Trace["8. Write-Ahead Audit Log\nImmutable Spans & Storage"]
+    Exec --> Scrub["🔒 7. Secret Scrubber\nShannon Entropy Scan"]
+    Scrub --> Trace["⚖️ 8. Write-Ahead Audit Log\nImmutable Spans & Storage"]
 
     style LLM fill:#e1f5fe,stroke:#0277bd,color:#01579b
     style Guard fill:#fff3e0,stroke:#e65100,color:#e65100

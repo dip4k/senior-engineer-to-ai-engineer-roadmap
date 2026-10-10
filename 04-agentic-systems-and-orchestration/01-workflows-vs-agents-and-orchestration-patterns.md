@@ -324,7 +324,7 @@ In the Orchestrator-Workers pattern, a central planner model looks at the user's
 flowchart TD
     Goal(["🎯 Objective: Market Analysis"]) --> Orch["🧠 Orchestrator Model<br>(Generates Tasks)"]
     
-    Orch --> PlanState["📋 Dynamic Task List<br>[Filings, Patents, Pricing]"]
+    Orch --> PlanState["📋 Dynamic Task List<br>#91;Filings, Patents, Pricing#93;"]
     
     PlanState --> W1["📊 Worker 1: Financial Filings"]
     PlanState --> W2["📜 Worker 2: Patent Portfolio"]

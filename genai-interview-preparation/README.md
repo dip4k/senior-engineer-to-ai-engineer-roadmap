@@ -17,35 +17,35 @@ This is not a general tutorial, an academic machine learning course, or a shallo
 
 ```mermaid
 flowchart TD
-    subgraph Level1 ["Level 1: Foundations & Knowledge Systems"]
+    subgraph Level1 ["⚙️ Level 1: Foundations & Knowledge Systems"]
         direction TB
-        D01["01. LLM & ML Foundations<br/>(Weights, Attention, Decoding, VRAM)"]
-        D02["02. Embeddings, Search & RAG<br/>(Parsing, Chunking, HNSW, BM25, RRF)"]
+        D01["🧠 01. LLM & ML Foundations<br/>(Weights, Attention, Decoding, VRAM)"]
+        D02["🔢 02. Embeddings, Search & RAG<br/>(Parsing, Chunking, HNSW, BM25, RRF)"]
         D01 --> D02
     end
 
-    subgraph Level2 ["Level 2: Autonomous Agents & Interoperability"]
+    subgraph Level2 ["⚙️ Level 2: Autonomous Agents & Interoperability"]
         direction TB
-        D03["03. AI Agents & Agentic AI<br/>(ReAct Loops, Tool Calling, State, Bounded Autonomy)"]
-        D05["05. AI Protocols & Interoperability<br/>(MCP, A2A, AG-UI, Schemas, Transports)"]
-        D04["04. Workflow Orchestration & Multi-Agent<br/>(DAGs, WAL, Sagas, Supervisors, Handoffs)"]
-        D03 --> D05
+        D03["🛠️ 03. AI Agents & Agentic AI<br/>(ReAct Loops, Tool Calling, State, Bounded Autonomy)"]
+        D04["🤖 04. Workflow Orchestration & Multi-Agent<br/>(DAGs, WAL, Sagas, Supervisors, Handoffs)"]
+        D05["🛠️ 05. AI Protocols & Interoperability<br/>(MCP, A2A, AG-UI, Schemas, Transports)"]
         D03 --> D04
+        D04 --> D05
     end
 
-    subgraph Level3 ["Level 3: Platform Infrastructure, Trust & Operations"]
+    subgraph Level3 ["⚙️ Level 3: Platform Infrastructure, Trust & Operations"]
         direction TB
-        D06["06. Model Adaptation & Optimization<br/>(Bi/Cross-Encoders, LoRA, SFT, Triplet Loss)"]
-        D08["08. AI Security, Safety & Governance<br/>(Prompt Injection, Quarantine, ABAC, Guardrails)"]
-        D07["07. Evaluation, Observability & Reliability<br/>(Ragas, OTel GenAI Tracing, Latency Profiling)"]
-        D09["09. AI Platform Engineering & LLMOps<br/>(AI Gateway, vLLM, Semantic Caching, CI/CD)"]
+        D06["🧠 06. Model Adaptation & Optimization<br/>(Bi/Cross-Encoders, LoRA, SFT, Triplet Loss)"]
+        D07["📊 07. Evaluation, Observability & Reliability<br/>(Ragas, OTel GenAI Tracing, Latency Profiling)"]
+        D08["🚨 08. AI Security, Safety & Governance<br/>(Prompt Injection, Quarantine, ABAC, Guardrails)"]
+        D09["🚀 09. AI Platform Engineering & LLMOps<br/>(AI Gateway, vLLM, Semantic Caching, CI/CD)"]
     end
 
-    subgraph Level4 ["Level 4: Enterprise Scale, System Design & Whiteboard Mocks"]
+    subgraph Level4 ["⚙️ Level 4: Enterprise Scale, System Design & Whiteboard Mocks"]
         direction TB
-        D10["10. Advanced Applied AI<br/>(Multimodal, GraphRAG, Test-Time Compute, Abstention)"]
-        D11["11. AI System Design & Enterprise Architecture<br/>(High-Scale APIs, Multi-Tenant Platforms, ADRs)"]
-        D12["12. Interview Practice & Case Studies<br/>(Mock Simulations, Postmortems, 50 Bar-Raiser Probes)"]
+        D10["⚙️ 10. Advanced Applied AI<br/>(Multimodal, GraphRAG, Test-Time Compute, Abstention)"]
+        D11["⚙️ 11. AI System Design & Enterprise Architecture<br/>(High-Scale APIs, Multi-Tenant Platforms, ADRs)"]
+        D12["⚙️ 12. Interview Practice & Case Studies<br/>(Mock Simulations, Postmortems, 50 Bar-Raiser Probes)"]
     end
 
     Level1 --> Level2

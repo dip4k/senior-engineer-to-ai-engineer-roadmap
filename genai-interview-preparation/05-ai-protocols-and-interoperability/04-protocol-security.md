@@ -281,35 +281,39 @@ Where:
 
 ```mermaid
 flowchart TD
-    subgraph HostDomain ["Trusted Host Domain"]
+    subgraph HostDomain ["⚙️ 1. Trusted Client & Host Domain"]
+        direction LR
         U["👤 End User"] -->|"1. Natural Prompt"| H["🖥️ MCP Host App"]
-        H -->|"2. Invoke"| LLM["🧠 LLM Agent Client"]
-        MFA["📱 Out-of-Band MFA"] -.->|"6. Sign Ticket"| H
+        H -->|"2. Invoke Turn"| LLM["🧠 LLM Agent"]
     end
 
-    subgraph SecurityDomain ["Zero-Trust Identity Gateway"]
-        IDP["🔑 Enterprise IdP / OAuth2"]
-        GW["🛡️ Security Proxy Gate"]
+    subgraph SecurityDomain ["📡 2. Zero-Trust Identity Gateway"]
+        direction LR
+        GW["🛡️ Security Proxy Gate"] <-->|"4. RFC 8693 Token Exchange"| IDP["🔑 Enterprise IdP"]
     end
 
-    subgraph ToolDomain ["Isolated MCP Tool Server"]
+    subgraph StepUpDomain ["📱 3. Step-Up Authorization & Verification Engine"]
+        direction LR
+        CHAL{"⚠️ Destructive Action?"}
+        CHAL -->|"Low Risk"| PASS["✅ Direct Pass-Through"]
+        CHAL -->|"High Risk / Mutating"| MFA["📱 Out-of-Band MFA Verification"]
+        MFA -->|"Signed Ticket"| PASS
+    end
+
+    subgraph ToolDomain ["🛠️ 4. Isolated MCP Tool Server"]
+        direction LR
         MCP["⚙️ MCP Tool Server"]
-        DB[("💾 Core Enterprise DB")]
-        OTEL["📊 OpenTelemetry Tracer"]
+        MCP -->|"Execute Mutation"| DB[("💾 Core Enterprise DB")]
+        MCP -->|"Emit Span"| OTEL["📊 OpenTelemetry Tracer"]
     end
 
-    LLM -->|"3. tools/call Intent"| GW
-    GW -->|"4. RFC 8693 Token Exchange"| IDP
-    IDP -->|"Downscoped Token"| GW
-    GW -->|"5. Challenge (High Risk)"| H
-    H -->|"Push Verification"| MFA
-    H -->|"7. Execute with Approval & Trace"| GW
-    GW -->|"8. Forward Validated Call"| MCP
-    MCP -->|"9. Execute Query"| DB
-    MCP -->|"10. Emit Span"| OTEL
+    HostDomain ==>|"3. tools/call Intent"| SecurityDomain
+    SecurityDomain ==>|"5. Evaluate Risk Policy"| StepUpDomain
+    StepUpDomain ==>|"6. Validated Call + Traceparent"| ToolDomain
 
     style HostDomain fill:#e3f2fd,stroke:#1565c0,color:#0d47a1
     style SecurityDomain fill:#fff3e0,stroke:#e65100,color:#bf360c
+    style StepUpDomain fill:#f3e5f5,stroke:#7b1fa2,color:#4a148c
     style ToolDomain fill:#e8f5e9,stroke:#2e7d32,color:#1b5e20
 ```
 

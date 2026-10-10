@@ -158,16 +158,16 @@ Clean enterprise documents cluster tightly around one or two closely related dom
 
 ```mermaid
 flowchart TD
-    Doc["1. Ingest Raw Doc\nUnsanitized Payload"] --> Reg["2. Regex Engine\nSSN, Cards, IBAN"]
-    Reg --> NER["3. Transformer NER\nNames, Locations, PII"]
-    NER --> Vault["4. Reversible Vault\nHMAC Tokenization + KMS"]
-    Vault --> RedactedDoc["5. Redacted Doc\nSurrogates Injected"]
+    Doc["⚙️ 1. Ingest Raw Doc\nUnsanitized Payload"] --> Reg["⚙️ 2. Regex Engine\nSSN, Cards, IBAN"]
+    Reg --> NER["🧠 3. Transformer NER\nNames, Locations, PII"]
+    NER --> Vault["⚙️ 4. Reversible Vault\nHMAC Tokenization + KMS"]
+    Vault --> RedactedDoc["⚙️ 5. Redacted Doc\nSurrogates Injected"]
     
-    RedactedDoc --> Embed["6. Vector Embedder\nDense Model R^d"]
-    Embed --> Poison["7. Anomaly Detector\nCentroid Distance Check"]
+    RedactedDoc --> Embed["🧠 6. Vector Embedder\nDense Model R^d"]
+    Embed --> Poison["🔍 7. Anomaly Detector\nCentroid Distance Check"]
     
-    Poison -- "Clean" --> Partition["8. Tenant Partition\nDedicated CMEK Index"]
-    Poison -- "Spread >= 2" --> Quarantine["9. Security Quarantine\nAlert SecOps"]
+    Poison -- "Clean" --> Partition["🗄️ 8. Tenant Partition\nDedicated CMEK Index"]
+    Poison -- "Spread >= 2" --> Quarantine["🛡️ 9. Security Quarantine\nAlert SecOps"]
 
     style Doc fill:#ffebee,stroke:#c62828,color:#b71c1c
     style Reg fill:#fff3e0,stroke:#e65100,color:#e65100

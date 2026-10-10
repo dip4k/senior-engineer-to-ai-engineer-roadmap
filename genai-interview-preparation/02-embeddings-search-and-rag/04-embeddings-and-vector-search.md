@@ -50,13 +50,13 @@ In this space, **semantic similarity is modeled as geometric proximity**: words,
 
 ```mermaid
 flowchart LR
-    subgraph MetricComparison["Vector Space Metrics & Angular vs Spatial Distinctions"]
+    subgraph MetricComparison["🔢 Vector Space Metrics & Angular vs Spatial Distinctions"]
         direction TB
-        V1["Vector u (Direction + Magnitude ||u||)"]
-        V2["Vector v (Direction + Magnitude ||v||)"]
-        Cos["Cosine Similarity: cos(θ) = dot(u, v) / (||u|| * ||v||)<br/>[Angular Orientation Only - [-1, 1]]"]
-        Dot["Dot Product: dot(u, v) = sum(u_i * v_i)<br/>[Scales with Angle and Lengths]"]
-        L2["Euclidean L2: sqrt(sum(u_i - v_i)^2)<br/>[Straight-line Endpoint Distance - [0, ∞)]"]
+        V1["🔢 Vector u (Direction + Magnitude ||u||)"]
+        V2["🔢 Vector v (Direction + Magnitude ||v||)"]
+        Cos["⚙️ Cosine Similarity: cos(θ) = dot(u, v) / (||u|| * ||v||)<br/>#91;Angular Orientation Only - #91;-1, 1#93;#93;"]
+        Dot["⚙️ Dot Product: dot(u, v) = sum(u_i * v_i)<br/>#91;Scales with Angle and Lengths#93;"]
+        L2["⚙️ Euclidean L2: sqrt(sum(u_i - v_i)^2)<br/>#91;Straight-line Endpoint Distance - #91;0, ∞)#93;"]
         
         V1 & V2 --> Cos
         V1 & V2 --> Dot
@@ -179,12 +179,12 @@ HNSW GRAPH OVERHEAD:
 
 ```mermaid
 flowchart TD
-    subgraph Hypersphere["Unit Hypersphere Invariant (L2 Normalization: ||u|| = 1.0)"]
+    subgraph Hypersphere["⚖️ Unit Hypersphere Invariant (L2 Normalization: ||u|| = 1.0)"]
         direction TB
-        Raw["Raw Coordinate Vectors (Arbitrary Token Lengths & Norms)"] --> Norm["Ingestion L2 Normalization: u_hat = u / ||u||"]
-        Norm --> Surface["All vector endpoints mapped to Unit Hypersphere Surface"]
-        Surface --> Equiv["Mathematical Equivalence Established:<br/>• Cosine_Similarity(u, v) == Dot_Product(u, v)<br/>• L2_Squared_Distance(u, v) == 2 * (1 - Dot_Product(u, v))"]
-        Equiv --> SIMD["Hardware Acceleration:<br/>• CPU/GPU SIMD Fused Multiply-Add (FMA)<br/>• 3x-5x faster throughput than square-root cosine at query time"]
+        Raw["🔤 Raw Coordinate Vectors (Arbitrary Token Lengths & Norms)"] --> Norm["⚙️ Ingestion L2 Normalization: u_hat = u / ||u||"]
+        Norm --> Surface["🔢 All vector endpoints mapped to Unit Hypersphere Surface"]
+        Surface --> Equiv["⚙️ Mathematical Equivalence Established:<br/>• Cosine_Similarity(u, v) == Dot_Product(u, v)<br/>• L2_Squared_Distance(u, v) == 2 * (1 - Dot_Product(u, v))"]
+        Equiv --> SIMD["🔍 Hardware Acceleration:<br/>• CPU/GPU SIMD Fused Multiply-Add (FMA)<br/>• 3x-5x faster throughput than square-root cosine at query time"]
     end
 ```
 
@@ -250,20 +250,19 @@ Example: 10,000,000 Chunks at 1536 Dimensions:
 
 ```mermaid
 flowchart TD
-    subgraph HNSW["HNSW: Hierarchical Navigable Small World (Multi-Layer Skip Graph)"]
-        direction TB
-        L2["Layer 2 (Express): Sparse Long-Range Routing Links"] --> L1["Layer 1 (Regional): Medium-Density Intermediate Graph"]
-        L1 --> L0["Layer 0 (Base): Dense Local Cluster Graph (All N Vectors)"]
-        Search["Query Vector Entrance"] --> L2
-        NoteHNSW["Logarithmic O(log N) Traversal<br/>High RAM Overhead (+80-120% for edge lists)<br/>Highest Recall (95-99%)"]
+    subgraph HNSW["🔢 HNSW: Hierarchical Navigable Small World (Multi-Layer Skip Graph)"]
+        Search["🔢 Query Vector Entrance"] --> L2["⚙️ Layer 2 (Express): Sparse Long-Range Routing Links"]
+        L2 --> L1["⚙️ Layer 1 (Regional): Medium-Density Intermediate Graph"]
+        L1 --> L0["⚙️ Layer 0 (Base): Dense Local Cluster Graph (All N Vectors)"]
+        L0 -.-> NoteHNSW["🔍 Logarithmic O(log N) Traversal<br/>High RAM Overhead (+80-120% for edge lists)<br/>Highest Recall (95-99%)"]
     end
 
-    subgraph IVF["IVF-PQ: Inverted File with Product Quantization"]
+    subgraph IVF["🔤 IVF-PQ: Inverted File with Product Quantization"]
         direction TB
-        Centroids["Coarse Quantizer (K-Means Voronoi Centroids)"] --> Voronoi["Scan Top-nprobe Nearest Centroids"]
-        Voronoi --> InvertedList["Inverted Lists: Byte-Encoded PQ Sub-Vectors"]
-        InvertedList --> AsymDist["Asymmetric Distance Computation (ADC Lookup Table)"]
-        NoteIVF["Fast Linear Scan of Centroids<br/>Minimal RAM (8-16x Compression via Codebooks)<br/>Requires Periodic Offline Re-clustering"]
+        Centroids["⚙️ Coarse Quantizer (K-Means Voronoi Centroids)"] --> Voronoi["⚙️ Scan Top-nprobe Nearest Centroids"]
+        Voronoi --> InvertedList["🔤 Inverted Lists: Byte-Encoded PQ Sub-Vectors"]
+        InvertedList --> AsymDist["🗄️ Asymmetric Distance Computation (ADC Lookup Table)"]
+        NoteIVF["⚡ Fast Linear Scan of Centroids<br/>Minimal RAM (8-16x Compression via Codebooks)<br/>Requires Periodic Offline Re-clustering"]
     end
 ```
 

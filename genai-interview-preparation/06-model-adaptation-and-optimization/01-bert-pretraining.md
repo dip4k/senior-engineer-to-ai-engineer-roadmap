@@ -283,16 +283,16 @@ Where M_causal[i, j] = 0.0 if j ≤ i, else -infinity
 
 ```mermaid
 flowchart TD
-    subgraph Ingestion ["Tokenization & Masking Pipeline"]
+    subgraph Ingestion ["🚀 Tokenization & Masking Pipeline"]
         T["📄 Raw Text: 'The bank refused the loan'"] --> WP["🔤 WordPiece Tokenizer"]
-        WP --> TOK["Tokens: [CLS] the bank refused the loan [SEP]"]
+        WP --> TOK["🔤 Tokens: #91;CLS#93; the bank refused the loan #91;SEP#93;"]
         TOK --> MS["🎲 15% Mask Selection (Token: 'bank')"]
-        MS --> R80["80% [MASK]"]
-        MS --> R10A["10% Random ('apple')"]
-        MS --> R10B["10% Original ('bank')"]
+        MS --> R80["⚙️ 80% #91;MASK#93;"]
+        MS --> R10A["⚙️ 10% Random ('apple')"]
+        MS --> R10B["⚙️ 10% Original ('bank')"]
     end
 
-    subgraph TransformerStack ["12-Layer Bidirectional Encoder"]
+    subgraph TransformerStack ["🧠 12-Layer Bidirectional Encoder"]
         EMB["➕ Embedding: Token + Pos + Segment"]
         R80 --> EMB
         R10A --> EMB
@@ -301,9 +301,9 @@ flowchart TD
         B1 --> HS["📊 Contextual Hidden States H in R^(N x 768)"]
     end
 
-    subgraph OutputObjectives ["Pretraining Loss & Pooling"]
+    subgraph OutputObjectives ["⚙️ Pretraining Loss & Pooling"]
         HS -->|"Position 2 Only"| MLM["🎯 MLM Head: Cross-Entropy over Vocab"]
-        HS -->|"Position 0"| CLS["🏷️ [CLS] Head (Legacy NSP)"]
+        HS -->|"Position 0"| CLS["🏷️ #91;CLS#93; Head (Legacy NSP)"]
         HS -->|"Mean of Non-Pad Tokens"| MP["⚡ Mean Pooling: Vector Embedding for Search"]
     end
 

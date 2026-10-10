@@ -10,12 +10,12 @@
 
 ```mermaid
 flowchart TD
-    Reg["1. Regulatory Ingress (EU AI Act & NIST)"]
-    Classify["2. Risk Classifier (Risk Tier Triage)"]
-    PII["3. PII Sanitizer & Tokenizer"]
-    Runtime["4. Foundation Models & Agent Tools"]
-    HITL{"5. HITL Interceptor (Approval Gate)"}
-    Audit["6. Tamper-Evident Audit & Memory Vault"]
+    Reg["📡 1. Regulatory Ingress (EU AI Act & NIST)"]
+    Classify["🤖 2. Risk Classifier (Risk Tier Triage)"]
+    PII["🔤 3. PII Sanitizer & Tokenizer"]
+    Runtime["🤖 4. Foundation Models & Agent Tools"]
+    HITL{"⚖️ 5. HITL Interceptor (Approval Gate)"}
+    Audit["⚖️ 6. Tamper-Evident Audit & Memory Vault"]
 
     Reg --> Classify
     Classify --> PII
@@ -98,9 +98,9 @@ While the EU AI Act provides the **legal hammer**, two frameworks provide the **
 
 ```mermaid
 flowchart TD
-    Legal["LEGAL COMPLIANCE: EU AI Act\n(What you MUST do under threat of law)"]
-    Mgmt["MANAGEMENT STANDARD: ISO/IEC 42001\n(How the organization structures AI policies and controls)"]
-    Tech["TECHNICAL PLAYBOOK: NIST AI RMF 1.0 / 600-1\n(How engineers map, measure, and manage runtime risks)"]
+    Legal["🚨 LEGAL COMPLIANCE: EU AI Act\n(What you MUST do under threat of law)"]
+    Mgmt["⚙️ MANAGEMENT STANDARD: ISO/IEC 42001\n(How the organization structures AI policies and controls)"]
+    Tech["⚙️ TECHNICAL PLAYBOOK: NIST AI RMF 1.0 / 600-1\n(How engineers map, measure, and manage runtime risks)"]
     
     Legal <--> Mgmt
     Mgmt <--> Tech
@@ -275,7 +275,7 @@ Here is the 7-pillar technical compliance checklist every AI engineer must build
 
 ```mermaid
 flowchart TD
-    subgraph Pipeline["7-PILLAR COMPLIANCE ENGINE"]
+    subgraph Pipeline["⚙️ 7-PILLAR COMPLIANCE ENGINE"]
         P1["📄 1. Model and System Cards\n(Versioned markdown docs in git)"]
         P2["⏸️ 2. HITL Approval Gateway\n(Step-up auth for irreversible actions)"]
         P3["🏷️ 3. Watermarking and C2PA\n(Cryptographic output provenance)"]
@@ -322,20 +322,20 @@ flowchart TD
 #### The Anti-Pattern: Unchecked Direct Execution
 ```mermaid
 flowchart LR
-    User["User: 'Cancel customer 482's account'"] --> Agent["Autonomous Agent"]
-    Agent --> DB[("Production DB\nDELETE FROM users")]
-    Agent --> Msg["Slack: 'Account deleted!'"]
+    User["👤 User: 'Cancel customer 482's account'"] --> Agent["🤖 Autonomous Agent"]
+    Agent --> DB[("🚀 Production DB\nDELETE FROM users")]
+    Agent --> Msg["⚙️ Slack: 'Account deleted!'"]
 ```
 * **Why it fails compliance:** Article 14 of the EU AI Act explicitly prohibits high-impact autonomous actions without human oversight. If the agent hallucinates or suffers an indirect prompt injection from customer metadata, data is permanently destroyed.
 
 #### The Pattern: The Dual-Control HITL Gatekeeper
 ```mermaid
 flowchart LR
-    User["User: 'Cancel customer 482'"] --> Agent["Autonomous Agent"]
-    Agent --> Staged["Create Staged Intent\nAction: DELETE\nUser: 482\nReason: Customer request"]
-    Staged --> UI["Operator Dashboard\n[Review Action]"]
-    UI -->|Human Approval Token| Gateway["Authorized Action Runner"]
-    Gateway --> DB[("Production DB")]
+    User["👤 User: 'Cancel customer 482'"] --> Agent["🤖 Autonomous Agent"]
+    Agent --> Staged["👤 Create Staged Intent\nAction: DELETE\nUser: 482\nReason: Customer request"]
+    Staged --> UI["👤 Operator Dashboard\n#91;Review Action#93;"]
+    UI -->|Human Approval Token| Gateway["🛠️ Authorized Action Runner"]
+    Gateway --> DB[("🚀 Production DB")]
 ```
 
 ---
@@ -350,11 +350,11 @@ Now comes the nightmare: **GDPR Article 17 (Right to Erasure).** A user submits 
 
 ```mermaid
 flowchart TD
-    subgraph Problem["THE VECTOR DELETION TRAP"]
-        V1["User asks to be forgotten"] --> V2["Vector indexes (HNSW) use tightly connected graph nodes"]
-        V2 --> V3["Soft-deletes leave ghost embeddings in memory"]
-        V3 --> V4["Re-indexing 50,000,000 vectors takes 14 hours and costs $800"]
-        V4 --> V5["Nightly DB backups still hold the plaintext chunk for 90 days"]
+    subgraph Problem["🛑 THE VECTOR DELETION TRAP"]
+        V1["👤 User asks to be forgotten"] --> V2["🔢 Vector indexes (HNSW) use tightly connected graph nodes"]
+        V2 --> V3["💾 Soft-deletes leave ghost embeddings in memory"]
+        V3 --> V4["⚙️ Re-indexing 50,000,000 vectors takes 14 hours and costs $800"]
+        V4 --> V5["⚙️ Nightly DB backups still hold the plaintext chunk for 90 days"]
     end
 ```
 
@@ -375,9 +375,9 @@ Instead of trying to surgically scrub vector embeddings and backups across 50 di
 sequenceDiagram
     autonumber
     actor User as End User
-    participant Agent as AI Agent / Memory Store
-    participant KMS as Key Management Service (AWS KMS / HashiCorp Vault)
-    participant VectorDB as Vector DB and Document Store
+    participant Agent as 🤖 AI Agent / Memory Store
+    participant KMS as 🔒 Key Management Service (AWS KMS / HashiCorp Vault)
+    participant VectorDB as 🗄️ Vector DB and Document Store
 
     Note over User,VectorDB: WRITING MEMORY
     User->>Agent: "My doctor prescribed me Metformin for Type 2 Diabetes."
@@ -724,7 +724,7 @@ When engineering leadership decides to implement a responsible AI program, they 
 
 ```mermaid
 flowchart TD
-    subgraph BigFour["Responsible AI Frameworks"]
+    subgraph BigFour["⚙️ Responsible AI Frameworks"]
         NIST["📐 NIST AI RMF 1.0 and 600-1\n(Operational Risk Lifecycle)"]
         SAIF["🔒 Google SAIF\n(Cybersecurity and Red Teaming)"]
         RAI["⚖️ Microsoft Responsible AI\n(Governance and Ethical Principles)"]
@@ -761,11 +761,11 @@ The script scraped public LinkedIn and Twitter profiles, fed profile pictures in
 
 ```mermaid
 sequenceDiagram
-    participant Intern as Intern Script
-    participant Web as Public Web
-    participant Face as Facial Emotion Model
-    participant DB as Candidate DB
-    participant Legal as EU AI Act Auditor
+    participant Intern as ⚙️ Intern Script
+    participant Web as ⚙️ Public Web
+    participant Face as 🧠 Facial Emotion Model
+    participant DB as 🎯 Candidate DB
+    participant Legal as ⚙️ EU AI Act Auditor
 
     Intern->>Web: Scrapes candidate photos
     Intern->>Face: Computes 'Culture Fit Emotion Score'

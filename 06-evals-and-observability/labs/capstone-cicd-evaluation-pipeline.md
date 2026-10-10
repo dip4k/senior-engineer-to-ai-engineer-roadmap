@@ -10,8 +10,8 @@
 
 ```mermaid
 flowchart TD
-    Step1["1. Ingest Golden Benchmark Dataset<br/>(50 diverse multi-turn test cases across 4 quadrants)"]
-    Step2["2. Parallel Batch Execution<br/>(Candidate prompt, model snapshot & tool configuration)"]
+    Step1["📦 1. Ingest Golden Benchmark Dataset<br/>(50 diverse multi-turn test cases across 4 quadrants)"]
+    Step2["⚙️ 2. Parallel Batch Execution<br/>(Candidate prompt, model snapshot & tool configuration)"]
     Step3["3. Level 1 Deterministic Assertions<br/>(Pydantic v2 JSON schema, regex, latency SLAs)"]
     Step4["4. Level 2 LLM Judge Binary Rubric<br/>(Grounded Faithfulness, Goal Completion, Conciseness)"]
     Step5["5. Aggregate Trajectory Metrics<br/>(Pass Rate, TTFT, Step Efficiency, Cost Regression)"]

@@ -101,7 +101,7 @@ If your model is accurate 95% of the time (`p = 0.95`):
 
 ```mermaid
 xychart-beta
-    title "Compounding Drift: End-to-End Success Rate (%) vs Steps (p=0.95)"
+    title "📉 Compounding Drift: End-to-End Success Rate (%) vs Steps (p=0.95)"
     x-axis [1, 3, 5, 10, 15, 20]
     y-axis "Success Rate (%)" 0 --> 100
     bar [95, 86, 77, 60, 46, 36]

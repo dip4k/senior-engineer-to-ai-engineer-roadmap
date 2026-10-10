@@ -58,28 +58,28 @@ For decades, machine translation used **BLEU** (precision of matching n-grams) a
 
 ```mermaid
 flowchart TD
-    subgraph Inputs ["Input Artifacts"]
+    subgraph Inputs ["📄 Input Artifacts"]
         direction TB
-        Q["User Query (Q)"]
-        G["Ground Truth Reference (G)<br/>(Curated in Golden Dataset)"]
+        Q["👤 User Query (Q)"]
+        G["📄 Ground Truth Reference (G)<br/>(Curated in Golden Dataset)"]
     end
 
-    subgraph Pipeline ["Production RAG Execution"]
+    subgraph Pipeline ["🔍 Production RAG Execution"]
         direction TB
-        Retriever["Retriever + Reranker"]
-        C["Retrieved Chunks (C)"]
-        Generator["Generation LLM"]
-        A["Generated Answer (A)"]
+        Retriever["🎯 Retriever + Reranker"]
+        C["⚙️ Retrieved Chunks (C)"]
+        Generator["🧠 Generation LLM"]
+        A["⚙️ Generated Answer (A)"]
         
         Q --> Retriever --> C --> Generator --> A
     end
 
-    subgraph RagasEval ["Ragas Evaluation Framework: 4 Core Metrics"]
+    subgraph RagasEval ["📊 Ragas Evaluation Framework: 4 Core Metrics"]
         direction TB
-        M1["Context Recall<br/>(G entailed by C?)<br/>Evaluates: Retriever Coverage"]
-        M2["Context Precision<br/>(Relevant C ranked at Top?)<br/>Evaluates: Reranker Quality"]
-        M3["Faithfulness<br/>(A claims entailed by C?)<br/>Evaluates: Hallucination Rate"]
-        M4["Answer Relevancy<br/>(A aligns to Q intent?)<br/>Evaluates: Output Conciseness"]
+        M1["🔍 Context Recall<br/>(G entailed by C?)<br/>Evaluates: Retriever Coverage"]
+        M2["🎯 Context Precision<br/>(Relevant C ranked at Top?)<br/>Evaluates: Reranker Quality"]
+        M3["📊 Faithfulness<br/>(A claims entailed by C?)<br/>Evaluates: Hallucination Rate"]
+        M4["⚙️ Answer Relevancy<br/>(A aligns to Q intent?)<br/>Evaluates: Output Conciseness"]
     end
 
     G & C --> M1
@@ -87,11 +87,11 @@ flowchart TD
     C & A --> M3
     Q & A --> M4
 
-    subgraph CICD ["CI/CD Release Gate Decision"]
+    subgraph CICD ["⚖️ CI/CD Release Gate Decision"]
         direction TB
-        Gate{"Evaluation Gate<br/>Faithfulness >= 0.95<br/>Context Recall >= 0.90"}
-        Gate -->|Pass| Deploy["Deploy / Merge PR"]
-        Gate -->|Fail| Block["Block Release & Alert SRE"]
+        Gate{"⚖️ Evaluation Gate<br/>Faithfulness >= 0.95<br/>Context Recall >= 0.90"}
+        Gate -->|Pass| Deploy["🚀 Deploy / Merge PR"]
+        Gate -->|Fail| Block["🚨 Block Release & Alert SRE"]
     end
 
     M1 & M2 & M3 & M4 --> Gate

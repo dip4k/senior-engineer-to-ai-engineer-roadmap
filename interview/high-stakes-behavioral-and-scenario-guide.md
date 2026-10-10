@@ -24,13 +24,13 @@ flowchart TD
     classDef default fill:none,stroke:#4a5568,stroke-width:2px;
     classDef highlight fill:none,stroke:#3182ce,stroke-width:2px;
 
-    subgraph SixArchetypes ["The 6 High-Stakes Story Archetypes"]
-        A1["1. Cascading Outages & Blast Containment"]:::highlight
-        A2["2. Silent Non-Deterministic Failures"]:::default
-        A3["3. Pushing Back on AI Hype"]:::default
-        A4["4. Sunk Cost Fallacy & Teardowns"]:::highlight
-        A5["5. Team Conflicts & Architectural Alignment"]:::default
-        A6["6. Ethical Governance & Compliance"]:::default
+    subgraph SixArchetypes ["📄 The 6 High-Stakes Story Archetypes"]
+        A1["⚙️ 1. Cascading Outages & Blast Containment"]:::highlight
+        A2["⚙️ 2. Silent Non-Deterministic Failures"]:::default
+        A3["⚙️ 3. Pushing Back on AI Hype"]:::default
+        A4["⚙️ 4. Sunk Cost Fallacy & Teardowns"]:::highlight
+        A5["⚙️ 5. Team Conflicts & Architectural Alignment"]:::default
+        A6["⚙️ 6. Ethical Governance & Compliance"]:::default
         A1 --> A2 --> A3 --> A4 --> A5 --> A6
     end
 

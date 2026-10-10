@@ -283,19 +283,19 @@ public class HybridClientService
 
 ```mermaid
 flowchart TD
-    subgraph ClientDevice["Client Workstation / Edge Device"]
-        UI["User Interface (Web / Desktop)"] --> Router{"Hybrid Edge-Cloud<br/>Decision Router"}
-        Router -->|"Low Complexity / Zero Egress"| LocalEngine["Local Runtime (WebGPU / ONNX)"]
-        LocalEngine --> SLM["Local 4-bit SLM<br/>(Phi-4 / Gemma 2)"]
+    subgraph ClientDevice["👤 Client Workstation / Edge Device"]
+        UI["👤 User Interface (Web / Desktop)"] --> Router{"⚙️ Hybrid Edge-Cloud<br/>Decision Router"}
+        Router -->|"Low Complexity / Zero Egress"| LocalEngine["⚙️ Local Runtime (WebGPU / ONNX)"]
+        LocalEngine --> SLM["🧠 Local 4-bit SLM<br/>(Phi-4 / Gemma 2)"]
     end
 
-    subgraph CloudTier["Enterprise Cloud Tier"]
-        Router -->|"High Complexity / RAG"| CloudGW["Enterprise AI Gateway"]
-        CloudGW --> Frontier["Frontier Models<br/>(vLLM / Claude / GPT)"]
+    subgraph CloudTier["⚙️ Enterprise Cloud Tier"]
+        Router -->|"High Complexity / RAG"| CloudGW["📡 Enterprise AI Gateway"]
+        CloudGW --> Frontier["🧠 Frontier Models<br/>(vLLM / Claude / GPT)"]
     end
 
-    subgraph Telemetry["Distributed Telemetry"]
-        Router -->|"Routing Log"| Metrics["OTel Metric: edge_execution_ratio"]
+    subgraph Telemetry["📊 Distributed Telemetry"]
+        Router -->|"Routing Log"| Metrics["📊 OTel Metric: edge_execution_ratio"]
     end
 
     style ClientDevice fill:none,stroke:#3b82f6,stroke-width:2px

@@ -60,7 +60,7 @@ flowchart TD
         Q --> HNSW[("🗄️ Dense HNSW Graph")]
         BM25 --> TopBM25["📄 Top-50 Lexical Ranks"]
         HNSW --> TopDense["📄 Top-50 Dense Ranks"]
-        TopBM25 --> RRF["🎯 RRF Positional Fusion<br>Score = sum [ 1 / (60 + rank) ]"]
+        TopBM25 --> RRF["🎯 RRF Positional Fusion<br>Score = sum #91; 1 / (60 + rank) #93;"]
         TopDense --> RRF
         RRF --> Fused["📄 Top-50 Fused Candidates"]
     end
@@ -147,7 +147,7 @@ flowchart TD
     end
 
     subgraph CrossEncoder["🎯 CROSS-ENCODER (Deep Interaction - High Precision)"]
-        Concat["📄 Concat: [CLS] Query [SEP] Doc"] --> FullTrans["🧠 Deep Transformer Cross-Attention"]
+        Concat["📄 Concat: #91;CLS#93; Query #91;SEP#93; Doc"] --> FullTrans["🧠 Deep Transformer Cross-Attention"]
         FullTrans --> Score["🎯 Relevance Score (0.0 to 1.0)"]
     end
     style BiEncoder fill:none,stroke:#3b82f6,stroke-width:2px;

@@ -213,7 +213,7 @@ flowchart TD
     
     BudgetEval -- "Tokens ≥ High Watermark (75%)" --> Compactor["⚙️ Context Compaction Worker"]:::compactor
     
-    subgraph CompactionPipeline ["Compaction & State Preservation"]
+    subgraph CompactionPipeline ["⚙️ Compaction & State Preservation"]
         Compactor --> Extract["🔍 Structured Entity & Decision Extraction"]:::compactor
         Extract --> Scratchpad["📌 Slot 2: Pinned Active Scratchpad (JSON)"]:::memory
         Compactor --> Evict["🗑️ Evict Oldest Turns to Low Watermark (50%)"]:::compactor
@@ -222,14 +222,14 @@ flowchart TD
     BudgetEval -- "Tokens < High Watermark" --> Assembler["🧩 Context Payload Assembler"]:::memory
     Evict --> Assembler
     
-    Scratchpad --> Assembler
     SystemSlot["🛡️ Slot 1: Pinned System Persona"]:::memory --> Assembler
+    Scratchpad --> Assembler
     SemanticStore["🔍 Tier 3: Semantic Vector Memory"]:::storage --> Assembler
     Buffer --> Assembler
     
     Assembler --> LLM["🧠 LLM Inference Engine"]:::llm
     LLM --> Response["💬 Agent Response"]:::client
-    Response --> WAL
+    Response --> WAL_Log["💾 Append Turn to Tier 2 WAL"]:::storage
 ```
 
 *Diagram Walkthrough:* The inbound message is logged immediately to the Tier 2 Episodic Store (WAL) and added to the dynamic buffer. If the token count breaches the high watermark (75%), the Compaction Worker extracts verified state into the pinned JSON Scratchpad and evicts older turns down to the 50% low watermark. The Assembler unites the System prompt, Scratchpad, relevant Semantic embeddings, and pruned buffer into the final inference payload.

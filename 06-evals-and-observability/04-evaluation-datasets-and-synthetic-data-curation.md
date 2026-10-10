@@ -52,12 +52,12 @@ Think of golden dataset curation as an **automated feedback flywheel and release
 ```mermaid
 flowchart TD
     subgraph LiveTraffic["1. Production Ingress"]
-        User["Live Production Traffic"] --> Traces["OTel Distributed Traces"]
+        User["🌐 Live Production Traffic"] --> Traces["📊 OTel Distributed Traces"]
     end
 
     subgraph Mining["2. Anomaly Filters"]
-        Traces --> F1["Schema Breach Filter"]
-        Traces --> F2["User Thumbs Down Filter"]
+        Traces --> F1["⚡ Schema Breach Filter"]
+        Traces --> F2["👎 User Thumbs Down Filter"]
         Traces --> F3["Tool Timeout Filter"]
     end
 
@@ -108,10 +108,10 @@ When seed prompts are limited, teams apply the **Evol-Instruct** methodology (Wi
 
 ```mermaid
 flowchart TD
-    Seed["Seed Prompt<br/>Check status of my order"]
+    Seed["🌱 Seed Prompt<br/>Check status of my order"]
     
-    Seed --> Depth["In-Depth Evolution<br/>Add constraints and edge cases"]
-    Seed --> Breadth["In-Breadth Evolution<br/>Mutate domain, slang, and dialect"]
+    Seed --> Depth["🔬 In-Depth Evolution<br/>Add constraints and edge cases"]
+    Seed --> Breadth["🌐 In-Breadth Evolution<br/>Mutate domain, slang, and dialect"]
     
     Depth --> ExDepth["Check status of order 991,<br/>and cancel if delayed past Friday"]
     Breadth --> ExBreadth["Yo, where is my package from last Tuesday?"]
@@ -346,14 +346,14 @@ Below is the end-to-end data pipeline for evaluation dataset curation and contin
 
 ```mermaid
 flowchart LR
-    Seed["Curated Seed Prompts"] --> Evol["Evol-Instruct Engine<br/>Depth and Breadth"]
-    Prod["Production Anomaly Traces"] --> Noise["Noise Injector"]
+    Seed["🌱 Curated Seed Prompts"] --> Evol["⚙️ Evol-Instruct Engine<br/>Depth and Breadth"]
+    Prod["📡 Production Anomaly Traces"] --> Noise["🎲 Noise Injector"]
     
     Evol --> Noise
-    Noise --> Canary["Canary Inserter"]
+    Noise --> Canary["🔒 Canary Inserter"]
     
-    Canary --> DevSet[("Train / Dev Split (70%)<br/>Public to Engineers")]
-    Canary --> HeldOut[("Held-Out Test Split (30%)<br/>Restricted to CI/CD")]
+    Canary --> DevSet[("📂 Train / Dev Split (70%)<br/>Public to Engineers")]
+    Canary --> HeldOut[("🔒 Held-Out Test Split (30%)<br/>Restricted to CI/CD")]
 
     classDef default stroke:#4b5563,stroke-width:2px,fill:none;
     classDef gate stroke:#2563eb,stroke-width:2px,fill:none;

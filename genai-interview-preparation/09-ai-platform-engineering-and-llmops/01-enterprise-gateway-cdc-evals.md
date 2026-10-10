@@ -13,27 +13,29 @@ In technical hiring loops for Senior, Staff, and Lead Artificial Intelligence En
 
 ```mermaid
 flowchart TD
-    subgraph OverviewStack["Enterprise AI Gateway, Streaming RAG & Evaluation Architecture"]
+    subgraph OverviewStack["🔍 Enterprise AI Gateway, Streaming RAG & Evaluation Architecture"]
         direction TB
         
-        subgraph CDCStream["1. Real-Time Streaming Ingestion (CDC)"]
-            PG[("PostgreSQL DB")] -- "WAL Stream" --> Deb["Debezium / Kafka Topic"]
-            Deb --> Worker["Async Worker Pool"]
-            Worker --> VStore[("Vector Store (Tombstone Deletes)")]
+        subgraph CDCStream["⚙️ 1. Real-Time Streaming Ingestion (CDC)"]
+            PG[("🗄️ PostgreSQL DB")] -- "WAL Stream" --> Deb["⚙️ Debezium / Kafka Topic"]
+            Deb --> Worker["🤖 Async Worker Pool"]
+            Worker --> VStore[("🗄️ Vector Store (Tombstone Deletes)")]
         end
 
-        subgraph GatewayRouting["2. Dynamic Model Cascade Routing (AI Gateway)"]
-            UserQ["User Query"] --> Classifier{"Complexity Classifier"}
-            Classifier -- "Simple / Classification" --> SLM["Small 8B SLM ($0.15 / 1M)"]
-            Classifier -- "Complex Multi-Doc RAG" --> Frontier["Frontier Model ($3.00 / 1M)"]
-            Classifier -- "Math / Formal Logic" --> Reasoning["Reasoning Model ($15.00 / 1M)"]
+        subgraph GatewayRouting["🧠 2. Dynamic Model Cascade Routing (AI Gateway)"]
+            UserQ["👤 User Query"] --> Classifier{"🧠 Complexity Classifier"}
+            Classifier -- "Simple / Classification" --> SLM["🧠 Small 8B SLM ($0.15 / 1M)"]
+            Classifier -- "Complex Multi-Doc RAG" --> Frontier["🧠 Frontier Model ($3.00 / 1M)"]
+            Classifier -- "Math / Formal Logic" --> Reasoning["🧠 Reasoning Model ($15.00 / 1M)"]
         end
 
-        subgraph SandboxedEval["3. Sandboxed Execution Evaluation"]
-            GenCode["Generated Code"] --> MicroVM["Ephemeral MicroVM Sandbox (gVisor)"]
-            MicroVM --> UnitTests["Execute Golden Unit Tests"]
-            UnitTests --> PassK["Compute pass@k Score"]
+        subgraph SandboxedEval["⚙️ 3. Sandboxed Execution Evaluation"]
+            GenCode["📄 Generated Code"] --> MicroVM["⚙️ Ephemeral MicroVM Sandbox (gVisor)"]
+            MicroVM --> UnitTests["⚙️ Execute Golden Unit Tests"]
+            UnitTests --> PassK["✅ Compute pass@k Score"]
         end
+
+        CDCStream ~~~ GatewayRouting ~~~ SandboxedEval
     end
 ```
 
@@ -54,28 +56,30 @@ Because vector cosine distance measures semantic similarity, a question vector o
 
 ```mermaid
 flowchart TD
-    subgraph Transformations["Pre-Retrieval Query Transformation Archetypes"]
+    subgraph Transformations["🔍 Pre-Retrieval Query Transformation Archetypes"]
         direction TB
 
-        subgraph HyDE["1. Hypothetical Document Embeddings (HyDE)"]
-            Q1["Query: 'Fix K8s Exit Code 137'"] --> PromptHyDE["Fast LLM: Generate Speculative Chunk"]
-            PromptHyDE --> Hypo["Hypothetical Doc: 'K8s 137 is OOMKilled...'"]
-            Hypo --> EmbedHyDE["Dense Vector Embedding"]
-            EmbedHyDE --> Search1["Vector Proximity Match to Real Corpus Docs"]
+        subgraph HyDE["🔢 1. Hypothetical Document Embeddings (HyDE)"]
+            Q1["🔍 Query: 'Fix K8s Exit Code 137'"] --> PromptHyDE["🧠 Fast LLM: Generate Speculative Chunk"]
+            PromptHyDE --> Hypo["⚙️ Hypothetical Doc: 'K8s 137 is OOMKilled...'"]
+            Hypo --> EmbedHyDE["🔢 Dense Vector Embedding"]
+            EmbedHyDE --> Search1["🔢 Vector Proximity Match to Real Corpus Docs"]
         end
 
-        subgraph SubQuery["2. Sub-Query Decomposition (Multi-Hop)"]
-            Q2["Query: 'Compare Snowflake vs Databricks Q3 Growth'"] --> Decomp["Planning Prompt"]
-            Decomp --> SubA["Sub-Query A: 'Snowflake Q3 Revenue' -> RAG Path A"]
-            Decomp --> SubB["Sub-Query B: 'Databricks Q3 Revenue' -> RAG Path B"]
-            SubA & SubB --> Merge["RRF Rank Fusion & Joint Synthesis"]
+        subgraph SubQuery["🔍 2. Sub-Query Decomposition (Multi-Hop)"]
+            Q2["🔍 Query: 'Compare Snowflake vs Databricks Q3 Growth'"] --> Decomp["📄 Planning Prompt"]
+            Decomp --> SubA["🔍 Sub-Query A: 'Snowflake Q3 Revenue' -> RAG Path A"]
+            Decomp --> SubB["🔍 Sub-Query B: 'Databricks Q3 Revenue' -> RAG Path B"]
+            SubA & SubB --> Merge["🎯 RRF Rank Fusion & Joint Synthesis"]
         end
 
-        subgraph StepBack["3. Step-Back Prompting (Systemic Abstraction)"]
-            Q3["Query: 'Why Cassandra dropped writes at 2 PM'"] --> Abstract["Step-Back Prompt: General Architectural Question"]
-            Abstract --> HighLevel["'Common root causes of Cassandra write drop under peak load'"]
-            HighLevel --> Search3["Retrieves Foundational Principles to Ground Incident"]
+        subgraph StepBack["⚙️ 3. Step-Back Prompting (Systemic Abstraction)"]
+            Q3["🔍 Query: 'Why Cassandra dropped writes at 2 PM'"] --> Abstract["📄 Step-Back Prompt: General Architectural Question"]
+            Abstract --> HighLevel["⚙️ 'Common root causes of Cassandra write drop under peak load'"]
+            HighLevel --> Search3["⚙️ Retrieves Foundational Principles to Ground Incident"]
         end
+
+        HyDE ~~~ SubQuery ~~~ StepBack
     end
 ```
 
@@ -104,16 +108,16 @@ Batch re-indexing an entire vector database nightly is unviable when enterprise 
 
 ```mermaid
 flowchart TD
-    subgraph CDCPipeline["Real-Time Streaming Vector Sync via Change Data Capture (CDC)"]
+    subgraph CDCPipeline["🔢 Real-Time Streaming Vector Sync via Change Data Capture (CDC)"]
         direction TB
-        PG[("PostgreSQL Primary Database")] -- "Transactional Write / Update / Delete" --> WAL["PostgreSQL Write-Ahead Log (WAL)"]
-        WAL --> Debezium["Debezium CDC Connector"]
-        Debezium -- "Emits Change Event {op: 'UPDATE', id: 101}" --> Kafka["Apache Kafka Topic: doc-mutations"]
-        Kafka --> Consumer["Async Worker Pool (Consumer Group)"]
-        Consumer --> Chunker["Chunker: Split Updated Document AST"]
-        Consumer --> Embedder["GPU Batched Embedding Generator"]
-        Embedder --> Upsert["Upsert New Chunk Vectors (HNSW Index)"]
-        Upsert --> Tombstone["Soft Delete Old Vectors: Set is_deleted = true in Metadata"]
+        PG[("🗄️ PostgreSQL Primary Database")] -- "Transactional Write / Update / Delete" --> WAL["💾 PostgreSQL Write-Ahead Log (WAL)"]
+        WAL --> Debezium["⚙️ Debezium CDC Connector"]
+        Debezium -- "Emits Change Event {op: 'UPDATE', id: 101}" --> Kafka["⚙️ Apache Kafka Topic: doc-mutations"]
+        Kafka --> Consumer["🤖 Async Worker Pool (Consumer Group)"]
+        Consumer --> Chunker["🌳 Chunker: Split Updated Document AST"]
+        Consumer --> Embedder["🔢 GPU Batched Embedding Generator"]
+        Embedder --> Upsert["🗄️ Upsert New Chunk Vectors (HNSW Index)"]
+        Upsert --> Tombstone["⚙️ Soft Delete Old Vectors: Set is_deleted = true in Metadata"]
     end
 ```
 
@@ -138,15 +142,15 @@ Evaluating code synthesis (Python, TypeScript, SQL) using standard NLP metrics (
 
 ```mermaid
 flowchart TD
-    subgraph Sandbox["Executable Sandbox Evaluation Pipeline (pass@k)"]
+    subgraph Sandbox["✅ Executable Sandbox Evaluation Pipeline (pass@k)"]
         direction TB
-        Code["Generated Code / SQL Snippet"] --> Static["Security Sanitizer & AST Static Analysis<br/>(Rejects forbidden syscalls, os.system, socket)"]
-        Static --> MicroVM["Ephemeral MicroVM Sandbox (gVisor / Docker)<br/>Limits: 512MB RAM, 1 vCPU, 2.0s Timeout, Network Disabled"]
-        MicroVM --> TestHarness["Inject Golden Test Harness (test_suite.py)"]
-        TestHarness --> Execute{"Run Assertions"}
-        Execute -- "All Tests Pass" --> StatusPass["Status: PASS (Increment c)"]
-        Execute -- "Assertion Error / Timeout" --> StatusFail["Status: FAIL (Capture Traceback)"]
-        StatusPass & StatusFail --> Metric["Compute Quantitative pass@k Metric Across N Samples"]
+        Code["📄 Generated Code / SQL Snippet"] --> Static["🌳 Security Sanitizer & AST Static Analysis<br/>(Rejects forbidden syscalls, os.system, socket)"]
+        Static --> MicroVM["📡 Ephemeral MicroVM Sandbox (gVisor / Docker)<br/>Limits: 512MB RAM, 1 vCPU, 2.0s Timeout, Network Disabled"]
+        MicroVM --> TestHarness["⚙️ Inject Golden Test Harness (test_suite.py)"]
+        TestHarness --> Execute{"⚙️ Run Assertions"}
+        Execute -- "All Tests Pass" --> StatusPass["✅ Status: PASS (Increment c)"]
+        Execute -- "Assertion Error / Timeout" --> StatusFail["⚙️ Status: FAIL (Capture Traceback)"]
+        StatusPass & StatusFail --> Metric["✅ Compute Quantitative pass@k Metric Across N Samples"]
     end
 ```
 

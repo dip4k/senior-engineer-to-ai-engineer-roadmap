@@ -178,19 +178,19 @@ CONFIDENCE METRICS COMPARISON ACROSS QUERY TYPES:
 
 ```mermaid
 flowchart TD
-    Req["📥 Inbound Enterprise Request"] --> PreRoute{"Stage 1: Fast Pre-Router\n(Embedding Centroid / ModernBERT)"}
+    Req["📥 Inbound Enterprise Request"] --> PreRoute{"🔢 Stage 1: Fast Pre-Router\n(Embedding Centroid / ModernBERT)"}
 
     PreRoute -->|High Complexity / Multi-Hop Reasoning| FrontierDirect["⚡ Frontier 70B/400B Engine\n(Direct Pass | Bypasses 8B Tax)"]
     PreRoute -->|Standard Query: 80% Volume| SLM["⚙️ Self-Hosted 8B Model\n(Streaming FP8 on A10G)"]
 
-    SLM --> StreamMonitor{"Early-Exit Monitor\n(Tokens 1-10 Logits)"}
+    SLM --> StreamMonitor{"🔤 Early-Exit Monitor\n(Tokens 1-10 Logits)"}
 
     StreamMonitor -->|Token Entropy > 2.0 OR Margin < 0.15| EarlyCancel["🚨 Early Abort Trigger\n(Cancel 8B Stream | Start Frontier)"]
     EarlyCancel --> FrontierDirect
 
     StreamMonitor -->|Low Uncertainty| CompleteSLM["📝 Complete 8B Generation"]
 
-    CompleteSLM --> Gate2{"Stage 2: Deterministic & Semantic Gate\n(Schema Validation + Mean Entropy)"}
+    CompleteSLM --> Gate2{"⚖️ Stage 2: Deterministic & Semantic Gate\n(Schema Validation + Mean Entropy)"}
 
     Gate2 -->|Valid JSON & Entropy <= 0.65| Accept["✅ Return 8B Response\n(p50: 180ms | Cost: $0.15/1M)"]
     Gate2 -->|Schema Broken OR Entropy > 0.65| Fallback["🔄 Escalate to Frontier 70B/400B\n(Full Context Forward)"]

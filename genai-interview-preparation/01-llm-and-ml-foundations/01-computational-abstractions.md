@@ -211,29 +211,29 @@ The validation loss `L` directly translates to **Perplexity (PPL)**:
 
 ```mermaid
 flowchart TD
-    subgraph DataIngestion ["Data Ingestion & Supervision Transformation"]
+    subgraph DataIngestion ["⚙️ Data Ingestion & Supervision Transformation"]
         direction TB
-        RawText["Raw Corpus Stream<br/>'The distributed consensus engine'"]
-        Tokenizer["BPE Tokenizer Engine"]
-        TokenIDs["Tokens: [102, 4521, 18902, 3401]"]
+        RawText["📡 Raw Corpus Stream<br/>'The distributed consensus engine'"]
+        Tokenizer["🔤 BPE Tokenizer Engine"]
+        TokenIDs["🔤 Tokens: #91;102, 4521, 18902, 3401#93;"]
         RawText --> Tokenizer --> TokenIDs
     end
 
-    subgraph ForwardPass ["Transformer Causal Representation Layer"]
+    subgraph ForwardPass ["🧠 Transformer Causal Representation Layer"]
         direction TB
-        Embeddings["Token Embeddings + Rotary Positional Encoding (RoPE)"]
-        Blocks["L x Decoder Layers (Causal Masked Self-Attention + SwiGLU MLP)"]
-        HiddenStates["Final Hidden State h_L ∈ R^(T x d_model)"]
+        Embeddings["🔢 Token Embeddings + Rotary Positional Encoding (RoPE)"]
+        Blocks["🧠 L x Decoder Layers (Causal Masked Self-Attention + SwiGLU MLP)"]
+        HiddenStates["⚙️ Final Hidden State h_L ∈ R^(T x d_model)"]
         Embeddings --> Blocks --> HiddenStates
     end
 
-    subgraph ObjectiveComputation ["LM Head & Cross-Entropy Optimization"]
+    subgraph ObjectiveComputation ["🧠 LM Head & Cross-Entropy Optimization"]
         direction TB
-        LMHead["LM Head Linear Projection: W_u ∈ R^(d_model x |V|)"]
-        Logits["Logit Matrix: Z ∈ R^(T x |V|)"]
-        Softmax["Softmax with Log-Sum-Exp Normalization"]
-        ShiftTargets["Dynamic Target Shift:<br/>Context: x_1 ... x_t-1  -> Target: x_t"]
-        Loss["Categorical Cross-Entropy Loss:<br/>L = -(1/T) Σ log P(x_t | x_<t)"]
+        LMHead["🧠 LM Head Linear Projection: W_u ∈ R^(d_model x |V|)"]
+        Logits["⚙️ Logit Matrix: Z ∈ R^(T x |V|)"]
+        Softmax["⚙️ Softmax with Log-Sum-Exp Normalization"]
+        ShiftTargets["🎯 Dynamic Target Shift:<br/>Context: x_1 ... x_t-1  -> Target: x_t"]
+        Loss["⚙️ Categorical Cross-Entropy Loss:<br/>L = -(1/T) Σ log P(x_t | x_<t)"]
         LMHead --> Logits --> Softmax --> Loss
         ShiftTargets -.-> Loss
     end

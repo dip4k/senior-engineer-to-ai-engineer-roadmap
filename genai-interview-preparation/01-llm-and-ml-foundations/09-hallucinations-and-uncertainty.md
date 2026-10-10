@@ -211,33 +211,33 @@ If all 5 samples phrase the answer differently but mean the exact same thing, `M
 
 ```mermaid
 flowchart TD
-    subgraph Ingestion ["1. Request & Context Grounding"]
-        U["User Prompt + Retrieved Chunks"] --> M["Primary LLM Generation"]
+    subgraph Ingestion ["📄 1. Request & Context Grounding"]
+        U["👤 User Prompt + Retrieved Chunks"] --> M["🧠 Primary LLM Generation"]
     end
 
-    subgraph Generation ["2. Generation & Token Telemetry"]
-        M --> L["Raw Output Stream + Logits"]
-        L --> S1["Length-Normalized LogProb"]
-        L --> S2["Entropy Spike Detector\n(Named Entity Tokens)"]
+    subgraph Generation ["🔤 2. Generation & Token Telemetry"]
+        M --> L["📊 Raw Output Stream + Logits"]
+        L --> S1["⚙️ Length-Normalized LogProb"]
+        L --> S2["🔤 Entropy Spike Detector\n(Named Entity Tokens)"]
     end
 
-    subgraph UncertaintyAnalysis ["3. Uncertainty Evaluation"]
-        S1 --> Gate1{"LogProb > Threshold\n& Entropy < Max?"}
+    subgraph UncertaintyAnalysis ["⚙️ 3. Uncertainty Evaluation"]
+        S1 --> Gate1{"⚙️ LogProb > Threshold\n& Entropy < Max?"}
         S2 --> Gate1
-        Gate1 -- "Pass (Low Risk)" --> SCons["Self-Consistency Gate\n(Optional / High Value)"]
-        Gate1 -- "Fail (High Risk)" --> FlagRisk["Flag High Uncertainty\nTrigger Verification Pass"]
+        Gate1 -- "Pass (Low Risk)" --> SCons["⚖️ Self-Consistency Gate\n(Optional / High Value)"]
+        Gate1 -- "Fail (High Risk)" --> FlagRisk["✅ Flag High Uncertainty\nTrigger Verification Pass"]
     end
 
-    subgraph VerificationEngine ["4. Asymmetric NLI Verification"]
-        FlagRisk --> ClaimExtr["Atomic Claim Decomposition"]
+    subgraph VerificationEngine ["⚙️ 4. Asymmetric NLI Verification"]
+        FlagRisk --> ClaimExtr["⚙️ Atomic Claim Decomposition"]
         SCons --> ClaimExtr
-        ClaimExtr --> NLI["NLI Cross-Encoder / Judge\nClaim vs Context Chunks"]
-        NLI --> Dec{"All Claims Entailed?"}
+        ClaimExtr --> NLI["⚖️ NLI Cross-Encoder / Judge\nClaim vs Context Chunks"]
+        NLI --> Dec{"⚙️ All Claims Entailed?"}
     end
 
-    subgraph Resolution ["5. Final Action"]
-        Dec -- "Yes (100% Entailed)" --> Emit["Emit Response with Inline Citations"]
-        Dec -- "No (Contradicted / Missing)" --> Redact["Fallback: 'Context lacks sufficient evidence'\nOr Redact Ungrounded Clauses"]
+    subgraph Resolution ["🛠️ 5. Final Action"]
+        Dec -- "Yes (100% Entailed)" --> Emit["⚙️ Emit Response with Inline Citations"]
+        Dec -- "No (Contradicted / Missing)" --> Redact["📄 Fallback: 'Context lacks sufficient evidence'\nOr Redact Ungrounded Clauses"]
     end
 
     style Ingestion fill:#e3f2fd,stroke:#1565c0,color:#0d47a1

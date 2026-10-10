@@ -167,6 +167,18 @@ flowchart TD
 - **Ambiguous (`0.35 <= Score < 0.75`)**: The retrieved text has partial matches. The system augments local chunks with external search or query expansion.
 - **Incorrect (`Score < 0.35`)**: The retriever fetched irrelevant text. The system aborts generation and executes a fallback strategy.
 
+### 5.2. Control-Flow Comparison: Iterative RAG vs. Corrective RAG (CRAG) vs. Agentic RAG
+
+Engineers must choose the right control-flow paradigm based on latency SLAs, predictability, and complexity:
+
+| Dimension | Iterative / Recursive RAG | Corrective RAG (CRAG) | Agentic RAG |
+|---|---|---|---|
+| **Control Flow** | **Predefined Sequential Loop:** Chained multi-pass pipeline (retrieve doc A → identify ref B → retrieve doc B). | **Evaluator-Gated Branching:** Deterministic confidence check routes to filtered strips or fallback. | **Dynamic Autonomous Loop:** Open-ended ReAct loop where retrieval is a registered tool among others. |
+| **Retrieval Trigger** | Fixed code logic executed on every pass until max depth. | Triggered only when evaluator confidence falls below threshold. | Decided dynamically by the model based on scratchpad reasoning. |
+| **Source Flexibility** | Predefined internal indices. | Predefined internal index + calibrated fallback. | Dynamic across documents, SQL databases, APIs, and web tools. |
+| **Predictability & Latency**| **High:** Predictable hop count and bounded latency (e.g. 2 passes ≈ 500ms). | **High:** Bounded to 1 retrieval pass plus 1 optional fallback (sub-800ms). | **Low:** Variable turn count; latency and token spend can spike. |
+| **Budget Control** | Easy to enforce with loop iteration counter (`depth <= 3`). | Bounded by single evaluator check. | Requires progressive token decay, turn ceilings (`turns <= 5`), and loop circuit breakers. |
+
 ---
 
 ## 6. Semantic Caching Mechanics

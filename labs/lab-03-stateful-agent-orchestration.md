@@ -24,13 +24,13 @@ flowchart TD
     classDef default fill:none,stroke:#4a5568,stroke-width:2px;
     classDef highlight fill:none,stroke:#3182ce,stroke-width:2px;
 
-    UserTrigger["User Request / Inbound Webhook"]:::default --> SessionInit["1. EventStore.append()<br>Event: 'session_started'"]:::highlight
-    SessionInit --> ModelStep["2. Model Generates Decision<br>EventStore.append('model_decision')"]:::default
-    ModelStep --> ToolExec["3. Execute External Tool<br>(Non-idempotent mutation)"]:::default
-    ToolExec --> ToolDone["4. EventStore.append('tool_completed')"]:::highlight
-    ToolDone --> Crash{"Simulated Pod Crash /<br>OOM Kill Event"}:::default
-    Crash --> Rehydrate["5. State Recovery & Rehydration<br>EventStore.get_events(session_id)"]:::highlight
-    Rehydrate --> Resume["6. Reconstruct Session State<br>Resume without re-running Tool"]:::highlight
+    UserTrigger["👤 User Request / Inbound Webhook"]:::default --> SessionInit["📝 1. EventStore.append()<br>Event: 'session_started'"]:::highlight
+    SessionInit --> ModelStep["🧠 2. Model Generates Decision<br>EventStore.append('model_decision')"]:::default
+    ModelStep --> ToolExec["🛠️ 3. Execute External Tool<br>(Non-idempotent mutation)"]:::default
+    ToolExec --> ToolDone["💾 4. EventStore.append('tool_completed')"]:::highlight
+    ToolDone --> Crash{"💥 Simulated Pod Crash /<br>OOM Kill Event"}:::default
+    Crash --> Rehydrate["🔄 5. State Recovery & Rehydration<br>EventStore.get_events(session_id)"]:::highlight
+    Rehydrate --> Resume["⚡ 6. Reconstruct Session State<br>Resume without re-running Tool"]:::highlight
 ```
 
 #### Diagram Walkthrough:

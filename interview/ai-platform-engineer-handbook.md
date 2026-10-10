@@ -44,11 +44,11 @@ flowchart TD
     classDef default fill:none,stroke:#4a5568,stroke-width:2px;
     classDef highlight fill:none,stroke:#e53e3e,stroke-width:2px;
 
-    subgraph Nightmare ["What Broke at 2:15 AM?"]
-        A["1. Unconstrained Retries<br>(No Idempotency Key)"]:::default -->|"Double Charge"| F1["Financial Loss"]:::highlight
-        B["2. In-Memory Loops<br>(Worker Crash Drops State)"]:::default -->|"Lost Context"| F2["Broken User Sessions"]:::highlight
-        C["3. Naive Vector Post-Filter<br>(Scans 100K Chunks)"]:::default -->|"P99 Spikes to 4s"| F3["Thread Starvation"]:::highlight
-        D["4. Cascading Upstream 429s<br>(No Dynamic Token Bucket)"]:::default -->|"Throttling Stampede"| F4["Platform Outage"]:::highlight
+    subgraph Nightmare ["⚙️ What Broke at 2:15 AM?"]
+        A["🔒 1. Unconstrained Retries<br>(No Idempotency Key)"]:::default -->|"Double Charge"| F1["⚙️ Financial Loss"]:::highlight
+        B["🚨 2. In-Memory Loops<br>(Worker Crash Drops State)"]:::default -->|"Lost Context"| F2["👤 Broken User Sessions"]:::highlight
+        C["🔢 3. Naive Vector Post-Filter<br>(Scans 100K Chunks)"]:::default -->|"P99 Spikes to 4s"| F3["⚙️ Thread Starvation"]:::highlight
+        D["🔤 4. Cascading Upstream 429s<br>(No Dynamic Token Bucket)"]:::default -->|"Throttling Stampede"| F4["⚙️ Platform Outage"]:::highlight
     end
 
     style Nightmare fill:none,stroke:#4a5568,stroke-width:2px;
@@ -89,9 +89,9 @@ KV Cache Memory (bytes/sequence) = 2 · n_layers · n_kv_heads · d_head · L_co
 
 ```mermaid
 flowchart LR
-    Tokens["Context Window (32K Tokens)"] --> Attention["Attention Layers (80 Layers × 8 KV Heads)"]
-    Attention --> VRAM["KV Cache: 1.05 GB per Active User"]
-    VRAM --> Capacity["8x H100 GPU Node (640 GB VRAM)<br>Max Concurrency = ~450 Active Agents"]
+    Tokens["🔤 Context Window (32K Tokens)"] --> Attention["⚙️ Attention Layers (80 Layers × 8 KV Heads)"]
+    Attention --> VRAM["👤 KV Cache: 1.05 GB per Active User"]
+    VRAM --> Capacity["💾 8x H100 GPU Node (640 GB VRAM)<br>Max Concurrency = ~450 Active Agents"]
 ```
 
 #### Worked Whiteboard Example:
@@ -185,16 +185,16 @@ Assume a 61-layer model, 32,000-token context, running in FP16 (2 bytes per para
 
 ```mermaid
 flowchart TD
-    subgraph RawRAM ["1. Naive In-Memory HNSW"]
-        M1["7.68 TB RAM Needed<br>Cost: ~28,000 USD / month"]
+    subgraph RawRAM ["💾 1. Naive In-Memory HNSW"]
+        M1["⚙️ 7.68 TB RAM Needed<br>Cost: ~28,000 USD / month"]
     end
 
-    subgraph Quantized ["2. Product Quantization (PQ)"]
-        M2["650 GB RAM Needed<br>Cost: ~3,500 USD / month<br>(~3% Recall Trade-off)"]
+    subgraph Quantized ["⚙️ 2. Product Quantization (PQ)"]
+        M2["🔍 650 GB RAM Needed<br>Cost: ~3,500 USD / month<br>(~3% Recall Trade-off)"]
     end
 
-    subgraph DiskANN ["3. Modern Disk-Backed (DiskANN / Vamana)"]
-        M3["128 GB RAM + 8 TB NVMe SSD<br>Cost: ~1,100 USD / month<br>(Sub-12ms P99 Latency via io_uring)"]
+    subgraph DiskANN ["🔢 3. Modern Disk-Backed (DiskANN / Vamana)"]
+        M3["⚡ 128 GB RAM + 8 TB NVMe SSD<br>Cost: ~1,100 USD / month<br>(Sub-12ms P99 Latency via io_uring)"]
     end
 
     RawRAM ==>|"Apply Quantization"| Quantized
@@ -213,8 +213,8 @@ flowchart TD
 
 ```mermaid
 flowchart LR
-    Volume["Low Volume / Burst Traffic<br>(< 5M tokens/day)"] --> API["Hosted Frontier API<br>(Claude / Gemini / OpenAI)"]
-    Volume2["High Volume / Predictable Load<br>(> 150M tokens/day)"] --> Cluster["Self-Hosted Cluster<br>(8x H100 Node on vLLM)"]
+    Volume["🔤 Low Volume / Burst Traffic<br>(< 5M tokens/day)"] --> API["🧠 Hosted Frontier API<br>(Claude / Gemini / OpenAI)"]
+    Volume2["🔤 High Volume / Predictable Load<br>(> 150M tokens/day)"] --> Cluster["⚙️ Self-Hosted Cluster<br>(8x H100 Node on vLLM)"]
 ```
 
 #### The Financial Formula:
@@ -245,10 +245,10 @@ In an **HNSW graph**, every vector is a navigation waypoint. If you delete node 
 
 ```mermaid
 flowchart TD
-    subgraph FracturedGraph ["What Happens If You Naively Delete a Node?"]
-        NodeA["Node A"] --> DeletedNode["Node X (DELETED!)"]
-        DeletedNode --> NodeB["Node B"]
-        DeletedNode --> NodeC["Node C"]
+    subgraph FracturedGraph ["⚙️ What Happens If You Naively Delete a Node?"]
+        NodeA["⚙️ Node A"] --> DeletedNode["⚙️ Node X (DELETED!)"]
+        DeletedNode --> NodeB["⚙️ Node B"]
+        DeletedNode --> NodeC["⚙️ Node C"]
         style DeletedNode fill:#f99,stroke:#f00
         NodeA -. "Dangling Link Breaks Path!" .-> NodeB
     end
@@ -271,7 +271,7 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-    subgraph ScatterGather ["Strategy A: Scatter-Gather"]
+    subgraph ScatterGather ["⚙️ Strategy A: Scatter-Gather"]
         Q1["🔍 Query Vector"] --> S1["💾 Shard 1 (Random 20M)"]
         Q1 --> S2["💾 Shard 2 (Random 20M)"]
         Q1 --> S50["💾 Shard 50 (Random 20M)"]
@@ -280,7 +280,7 @@ flowchart TD
         S50 --> Agg
     end
 
-    subgraph CentroidRouting ["Strategy B: Centroid Routing"]
+    subgraph CentroidRouting ["⚙️ Strategy B: Centroid Routing"]
         Q2["🔍 Query Vector"] --> Router["🔀 Centroid Classifier (K-Means)"]
         Router -->|"Direct Route"| ShardA["💾 Shard 3 (Nearest Centroid)"]
         Router -->|"Direct Route"| ShardB["💾 Shard 4 (2nd Nearest)"]
@@ -303,16 +303,16 @@ When interviewers ask about metadata-filtered vector search, they are checking i
 
 ```mermaid
 flowchart LR
-    subgraph PostFilterFail ["Naive Post-Filtering Failure"]
-        HNSW1["HNSW Search Top-100"] --> Filter1{"Filter: department='legal'"}
-        Filter1 -->|"Only 1 Match Left!"| Empty["Filter Starvation: Returns 1 result instead of 10"]
+    subgraph PostFilterFail ["🛑 Naive Post-Filtering Failure"]
+        HNSW1["🔢 HNSW Search Top-100"] --> Filter1{"🔍 Filter: department='legal'"}
+        Filter1 -->|"Only 1 Match Left!"| Empty["🔍 Filter Starvation: Returns 1 result instead of 10"]
     end
 
-    subgraph ACORN_Sol ["ACORN-1: 2-Hop Predicate Traversal"]
-        CurrNode["Current Node (Matches Filter)"] --> Check{"Neighbor matches filter?"}
-        Check -->|"Yes"| DirectHop["Direct Step"]
-        Check -->|"No"| TwoHop["Explore 2-Hop Neighborhood"]
-        TwoHop --> NextValid["Finds Next Valid Node Without Disconnection!"]
+    subgraph ACORN_Sol ["⚙️ ACORN-1: 2-Hop Predicate Traversal"]
+        CurrNode["🔍 Current Node (Matches Filter)"] --> Check{"🔍 Neighbor matches filter?"}
+        Check -->|"Yes"| DirectHop["⚡ Direct Step"]
+        Check -->|"No"| TwoHop["⚙️ Explore 2-Hop Neighborhood"]
+        TwoHop --> NextValid["✅ Finds Next Valid Node Without Disconnection!"]
     end
 ```
 
@@ -566,9 +566,9 @@ In behavioral and architecture rounds, tell stories using the **CARL+S Framework
 ```mermaid
 sequenceDiagram
     autonumber
-    participant Agent as 600 Agent Pods
-    participant GW as AI Gateway
-    participant LLM as Upstream LLM Provider
+    participant Agent as 🤖 600 Agent Pods
+    participant GW as 📡 AI Gateway
+    participant LLM as 🧠 Upstream LLM Provider
 
     Agent->>GW: 600 Concurrent Requests (2.5M TPM)
     GW->>LLM: Forward to Provider
@@ -593,12 +593,12 @@ sequenceDiagram
 
 ```mermaid
 flowchart LR
-    subgraph TrajectoryA ["Golden Trajectory (Pass)"]
-        A1["1. inventory_check"] --> A2["2. payment_auth"] --> A3["3. shipping_create"]
+    subgraph TrajectoryA ["✅ Golden Trajectory (Pass)"]
+        A1["⚙️ 1. inventory_check"] --> A2["⚙️ 2. payment_auth"] --> A3["⚙️ 3. shipping_create"]
     end
 
-    subgraph TrajectoryB ["Silent Drift Trajectory (Fail)"]
-        B1["1. shipping_create"] --> B2["2. inventory_check (Too Late!)"]
+    subgraph TrajectoryB ["⚙️ Silent Drift Trajectory (Fail)"]
+        B1["⚙️ 1. shipping_create"] --> B2["⚙️ 2. inventory_check (Too Late!)"]
         style B1 fill:#f99,stroke:#f00
     end
 ```
@@ -630,14 +630,14 @@ Here is the exact framework to use when the hiring manager asks:
 
 ```mermaid
 flowchart TD
-    subgraph TraditionalAI ["Standard ML Prototype Baseline"]
+    subgraph TraditionalAI ["⚙️ Standard ML Prototype Baseline"]
         T1["⚠️ Single-threaded Python while loops"]
         T2["⚠️ In-memory message lists (Lost on crash)"]
         T3["⚠️ Unconstrained API calls (Cascading 429s)"]
         T4["⚠️ Naive vector similarity without filters"]
     end
 
-    subgraph SystemsEngineer ["AI Platform Architect Architecture"]
+    subgraph SystemsEngineer ["⚙️ AI Platform Architect Architecture"]
         S1["🛡️ Durable Event-Sourcing and WAL (Crash-resilient)"]
         S2["⚡ High-Throughput Gateways (Kestrel / YARP)"]
         S3["🔒 Zero-Trust MCP Sandboxes with Idempotency"]

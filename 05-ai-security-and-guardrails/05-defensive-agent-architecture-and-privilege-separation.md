@@ -142,14 +142,14 @@ Any tool invocation that performs state mutation (transferring funds, deleting r
 
 ```mermaid
 flowchart TD
-    Req["Agent Formulates Tool Call"] --> Interceptor{"Tool Policy Interceptor"}
-    Interceptor -->|Read-Only Action| ExecDirect["Execute on Read Replica"]
-    Interceptor -->|State-Mutating Action| GenToken["1. Generate HMAC-SHA256 Token<br/>Binds action, params, session, expiry"]
-    GenToken --> Prompt["2. Send Approval Modal to User (Slack / UI)"]
-    Prompt --> UserDec{"User Decision"}
-    UserDec -->|Approved| Verify["3. Proxy Verifies HMAC Signature"]
-    Verify --> Commit["4. Execute Mutation on Master DB"]
-    UserDec -->|Rejected / Timed Out| Abort["Abort Action and Notify Agent"]
+    Req["🤖 Agent Formulates Tool Call"] --> Interceptor{"⚖️ Tool Policy Interceptor"}
+    Interceptor -->|Read-Only Action| ExecDirect["⚙️ Execute on Read Replica"]
+    Interceptor -->|State-Mutating Action| GenToken["🛠️ 1. Generate HMAC-SHA256 Token<br/>Binds action, params, session, expiry"]
+    GenToken --> Prompt["👤 2. Send Approval Modal to User (Slack / UI)"]
+    Prompt --> UserDec{"👤 User Decision"}
+    UserDec -->|Approved| Verify["🔒 3. Proxy Verifies HMAC Signature"]
+    Verify --> Commit["⚙️ 4. Execute Mutation on Master DB"]
+    UserDec -->|Rejected / Timed Out| Abort["🤖 Abort Action and Notify Agent"]
 
     style Req stroke:#7c3aed,stroke-width:2px
     style Interceptor stroke:#d97706,stroke-width:2px
