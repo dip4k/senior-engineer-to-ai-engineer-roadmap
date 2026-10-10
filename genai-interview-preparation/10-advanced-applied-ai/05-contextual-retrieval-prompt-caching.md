@@ -8,23 +8,32 @@ In senior technical interviews for Artificial Intelligence and Platform Engineer
 2. **The Cache Collision Dilemma:** Naive semantic caching at the gateway risks false-positive cache hits and multi-tenant security leaks, whereas model-provider prefix prompt caching leverages deterministic Key-Value cache reuse on GPU memory.
 3. **The Multimodal Extraction Bottleneck:** Traditional OCR pipelines discard visual layouts, table borders, charts, and infographics, whereas late-interaction Vision-Language architectures (such as ColPali) index raw visual patches directly.
 
-```
-┌────────────────────────────────────────────────────────────────────────────────────────┐
-│                        NEXT-GENERATION RAG & CACHING ARCHITECTURE                      │
-└────────────────────────────────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TD
+    subgraph Legacy ["Traditional Naive Ingestion (Brittle & Layout-Blind)"]
+        direction LR
+        PDF1["Raw PDF File"] --> OCR["OCR / PyPDF Tool"]
+        OCR --> Flatten["Flatten to Linear Text"]
+        Flatten --> Chunks1["512-Token Windows"]
+        Chunks1 --> SingleVec["Single Dense Vector"]
+        SingleVec --> VDB1[("Vector DB<br/>(Loses context, tables, charts)")]
+    end
 
-1. Traditional Ingestion Pipeline (Brittle & Blind to Layout):
-[PDF File] ──► [OCR / PyPDF] ──► [512-Token Window] ──► [Single Dense Vector] ──► Vector DB
-(Loses document context; destroys table hierarchy; fails on charts)
+    subgraph Modern ["Modern Contextual & Multimodal Architecture"]
+        direction TB
+        PageImg["Render PDF Page Image (300 DPI)"]
+        
+        PageImg -->|Path A: Visual Late Interaction| ColPali["ColPali (PaliGemma VLM)"]
+        ColPali --> PatchVecs["1024 Patch Multi-Vectors (128-d)<br/>(Indexes visual layouts directly)"]
+        
+        PageImg -->|Path B: Text Ingestion| DocContext["Full Document in Cached Prefix"]
+        DocContext --> PromptCache["Fast LLM + Prompt Caching (Haiku/Flash)"]
+        PromptCache --> EnrichedChunk["Contextualized Chunks<br/>(Prepends 50-100 context tokens)"]
+        EnrichedChunk --> HybridIndex["Hybrid Index: Dense Vector + BM25"]
+    end
 
-2. Modern Contextual + Multimodal Architecture:
-[Document Page Image] ──┬──► [Fast VLM / ColPali] ────────► [Patch Multi-Vectors (MaxSim)]
-                        │
-                        └──► [Contextual LLM Pre-Pass] ──► Enriched Chunks
-                             (Prepends 50-100 Context Tokens using Prompt Caching)
-                                      │
-                                      ├──► Dense Vectors (E5 / OpenAI-Large)
-                                      └──► Sparse BM25 Index
+    style Legacy fill:#ffebee,stroke:#c62828,color:#b71c1c
+    style Modern fill:#e8f5e9,stroke:#2e7d32,color:#1b5e20
 ```
 
 ---
@@ -98,27 +107,26 @@ Empirical testing on enterprise datasets demonstrates:
 ### Core Engineering Problem Solved
 Caching in AI systems occurs at two completely different architectural tiers:
 
-```
-┌────────────────────────────────────────────────────────────────────────────────────────┐
-│                        TWO TIERS OF CACHING IN AI ARCHITECTURES                        │
-└────────────────────────────────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TD
+    UserQuery["Incoming User Query"] --> GatewayTier["Tier 1: Application Gateway Perimeter"]
+    
+    GatewayTier --> SemCacheCheck{"Semantic Cache Check<br/>(Redis / Qdrant ANN Cosine >= 0.96)"}
+    SemCacheCheck -->|"Cache Hit (<15ms)"| FastReturn["Return Static Cached Answer<br/>(0 GPU cycles, 100% cost reduction)"]
+    
+    SemCacheCheck -->|"Cache Miss"| ModelTier["Tier 2: Model Inference Engine (GPU Cluster)"]
+    
+    ModelTier --> PromptCacheCheck{"Provider Prefix Prompt Cache<br/>(Exact Bitwise Token Match in RadixTree)"}
+    PromptCacheCheck -->|"Prefix Hit (KV-Cache)"| ReuseKV["Reuse Precomputed Attention Tensors<br/>(80% cheaper input tokens, near-zero TTFT)"]
+    PromptCacheCheck -->|"Prefix Miss"| FullPrefill["Compute Full Prefill Forward Pass"]
+    
+    ReuseKV & FullPrefill --> DecodePhase["Run Decode Generation Step<br/>(Generates fresh personalized response)"]
+    DecodePhase --> ReturnUser["Stream Dynamic Tokens to User"]
 
-User Query
-    │
-    ▼
-[ Tier 1: Application Gateway ] ──► [ Semantic Cache (Redis / Vector DB) ]
-                                    - Matches query embeddings (cos_sim >= 0.96)
-                                    - If HIT: Returns static answer immediately
-                                    - Bypasses LLM completely (0 LLM cost, 15ms latency)
-                                    - Risk: False positive collisions & auth leaks
-    │ (Cache Miss)
-    ▼
-[ Tier 2: Model Inference Engine ] ──► [ Provider Prefix Prompt Cache (GPU KV-Cache) ]
-                                       - Matches exact token prefixes (System Prompt, Docs)
-                                       - If HIT: Reuses precomputed Key-Value attention states
-                                       - Still runs Decode phase (generates fresh dynamic output)
-                                       - 80% cheaper input tokens, 80% lower prefill latency
-                                       - 100% deterministic, zero hallucination risk
+    style GatewayTier fill:#e8f5e9,stroke:#2e7d32,color:#1b5e20
+    style ModelTier fill:#e3f2fd,stroke:#1565c0,color:#0d47a1
+    style FastReturn fill:#c8e6c9,stroke:#2e7d32,color:#1b5e20
+    style DecodePhase fill:#fff3e0,stroke:#e65100,color:#bf360c
 ```
 
 ### Detailed Architectural Comparison Table
@@ -162,20 +170,29 @@ Enterprise knowledge lives in PDF reports, investor presentations, medical chart
 - **Blind to Infographics & Charts:** Visual trendlines, pie charts, flowcharts, and architecture diagrams contain zero extractable text or lose semantic meaning when flattened.
 - **Font & Hierarchy Oblivion:** Headers, bold callouts, and tiny footnote disclaimers are treated with equal weight.
 
-```
-┌────────────────────────────────────────────────────────────────────────────────────────┐
-│                         OCR EXTRACTION VS. COLPALI LATE INTERACTION                    │
-└────────────────────────────────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TD
+    subgraph OCR_Pipe ["Traditional OCR Extraction Pipeline"]
+        direction LR
+        RawPDF["PDF Page with Complex Tables & Charts"] --> OCR_Eng["OCR Engine (Textract / PyPDF)"]
+        OCR_Eng --> Garbled["Garbled Linearized Text String<br/>(Scrambles 2D table columns, discards charts)"]
+        Garbled --> SingleVec["Single Dense 768-d Vector"]
+    end
 
-Traditional OCR Pipeline:
-[PDF Page with Table & Chart] ──► [OCR Engine] ──► [Garbled Linear Text] ──► [Single Vector]
-(Header alignment destroyed, chart trends lost completely)
+    subgraph ColPali_Pipe ["ColPali Multimodal Late-Interaction Pipeline"]
+        direction TB
+        PageImage["Render Raw Page Image (300 DPI)"] --> PaliGemma["PaliGemma Vision-Language Backbone"]
+        PaliGemma --> PatchGrid["1024 Patch Multi-Vectors (128-d each)<br/>(Preserves visual fonts, tables, bounding boxes)"]
+        
+        UserQuery["Query Tokens: 'Q3 cloud operating margin'"] --> QueryProj["Language Encoder Query Vectors"]
+        
+        QueryProj & PatchGrid --> MaxSimOp["MaxSim Operator:<br/>Sum of Max Dot Products across query tokens"]
+        MaxSimOp --> Score["Fine-Grained Visual Relevance Score"]
+    end
 
-ColPali Multimodal Pipeline:
-[PDF Page Image] ──► [PaliGemma Vision Transformer] ──► [Grid of 1024 Patch Vectors (128-dim)]
-                                                                  │
-Query Tokens: "What was Q3 margin in cloud division?" ────────────┴──► [MaxSim Operator] ──► Score
-(Query tokens directly attend to the exact visual table cells and chart bars)
+    style OCR_Pipe fill:#ffebee,stroke:#c62828,color:#b71c1c
+    style ColPali_Pipe fill:#e8f5e9,stroke:#2e7d32,color:#1b5e20
+    style MaxSimOp fill:#fff3e0,stroke:#e65100,color:#bf360c
 ```
 
 ### The ColPali Architecture

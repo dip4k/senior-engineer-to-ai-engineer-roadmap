@@ -60,6 +60,34 @@
 
 - **Interviewer Evaluation:** **Pass (Staff Level)**. Deconstructed prefill vs decoding compute, sized the reranker candidate pool pragmatically, and explained the perceived latency advantage of streaming.
 
+```mermaid
+flowchart LR
+    subgraph Unoptimized["Unoptimized Pipeline (p95 = 4,600ms)"]
+        direction TB
+        U1["CPU Embed (120ms)"] --> U2["Serial Retrieval (150ms)"]
+        U2 --> U3["Serial Cross-Encoder (750ms)"]
+        U3 --> U4["Prefill 10k Tokens (1,400ms)"]
+        U4 --> U5["Full Decode Wait (2,180ms)"]
+    end
+
+    subgraph Optimized["Optimized Pipeline (Total = 1,125ms / Perceived TTFT = 350ms)"]
+        direction TB
+        O1["GPU Tensor Embed (20ms)"] --> O2["Async Fan-Out HNSW + BM25 (40ms)"]
+        O2 --> O3["Batched Rerank 40 Chunks (45ms)"]
+        O3 --> O4["Prefill 1.5k Tokens (245ms)"]
+        O4 --> O5["SSE Streaming (First token perceived at 350ms)"]
+    end
+```
+
+#### End-to-End Latency Waterfall Breakdown:
+| Pipeline Stage | Unoptimized Latency | Bottleneck Cause | Engineering Optimization Applied | Optimized Latency | SLA Gain |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Query Embedding** | 120ms | Single-thread CPU embedding forward pass | Model compiled on ONNX Runtime / TensorRT with FP16 | **20ms** | 6x speedup |
+| **Hybrid Retrieval** | 150ms | Sequential blocking calls to Vector DB then BM25 | `asyncio.gather` parallel search + in-memory RRF fusion | **40ms** | ~4x speedup |
+| **Cross-Encoder Rerank** | 750ms | Scoring 150 unbatched candidate pairs | Prune candidate pool to 40; execute as single batched tensor | **45ms** | 16x speedup |
+| **Prompt Prefill (TTFT)** | 1,400ms | 10k tokens context bloat with quadratic attention | Parent-child deduplication; compact 1.5k token prompt | **245ms** | 5.7x speedup |
+| **Token Generation** | 2,180ms | Blocking client until final token finishes | Server-Sent Events (SSE) streaming output | **~350ms perceived TTFT** | Instant interaction |
+
 ---
 
 ### Question 3: Semantic Caching Security & Multi-Tenant Boundaries (16:00 – 24:00)
@@ -125,6 +153,28 @@
 
 - **Interviewer Evaluation:** **Strong Pass**. Articulated the fundamental code-data token collision problem and presented the Dual-LLM and Least-Privilege patterns.
 
+```mermaid
+flowchart TD
+    subgraph Ingestion["Untrusted Data Layer"]
+        Doc["External File / Email / Invoice<br/>(Contains Hidden Prompt Injection)"]
+    end
+
+    subgraph QuarantineZone["Quarantined Worker Perimeter (Zero Privileges)"]
+        Doc --> Parser["Layout Parser & XML Encapsulation<br/>&lt;untrusted_document&gt;...&lt;/untrusted_document&gt;"]
+        Parser --> WorkerLLM["Worker LLM (Quarantined Sandbox)<br/>Task: Extract Structured Claims<br/>Zero Access to APIs, Tools, or DB"]
+        WorkerLLM --> Proposal["Structured Action Proposal<br/>(JSON Data Only)"]
+    end
+
+    subgraph TrustPerimeter["Privileged Controller & Security Perimeter"]
+        Proposal --> Validator["Deterministic Policy Engine & Schema Validator"]
+        Validator --> JudgeLLM{"Dual-LLM Guardrail<br/>Inspects Proposal for Jailbreaks"}
+        JudgeLLM -- "Malicious" --> Drop["Log Security Alert & Drop Action"]
+        JudgeLLM -- "Approved" --> Gate{"Approval Gate<br/>Financial Impact > $500?"}
+        Gate -- "Yes" --> HITL["Human-in-the-Loop Approval"]
+        Gate -- "No" --> ABAC["Privileged Tool / API Execution<br/>(Scoped OAuth2 / IAM Credentials)"]
+    end
+```
+
 ---
 
 ### Question 6: High-Reliability Imbalanced Classification (39:00 – 45:00)
@@ -136,7 +186,7 @@
 > "A model predicting 'Standard Approval' 100% of the time achieves **96% accuracy** while catching **0% of fraud cases**, leading to catastrophic financial loss.
 >
 > To design a production triage system:
-> 1. **Metric Realignment:** Evaluate using **Per-Class Precision, Recall, and Macro-F1**, weighted by an asymmetric business cost matrix where a False Negative on Fraud (\`50,000 unrecovered loss) is penalized hundreds of times more than a False Positive (\`75 manual review).
+> 1. **Metric Realignment:** Evaluate using **Per-Class Precision, Recall, and Macro-F1**, weighted by an asymmetric business cost matrix where a False Negative on Fraud (\$50,000 unrecovered loss) is penalized hundreds of times more than a False Positive (\$75 manual review).
 > 2. **Model Selection:** Fine-tune a bidirectional encoder (e.g. DeBERTa-v3) with **Focal Loss** (`gamma = 2.0`) to dynamically down-weight easy standard claims and focus gradients on rare fraud cases.
 > 3. **Probability Calibration:** Raw Softmax outputs in deep neural networks are overconfident. We calibrate probabilities on a validation set using **Platt Temperature Scaling** (`P_i = Softmax(z_i / T_cal)`) to minimize Expected Calibration Error (ECE < 0.03).
 > 4. **Selective Abstention (The Reject Option):** Enforce confidence thresholds:
@@ -144,6 +194,16 @@
 >    - If maximum confidence is below 0.80 (ambiguous), or if claim value exceeds \$25,000, **the model abstains** and routes the ticket to human senior adjusters.
 >    - Only high-confidence, standard claims under \$10,000 are processed automatically.
 > This allows the bank to automate 88% of volume with sub-0.2% error, routing the ambiguous 12% to human experts."
+
+- **Interviewer Evaluation:** **Strong Pass (Staff Level)**. Rejected misleading overall accuracy, designed an asymmetric business cost matrix, calibrated Softmax with Platt scaling, and implemented deterministic selective abstention.
+
+#### Cost-Sensitive Enterprise Claims Classification Matrix:
+| Claim Category | Natural Class Distribution | Optimization Metric Target | Training Loss Function | Calibrated Threshold Action | Automation SLA vs Routing |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Standard Approval** | 96.0% | Specificity >= 99.5% | Standard Cross-Entropy | Auto-approve if `P(Standard) >= 0.85` and value < $10k | Straight-through processing (< 2 sec) |
+| **Missing Documentation** | 3.0% | Recall >= 95.0% | Class-Weighted Cross-Entropy | Route to automated customer document request loop | Async follow-up email trigger |
+| **Suspected Fraud** | 1.0% | Recall >= 98.0% (Zero FN tolerance) | **Focal Loss (gamma=2.0)** | Flag if `P(Fraud) >= 0.12`; freeze claim immediately | High-priority Special Investigation Unit review |
+| **Ambiguous / High-Value** | Dynamic (Tail) | Risk Minimization | Selective Abstention Rule | Abstain if max probability < 0.80 or value > $25k | Route to Tier-3 Senior Claims Adjuster |
 
 ---
 

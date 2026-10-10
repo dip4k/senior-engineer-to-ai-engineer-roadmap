@@ -8,22 +8,26 @@ For years, foundation model capability scaled primarily through pre-training: in
 
 The modern frontier centers on **Inference-Time Scaling (Test-Time Compute)**: allowing models to spend variable computational budgets during the inference phase itself. Instead of predicting the next token in a single greedy or nucleus pass, the model generates internal reasoning tokens (often thousands of "thinking" tokens), explores multiple solution hypotheses, verifies intermediate steps, backtracks upon detecting contradictions, and only then produces the user-facing response.
 
-```
-┌────────────────────────────────────────────────────────────────────────────────────────┐
-│                   THE SHIFT FROM PRE-TRAINING TO TEST-TIME COMPUTE                     │
-└────────────────────────────────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TD
+    subgraph Traditional ["1. Traditional Next-Token Autoregressive Generation"]
+        direction LR
+        P1["User Prompt"] --> M1["70B Model Pass (Greedy/Nucleus)"]
+        M1 --> Out1["Immediate Output Token Stream<br/>(Fixed Compute Budget: 1 Forward Pass / Token, 500ms TTFT)"]
+    end
 
-1. Traditional Next-Token Autoregressive Generation:
-User Prompt ──────► [ 70B Model Pass ] ──────► Immediate Output Token Stream
-                    (500ms TTFT, Fixed 1 Forward Pass / Token)
+    subgraph TestTime ["2. Test-Time Compute & Extended Reasoning (o1 / o3 / DeepSeek-R1)"]
+        direction TB
+        P2["User Prompt"] --> Loop["Dynamic Thinking & Verification Loop"]
+        Loop --> PRM["Process Reward Model (PRM) Step-by-Step Scoring"]
+        PRM --> MCTS["Tree Search / Branch Exploration & Backtracking"]
+        MCTS --> Tokens["Emits 1,000 to 10,000 Internal Reasoning Tokens `<think>`"]
+        Tokens --> Out2["Final Verified Output Solution<br/>(Variable Compute Budget: 5s to 60s, High Accuracy)"]
+    end
 
-2. Test-Time Compute & Extended Reasoning (o1 / o3 / DeepSeek-R1):
-User Prompt ──────► [ Step-by-Step Thinking & Verification Loop ] ──────► Final Verified Output
-                    ├─ Process Reward Model (PRM) Step Scoring
-                    ├─ Tree Search / MCTS Branch Exploration
-                    ├─ Error Detection & Backtracking
-                    └─ Emits 1,000 to 10,000 Internal Reasoning Tokens
-                    (5s to 60s Latency, Variable FLOP Budget per Query)
+    style Traditional fill:#ffebee,stroke:#c62828,color:#b71c1c
+    style TestTime fill:#e8f5e9,stroke:#2e7d32,color:#1b5e20
+    style PRM fill:#fff3e0,stroke:#e65100,color:#bf360c
 ```
 
 ---
@@ -45,14 +49,28 @@ To solve this, systems evaluate intermediate candidate steps using reward models
    - Evaluate and score **every intermediate reasoning step** individually (step-level credit assignment).
    - If an engineer asks a model to solve a distributed concurrency deadlock, the PRM evaluates Step 1 (thread identification), Step 2 (lock ordering analysis), and Step 3 (mutex contention). If Step 3 violates protocol, the system assigns a negative score immediately, prunes that branch, and backtracks to explore an alternative path.
 
-```
-Outcome Reward Model (ORM) Evaluation:
-Step 1: OK ──► Step 2: FLAWED ──► Step 3: NONSENSE ──► Final: 42 (Lucky Match) ──► ORM Score: +1.0 (Poisoned Feedback)
+```mermaid
+flowchart TD
+    subgraph ORM ["Outcome Reward Model (ORM): Flawed End-State Feedback"]
+        direction LR
+        S1["Step 1: Valid"] --> S2["Step 2: Flawed"]
+        S2 --> S3["Step 3: Nonsense"]
+        S3 --> Final1["Final Answer: 42 (Lucky Guess)"]
+        Final1 --> ORM_Eval["ORM Score: +1.0 (False Positive Reinforcement)"]
+    end
 
-Process Reward Model (PRM) Evaluation:
-Step 1: Score 0.98 (Valid) ──► Step 2: Score 0.12 (Error Detected!)
-                                    │
-                                    └───► [PRUNE & BACKTRACK] ──► Step 2b: Score 0.95 (Valid)
+    subgraph PRM ["Process Reward Model (PRM): Step-by-Step Credit Assignment"]
+        direction TB
+        P_S1["Step 1: Valid (Score: 0.98)"] --> P_S2["Step 2a: Error (Score: 0.12)"]
+        P_S2 -->|Prune Flawed Branch| Backtrack["Backtrack & Explore"]
+        Backtrack --> P_S2b["Step 2b: Valid (Score: 0.95)"]
+        P_S2b --> P_S3["Step 3: Valid (Score: 0.97)"]
+        P_S3 --> Final2["Final Verified Solution"]
+    end
+
+    style ORM fill:#ffebee,stroke:#c62828,color:#b71c1c
+    style PRM fill:#e8f5e9,stroke:#2e7d32,color:#1b5e20
+    style P_S2 fill:#ffcdd2,stroke:#b71c1c,color:#b71c1c
 ```
 
 ### Senior Spoken Answer (60–90 Seconds)

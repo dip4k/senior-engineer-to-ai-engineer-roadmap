@@ -9,17 +9,21 @@
 
 ---
 
-## B. Short Interview-Ready Answer (Spoken Pitch)
+## B. Short Interview-Ready Answer (4-Step Senior Delivery)
 
-> "An Artificial Intelligence Platform Engineer designs the high-throughput, low-latency infrastructure that serves Large Language Models efficiently on expensive hardware accelerators like Graphics Processing Units.
-> 
-> Generating text with a Large Language Model consists of two fundamentally distinct phases:
-> 1. **The Prefill Phase:** The model processes the entire input prompt at once. This operation is **compute-bound** because it executes highly parallel matrix-matrix multiplications that saturate the processor cores.
-> 2. **The Decode Phase:** The model generates output tokens one by one in an autoregressive loop. Because each token requires reading all model weights and historical attention states from high-bandwidth memory for a single vector calculation, this phase is strictly **memory-bandwidth-bound**.
-> 
-> To maximize hardware efficiency and minimize cost, we implement two core architectural innovations:
-> - **Continuous Batching (Iteration-Level Scheduling):** Instead of waiting for every request in a static batch to finish before accepting new work, the engine injects new requests into the batch at each token iteration step as soon as any active sequence emits an end-of-sequence token, eliminating head-of-line blocking.
-> - **PagedAttention:** Traditional inference engines pre-allocate contiguous chunks of Video Random Access Memory for the maximum possible sequence length, wasting up to 70% of memory due to fragmentation. PagedAttention borrows the concept of **virtual memory paging from operating systems**, dividing the Key-Value cache into fixed-size physical blocks that are dynamically allocated on demand. This increases concurrent request capacity by two to four times on the exact same physical hardware."
+### 1. Executive Definition & Invariant
+> "An enterprise inference serving platform optimizes GPU memory bandwidth and compute efficiency across two fundamentally distinct phases: **Prefill**, which processes prompt tokens in parallel via compute-bound matrix-matrix multiplications (`GEMM`), and **Decode**, which generates tokens sequentially via memory-bandwidth-bound matrix-vector multiplications (`GEMV`). To saturate GPU clusters, we implement **Continuous Batching** and **PagedAttention**."
+
+### 2. Architectural & Hardware Mechanism
+> "Hardware utilization is maximized by two core primitives:
+> 1. **Continuous Batching (Iteration-Level Scheduling):** Traditional static batching suffers from head-of-line blocking when variable-length requests share a batch. Continuous batching reschedules at every token iteration step: as soon as sequence `A` emits an `<EOS>` token, its memory is freed and sequence `B` from the waiting queue is dynamically inserted into the running batch on the very next forward pass.
+> 2. **PagedAttention Virtual Memory Management:** Legacy engines pre-allocate contiguous chunks of VRAM for the maximum context length (e.g. 8k tokens), wasting up to 70% of memory to internal and external fragmentation. PagedAttention borrows OS virtual memory paging, dividing the KV-cache into fixed-size physical blocks (e.g. 16 tokens). A **Block Table** maps logical token sequences to non-contiguous physical VRAM blocks on demand, with copy-on-write sharing for common prompt prefixes."
+
+### 3. Production Latency & Cost Trade-Offs
+> "PagedAttention increases concurrent serving capacity by **2x to 4x on the exact same GPU cluster**, driving down serving costs from \$15/M tokens on commercial APIs to \$1.80/M tokens self-hosted. By pairing PagedAttention with Chunked Prefills (interleaving prefill chunks with decode steps), we prevent p99 decode latency spikes during massive prompt bursts."
+
+### 4. Staff Bottom Line & Failure Mitigation
+> "When designing an inference cluster, disaggregate the Prefill and Decode pools (Splitwise architecture): dedicate compute-heavy H100 nodes to prompt processing and high-bandwidth memory nodes to decode generation, preventing long prompt arrivals from degrading interactive Time-to-First-Token (TTFT) SLAs."
 
 ---
 
@@ -153,46 +157,63 @@ Think of modern model serving like an **Elevator in a High-Rise Office Tower**:
 - **Continuous Batching** is like a modern smart elevator: as soon as two passengers step off at the 10th floor, two new passengers waiting on that floor immediately step inside. The elevator never runs with empty space if people are waiting.
 - **PagedAttention** is like flexible office seating: instead of reserving an entire private floor for a client who might only bring two employees, the building manager assigns individual desks on demand throughout the building using a central occupancy map.
 
+```mermaid
+flowchart TD
+    subgraph Gateway ["Enterprise AI Gateway (Traffic Management)"]
+        direction TB
+        Incoming["Client Traffic (Prompts / Completions)"] --> RateLimiter["Token-Bucket Limiter (RPM & TPM Reservation)"]
+        RateLimiter --> CacheCheck{"Semantic Cache Check"}
+        CacheCheck -->|"Cache Hit (<15ms)"| FastReturn["Return Cached Response"]
+        CacheCheck -->|"Cache Miss"| EngineQueue["vLLM Engine Waiting Queue"]
+    end
+
+    subgraph Scheduler ["Continuous Batching Scheduler (Iteration-Level)"]
+        direction TB
+        EngineQueue --> IterationLoop["Iteration Step Scheduler"]
+        IterationLoop --> RunningBatch["Active Running Batch Slots"]
+        RunningBatch --> CheckEOS{"Emit <EOS> Token?"}
+        CheckEOS -->|"Yes"| Evict["Evict Sequence & Free VRAM Blocks"]
+        Evict --> NewReq["Inject New Request from Queue"]
+        NewReq --> RunningBatch
+    end
+
+    subgraph MemoryMgmt ["PagedAttention Memory Manager"]
+        direction TB
+        Logical["Logical Token Positions: [0-15], [16-31], [32-47]"]
+        BlockTable["Block Table: Logical -> Physical Address"]
+        PhysicalVRAM[("Physical GPU VRAM KV Blocks<br/>Non-Contiguous Allocation (Block #4, #12, #2)")]
+        Logical --> BlockTable --> PhysicalVRAM
+    end
+
+    subgraph GPU_Execution ["Physical GPU Compute Engine"]
+        direction TB
+        Weights["Frozen Base Model Weights (FP16 / BF16 / AWQ INT4)"]
+        PrefillWorkers["Compute-Bound Prefill Workers (GEMM Tensor Cores)"]
+        DecodeWorkers["Memory-Bound Decode Workers (GEMV HBM Bus)"]
+        Weights & PhysicalVRAM --> PrefillWorkers & DecodeWorkers
+    end
+
+    RunningBatch --> Logical
+    PrefillWorkers & DecodeWorkers --> StreamOut["Server-Sent Events (SSE) Stream to Client"]
+
+    style Gateway fill:#e8f5e9,stroke:#2e7d32,color:#1b5e20
+    style Scheduler fill:#e3f2fd,stroke:#1565c0,color:#0d47a1
+    style MemoryMgmt fill:#fff3e0,stroke:#e65100,color:#bf360c
+    style GPU_Execution fill:#f3e5f5,stroke:#7b1fa2,color:#4a148c
 ```
-       ┌─────────────────────────────────────────────────────────────┐
-       │                ENTERPRISE MODEL GATEWAY                     │
-       │                                                             │
-       │   - Global Rate Limiting and Tenant Token Quotas            │
-       │   - Semantic Caching (Returns sub-15ms cached completions)  │
-       │   - Streaming Response Handler (Server-Sent Events)         │
-       └──────────────────────────────┬──────────────────────────────┘
-                                      │
-                                      ▼
-       ┌─────────────────────────────────────────────────────────────┐
-       │           CONTINUOUS BATCHING SCHEDULER                     │
-       │                                                             │
-       │   Iteration-Level Request Pool                              │
-       │   ┌─────────────────────────────────────────────────────┐   │
-       │   │ Slot 1: [Seq A: Token 42] -> Emits Token 43         │   │
-       │   │ Slot 2: [Seq B: Finished] -> [Evict & Load Seq D]   │   │
-       │   │ Slot 3: [Seq C: Token 108]-> Emits Token 109        │   │
-       │   └─────────────────────────────────────────────────────┘   │
-       └──────────────────────────────┬──────────────────────────────┘
-                                      │
-                                      ▼
-       ┌─────────────────────────────────────────────────────────────┐
-       │              PAGEDATTENTION MEMORY MANAGER                  │
-       │                                                             │
-       │   Logical Sequence ──► Block Table ──► Physical Memory Blocks│
-       │   [Token 0-15]      ──► Block #4    ──► [Physical VRAM Block]│
-       │   [Token 16-31]     ──► Block #12   ──► [Physical VRAM Block]│
-       │   [Token 32-47]     ──► Block #2    ──► [Physical VRAM Block]│
-       └──────────────────────────────┬──────────────────────────────┘
-                                      │
-                                      ▼
-       ┌─────────────────────────────────────────────────────────────┐
-       │            GRAPHICS PROCESSING UNIT COMPUTE ENGINE          │
-       │                                                             │
-       │   - Static Model Weights loaded in 16-bit or 8-bit memory   │
-       │   - High-Bandwidth Memory to Fast Static Cache transfers    │
-       │   - Tensor Parallel execution across multi-accelerator nodes│
-       └─────────────────────────────────────────────────────────────┘
-```
+
+---
+
+### Architectural Serving Framework Comparison
+
+| Dimension | vLLM (PagedAttention) | TensorRT-LLM (NVIDIA) | TGI (Hugging Face) | S-LoRA / Punica |
+| :--- | :--- | :--- | :--- | :--- |
+| **Primary Strength** | Native PagedAttention, ease of deployment | Peak hardware FLOPs, custom CUDA kernels | Native HuggingFace hub integration | Serving 1,000s of dynamic LoRA adapters |
+| **Batching Mechanism** | Continuous Iteration-Level Batching | In-Flight Batching (Custom C++) | Continuous Batching | Dynamic Multi-LoRA Batching |
+| **Quantization Support** | AWQ, GPTQ, FP8, BitsAndBytes | FP8, INT4 AWQ, SmoothQuant | AWQ, EETQ, GPTQ | INT4 / FP16 base model |
+| **Prefix Caching** | Native Radix Tree Prompt Caching | KV Cache Reuse via C++ API | Prompt Caching supported | Unified Memory Paging across adapters |
+| **Production Fit** | High-throughput general enterprise serving | Extreme low-latency specialized pipelines | Quick prototyping and cloud endpoints | Multi-tenant SaaS with per-tenant fine-tuning |
+| **Complexity / Maintenance** | Low (Python/C++ native) | High (Requires TRT model compilation) | Medium (Docker-native) | Medium (Specialized segmented GEMM) |
 
 ---
 

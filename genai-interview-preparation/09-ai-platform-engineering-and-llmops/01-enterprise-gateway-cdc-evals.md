@@ -11,23 +11,30 @@ In technical hiring loops for Senior, Staff, and Lead Artificial Intelligence En
 5. **Enterprise AI Gateway & Cascade Routing:** Slashing enterprise token expenditure by 70% using intelligent query complexity classifiers to route traffic dynamically across small, frontier, and reasoning model tiers.
 6. **Repository-Scale Code Intelligence:** Ingesting large codebases for legacy modernization using **Tree-sitter Abstract Syntax Trees (ASTs)** and symbol dependency graphs rather than naive flat text dumps.
 
-```
-┌────────────────────────────────────────────────────────────────────────────────────────┐
-│               ENTERPRISE AI GATEWAY, STREAMING RAG & EVALUATION STACK                  │
-└────────────────────────────────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TD
+    subgraph OverviewStack["Enterprise AI Gateway, Streaming RAG & Evaluation Architecture"]
+        direction TB
+        
+        subgraph CDCStream["1. Real-Time Streaming Ingestion (CDC)"]
+            PG[("PostgreSQL DB")] -- "WAL Stream" --> Deb["Debezium / Kafka Topic"]
+            Deb --> Worker["Async Worker Pool"]
+            Worker --> VStore[("Vector Store (Tombstone Deletes)")]
+        end
 
-1. Real-Time Streaming Ingestion (CDC):
-[ PostgreSQL DB ] ──(WAL)──► [ Debezium / Kafka ] ──► [ Async Worker ] ──► [ Vector Store ]
-                                                                       (Tombstone Deletes)
+        subgraph GatewayRouting["2. Dynamic Model Cascade Routing (AI Gateway)"]
+            UserQ["User Query"] --> Classifier{"Complexity Classifier"}
+            Classifier -- "Simple / Classification" --> SLM["Small 8B SLM ($0.15 / 1M)"]
+            Classifier -- "Complex Multi-Doc RAG" --> Frontier["Frontier Model ($3.00 / 1M)"]
+            Classifier -- "Math / Formal Logic" --> Reasoning["Reasoning Model ($15.00 / 1M)"]
+        end
 
-2. Dynamic Model Cascade Routing (AI Gateway):
-User Query ──► [ Gateway Complexity Classifier ]
-                     ├─ Simple / Classification ──► [ Small 8B Model ] ($0.15 / 1M)
-                     ├─ Complex Multi-Doc RAG   ──► [ Frontier Model ] ($3.00 / 1M)
-                     └─ Math / Formal Logic     ──► [ Reasoning Model ] ($15.00 / 1M)
-
-3. Sandboxed Execution Evaluation:
-Generated Code ──► [ Ephemeral MicroVM Sandbox ] ──► [ Execute Unit Tests ] ──► Pass@1 Score
+        subgraph SandboxedEval["3. Sandboxed Execution Evaluation"]
+            GenCode["Generated Code"] --> MicroVM["Ephemeral MicroVM Sandbox (gVisor)"]
+            MicroVM --> UnitTests["Execute Golden Unit Tests"]
+            UnitTests --> PassK["Compute pass@k Score"]
+        end
+    end
 ```
 
 ---
@@ -45,36 +52,31 @@ Because vector cosine distance measures semantic similarity, a question vector o
 
 #### The Three Core Pre-Retrieval Transformations:
 
-```
-1. Hypothetical Document Embeddings (HyDE):
-User Query: "How to fix Kubernetes Exit Code 137?"
-     │
-     ▼
-[ Fast LLM Prompt: "Write a short hypothetical document answering this query" ]
-     │
-     ▼
-Hypothetical Document: "Kubernetes exit code 137 indicates an out-of-memory error. To resolve this, increase pod memory limits..."
-     │
-     ▼
-[ Embed Hypothetical Answer ] ──(Dense Vector Proximity)──► Retrieve Real Ground-Truth Chunks
+```mermaid
+flowchart TD
+    subgraph Transformations["Pre-Retrieval Query Transformation Archetypes"]
+        direction TB
 
-2. Sub-Query Decomposition:
-User Query: "Compare Snowflake's Q3 revenue growth with Databricks' Q3 growth."
-     │
-     ├──► Sub-Query A: "What was Snowflake's Q3 revenue growth?" ──► [ RAG Path A ]
-     └──► Sub-Query B: "What was Databricks' Q3 revenue growth?"  ──► [ RAG Path B ]
-                                                                          │
-                                                                          ▼
-                                                         [ Aggregate & Synthesize ]
+        subgraph HyDE["1. Hypothetical Document Embeddings (HyDE)"]
+            Q1["Query: 'Fix K8s Exit Code 137'"] --> PromptHyDE["Fast LLM: Generate Speculative Chunk"]
+            PromptHyDE --> Hypo["Hypothetical Doc: 'K8s 137 is OOMKilled...'"]
+            Hypo --> EmbedHyDE["Dense Vector Embedding"]
+            EmbedHyDE --> Search1["Vector Proximity Match to Real Corpus Docs"]
+        end
 
-3. Step-Back Prompting:
-User Query: "Why did our Cassandra cluster drop writes at 2:00 PM yesterday?"
-     │
-     ▼
-[ Step-Back Abstraction ]: "What are the common causes of Cassandra write drops under high load?"
-     │
-     ▼
-Retrieves fundamental architectural documentation to ground the specific incident investigation.
+        subgraph SubQuery["2. Sub-Query Decomposition (Multi-Hop)"]
+            Q2["Query: 'Compare Snowflake vs Databricks Q3 Growth'"] --> Decomp["Planning Prompt"]
+            Decomp --> SubA["Sub-Query A: 'Snowflake Q3 Revenue' -> RAG Path A"]
+            Decomp --> SubB["Sub-Query B: 'Databricks Q3 Revenue' -> RAG Path B"]
+            SubA & SubB --> Merge["RRF Rank Fusion & Joint Synthesis"]
+        end
+
+        subgraph StepBack["3. Step-Back Prompting (Systemic Abstraction)"]
+            Q3["Query: 'Why Cassandra dropped writes at 2 PM'"] --> Abstract["Step-Back Prompt: General Architectural Question"]
+            Abstract --> HighLevel["'Common root causes of Cassandra write drop under peak load'"]
+            HighLevel --> Search3["Retrieves Foundational Principles to Ground Incident"]
+        end
+    end
 ```
 
 ### Senior Spoken Answer (60–90 Seconds)
@@ -100,28 +102,19 @@ Batch re-indexing an entire vector database nightly is unviable when enterprise 
 
 #### The Real-Time Event-Driven Architecture:
 
-```
-┌────────────────────────────────────────────────────────────────────────────────────────┐
-│                   REAL-TIME VECTOR SYNC VIA CHANGE DATA CAPTURE (CDC)                  │
-└────────────────────────────────────────────────────────────────────────────────────────┘
-
-[ PostgreSQL Primary ]
-      │ (App Writes Document Transactionally)
-      ▼
-[ Write-Ahead Log (WAL) ]
-      │
-      ▼
-[ Debezium Connector ] ──► Emits Change Event: {op: "UPDATE", doc_id: 101, text: "..."}
-      │
-      ▼
-[ Apache Kafka Topic: `doc-mutations` ]
-      │
-      ▼
-[ Asynchronous Worker Pool ]
-      ├─ 1. Re-chunk Modified Document
-      ├─ 2. Batch Embedding Generation (GPU Batched)
-      ├─ 3. Upsert New Vectors to Vector Database
-      └─ 4. Mark Old Vectors with Tombstone: `is_deleted = true`
+```mermaid
+flowchart TD
+    subgraph CDCPipeline["Real-Time Streaming Vector Sync via Change Data Capture (CDC)"]
+        direction TB
+        PG[("PostgreSQL Primary Database")] -- "Transactional Write / Update / Delete" --> WAL["PostgreSQL Write-Ahead Log (WAL)"]
+        WAL --> Debezium["Debezium CDC Connector"]
+        Debezium -- "Emits Change Event {op: 'UPDATE', id: 101}" --> Kafka["Apache Kafka Topic: doc-mutations"]
+        Kafka --> Consumer["Async Worker Pool (Consumer Group)"]
+        Consumer --> Chunker["Chunker: Split Updated Document AST"]
+        Consumer --> Embedder["GPU Batched Embedding Generator"]
+        Embedder --> Upsert["Upsert New Chunk Vectors (HNSW Index)"]
+        Upsert --> Tombstone["Soft Delete Old Vectors: Set is_deleted = true in Metadata"]
+    end
 ```
 
 ### Managing Document Deletions & HNSW Tombstones:
@@ -143,39 +136,29 @@ Evaluating code synthesis (Python, TypeScript, SQL) using standard NLP metrics (
 - An LLM judge will easily hallucinate that a non-working Python script is syntactically valid.
 - Two SQL queries can look completely different textually while producing identical database output tables. Conversely, a one-character typo in a SQL join clause destroys query results while scoring high on textual similarity.
 
-```
-┌────────────────────────────────────────────────────────────────────────────────────────┐
-│                 EXECUTABLE SANDBOX EVALUATION PIPELINE (PASS@K)                        │
-└────────────────────────────────────────────────────────────────────────────────────────┘
-
-Generated Code Snippet
-      │
-      ▼
-[ Security Sanitizer & AST Static Analysis ] (Checks for forbidden syscalls)
-      │
-      ▼
-[ Ephemeral Execution Sandbox ] (Docker / gVisor MicroVM / eBPF Isolation)
-      ├─ Resource Limits: 512MB RAM, 1 vCPU, 2.0s Execution Timeout, No Network
-      ├─ Injects Pre-Defined Golden Test Harness (`test_suite.py`)
-      │
-      ▼
-[ Test Runner Execution ]
-      ├─ Assertions Pass ──► Return Status: PASS
-      └─ Exception / Timeout ──► Return Status: FAIL (Capture Traceback)
-      │
-      ▼
-[ Compute Quantitative Pass@K Metric across N Samples ]
+```mermaid
+flowchart TD
+    subgraph Sandbox["Executable Sandbox Evaluation Pipeline (pass@k)"]
+        direction TB
+        Code["Generated Code / SQL Snippet"] --> Static["Security Sanitizer & AST Static Analysis<br/>(Rejects forbidden syscalls, os.system, socket)"]
+        Static --> MicroVM["Ephemeral MicroVM Sandbox (gVisor / Docker)<br/>Limits: 512MB RAM, 1 vCPU, 2.0s Timeout, Network Disabled"]
+        MicroVM --> TestHarness["Inject Golden Test Harness (test_suite.py)"]
+        TestHarness --> Execute{"Run Assertions"}
+        Execute -- "All Tests Pass" --> StatusPass["Status: PASS (Increment c)"]
+        Execute -- "Assertion Error / Timeout" --> StatusFail["Status: FAIL (Capture Traceback)"]
+        StatusPass & StatusFail --> Metric["Compute Quantitative pass@k Metric Across N Samples"]
+    end
 ```
 
 ### Understanding the Pass@K Metric:
 ```text
 Pass@1 = (Number of Problems where the single generated solution passes all unit tests) / Total Problems
 ```
-To calculate `Pass@k` where $k > 1$ (e.g., generating $n = 10$ candidate solutions and evaluating the probability that at least one candidate passes all unit tests):
+To calculate `Pass@k` where `k > 1` (e.g., generating `n = 10` candidate solutions and evaluating the probability that at least one candidate passes all unit tests):
 ```text
 Pass@k = 1 - [ Combination(n - c, k) / Combination(n, k) ]
 ```
-where $n$ is total samples per problem, $c$ is the number of passing solutions, and $k$ is the evaluation budget.
+where `n` is total samples per problem, `c` is the number of passing solutions, and `k` is the evaluation budget.
 
 ---
 

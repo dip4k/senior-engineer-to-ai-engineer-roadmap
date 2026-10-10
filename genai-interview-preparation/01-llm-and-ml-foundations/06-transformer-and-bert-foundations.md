@@ -20,20 +20,23 @@
 
 ---
 
-## B. Short Interview-Ready Answer
+## B. Short Interview-Ready Answer (4-Step Senior Delivery)
 
-### 1. 30-Second Spoken Pitch (The Opening Hook)
-> "The Transformer's core engine is **Scaled Dot-Product Self-Attention**: tokens project into Query, Key, and Value vectors, computing dynamic attention weights that let every token attend to every other token. **BERT** is an encoder-only architecture with unconstrained **bidirectional self-attention**, making it ideal for classification, dense embeddings, and search reranking where full document context is needed without causality limits."
+### 1. Executive Definition & Invariant
+> "The Transformer's core computation is **Scaled Dot-Product Self-Attention**: tokens project into Query, Key, and Value spaces, computing pairwise compatibility matrices scaled by `1/sqrt(d_k)` to preserve gradient variance. **BERT is an Encoder-only architecture** with unconstrained **bidirectional self-attention**—every token attends to all previous and subsequent tokens in the sequence simultaneously, creating rich semantic representations without causal blind spots."
 
-### 2. 60-Second Architectural Deep-Dive (Unpack If Not Interrupted)
-> "BERT was pretrained on two objectives:
-> 1. **Masked Language Modeling (MLM):** 15% of input tokens are corrupted (80% replaced with `[MASK]`, 10% random token, 10% unchanged), forcing the network to predict hidden tokens using surrounding bidirectional context.
-> 2. **Next Sentence Prediction (NSP):** A binary classification task predicting whether Sentence B follows Sentence A. Subsequent research (RoBERTa) proved NSP was noisy and unnecessary, showing MLM on contiguous text was superior.
-> 
-> Bidirectional encoders excel at representation learning because they have no attention blind spots. In contrast, **autoregressive decoders (like GPT or Llama)** enforce **causal masking** (tokens attend only to preceding tokens), which is mathematically mandatory for sequential, hallucination-free generative decoding."
+### 2. Architectural & Hardware Mechanism
+> "BERT pretraining optimized two self-supervised objectives:
+> 1. **Masked Language Modeling (MLM):** 15% of tokens are sampled under an **80/10/10 schedule** (80% replaced with `[MASK]`, 10% random token, 10% identity), forcing the hidden states to reconstruct missing tokens using surrounding context while eliminating pretrain-finetune distribution mismatch.
+> 2. **Next Sentence Prediction (NSP):** Classifying whether sentence `B` follows `A`. Subsequent research (**RoBERTa**) proved NSP introduces topic-level noise and degrades performance; removing NSP and training purely on longer contiguous sequences yielded superior downstream embeddings.
+>
+> In contrast to BERT's full `N x N` attention matrix, **autoregressive decoders (GPT, Llama)** enforce an upper-triangular **causal attention mask** (`-inf`), forbidding tokens from attending to future positions. This causal invariant is mathematically necessary for sequential token-by-token generation."
 
-### 3. Senior Bottom-Line
-> "Use bidirectional encoders when you need to understand and rank existing text; use causal decoders when you need to generate new text."
+### 3. Production Latency & Cost Trade-Offs
+> "For search reranking and document classification, **bidirectional encoders process the entire sequence in a single parallel matrix multiplication** (`O(N^2)` prefill compute), avoiding the sequential decode loop. However, they cannot generate text autoregressively without quadratic cost per token. Conversely, causal decoders maintain a KV-cache for generation, requiring `O(1)` compute per step but doubling memory footprint."
+
+### 4. Staff Bottom Line & Failure Mitigation
+> "Default to bidirectional encoders (or bi-encoder embeddings + cross-encoder rerankers) for classification, search, and retrieval pipelines where all text is available upfront. Restrict causal decoders to open-ended generation, reasoning, and conversational synthesis."
 
 ---
 
@@ -57,7 +60,7 @@ Every input token vector `x_i in R^{d_model}` is multiplied by three learned pro
 - **Key Matrix (`W_K`):** `K = X W_K` ("What information do I contain?")
 - **Value Matrix (`W_V`):** `V = X W_V` ("What content do I deliver if matched?")
 
-```
+```text
 THE ATTENTION FORMULA:
 Attention(Q, K, V) = Softmax( (Q * K^T) / sqrt(d_k) ) * V
 ```
@@ -71,38 +74,56 @@ Attention(Q, K, V) = Softmax( (Q * K^T) / sqrt(d_k) ) * V
 3. **Softmax Normalization:** Converts each row of raw alignment scores into a probability distribution summing to 1.0: `Softmax(z_i) = (exp(z_i) / sum_j exp(z_j))`.
 4. **Value Aggregation (`* V`):** Multiplies the `N * N` attention probability weights by the Value matrix `V`, producing a context-enriched output matrix of dimension `N * d_v`.
 
-```
-SELF-ATTENTION MATRIX COMPUTATION (N = 3 Tokens):
-       Q               K^T               Scores            Softmax           V             Output
-┌─────────────┐   ┌─────────────┐    ┌─────────────┐   ┌─────────────┐  ┌─────────────┐  ┌─────────────┐
-│ q_bank      │ * │ k_b  k_r  k_w│ = │ s_bb s_br s_bw│ ->│ a_bb a_br a_bw│*│ v_bank      │ =│ z_bank      │
-│ q_river     │   │             │    │ s_rb s_rr s_rw│   │ a_rb a_rr a_rw│  │ v_river     │  │ z_river     │
-│ q_water     │   │             │    │ s_wb s_wr s_ww│   │ a_wb a_wr a_ww│  │ v_water     │  │ z_water     │
-└─────────────┘   └─────────────┘    └─────────────┘   └─────────────┘  └─────────────┘  └─────────────┘
-                                      Scaled by 1/sqrt(d_k)
+---
+
+### 3. Architecture & Attention Masking Visualizations
+
+```mermaid
+flowchart TD
+    subgraph Bidirectional ["BERT: Full Bidirectional Attention Matrix"]
+        direction TB
+        B_Input["Input Tokens: [T1, T2, T3, T4]"]
+        B_Mat["Full Pairwise Attention N x N<br/>T1 attends to: T1, T2, T3, T4<br/>T2 attends to: T1, T2, T3, T4<br/>T3 attends to: T1, T2, T3, T4<br/>T4 attends to: T1, T2, T3, T4"]
+        B_Out["Context-Enriched Vectors<br/>(Every position observes entire sequence)"]
+        B_Input --> B_Mat --> B_Out
+    end
+
+    subgraph Causal ["GPT / Llama: Causal Masked Attention Matrix"]
+        direction TB
+        C_Input["Input Tokens: [T1, T2, T3, T4]"]
+        C_Mat["Lower-Triangular Mask (Upper Tri = -inf)<br/>T1 attends to: T1 only<br/>T2 attends to: T1, T2<br/>T3 attends to: T1, T2, T3<br/>T4 attends to: T1, T2, T3, T4"]
+        C_Out["Autoregressive Representations<br/>(Guarantees zero future-token leakage)"]
+        C_Input --> C_Mat --> C_Out
+    end
+
+    subgraph Cross ["T5 / BART: Encoder-Decoder Cross Attention"]
+        direction TB
+        E_Tokens["Encoder Outputs (K, V)"]
+        D_Tokens["Decoder Queries (Q)"]
+        Cross_Mat["Decoder Queries cross-attend to ALL Encoder Keys/Values"]
+        Cross_Out["Generated Output Sequence"]
+        E_Tokens & D_Tokens --> Cross_Mat --> Cross_Out
+    end
+
+    style Bidirectional fill:#e8f5e9,stroke:#2e7d32,color:#1b5e20
+    style Causal fill:#e3f2fd,stroke:#1565c0,color:#0d47a1
+    style Cross fill:#fff3e0,stroke:#e65100,color:#bf360c
 ```
 
 ---
 
-### 3. The 3 Transformer Architectures Compared
+### 4. The 3 Transformer Architectures Compared
 
-```
-┌────────────────────────────────────────────────────────────────────────┐
-│                   THE THREE TRANSFORMER FAMILIES                       │
-├────────────────────┬────────────────────┬──────────────────────────────┤
-│ Encoder-Only       │ Decoder-Only       │ Encoder-Decoder              │
-│ (BERT, RoBERTa)    │ (GPT-4, LLaMA)     │ (T5, BART)                   │
-├────────────────────┼────────────────────┼──────────────────────────────┤
-│ Bidirectional      │ Causal (Unidirectional)│ Bidirectional Encoder +  │
-│ Attention Matrix   │ Masked Attention   │ Causal Decoder               │
-│                    │                    │                              │
-│ Every token sees   │ Token t sees only  │ Reads input context fully;   │
-│ past AND future.   │ tokens 1 to t-1.   │ generates sequence output.   │
-│                    │                    │                              │
-│ Best for: Search,  │ Best for: Dialogue,│ Best for: Translation,       │
-│ Embeddings, Classif│ Creative gen, Code │ Text summarization           │
-└────────────────────┴────────────────────┴──────────────────────────────┘
-```
+| Architectural Dimension | Encoder-Only (BERT, RoBERTa, DeBERTa) | Decoder-Only (GPT-4, Llama 3, Mistral) | Encoder-Decoder (T5, BART) |
+| :--- | :--- | :--- | :--- |
+| **Attention Visibility** | Full Bidirectional (All-to-All) | Causal Lower-Triangular (Past tokens only) | Bidirectional Encoder + Causal Decoder |
+| **Masking Implementation** | Padding mask only (`pad_token = 0`) | Causal mask + Padding mask (`triu = -inf`) | Encoder: Pad mask; Decoder: Causal + Cross |
+| **Pretraining Objective** | Masked Language Modeling (MLM 15%) | Causal Next-Token Prediction (NTP) | Span Corruption / Denoising Autoencoder |
+| **Generation Capability** | None (Non-autoregressive) | Native Autoregressive Generation | Autoregressive generation conditioned on source |
+| **Hardware Memory Profile** | Minimal: No KV-cache required | High: KV-cache scales `2 * B * L * n_kv * d_k` | Dual: Encoder hidden states + Decoder KV-cache |
+| **Inference Latency** | Ultra-Fast: Single parallel forward pass | Sequential: TTFT fast, TPOT bound by bandwidth | Fast encoder pass, sequential decode steps |
+| **Primary Production Workload** | Semantic Search, Cross-Encoder Reranking, NER | Code Generation, Multi-Turn Chat, Agents | Summarization, Translation, Structured Extraction |
+| **Critical Failure Mode** | Representation collapse on long documents | Hallucination, Attention dilution at long context | Pipeline complexity, serving latency overhead |
 
 #### Why Bidirectional Attention Cannot Generate Text Autoregressively:
 In text generation, the model must predict token `t+1` given tokens `1 ... t`. If bidirectional attention were used during generation, the model would attend to future tokens that have not yet been produced, creating a circular training dependency. Decoders apply an upper-triangular **Causal Attention Mask** filled with `-inf` to forbid tokens from looking ahead.

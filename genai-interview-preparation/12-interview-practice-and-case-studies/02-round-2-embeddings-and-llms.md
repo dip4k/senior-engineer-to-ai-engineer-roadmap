@@ -122,6 +122,35 @@
 
 - **Interviewer Evaluation:** **Pass (Staff Level)**. Mastered matrix initialization invariants, zero-latency weight folding, and the exact 16-byte AdamW memory calculation.
 
+```mermaid
+flowchart TD
+    Start["Enterprise AI Adaptation Decision"] --> NeedKnowledge{"Does task require private,<br/>frequently updated factual knowledge?"}
+    
+    NeedKnowledge -- Yes --> RAG["Implement Hybrid RAG<br/>(Keep weights frozen; retrieve external facts)"]
+    NeedKnowledge -- No --> NeedBehavior{"Does task require specialized style,<br/>syntax, or reasoning behavior?"}
+    
+    NeedBehavior -- No --> PromptEng["Few-Shot Prompt Engineering<br/>(In-Context Learning)"]
+    NeedBehavior -- Yes --> DataScale{"Do you have > 1,000 verified<br/>demonstrations and GPU budget?"}
+    
+    DataScale -- No --> FewShotICL["In-Context Few-Shot / Prompt Tuning"]
+    DataScale -- Yes --> QuantBudget{"Tight VRAM Budget (< 24GB VRAM)<br/>or Multi-Task Serving?"}
+    
+    QuantBudget -- Yes --> QLoRA["QLoRA / LoRA (Rank r=8..16)<br/>Frozen 4-bit/16-bit Base + Low-Rank Adapters"]
+    QuantBudget -- No --> FullTune{"Altering fundamental world model<br/>or core pretraining domain?"}
+    
+    FullTune -- Yes --> FullSFT["Full Parameter Fine-Tuning (FP16/BF16)<br/>Requires Distributed DeepSpeed ZeRO-3"]
+    FullTune -- No --> LoRA["Standard LoRA + Zero-Latency Weight Folding"]
+```
+
+#### Parameter-Efficient Adaptation Architecture Comparison:
+| Adaptation Paradigm | Trainable Params % | VRAM Required (7B Model) | VRAM Required (70B Model) | Added Inference Latency | Multi-Task Deployment Mechanism | Catastrophic Forgetting Risk |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **Full Fine-Tuning** | 100% | ~120-140 GB (Multi-GPU) | ~1.2-1.4 TB (GPU Cluster) | 0.0ms | Requires separate full model checkpoint per task | High (overwrites base weights) |
+| **Bottleneck Adapters (Houlsby)** | 1% - 3% | ~24-30 GB | ~200-240 GB | +15% to +25% (Sequential forward pass) | Dynamically swap small layer weights | Low (base weights frozen) |
+| **Prefix Tuning / P-Tuning** | 0.1% - 0.5% | ~20-24 GB | ~160-180 GB | ~0ms (Consumes prompt token budget) | Prepend task prefix embeddings | Minimal |
+| **LoRA (r = 8..16)** | 0.1% - 0.2% | ~18-20 GB (Single 24GB GPU) | ~150-170 GB | **0.0ms** (Folded statically into W_0) | Hot-swap adapter matrices in memory (S-LoRA) | Near Zero |
+| **QLoRA (4-bit Base + LoRA)** | 0.1% - 0.2% | **~6-8 GB** (Consumer GPU) | **~48-52 GB** (Single node) | 0.0ms when dequantized & merged | Hot-swap adapters over NF4 quantized base | Near Zero |
+
 ---
 
 ### Question 5: Decoding Strategies & The Temperature Trap (36:00 – 45:00)
@@ -146,6 +175,17 @@
 > We enforce valid schemas using **Constrained Decoding (Grammar Masking)** via frameworks like Outlines or vLLM Guided Decoding.
 > A Deterministic Finite Automaton (DFA) parses the JSON schema. At every single token step, the DFA evaluates which tokens in the 128,000-word vocabulary represent valid syntax transitions. All invalid token logits are set to `-inf` before Softmax.
 > The output is **100% mathematically guaranteed** to adhere to the schema, even at high temperatures."
+
+- **Interviewer Evaluation:** **Strong Pass (Staff Level)**. Debunked the Temperature=0 myth decisively, derived sampling tail truncation, and detailed DFA logit masking mechanics.
+
+#### Decoding and Sampling Dynamics Comparison:
+| Decoding Strategy | Mathematical Mechanism | Determinism | Latency Overhead | Diversity / Creativity | Primary Failure Mode | Best Enterprise Production Use Case |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **Greedy Decoding (T=0)** | Argmax over raw logits at every token step | 100% Deterministic | Baseline (Fastest) | None (Repetitive) | Degenerative repetition loops; deterministic hallucinations | Strict factual extraction, SQL generation, classification |
+| **Temperature Scaling (T > 0)** | Softmax scaling: `z_i / T` flattens or sharpens distribution | Stochastic | Zero added overhead | High (Scales with T) | Low-probability nonsensical tokens in tail at high T | Brainstorming, marketing copy, conversational assistants |
+| **Top-K Truncation** | Truncates vocabulary to fixed top K tokens before Softmax | Stochastic | Minimal (Partial sort) | Bounded | Fixed K cuts off valid options in flat distributions | Constraining vocabulary drift on small models |
+| **Top-P (Nucleus) Sampling** | Dynamically accumulates tokens until cumulative prob >= P | Stochastic | Low (Prefix sum) | Dynamic & Contextual | Can still emit invalid syntax tokens | General dialogue generation with temperature ~0.7 |
+| **Grammar-Constrained (CFG/DFA)** | DFA logit mask sets invalid schema token logits to `-inf` | Deterministic or Stochastic | Modest (DFA state transition) | Controlled | High precompilation overhead on giant recursive grammars | Production JSON APIs, Pydantic model extraction |
 
 ---
 

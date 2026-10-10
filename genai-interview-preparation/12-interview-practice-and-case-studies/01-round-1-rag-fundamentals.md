@@ -32,6 +32,40 @@
 **Candidate:**  
 > "That causes **Context Starvation**. If the vector database returns the top 20 globally similar documents, but all 20 belong to restricted corporate tenants or privileged executive files, an application-layer post-filter strips all 20 results. The LLM receives zero context and responds that no information exists—even though perfectly valid, accessible documents existed at ranks 21 through 40. Furthermore, calculating distance across unauthorized vectors wastes GPU compute and introduces side-channel timing attack vectors."
 
+```mermaid
+flowchart TD
+    subgraph Ingestion["Asynchronous Document Ingestion Pipeline"]
+        RawDocs["Unstructured Docs (PDF, HTML, DOCX)"] --> Triage{"Format Triage & Layout Parser"}
+        Triage --> AST["Document AST (Tables preserved as HTML, Headings)"]
+        AST --> Chunker["Hierarchical Chunker (Parent-Child 1024/128 tokens)"]
+        Chunker --> Enrich["Metadata Enrichment (Tenant_ID, RBAC ACLs, Timestamp)"]
+        Enrich --> Embedder["Embedding Model (L2 Normalized Dense Vectors)"]
+        Embedder --> VectorDB[("Vector DB: HNSW Index (Child Chunks)")]
+        Enrich --> InvertedIndex[("Sparse BM25 Index (Lexical Tokens)")]
+        Enrich --> BlobStore[("Object Store (Parent Chunks)")]
+    end
+
+    subgraph Serving["Synchronous Query Serving Pipeline"]
+        User["User Query + JWT Token"] --> Gateway["API Gateway: Auth & JWT Validation"]
+        Gateway --> PreFilter["Hard Security Pre-Filter (Tenant_ID + ACL Scope)"]
+        PreFilter --> Hybrid["Parallel Hybrid Search"]
+        Hybrid --> SearchDense["Dense HNSW Search (Top 50)"]
+        Hybrid --> SearchSparse["Sparse BM25 Search (Top 50)"]
+        SearchDense & SearchSparse --> RRF["Reciprocal Rank Fusion (RRF)"]
+        RRF --> Hydrate["Parent Chunk Hydration & Deduplication"]
+        Hydrate --> Rerank["Cross-Encoder Reranker (Top 5)"]
+        Rerank --> PromptAssemble["Prompt Assembler + Grounded Invariant"]
+        PromptAssemble --> Generator["LLM Inference Engine (SSE Streaming)"]
+    end
+```
+
+#### Evaluation Rubric for Question 1:
+| Dimension | Weak Response (L4 / Mid) | Good Response (L5 / Senior) | Bar-Raiser Response (L6+ / Staff) |
+| :--- | :--- | :--- | :--- |
+| **Pipeline Decomposition** | Merges ingestion and querying into one monolithic step; focuses on framework abstractions. | Clearly distinguishes offline ingestion from online query serving; mentions embeddings and vector store. | Decouples async ingestion AST generation from sync query pipelines; specifies parent-child hydration and tenant ACL pre-filtering. |
+| **Security & Isolation** | Mentions passing user ID in the LLM prompt. | Identifies RBAC metadata filtering at the database layer. | Details why post-filtering causes context starvation and timing side-channels; mandates cryptographic tenant tokens in query engine. |
+| **Production Failure Attribution** | Blames LLM hallucinations generally. | Identifies chunk size issues and poor embeddings. | Pinpoints table flattening in PDF byte streams, polarity blindness in bi-encoders, and latency cliffs in cross-encoder rerankers. |
+
 - **Interviewer Evaluation:** **Pass (Senior/Staff Level)**. Clear lifecycle separation, immediate identification of context starvation, zero hesitation on pre- vs post-filtering.
 
 ---
@@ -136,6 +170,17 @@
 > "HNSW does not support cheap in-place atomic node deletion; removing a node can break graph connectivity and create unreachable island subgraphs.
 > We use **Soft Deletion with Tombstone Bitsets**:
 > When a document is deleted, we flip a bitmask in the storage engine. During graph traversal, the search algorithm still uses the tombstoned node as a routing bridge to traverse between clusters, but excludes it from the final result set. A background compaction worker periodically rebuilds dirty graph segments during off-peak hours."
+
+- **Interviewer Evaluation:** **Pass (Staff Level)**. Mastered graph vs inverted list tradeoffs, derived tombstone bitsets, and proved hybrid RRF necessity.
+
+#### ANN Indexing Architecture Comparison:
+| Index Strategy | Index Construction Time | Query Latency (p99) | Recall @ 10 | RAM Footprint Overhead | Dynamic Mutation Behavior | Production Sweet Spot |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **Exact Flat (k-NN)** | Zero (`O(1)` append) | Slow: `O(N * d)` (~100-800ms) | 100% (Ground truth) | 0% (Raw vectors only) | Instant appends and deletes | < 50k vectors; validation benchmarks |
+| **HNSW (Graph)** | Slow: `O(N log N)` (~hours for 10M) | Ultra-Fast (< 5-15ms) | Highest (95% - 99%) | Heavy (+80% to +120% for edge lists) | Soft tombstone deletion; background rebuild | Latency-critical serving (< 50M vectors) |
+| **IVF-Flat (Centroids)** | Fast: `O(N * k * iterations)` | Medium (20-60ms) | Moderate (85% - 92%) | Low (+5% to +10% for inverted lists) | Requires periodic offline re-clustering | Moderate read scale with tight RAM limits |
+| **IVF-PQ (Quantized)** | Medium (K-Means + Codebook) | Fast (< 15-25ms) | Lower (75% - 88%) | Minimal (Compresses vectors by 80-90%) | Quantization distortion on vector updates | Giant corpus (> 100M vectors) on limited RAM |
+| **SCaNN (Anisotropic)** | Medium-Slow | Ultra-Fast (< 8-12ms) | High (90% - 96%) | Moderate (Quantized + re-scoring buffer) | Batch rebuilds required | High-throughput web-scale search (Google) |
 
 ---
 

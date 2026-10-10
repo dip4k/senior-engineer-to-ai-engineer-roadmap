@@ -96,45 +96,33 @@ Think of an enterprise artificial intelligence application like a **Secure Web A
 - The **System Prompt** is the backend application logic: it defines the authorization boundaries and business rules.
 - The **Large Language Model** is an external third-party microservice: it computes the output, but its response must be validated, type-checked, and scrubbed before being displayed to the end user.
 
-```
-       ┌─────────────────────────────────────────────────────────────┐
-       │                ENTERPRISE INTAKE GATEWAY                    │
-       │                                                             │
-       │  1. Sanitize user input (Check for jailbreak patterns)      │
-       │  2. Apply Role-Based Access Control filters                 │
-       └──────────────────────────────┬──────────────────────────────┘
-                                      │
-                                      ▼
-       ┌─────────────────────────────────────────────────────────────┐
-       │                 HYBRID RETRIEVAL ENGINE                     │
-       │                                                             │
-       │   Dense Vector Search (HNSW)   Sparse Keyword Search (BM25) │
-       │   [Understands Concepts]       [Finds Exact Policy Codes]   │
-       │                 \                     /                     │
-       │                  \                   /                      │
-       │                   ▼                 ▼                       │
-       │                Reciprocal Rank Fusion (k=60)                │
-       │                               │                             │
-       │                               ▼                             │
-       │                  Cross-Encoder Reranker                     │
-       └──────────────────────────────┬──────────────────────────────┘
-                                      │ Top 5 Chunks
-                                      ▼
-       ┌─────────────────────────────────────────────────────────────┐
-       │                 PROMPT SYNTHESIS & DEFENSE                  │
-       │                                                             │
-       │  - Developer System Rules (Grounded Refusal)                │
-       │  - Isolate content: <untrusted_data> Chunks </untrusted_data>│
-       └──────────────────────────────┬──────────────────────────────┘
-                                      │
-                                      ▼
-       ┌─────────────────────────────────────────────────────────────┐
-       │             OUTPUT VALIDATION & ABSTENTION                  │
-       │                                                             │
-       │  - Verify structured schema adherence                       │
-       │  - If similarity < 0.85 -> ABSTAIN & Route to Human Senior  │
-       │  - If verified -> Stream response to user                   │
-       └─────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TD
+    subgraph Gateway["1. Enterprise Intake Gateway & Perimeter Security"]
+        UserIn["User Question / Transaction Context"] --> Sanitize["Input Sanitization & Injection Scanner<br/>(Llama Guard / Regex rules)"]
+        Sanitize --> RBAC["RBAC Metadata Pre-Filtering<br/>(Tenant_ID + Rep Permissions Token)"]
+    end
+
+    subgraph Retrieval["2. Hybrid Retrieval Engine & Precision Fusion"]
+        RBAC --> Fork{"Parallel Retrieval"}
+        Fork --> Dense["Dense Vector Search (HNSW)<br/>Semantic concepts & natural language"]
+        Fork --> Sparse["Sparse Lexical Search (BM25)<br/>Exact transaction IDs & regulation codes"]
+        Dense & Sparse --> RRF["Reciprocal Rank Fusion (k=60)<br/>Score = Σ (1 / (60 + rank_i))"]
+        RRF --> Reranker["Cross-Encoder Reranker<br/>Computes Joint Pairwise Attention (Top 5 Chunks)"]
+    end
+
+    subgraph Defense["3. Prompt Synthesis & Quarantine Perimeter"]
+        Reranker --> Encapsulate["XML Context Isolation & PII Scrubbing<br/>&lt;untrusted_evidence&gt;...&lt;/untrusted_evidence&gt;"]
+        Encapsulate --> SystemPrompt["Developer System Rules<br/>(Strict Grounded Refusal & Schema Bounds)"]
+        SystemPrompt --> LLM["LLM Generation Microservice"]
+    end
+
+    subgraph Validation["4. Output Validation & Selective Abstention"]
+        LLM --> CheckScore{"Confidence & Groundedness Gate<br/>Retrieval Score >= 0.85 & ECE < 0.05?"}
+        CheckScore -- "Low Confidence / Ambiguous" --> Abstain["Selective Abstention Trigger<br/>Gracefully route to Senior Human Specialist"]
+        CheckScore -- "Verified Grounded" --> SchemaVal["Pydantic Output Validation & PII Redaction"]
+        SchemaVal --> Stream["Secure Stream to End User"]
+    end
 ```
 
 ---

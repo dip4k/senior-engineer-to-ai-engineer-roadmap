@@ -11,20 +11,21 @@ In senior and staff technical interviews for Artificial Intelligence Engineering
 5. **Multi-LoRA Dynamic Serving (S-LoRA / Punica):** Serving hundreds of fine-tuned domain adapter weights concurrently on a single base model in GPU VRAM without running 100 separate model clusters.
 6. **Advanced Speculative Decoding:** Deploying **Medusa heads** and **EAGLE feature-level draft verification** to accelerate token generation without the memory overhead of a separate draft model.
 
-```
-┌────────────────────────────────────────────────────────────────────────────────────────┐
-│               ADVANCED AGENTIC ORCHESTRATION & SERVING ARCHITECTURE                    │
-└────────────────────────────────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TD
+    subgraph Overview["Advanced Agentic Orchestration & Next-Gen Serving Architecture"]
+        direction TB
+        subgraph ToolOrch["1. Dynamic Tool RAG & Hierarchical Agent Routing"]
+            Query["User Query"] --> Intent["Intent Classifier"]
+            Intent --> VectorDB[("Tool Vector Index (100+ Schemas)")]
+            VectorDB -- "Top-3 Filtered Schemas" --> SubAgent["Specialized Sub-Agent"]
+            SubAgent --> Action["Executes Isolated Tool Action"]
+        end
 
-1. Dynamic Tool RAG & Hierarchical Agent Routing:
-User Query ──► [ Intent Classifier ] ──► [ Tool Vector Index (100+ Schemas) ]
-                     │                                │
-                     ▼                                ▼
-       [ Specialized Sub-Agent ] ◄── (Top-3 Schemas) ──┘ ──► Executes Isolated Action
-
-2. Disaggregated GPU Serving Cluster:
-[ Compute-Bound Prefill Nodes (GEMM) ] ──(KV-Cache over RDMA)──► [ Memory-Bound Decode Nodes (GEMV) ]
-(Saturates Tensor Cores for Prompt)                              (Maintains Stable 15ms TPOT Streams)
+        subgraph DisaggregatedServing["2. Disaggregated GPU Serving Cluster (Splitwise / Mooncake)"]
+            Prefill["Compute-Bound Prefill Nodes (GEMM)<br/>Saturates Tensor Cores for Prompt"] -- "KV-Cache over RDMA" --> Decode["Memory-Bound Decode Nodes (GEMV)<br/>Maintains Stable 15ms TPOT Streams"]
+        end
+    end
 ```
 
 ---
@@ -45,31 +46,22 @@ When building agents for enterprise applications (e.g., enterprise ERPs, e-comme
 ### The Two-Stage Engineering Solution: Dynamic Tool RAG
 Instead of hardcoding every tool schema into the system prompt, we implement **Dynamic Tool Retrieval (Tool RAG)**:
 
-```
-┌────────────────────────────────────────────────────────────────────────────────────────┐
-│                        DYNAMIC TOOL RETRIEVAL (TOOL RAG) PIPELINE                      │
-└────────────────────────────────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TD
+    subgraph Offline["Offline Tool Registration & Indexing"]
+        Specs["OpenAPI 3.1 Specs (80+ Microservice APIs)"] --> Summaries["Semantic Tool Descriptions & Constraints"]
+        Summaries --> ToolEmbed["Embedding Model"]
+        ToolEmbed --> ToolStore[("In-Memory Tool Vector Store")]
+    end
 
-Offline Registration:
-[ OpenAPI Specs (80 Tools) ] ──► [ Semantic Summaries ] ──► [ Embeddings ] ──► [ In-Memory Tool Vector Store ]
-
-Runtime Query Resolution:
-User Query: "Can I get my money back for order 9821?"
-      │
-      ▼
-[ Embed User Query ] ──► [ Search Tool Vector Store ]
-                                  │
-                                  ▼
-                     [ Top-3 Candidate Tools Retrieved ]
-                     1. `issue_refund(order_id, reason)`
-                     2. `fetch_order_status(order_id)`
-                     3. `calculate_cancellation_fee(order_id)`
-                                  │
-                                  ▼
-[ Dynamic Schema Injection ]: Bind only Top-3 JSON schemas to active LLM turn
-                                  │
-                                  ▼
-                      [ LLM Emits Tool Call ]
+    subgraph Runtime["Runtime Query-Time Tool Resolution"]
+        UserQ["User Query: 'Can I get my money back for order 9821?'"] --> QEmbed["Query Embedder"]
+        QEmbed --> Search["ANN Cosine Similarity Search"]
+        ToolStore --> Search
+        Search --> TopTools["Top-3 Relevant Tool Schemas Retrieved:<br/>1. issue_refund(order_id, reason)<br/>2. fetch_order_status(order_id)<br/>3. calculate_cancellation_fee(order_id)"]
+        TopTools --> Inject["Dynamic Context Binding:<br/>Inject only Top-3 schemas into LLM turn"]
+        Inject --> LLM["LLM Generates Strongly-Typed Tool Call"]
+    end
 ```
 
 ### Senior Spoken Answer (60–90 Seconds)
@@ -95,26 +87,29 @@ As tasks become complex, a single "God Agent" suffers from **context pollution**
 
 #### The Three Production Multi-Agent Topologies:
 
-```
-1. Sequential Pipeline (Handoff Chain):
-   [ Ingestion Agent ] ──► [ Analysis Agent ] ──► [ Verification Agent ] ──► [ Formatter Agent ]
-   (Best for: Deterministic multistep transformations, CI/CD pipelines, document extraction)
+```mermaid
+flowchart TD
+    subgraph Topologies["Multi-Agent Collaboration Topologies"]
+        direction TB
+        
+        subgraph Pipeline["1. Sequential Pipeline (Deterministic DAG)"]
+            direction LR
+            P1["Ingestion Agent"] --> P2["Analysis Agent"] --> P3["Verification Agent"] --> P4["Formatter Agent"]
+        end
 
-2. Supervisor-Worker (Hierarchical Hub-and-Spoke):
-                   ┌──────────────────┐
-                   │ Supervisor Agent │
-                   └────────┬─────────┘
-            ┌───────────────┼───────────────┐
-            ▼               ▼               ▼
-   [ Research Agent ] [ Coding Agent ] [ Testing Agent ]
-   (Best for: Dynamic tasks requiring planning, tool delegation, and final synthesis)
+        subgraph HubSpoke["2. Supervisor-Worker (Hierarchical Hub-and-Spoke)"]
+            Supervisor["Supervisor Planner Agent"]
+            Supervisor <--> W1["Research Specialist"]
+            Supervisor <--> W2["Coding Specialist"]
+            Supervisor <--> W3["Testing Specialist"]
+        end
 
-3. Peer-to-Peer Consensus / Debate (Swarm):
-   [ Agent A (Red Team) ] ◄──(Debate / Critique)──► [ Agent B (Blue Team) ]
-                                    │
-                                    ▼
-                         [ Arbiter / Judge Agent ]
-   (Best for: High-stakes auditing, medical diagnosis validation, security red-teaming)
+        subgraph Swarm["3. Peer-to-Peer Consensus / Debate (Swarm)"]
+            direction LR
+            Red["Red Team Agent"] <--> Blue["Blue Team Agent"]
+            Red & Blue --> Arbiter["Arbiter / Judge Agent"]
+        end
+    end
 ```
 
 ### Comparison Matrix: Multi-Agent Topologies
@@ -144,37 +139,29 @@ This architecture fails catastrophically in production:
 - **Process Termination:** A container restart, Kubernetes pod eviction, or deployment wipes in-memory variables, stranding the user mid-turn.
 - **Duplicate Execution:** Retrying a crashed agent from the beginning re-executes side-effecting tools (e.g., charging credit cards twice).
 
-```
-┌────────────────────────────────────────────────────────────────────────────────────────┐
-│                DURABLE AGENT STATE MACHINE & HUMAN-IN-THE-LOOP (HITL)                  │
-└────────────────────────────────────────────────────────────────────────────────────────┘
+```mermaid
+sequenceDiagram
+    autonumber
+    actor User as User / Client
+    participant Agent as Agent Orchestrator
+    participant Policy as ABAC Policy Engine
+    participant Store as EventStore / PostgreSQL WAL
+    actor Human as Human Supervisor
+    participant Tool as Atomic Execution Tool
 
-User Request: "Transfer $5,000 to Account X"
-     │
-     ▼
-[ Step 1: Validate Balance ] ──► Balance OK
-     │
-     ▼
-[ Step 2: Check Policy Engine ] ──► Transfer > $1,000 requires Human Supervisor Approval!
-     │
-     ├──► [ 1. Write Checkpoint to PostgreSQL / EventStore ]
-     │    State: {turn: 2, status: "SUSPENDED", transfer_amount: 5000, recipient: "X"}
-     │
-     ├──► [ 2. Emit Resumption Token: `resume_token_9821` ]
-     │
-     ├──► [ 3. Yield Thread & Disconnect ] ──► (Zero memory/CPU consumed while waiting!)
-     │
-     ▼
-(Hours Later: Human Supervisor clicks "APPROVE" on Internal Dashboard)
-     │
-     ▼
-[ Webhook Ingress with `resume_token_9821` ]
-     │
-     ▼
-[ Rehydrate Graph State from PostgreSQL Checkpoint ]
-     │
-     ▼
-[ Step 3: Execute Atomic Transfer Tool ] (Carrying Idempotency Key) ──► Complete!
+    User->>Agent: "Transfer $5,000 to Account X"
+    Agent->>Policy: Validate Balance & Limit
+    Policy-->>Agent: Action > $1,000 Requires Human Approval
+    Agent->>Store: Write Checkpoint (Status: SUSPENDED, Turn: 2)
+    Agent-->>User: Return Ticket (Status: PENDING_APPROVAL, Token: resume_9821)
+    Note over Agent: Thread yields & memory released (Zero resource consumption)
+    Note over Human: Hours later: Supervisor clicks "APPROVE"
+    Human->>Agent: Webhook callback (Token: resume_9821, Decision: APPROVED)
+    Agent->>Store: Rehydrate graph state from Checkpoint
+    Agent->>Tool: Execute transfer (Idempotency Key: `tx_turn2_9821`)
+    Tool-->>Agent: Transfer Committed
+    Agent->>Store: Write Event (Status: COMPLETED)
+    Agent-->>User: Notification: "Transfer completed successfully"
 ```
 
 ### Senior Spoken Answer (60–90 Seconds)
@@ -205,48 +192,24 @@ In modern transformer architectures, inference consists of two mathematically in
    - Generates tokens one at a time, where each token depends on all previous tokens.
    - **Memory-Bandwidth-Bound (GEMV):** Extremely low arithmetic intensity. Emitting a single token requires reading the entire model weight tensor from High Bandwidth Memory (HBM) into compute cores. Tensor Cores sit mostly idle waiting on memory transfer.
 
-```
-┌────────────────────────────────────────────────────────────────────────────────────────┐
-│                        THE RESOURCE CONTENTION IN CO-LOCATED SERVING                   │
-└────────────────────────────────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TD
+    subgraph Colocated["Co-Located Serving Contention (Standard Engine)"]
+        direction TB
+        ActiveD["Active User Decode Streams<br/>(Target TPOT = 15ms)"]
+        BurstP["Burst of 16k Prompt Prefill Arrives"]
+        Contention{"Resource Collision:<br/>Tensor Cores locked by Prefill GEMM for 450ms"}
+        ActiveD & BurstP --> Contention
+        Contention --> Jitter["Decode Streams STARVE!<br/>TPOT Spikes to 450ms (User sees stuttering stream)"]
+    end
 
-Co-Located GPU (vLLM Running Both Phases):
-Active Decode Streams ──► Streaming Tokens smoothly (TPOT = 15ms)
-                                │
-[ Burst of Large Prefill (16K Prompt) Arrives ]
-                                │
-                                ▼
-Tensor Cores Hijacked for 450ms ──► Decode Streams STARVE! (TPOT Spikes to 450ms!)
-                                │
-                                ▼
-                     (User Sees Jerky, Stuttering Text)
-```
-
-### The Disaggregated Architecture (Splitwise / Mooncake)
-To solve this, modern inference infrastructure physically separates the cluster into dedicated GPU pools:
-
-```
-┌────────────────────────────────────────────────────────────────────────────────────────┐
-│                     PREFILL-DECODE DISAGGREGATED INFERENCE CLUSTER                     │
-└────────────────────────────────────────────────────────────────────────────────────────┘
-
-Incoming Prompt ──► [ Dedicated Prefill GPU Pool ]
-                    - Optimized for Compute (H100 / Blackwell Tensor Cores)
-                    - Chunked Prefill saturated at max batch size
-                    - Computes Key-Value Attention Tensors
-                             │
-                             ▼
-                    [ Ultra-Fast KV-Cache Transfer ]
-                    (Transfers KV-Cache over 800 Gbps InfiniBand / RoCE via RDMA)
-                             │
-                             ▼
-                    [ Dedicated Decode GPU Pool ]
-                    - Optimized for High Bandwidth Memory (HBM3e)
-                    - Continuous Batching purely for token generation
-                    - Zero prefill interference -> Deterministic, low TPOT (<15ms)
-                             │
-                             ▼
-                    [ User Receives Smooth Streaming Output ]
+    subgraph Disaggregated["Prefill-Decode Disaggregation (Splitwise / Mooncake)"]
+        direction TB
+        Req["Incoming User Requests"] --> Router["Disaggregated Gateway Router"]
+        Router --> PCluster["Dedicated Prefill GPU Pool<br/>(H100/Blackwell Tensor Cores - Compute Bound GEMM)"]
+        PCluster -- "Asynchronous KV-Cache Transfer over 800 Gbps RDMA" --> DCluster["Dedicated Decode GPU Pool<br/>(HBM3e Memory Bandwidth Bound GEMV)"]
+        DCluster --> Smooth["Jitter-Free Steady 15ms TPOT Token Stream"]
+    end
 ```
 
 ### Senior Spoken Answer (60–90 Seconds)

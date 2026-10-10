@@ -20,22 +20,25 @@
 
 ---
 
-## B. Short Interview-Ready Answer
+## B. Short Interview-Ready Answer (4-Step Senior Delivery)
 
-### 1. 30-Second Spoken Pitch (The Opening Hook)
-> "In production RAG, traditional n-gram metrics like BLEU or ROUGE are useless because they evaluate surface lexical overlap rather than factual truth. We evaluate RAG by decoupling the pipeline into two orthogonal dimensions: **Retrieval Metrics** (Context Recall and Context Precision) and **Generation Metrics** (Faithfulness and Answer Relevancy), formalized by the **Ragas framework**."
+### 1. Executive Definition & Invariant
+> "Evaluating enterprise RAG with surface n-gram metrics like BLEU or ROUGE is fundamentally flawed because they measure syntactic overlap, not factual truth. We evaluate RAG by decoupling the pipeline into two orthogonal dimensions: **Retrieval Metrics** (Context Recall and Context Precision) and **Generation Metrics** (Faithfulness and Answer Relevancy), as formalized by the **Ragas framework**."
 
-### 2. 60-Second Architectural Deep-Dive (Unpack If Not Interrupted)
+### 2. Architectural & Hardware Mechanism
 > "This component-level breakdown isolates the exact failure domain:
-> - **Context Recall:** Did retrieval fetch all facts needed to answer the question? (Measures ingestion/retriever coverage).
-> - **Context Precision:** Are the relevant chunks ranked near the top of the context window? (Measures reranker quality).
-> - **Faithfulness:** Are all claims in the generated response mathematically grounded in the retrieved context? (Automated hallucination detector).
-> - **Answer Relevancy:** Does the generated response directly address the user's prompt without wandering?
-> 
-> In CI/CD, we run pull requests against a curated **Golden Evaluation Dataset** of 200–500 verified queries. A pull request is automatically blocked if Faithfulness falls below 0.95 or Context Recall drops below 0.90."
+> - **Context Recall:** Did retrieval fetch all facts needed to answer the question? (Ingestion/Retriever coverage).
+> - **Context Precision:** Are the relevant chunks ranked near the top of the context window? (Cross-Encoder reranker quality).
+> - **Faithfulness:** Are all atomic claims in the generated response logically entailed by the retrieved context? (Automated LLM-as-a-judge hallucination detector).
+> - **Answer Relevancy:** Does the generated response directly answer the user's intent without superfluous drift?
+>
+> In our CI/CD pipeline, every pull request runs headless against a version-controlled **Golden Evaluation Dataset** of 200–500 curated test cases. A PR is blocked if Faithfulness drops below `0.95` or Context Recall falls below `0.90`."
 
-### 3. Senior Bottom-Line
-> "Never treat RAG evaluation as a single score; if Faithfulness is low, fix your prompt; if Context Recall is low, fix your chunking and retrieval."
+### 3. Production Latency & Cost Trade-Offs
+> "Running LLM-as-a-Judge over entire production traffic in real time adds 100% token cost and 500ms latency overhead. Therefore, we use a **two-tier evaluation strategy**: 100% of production queries are tracked with lightweight deterministic proxies (retrieval similarity scores, output length, citation density), while an asynchronous background worker samples 5% of traffic for deep Ragas LLM-as-a-judge scoring."
+
+### 4. Staff Bottom Line & Failure Mitigation
+> "Never treat RAG quality as a single aggregate metric. If **Faithfulness** is low, your generation prompt or temperature is broken; if **Context Recall** is low, your chunking strategy, embeddings, or retrieval thresholds are dropping facts."
 
 ---
 
@@ -51,21 +54,64 @@ For decades, machine translation used **BLEU** (precision of matching n-grams) a
 
 ---
 
-### 2. The RAG Evaluation Triad (The Ragas Framework)
+### 2. The RAG Evaluation Triad & CI/CD Gate Architecture
 
-The Ragas framework (Es et al., 2023) models evaluation across three artifacts: the **User Query (`Q`)**, the **Retrieved Context (`C`)**, and the **Generated Answer (`A`)**, supplemented by an optional **Ground Truth (`G`)**.
+```mermaid
+flowchart TD
+    subgraph Inputs ["Input Artifacts"]
+        direction TB
+        Q["User Query (Q)"]
+        G["Ground Truth Reference (G)<br/>(Curated in Golden Dataset)"]
+    end
 
+    subgraph Pipeline ["Production RAG Execution"]
+        direction TB
+        Retriever["Retriever + Reranker"]
+        C["Retrieved Chunks (C)"]
+        Generator["Generation LLM"]
+        A["Generated Answer (A)"]
+        
+        Q --> Retriever --> C --> Generator --> A
+    end
+
+    subgraph RagasEval ["Ragas Evaluation Framework: 4 Core Metrics"]
+        direction TB
+        M1["Context Recall<br/>(G entailed by C?)<br/>Evaluates: Retriever Coverage"]
+        M2["Context Precision<br/>(Relevant C ranked at Top?)<br/>Evaluates: Reranker Quality"]
+        M3["Faithfulness<br/>(A claims entailed by C?)<br/>Evaluates: Hallucination Rate"]
+        M4["Answer Relevancy<br/>(A aligns to Q intent?)<br/>Evaluates: Output Conciseness"]
+    end
+
+    G & C --> M1
+    Q & C --> M2
+    C & A --> M3
+    Q & A --> M4
+
+    subgraph CICD ["CI/CD Release Gate Decision"]
+        direction TB
+        Gate{"Evaluation Gate<br/>Faithfulness >= 0.95<br/>Context Recall >= 0.90"}
+        Gate -->|Pass| Deploy["Deploy / Merge PR"]
+        Gate -->|Fail| Block["Block Release & Alert SRE"]
+    end
+
+    M1 & M2 & M3 & M4 --> Gate
+
+    style Inputs fill:#e8f5e9,stroke:#2e7d32,color:#1b5e20
+    style Pipeline fill:#e3f2fd,stroke:#1565c0,color:#0d47a1
+    style RagasEval fill:#fff3e0,stroke:#e65100,color:#bf360c
+    style CICD fill:#f3e5f5,stroke:#7b1fa2,color:#4a148c
 ```
-                       [User Query (Q)]
-                         /          \
-                        /            \
-       Context Recall  /              \  Answer Relevancy
-      (Retrieval)     /                \ (Generation)
-                     ▼                  ▼
-[Ground Truth (G)] ◄────► [Context (C)] ──────► [Answer (A)]
-       Context Precision                  Faithfulness
-       (Retrieval Ranking)                (Hallucination Check)
-```
+
+---
+
+### Architectural Metric Comparison Matrix
+
+| Evaluation Metric | Target Component | Required Inputs | Evaluation Mechanism | Target SLA | Production Action on Regression |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Context Recall** | Ingestion & Retrieval | Query + Context + Ground Truth | LLM entailment over ground truth | `>= 0.90` | Re-index with smaller chunk size, add HyDE or BM25 hybrid search |
+| **Context Precision** | Reranker / ANN Index | Query + Context + Ground Truth | Weighted reciprocal rank of relevant chunks | `>= 0.85` | Tune cross-encoder threshold, increase top-K candidate pool |
+| **Faithfulness** | Generation LLM | Context + Generated Answer | Atomic claim decomposition & entailment | `>= 0.95` | Lower temperature to 0.0, strengthen system prompt grounding constraints |
+| **Answer Relevancy** | Prompt / Generation | Query + Generated Answer | Embedding cosine similarity of reverse questions | `>= 0.88` | Prune extraneous context, add negative output formatting rules |
 
 ---
 

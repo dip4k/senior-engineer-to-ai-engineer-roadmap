@@ -15,26 +15,19 @@ This module details the **Six-Step System Design Delivery Framework**, the **Sev
 
 Senior candidates do not jump straight into drawing boxes. They manage the interview as an architectural design review using a structured framework:
 
-```
-┌────────────────────────────────────────────────────────────────────────────────────────┐
-│               THE 6-STEP SENIOR AI SYSTEM DESIGN DELIVERY FRAMEWORK                    │
-└────────────────────────────────────────────────────────────────────────────────────────┘
-                                            │
-         ┌───────────────────┬──────────────┴──────┬───────────────────┐
-         ▼                   ▼                     ▼                   ▼
-┌─────────────────┐ ┌─────────────────┐   ┌─────────────────┐ ┌─────────────────┐
-│ Step 1 (5 Min)  │ │ Step 2 (5 Min)  │   │ Step 3 (15 Min) │ │ Step 4 (20 Min) │
-│ Requirements,   │ │ Core Business   │   │ High-Level      │ │ Deep Dive into  │
-│ Constraints &   │ │ & Technical     │   │ End-to-End Data │ │ Critical Trade- │
-│ Scale Budgets   │ │ Metrics         │   │ Architecture    │ │ Offs & Storage  │
-└─────────────────┘ └─────────────────┘   └─────────────────┘ └─────────────────┘
-                                     │
-                                     ▼
-                        ┌─────────────────────────┐
-                        │ Step 5 (10 Min)         │
-                        │ Failure Modes, Security │
-                        │ & Step 6 (5 Min) TCO    │
-                        └─────────────────────────┘
+```mermaid
+flowchart TD
+    subgraph Framework["6-Step Senior AI System Design Delivery Framework (60 Mins)"]
+        direction TB
+        S1["Step 1 (5 Min)<br/>Clarify Requirements, Scale & Constraints<br/>(Peak QPS, p99 Latency SLA, Corpus Size, Tenancy Model)"]
+        S2["Step 2 (5 Min)<br/>Define Technical & Business Metrics<br/>(Context Recall/Precision, TTFT/TPOT, Cost per 1K Queries)"]
+        S3["Step 3 (15 Min)<br/>End-to-End Data Architecture<br/>(Decoupled Ingestion Path vs Synchronous Serving Path)"]
+        S4["Step 4 (20 Min)<br/>Deep Dive on Critical Trade-Offs<br/>(Storage engines, batching schedulers, caching tiers, quantization)"]
+        S5["Step 5 (10 Min)<br/>Failure Modes, Security & Governance<br/>(Circuit breakers, prompt injection quarantine, ABAC/ACLs)"]
+        S6["Step 6 (5 Min)<br/>Capacity Planning & Total Cost of Ownership<br/>(VRAM sizing, GPU counts, monthly run-rate vs API break-even)"]
+        
+        S1 --> S2 --> S3 --> S4 --> S5 --> S6
+    end
 ```
 
 ### Step 1: Clarify Requirements, Constraints & Scale Budgets (5 Minutes)
@@ -74,11 +67,15 @@ Calculate the exact number of Graphics Processing Units, memory bandwidth requir
 
 In senior interviews, there is no single "correct" answer; every architectural decision involves giving up one benefit to gain another. Candidates must articulate these trade-offs clearly:
 
-```
-┌────────────────────────────────────────────────────────────────────────────────────────┐
-│                        THE SEVEN CORE ARCHITECTURAL TRADE-OFF AXES                     │
-└────────────────────────────────────────────────────────────────────────────────────────┘
-```
+| Trade-Off Axis | The Core Engineering Tension | Naive Default Choice | Senior Architectural Resolution | Production Metric Impact |
+| :--- | :--- | :--- | :--- | :--- |
+| **1. Throughput vs. Latency** | Max batching saturates GPU compute but starves interactive TTFT | Static giant batching (high latency) or batch size 1 (low throughput) | **Iteration-Level Continuous Batching with Chunked Prefill** (vLLM / TensorRT-LLM) | 4x throughput increase while keeping TTFT < 250ms |
+| **2. Commercial API vs. Self-Hosted SLM** | Variable per-token API opex vs fixed GPU hardware capex & operational burden | Defaulting to GPT-4o for all requests or self-hosting 70B blindly | **Volume Break-Even Tipping Point**: APIs for < 50k req/day; Fine-tuned 8B SLM on 2x A10G for > 300k req/day | > $150,000 annual net savings at scale with zero data leakage |
+| **3. Giant Context vs. Hybrid RAG** | 1M context windows tempt doc stuffing but increase TTFT and lost-in-the-middle error | Stuffing 350k raw tokens into prompt context | **Hybrid Retrieval (Dense + BM25) + Cross-Encoder Reranker** into 2k-token prompt | 8x faster TTFT; 95% token cost reduction; zero lost-in-the-middle |
+| **4. FSM Workflows vs. Agent Loops** | Rigid deterministic DAGs cannot handle open ambiguity; autonomous agents loop uncontrollably | Freeform multi-agent swarm loops for deterministic business logic | **The Predictability Invariant**: Deterministic FSM/DAG for business order; agents only at fuzzy sub-nodes | 0% infinite loop probability; strict auditability |
+| **5. Index Freshness vs. Query Latency** | Rebuilding HNSW on every write locks index memory and degrades read query SLA | Re-indexing graph synchronously on write or batching writes once a week | **Two-Tier Lambda Storage**: Cold quantized HNSW (99% corpus) + Hot in-memory flat buffer merged via RRF | Real-time write freshness with < 15ms p99 read query SLA |
+| **6. Multi-Tenant Density vs. Isolation** | Dedicated cluster per tenant wastes 80% VRAM; shared cluster risks cross-tenant data bleed | Single unpartitioned vector DB index with app-level post-filtering | **Shared Storage + Mandatory Metadata Pre-Filtering + Cryptographic Tenant Hashing** | 10x hardware density with mathematical guarantee against cross-tenant bleed |
+| **7. Greedy vs. Nucleus Sampling** | Greedy search (temp 0) is deterministic but repetitive; sampling is creative but hallucinates | Using temp 0.7 across all enterprise production workloads | **Domain-Specific Decoding Profiles**: Temp 0.0 + Schema enforcement for legal/finance; Temp 0.7 + Top-P 0.9 for ideation | 0% syntax/schema errors on data extraction; calibrated creativity |
 
 ### 1. Throughput vs. Latency in Inference Serving
 - **The Conflict:** To maximize **Throughput** (Tokens Per Second per dollar), you should group as many concurrent requests as possible into large batches to saturate the Graphics Processing Unit. However, large batches increase **Latency** (Time to First Token and Inter-Token Latency) because requests compete for memory bus bandwidth.
@@ -132,45 +129,28 @@ In senior interviews, there is no single "correct" answer; every architectural d
 
 ### 2. High-Level Architectural Flow
 
-```
-┌────────────────────────────────────────────────────────────────────────────────────────┐
-│                        USER INTAKE GATEWAY (25,000 QPS)                                │
-│   - Rate limiting, authentication, and image preprocessing                             │
-└───────────────────────────────────────────┬────────────────────────────────────────────┘
-                                            │
-                                            ▼
-┌────────────────────────────────────────────────────────────────────────────────────────┐
-│                   IN-MEMORY SEMANTIC CACHE (SUB-15 MILLISECONDS)                       │
-│   - Approximate Nearest Neighbor check against popular queries (35% hit rate)          │
-└───────────────────┬────────────────────────────────────────────────┬───────────────────┘
-                    │ Cache Miss                                     │ Cache Hit
-                    ▼                                                ▼
-┌───────────────────────────────────────────┐      ┌─────────────────────────────────────┐
-│          HYBRID RETRIEVAL PIPELINE        │      │ Return Instant Pre-Computed Response│
-│                                           │      └─────────────────────────────────────┘
-│  Text Path:                               │
-│  - Dense: 128-dim ColBERT embeddings      │
-│  - Sparse: Best Matching 25 keyword index │
-│                                           │
-│  Image Path:                              │
-│  - Vision Transformer (Patch Embeddings)  │
-│                                           │
-│  Fusion:                                  │
-│  - Reciprocal Rank Fusion (Top 100)       │
-└─────────────────────┬─────────────────────┘
-                      │
-                      ▼
-┌───────────────────────────────────────────┐
-│     LIGHTWEIGHT CROSS-ENCODER RERANKER    │
-│  - Scored on availability, price, and relevance -> Selects Top 10 Products             │
-└─────────────────────┬─────────────────────┘
-                      │
-                      ▼
-┌───────────────────────────────────────────┐
-│      STREAMING GENERATION ENGINE          │
-│  - Small 8B Parameter Model on 2x A10G GPUs (Sub-400ms TTFT)                           │
-│  - Emits side-by-side comparison summary over Server-Sent Events                      │
-└───────────────────────────────────────────┘
+```mermaid
+flowchart TD
+    subgraph Intake["Ingress & Semantic Layer (25k-60k QPS)"]
+        User["User Request<br/>(Text / Photo Upload)"] --> GW["User Intake Gateway<br/>(Rate Limiting, Auth, ViT Preprocess)"]
+        GW --> Cache{"In-Memory Semantic Cache<br/>(ANN on Popular Queries, tau >= 0.96)"}
+    end
+
+    Cache -- "Cache Hit (35%)<br/>[< 15ms]" --> FastReturn["Instant Cached Response Stream"]
+
+    subgraph RetrievalPipeline["Multi-Modal Hybrid Retrieval Engine"]
+        Cache -- "Cache Miss (65%)" --> Fork{"Multi-Modal Router"}
+        Fork --> Dense["Dense Path<br/>128-dim ColBERT PLAID Index"]
+        Fork --> Sparse["Sparse Path<br/>BM25 Inverted Index"]
+        Fork --> Image["Visual Path<br/>ViT Patch Projection (HNSW)"]
+        Dense & Sparse & Image --> RRF["Reciprocal Rank Fusion (RRF)<br/>Top 100 Fused Candidates"]
+    end
+
+    subgraph PrecisionLayer["Reranking & Inference"]
+        RRF --> Rerank["Cross-Encoder Reranker<br/>(Availability, Margin, Semantic Relevance)<br/>Top 10 Products"]
+        Rerank --> LLM["Streaming Generation Engine<br/>(Fine-Tuned 8B SLM on 2x A10G GPUs)"]
+        LLM --> Stream["SSE Streaming Stream<br/>(Sub-400ms TTFT Side-by-Side Comparison)"]
+    end
 ```
 
 ### 3. Critical Engineering Decisions & Defenses
@@ -190,38 +170,30 @@ In senior interviews, there is no single "correct" answer; every architectural d
 
 ### 2. Architectural Blueprint
 
-```
-┌────────────────────────────────────────────────────────────────────────────────────────┐
-│                        TENANT GATEWAY & ACL PROPAGATOR                                 │
-│   - Validates Tenant_ID, User_Role, and injects signed security tokens                 │
-└───────────────────────────────────────────┬────────────────────────────────────────────┘
-                                            │
-                                            ▼
-┌────────────────────────────────────────────────────────────────────────────────────────┐
-│                     GRAPH RETRIEVAL-AUGMENTED GENERATION LAYER                         │
-│                                                                                        │
-│   • Property Graph (Entity nodes: Clauses, Parties, Liabilities, Dates)                │
-│   • Vector Index (Dense semantic embeddings scoped by Tenant_ID pre-filter)            │
-│   • Local Entity Traversal + Global Community Summaries                                │
-└───────────────────────────────────────────┬────────────────────────────────────────────┘
-                                            │
-                                            ▼
-┌────────────────────────────────────────────────────────────────────────────────────────┐
-│                      MULTI-AGENT COORDINATION ENGINE                                   │
-│                                                                                        │
-│   • Primary Legal Analyst Agent                                                        │
-│   • Model Context Protocol Connection -> Structured Clause Verification Tool           │
-│   • Agent-to-Agent Delegation -> Specialized Regulatory Sanctions Agent                │
-│   • Immutable Hop Counter: Max 4 hops (Prevents infinite delegation loops)             │
-└───────────────────────────────────────────┬────────────────────────────────────────────┘
-                                            │
-                                            ▼
-┌────────────────────────────────────────────────────────────────────────────────────────┐
-│             GENERATIVE USER INTERFACE & SELECTIVE ABSTENTION GATE                      │
-│                                                                                        │
-│   • Calibrated Confidence Scoring: If uncertainty > 0.15 -> ABSTAIN to Senior Counsel  │
-│   • Streams Interactive Clause Comparison Card with source citation links              │
-└────────────────────────────────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TD
+    subgraph IngressLayer["Tenant Perimeter & Access Control"]
+        TenantReq["Tenant Request<br/>(Clause Analysis / Risk Query)"] --> Gateway["Tenant Gateway & ACL Propagator<br/>(Injects Signed Tenant_ID & RBAC Token)"]
+    end
+
+    subgraph RetrievalEngine["GraphRAG Hybrid Retrieval Layer"]
+        Gateway --> Router["Query Analyzer & Decomposition"]
+        Router --> VectorDB["Dense Vector Store<br/>(Hard Tenant_ID Pre-Filter)"]
+        Router --> GraphDB["Legal Property Knowledge Graph<br/>(Clauses, Parties, Liabilities, Dates)"]
+        VectorDB & GraphDB --> LeidenMerge["Local Traversal + Leiden Community Summaries"]
+    end
+
+    subgraph AgenticCore["Multi-Agent Coordination Engine"]
+        LeidenMerge --> LeadAgent["Primary Legal Analyst Agent<br/>(Bounded Max 4 Hops)"]
+        LeadAgent <--> MCP["Model Context Protocol (MCP)<br/>Structured Clause Verification Tool"]
+        LeadAgent <--> A2A["Agent-to-Agent (A2A)<br/>Specialized Sanctions/Reg Agent"]
+    end
+
+    subgraph GovernanceGate["Output Verification & Abstention"]
+        LeadAgent --> Verify{"Calibrated Confidence Gate<br/>Uncertainty > 0.15?"}
+        Verify -- Yes --> Abstain["Abstain with Diagnostic Audit Log<br/>Route to Senior Human Counsel"]
+        Verify -- No --> StreamCard["Generate Interactive Clause Matrix<br/>with Cryptographic Bounding Box Citations"]
+    end
 ```
 
 ### 3. Critical Engineering Decisions & Defenses
