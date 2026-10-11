@@ -90,42 +90,49 @@ flowchart TD
 | Dimension | Model Context Protocol (MCP) | Agent-to-Agent (A2A) | AG-UI / Generative UI | OpenAPI 3.1 Tools |
 | :--- | :--- | :--- | :--- | :--- |
 | **Communication Layer** | Agent ↔ Tool / Data Source | Agent ↔ Peer / Subagent | Agent ↔ End-User / Web UI | Agent ↔ Traditional REST API |
-| **Primary Wire Format** | JSON-RPC 2.0 | JSON / gRPC / CloudEvents | SSE / WebSocket Event Stream | HTTP REST (GET/POST/PUT) |
+| **Primary Wire Format** | JSON-RPC 2.0 (Stateless Core) | JSON-RPC 2.0 / gRPC / REST | SSE / WebSocket Event Stream | HTTP REST (GET/POST/PUT) |
 | **Discovery Mechanism** | `tools/list`, `resources/list` | `/.well-known/agent-card.json` | Component registry / schema manifest | `openapi.json` Swagger spec |
-| **State & Lifecycle** | Stateful connection session | Stateless task negotiation | Real-time bi-directional session | Stateless HTTP request/response |
-| **Authorization Boundary** | Host-governed ABAC / sandboxing | OAuth2 / mTLS / Token exchange | Session JWT / Webhook callback | API Keys / OAuth2 Bearer |
-| **Standard Backers** | Linux Foundation (Anthropic, OpenAI, Meta) | Google / Multi-Vendor Open Standards | Enterprise GenUI Consortium | OpenAPI Initiative |
+| **State & Lifecycle** | Stateless request/response (2026 Core); Tasks for async work | Stateful Task lifecycle machine (Submitted → Working → Done) | Real-time bi-directional session | Stateless HTTP request/response |
+| **Authorization Boundary** | Host-governed ABAC & OAuth2 Token Exchange | OAuth2 / mTLS / Token exchange | Session JWT / Webhook callback | API Keys / OAuth2 Bearer |
+| **Standard Backers** | Linux Foundation (Anthropic, OpenAI, Meta) | Linux Foundation (Google, AWS, MSFT, Cisco, Salesforce) | Enterprise GenUI Consortium | OpenAPI Initiative |
 | **Production Failure Mode** | Tool execution timeout, schema drift | Deadlocks in circular delegations | Client disconnection mid-generation | Large schema context window exhaustion |
 | **When to Use** | Exposing databases, code execution, internal APIs | Orchestrating cross-team or multi-cloud agents | Interactive approval and rich data display | Wrapping legacy internal REST microservices |
 
 ---
 
-### 2. Layer 1: Agent-to-Tool Connectivity (The Model Context Protocol)
+### 2. Layer 1: Agent-to-Tool Connectivity (The Model Context Protocol in 2026)
 
 The **Model Context Protocol** governs the interaction boundary between an individual agent and external digital tools or data sources.
 - **The Problem It Solves:** Prevents every artificial intelligence framework from having to write bespoke, custom integration code for every external database, code repository, or customer relationship management platform.
-- **How It Operates:** A client inside the agent runtime connects to external Model Context Protocol servers over standard streams or network transports using JavaScript Object Notation Remote Procedure Calls.
+- **The 2026 Stateless Core Architectural Transition:**
+  In the July 2026 specification, MCP transitioned from a connection-heavy stateful session model to a **fully stateless request/response core architecture**:
+  1. *Horizontal Scaling:* MCP servers can now scale behind standard Layer 7 round-robin load balancers without requiring sticky sessions or persistent socket affinity.
+  2. *Multi-Round-Trip Requests (MRTR):* Allows servers to request additional user input or tool clarifications mid-execution without long-lived streaming connections.
+  3. *Tasks Extension:* Formalizes asynchronous, long-running operations with explicit task IDs and progress notifications (`progressToken`), replacing ad-hoc polling.
+  4. *MCP Apps:* Server-rendered generative UI interfaces exposed directly to host applications.
+  5. *Architectural Cleanups:* Legacy `sampling` (client LLM proxying) and `roots` (filesystem directory sharing) were deprecated in favor of direct provider API calls and explicit parameter URIs; logging migrated to standard `stderr` and OpenTelemetry spans.
 - **Standard Primitives:**
-  - **Tools:** Executable actions with strict JavaScript Object Notation schemas (such as running a database query or rebooting a server).
-  - **Resources:** Read-only contextual data feeds (such as reading log files or system metrics).
+  - **Tools:** Executable actions with strict JSON Schema specifications (such as executing an analytical query or triggering a refund).
+  - **Resources:** Read-only contextual data feeds identified by URIs (such as reading log streams or system configuration schemas).
   - **Prompts:** Pre-engineered instructional templates provided by the tool author.
 
 ---
 
-### 3. Layer 2: Agent-to-Agent Collaboration (The Agent-to-Agent Protocol)
+### 3. Layer 2: Agent-to-Agent Collaboration (The Agent-to-Agent Protocol v1.0)
 
-The **Agent-to-Agent Protocol** standardizes how autonomous agents discover, negotiate with, and delegate tasks to other independent agents across enterprise boundaries.
-- **The Problem It Solves:** Enables peer-to-peer and supervisor-worker collaboration between specialized agents built on completely different frameworks (for example, a Python-based data analysis agent communicating with a Go-based cloud infrastructure agent).
-- **Core Mechanism (Agent Cards):** Every compliant agent exposes a standardized, machine-readable manifest located at a well-known endpoint:
-  ```
-  /.well-known/agent-card.json
-  ```
-  The Agent Card defines:
-  - **Identity and Description:** The agent's unique name, organizational ownership, and high-level role.
-  - **Capabilities and Skills:** The specific domain tasks it is certified to perform.
-  - **Interface Endpoints:** The communication protocols it accepts (such as JavaScript Object Notation Remote Procedure Call over Hypertext Transfer Protocol or gRPC).
-  - **Authentication Requirements:** The cryptographic keys or token mechanisms needed to invoke its services.
-- **Inter-Agent Task Delegation:** A supervisor agent reads the Agent Card of a candidate peer agent, constructs a structured task assignment, monitors progress asynchronously via event streams, and receives the completed result.
+The **Agent-to-Agent (A2A) Protocol** (formalized as **v1.0** by the Linux Foundation in March 2026 with multi-vendor backing from Google, AWS, Microsoft, Cisco, IBM, and Salesforce) standardizes how autonomous agents discover, negotiate with, and delegate tasks to other independent agents across enterprise boundaries.
+- **The Problem It Solves:** Enables peer-to-peer and supervisor-worker collaboration between specialized agents built on completely different frameworks (e.g. an AutoGen/Python data agent communicating with an enterprise Go or .NET agent) without sharing internal memory or proprietary prompts.
+- **Core Primitives:**
+  1. **Agent Cards (`/.well-known/agent-card.json`):** Machine-readable capability declaration advertising supported skills, input/output schemas, protocol bindings, and OAuth2/mTLS authentication endpoints.
+  2. **Tasks & Lifecycle State Machine:** Governs asynchronous units of work through deterministic state transitions:
+     ```text
+     [Submitted] ──> [Working] ──┬──> [Completed]
+                                 ├──> [Failed]
+                                 └──> [Paused / Awaiting Input]
+     ```
+  3. **Messages & Artifacts:** Standardized payloads for inter-agent dialogue and tangible outputs (reports, code patches, dataset hashes) decoupled from ephemeral token streams.
+- **Multi-Transport Bindings:** A2A v1.0 specifies transport-agnostic bindings across **JSON-RPC 2.0**, **gRPC**, and **HTTP/REST**, ensuring consistent messaging whether operating in low-latency intra-cluster VPCs or cross-cloud sovereign boundaries.
+- **Inter-Agent Task Delegation Workflow:** A supervisor agent parses candidate peer Agent Cards, selects optimal subagents based on advertised skill schemas, dispatches a task request with downscoped tokens, tracks progress via task state events, and synthesizes the returned artifacts.
 
 ---
 

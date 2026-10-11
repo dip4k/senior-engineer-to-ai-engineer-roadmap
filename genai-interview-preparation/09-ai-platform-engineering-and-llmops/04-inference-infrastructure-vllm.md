@@ -250,13 +250,18 @@ When designing and monitoring an artificial intelligence inference platform, tra
 > - **Speed Improvements:** Because generation is memory-bandwidth-bound, cutting the weight size by four times reduces the volume of data that must travel across the memory bus by four times, leading to significantly higher generation speeds.
 > - **Trade-offs:** Aggressive quantization can introduce slight accuracy degradation on complex logical reasoning or mathematical tasks. Modern techniques like Activation-Aware Weight Quantization protect the small percentage of outlier weights that carry the highest semantic impact, preserving over 99% of base model intelligence."
 
-### Follow-up 4: "What is Speculative Decoding, and how does it improve generation latency?"
-> "**Speculative Decoding** accelerates the decode phase by pairing a small, fast 'draft model' with a large, capable 'target model':
-> 1. The small draft model quickly generates five candidate tokens sequentially at minimal computational cost.
-> 2. The large target model then processes all five candidate tokens **in parallel within a single forward pass** (which is compute-efficient, similar to the prefill phase).
-> 3. The target model evaluates the probabilities: it accepts the tokens that match its own distribution and rejects the first token that diverges.
-> 
-> Because the verification is performed in parallel, accepting two to three tokens per step yields a two to three times speedup in wall-clock latency while mathematically guaranteeing the exact same token output distribution as running the large model alone."
+### Follow-up 4: "What is Speculative Decoding, and how do modern 2026 drafter methods (EAGLE, MTP, N-gram) improve generation throughput in vLLM V1?"
+> "**Speculative Decoding** accelerates the memory-bandwidth-bound decode phase by pairing a lightweight 'proposer' with the primary target model:
+> 1. A fast proposer generates `K` candidate tokens (e.g. `K = 4–6`).
+> 2. The large target model verifies all `K` candidate tokens **in parallel within a single forward pass** using compute-efficient `GEMM` matrix operations.
+> 3. Standard rejection sampling accepts candidates matching the target distribution and rejects at the first divergence.
+>
+> In modern production serving (vLLM V1 engine), three drafter architectures dominate:
+> - **Draft Models:** A smaller model from the same family (e.g. LLaMA-3-8B drafting for LLaMA-3-70B).
+> - **EAGLE (EAGLE2 / EAGLE3):** Uses a lightweight single-transformer layer operating over top-layer hidden states rather than token logits, achieving acceptance rates >70% with negligible VRAM overhead.
+> - **Multi-Token Prediction (MTP):** Native architectural heads trained directly on the foundation model to predict multiple future tokens simultaneously.
+> - **Prompt / N-gram Drafters:** Zero-overhead proposers extracting recurring token sequences directly from prompt context.
+> In vLLM V1, speculative decoding coexists natively with **Chunked Prefill**, ensuring high-concurrency decode pipelines never starve incoming requests."
 
 ### Follow-up 5: "How do you design an enterprise Large Language Model Gateway for high availability and cost control?"
 > "An enterprise Model Gateway acts as the single entry point for all organizational applications, providing six critical capabilities:
@@ -266,6 +271,29 @@ When designing and monitoring an artificial intelligence inference platform, tra
 > 4. **Tenant Isolation and Quotas:** Enforces per-department token budgets, rate limits, and cost accounting.
 > 5. **Streaming Buffering:** Manages Server-Sent Events connections back to clients, ensuring graceful degradation if an upstream worker pauses.
 > 6. **Audit and Compliance Logging:** Sanitizes personally identifiable information before requests leave the enterprise boundary and logs prompt-response pairs for security auditing."
+
+### Follow-up 6: "What is Disaggregated Prefill-Decode Serving (e.g. Mooncake / Splitwise architecture), and why is it replacing unified clusters at hyperscale?"
+> "In traditional unified serving, the same GPU worker alternates between compute-bound prefill and memory-bandwidth-bound decode steps. This couples conflicting resource profiles: long prefills cause severe inter-token jitter for active decodes, while decode steps leave GPU tensor cores largely underutilized.
+>
+> **Disaggregated Serving** physically decouples the cluster into two specialized tiers:
+> 1. **Prefill Pool:** High-compute accelerators (such as NVIDIA H100 SXM) dedicated strictly to prompt ingestion. High batch sizes maximize Tensor Core FLOPs without caring about memory bandwidth bottlenecks.
+> 2. **Decode Pool:** High-bandwidth memory accelerators (such as HBM3e clusters) dedicated strictly to autoregressive token emission.
+> 3. **RDMA KV-Cache Transfer:** Once the prefill pool finishes processing a prompt, its physical Key-Value cache blocks are transferred directly to the decode pool's VRAM over ultra-low-latency InfiniBand / RoCE RDMA (transferring a 4k KV cache in <5ms).
+>
+> **Outcome:** Eliminates prefill-induced Time-to-First-Token interference, increases overall GPU hardware utilization by 40%–60%, and delivers stable, flat p99 streaming latencies under heavy concurrency."
+
+### Follow-up 7: "How does FP8 KV-Cache Quantization work on modern hardware, and how does it reshape the capacity planning equation?"
+> "Traditional KV caches store Key and Value tensors in 16-bit floating point format (FP16 or BF16, 2 bytes per parameter).
+>
+> **FP8 KV-Caching** dynamically quantizes Key and Value vectors into 8-bit floating point formats (E4M3 for precision-sensitive attention weights or E5M2 for dynamic range) at the moment of block allocation in VRAM:
+> 1. **50% Memory Reduction:** The byte footprint per token drops by half:
+>    ```text
+>    Bytes_per_token (FP8) = 2 * n_layers * n_heads * d_head * 1 byte
+>    ```
+>    For LLaMA-3-70B, an 8k context window drops from ~2.6 GB per sequence down to ~1.3 GB per sequence.
+> 2. **Hardware Acceleration:** Native Hopper (H100) and Blackwell (B200) Tensor Cores compute FP8 scaled dot-product attention instructions directly without de-quantizing to FP16 in registers.
+> 3. **Perplexity Impact:** Empirical evaluations demonstrate near-zero degradation (<0.05 perplexity difference across GSM8k and MMLU benchmarks).
+> 4. **Capacity Impact:** Doubling available KV-cache block capacity allows a single 8-GPU node to double its concurrent continuous batch size, slashing effective infrastructure cost per token in half."
 
 ---
 

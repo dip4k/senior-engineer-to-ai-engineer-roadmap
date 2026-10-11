@@ -81,8 +81,11 @@ Foundation models generate text autoregressively: predicting one token at a time
    - stdio (Standard Input/Output): Communication via stdin/stdout streams of child processes using
      newline-delimited JSON-RPC 2.0 messages. Zero network overhead, locked to process lifecycle.
      Ideal for local developer tools, IDE plugins, and sandboxed CLI containers.
-   - SSE/HTTP: Distributed transport. Exposes an SSE endpoint for client-bound events (responses,
-     notifications) and an HTTP POST endpoint for server-bound requests.
+   - Stateless HTTP (2026 Core): Standard HTTP POST request/response architecture eliminating sticky sessions
+     and connection handshakes. Allows horizontal load balancing across Kubernetes pods. Supports
+     Multi-Round-Trip Requests (MRTR) for asynchronous client clarification without long-lived TCP sockets.
+   - SSE/HTTP (Legacy / Streaming): Exposes an SSE endpoint for client-bound events (responses,
+     notifications) and an HTTP POST endpoint for server-bound requests with session affinity.
 ```
 
 #### Terminology Onboarding for Backend Engineers
