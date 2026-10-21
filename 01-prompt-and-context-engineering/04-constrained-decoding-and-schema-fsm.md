@@ -95,6 +95,7 @@ A **Deterministic Finite Automaton (DFA)** (or **Finite State Machine**) is a co
 #### Diagram 1: Token-Level FSM Logit Masking Loop
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     State["⚙️ 1. FSM State S_t<br>(e.g. Expecting JSON Key)"] --> Query["📜 2. Grammar Evaluation<br>(Find Allowed Tokens in Vocab)"]
     Query --> Mask["🛡️ 3. Construct Bitmask M_t<br>(Allowed = 0, Illegal = -inf)"]

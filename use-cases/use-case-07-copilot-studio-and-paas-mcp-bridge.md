@@ -16,6 +16,7 @@ Enterprise organizations increasingly deploy conversational agents through low-c
 Rather than authoring brittle, point-to-point custom connectors for each PaaS platform, leading enterprise architectures standardize on the **Model Context Protocol (MCP 2026, governed under the Linux Foundation / AAIF)** over **Server-Sent Events (SSE)**. This architectural blueprint details how enterprise low-code copilots securely invoke custom Python/.NET microservices hosted on **Azure Container Apps**, grounded in **Azure AI Search** and governed by **Microsoft Entra ID (Azure AD)**.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     User["👤 1. User Query (Copilot Studio / Teams)"]
     Auth["🔑 2. Entra ID (OBO Token Exchange)"]
@@ -88,7 +89,7 @@ flowchart TD
 - **Query-Time Security Pre-Filtering**: The MCP server injects the caller's Entra ID group SIDs into the OData filter predicate (`search.in(tenant_id, '...') and security_groups/any(...)`), guaranteeing that the model cannot retrieve unauthorized documents.
 
 ### 5. Systems of Record Gateway (SAP & ServiceNow)
-- **SAP ERP Integration**: Calls SAP S/4HANA via RFC or OData v4 to fetch material availability (`BAPI_MATERIAL_AVAILABILITY`) or purchase order details (`BAPI_PO_GETDETAIL`). Order creations exceeding \$10,000 trigger a two-phase approval ticket.
+- **SAP ERP Integration**: Calls SAP S/4HANA via RFC or OData v4 to fetch material availability (`BAPI_MATERIAL_AVAILABILITY`) or purchase order details (`BAPI_PO_GETDETAIL`). Order creations exceeding $10,000 trigger a two-phase approval ticket.
 - **ServiceNow Integration**: Wraps the ServiceNow Table API with regex-based PII and secret masking, allowing agents to read ticket statuses and post work notes while prohibiting unapproved incident closures.
 
 ---
@@ -407,5 +408,5 @@ components:
 - [ ] Azure AI Search configured with HNSW vector index, BM25 inverted index, and Microsoft Turing Semantic Reranker.
 - [ ] OData security pre-filtering active on all search queries to enforce tenant and group isolation.
 - [ ] SAP RFC and ServiceNow connectors implement strict input sanitization, field masking, and parameter validation.
-- [ ] Mutating operations (e.g., purchase order creation > \$10,000) gated behind Human-in-the-Loop (HITL) approval tokens.
+- [ ] Mutating operations (e.g., purchase order creation > $10,000) gated behind Human-in-the-Loop (HITL) approval tokens.
 - [ ] OpenTelemetry distributed tracing enabled across Copilot Studio, APIM, and the MCP Container App runtime.

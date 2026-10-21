@@ -32,7 +32,7 @@ This multi-step nature creates a deceptive failure mode: **The Superficial Succe
 An agent's final text summary can read fluently and satisfy an LLM judge, even while its execution trajectory was an operational failure:
 * It invoked 14 redundant database queries to answer a simple question.
 * It attempted to call deprecated or hallucinated functions that do not exist.
-* It entered a circular retry loop, consuming \$1.50 in GPU tokens for a 2-cent task.
+* It entered a circular retry loop, consuming $1.50 in GPU tokens for a 2-cent task.
 * It claimed it refunded the customer, but never actually invoked the refund API.
 
 ---
@@ -59,6 +59,7 @@ This breaks down in production:
 Think of agent trajectory evaluation as **profiling an execution trace in an operating system or database query planner**:
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     User["👤 User Goal Specification"] --> Agent["🤖 Autonomous Agent"]
     Agent --> Trajectory["📋 Execution Trajectory<br/>Step Planning, Tool Calls, Arguments"]
@@ -359,6 +360,7 @@ Summary:             All trajectory and state criteria passed
 Below is the distributed architecture showing how an agent's execution spans are collected via OpenTelemetry and evaluated by a trajectory audit engine:
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     Orchestrator["🤖 Agent Orchestrator"] --> ToolSpans["📦 Tool Execution Spans"]
     ToolSpans --> OTel["📊 OpenTelemetry Collector"]

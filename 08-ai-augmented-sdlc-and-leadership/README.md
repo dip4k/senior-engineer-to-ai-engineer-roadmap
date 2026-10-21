@@ -24,6 +24,7 @@ By the end of this phase, you will be able to:
 ### Track A: Foundations, Contracts & Invariant Verification
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     L00["<b>Lesson 00: Foundations of Software 3.0</b><br/>Closed ReAct Loops & The Iron Man Suit<br/><i>#91;🟢 Core#93;</i>"] --> L01["<b>Lesson 01: Toolchains & Architectures</b><br/>IDE Shadow Workspaces, CLI Agents & Caching<br/><i>#91;🟡 Engineering Depth#93;</i>"]
     L01 --> L02["<b>Lesson 02: Spec-Driven Development</b><br/>AGENTS.md & Machine Constitutions<br/><i>#91;🟢 Core#93;</i>"]
@@ -46,6 +47,7 @@ flowchart TD
 ### Track B: Architecture, Headless CI/CD & Enterprise Governance
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     L04["<b>Lesson 04: AI-Friendly Codebases</b><br/>Strict Typing, Hexagonal Isolation & AST Grep<br/><i>#91;🟡 Engineering Depth#93;</i>"] --> L05["<b>Lesson 05: Headless CI/CD Review Bots</b><br/>Builder-Validator Chains & Blocker Gates<br/><i>#91;🟡 Engineering Depth#93;</i>"]
     L05 --> L06["<b>Lesson 06: Productivity Metrics</b><br/>14-Day Rework Rate, Code Churn & DORA<br/><i>#91;🟡 Engineering Depth#93;</i>"]

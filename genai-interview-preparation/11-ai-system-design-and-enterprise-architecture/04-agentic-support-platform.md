@@ -215,6 +215,7 @@ When escalation is triggered (frustration detected, complex multi-item return, o
 ### 6. Diagram or Workflow
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph Ingestion ["🛡️ Omnichannel Ingestion & Security DMZ"]
         C1["📱 Customer (Web/App/Email)"] -->|"WebSocket / HTTPS"| GW["🛡️ API Gateway & Auth Guard"]

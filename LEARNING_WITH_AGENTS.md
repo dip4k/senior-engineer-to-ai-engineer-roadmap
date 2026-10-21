@@ -70,6 +70,7 @@ You can summon specialized agent personas across all three platforms:
 The repository contains 7 hands-on labs plus an enterprise Capstone mapped directly to the production microservices in `agent-forge/`:
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     L1["📚 Lab 01: Multi-Tenant Hybrid RAG<br>(Sparse BM25 + Dense + RRF)"] --> L2["⚙️ Lab 02: Tool Execution with MCP<br>(JSON-RPC + Policy Engine)"]
     L2 --> L3["💾 Lab 03: Stateful Agent Orchestration<br>(EventStore WAL + Replay)"]

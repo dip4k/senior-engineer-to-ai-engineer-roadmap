@@ -44,7 +44,7 @@ When you hardcode light pastel fills (e.g. `fill:#f0f7ff`, `fill:#ffffff`, `fill
 1. **Subgraphs: Always Transparent (`fill:none`)**:
    - Never apply opaque background fills to subgraphs.
    - Use `fill:none` with a 2px colored or slate stroke:
-     ```mermaid
+     ```text
      style SUBGRAPH_ID fill:none,stroke:#2563eb,stroke-width:2px
      ```
    - This ensures the subgraph background stays transparent, cleanly inheriting the reader's background theme in both light and dark modes while framing internal nodes.
@@ -52,7 +52,7 @@ When you hardcode light pastel fills (e.g. `fill:#f0f7ff`, `fill:#ffffff`, `fill
 2. **Nodes: Stroke-Based Semantic Accenting (Do Not Override `fill`)**:
    - Let Mermaid's native theme engine manage node background cards and text colors. In light mode it generates light cards with dark text; in dark mode it generates dark slate cards with light text.
    - Apply semantic meaning using **vibrant, high-contrast borders (`stroke`) and 2px border width**:
-     ```mermaid
+     ```text
      style NODE_ID stroke:#2563eb,stroke-width:2px
      ```
 
@@ -80,6 +80,7 @@ A retrieval system has two phases, so it gets two small diagrams instead of one 
 **Diagram 1: Ingestion (5 nodes)**
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart LR
     D["📄 Source Documents<br>(PDFs, docs)"] --> C["⚙️ Chunking<br>(split into pieces)"]
     C --> E["🧠 Embedding Model<br>(text → numbers)"]
@@ -96,6 +97,7 @@ flowchart LR
 **Diagram 2: Query and answer (8 nodes)**
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     UQ(["👤 User Query"]) --> H1[("🗄️ Vector Search")]
     UQ --> H2[("🗄️ Keyword Search")]
@@ -240,6 +242,7 @@ Without explicit layout constraints, Dagre triggers three major layout defects:
 When subgraphs contain multiple parallel columns or horizontal nodes (e.g., 3-layer architectures where each layer has 2–3 cards), **pin every corresponding column symmetrically** using invisible links (`~~~`):
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph Layer1["Layer 1: Static Prefix"]
         D1["Directives"]
@@ -273,6 +276,7 @@ flowchart TD
 Never connect cluster names (`Logical --> PageTable --> Physical`). Instead, connect the actual internal nodes representing the data pipeline:
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph Logical["Logical KV-Cache"]
         L0["Block 0"]
@@ -302,6 +306,7 @@ flowchart TD
 When comparing single-column linear subgraphs (e.g., "Cold Cache Request" vs. "Warm Cache Request"), connect only the **median/centerline terminal node** to the **median/centerline initial node**:
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph ColdRequest["Cold Cache Request (Miss)"]
         P1["Input Prompt<br>(10,000 Tokens)"] --> GPU1["GPU Tensor Cores<br>(Execute Full Attention)"]
@@ -322,7 +327,7 @@ flowchart TD
 
 ## 7. Renderer Invariants: Preventing Broken Images & Viewport Truncation
 
-Modern documentation previewers (VS Code Markdown Preview, GitHub web and mobile, Antigravity webviews) render Mermaid diagrams by converting them dynamically into SVGs. To prevent fatal parse crashes, broken image icons, and text spilling outside diagram borders, diagrams must obey these **five hard renderer invariants**:
+Modern documentation previewers (VS Code Markdown Preview, GitHub web and mobile, Antigravity webviews) render Mermaid diagrams by converting them dynamically into SVGs. To prevent fatal parse crashes, broken image icons, and text spilling outside diagram borders, diagrams must obey these **six hard renderer invariants**:
 
 ### 1. Subgraph Title Length Ceiling (Max 35 Characters)
 - **The Failure Mechanism**: Mermaid renders subgraph headings as an SVG `<text>` tag inside a `<g class="cluster">` element. SVG `<text>` elements **do not support automated word wrapping**.
@@ -377,12 +382,24 @@ Modern documentation previewers (VS Code Markdown Preview, GitHub web and mobile
 - **The Failure Mechanism**: Cylinder nodes are declared with syntax `ID[("Label")]`.
 - **The Defect**: Putting additional parentheses inside the label (e.g. `Vec[("🗄️ Archival Store<br>(Vector embeddings)")]`) causes naive regex parsers and tokenizer states to prematurely close the shape on the inner `)`.
 - **The Rule**: Do not use parentheses inside cylinder labels:
-  ```mermaid
+  ```text
   %% ❌ RISKY:
   Vec[("🗄️ Archival Store<br>(Vector embeddings)")]
 
   %% ✅ SAFE:
   Vec[("🗄️ Archival Store<br>Vector Embeddings")]
+  ```
+
+---
+
+### 6. Mandatory Flowchart Width Directive (`wrappingWidth: 400`)
+- **The Failure Mechanism**: Mermaid v11 defaults `flowchart.wrappingWidth` to 120 pixels. On GitHub and Markdown previewers, this clamps node text containers to ~120px (approximately 14–16 characters per line).
+- **The Defect**: Any node label line longer than 15 characters spills outside or is horizontally truncated/cut off at the right node boundary.
+- **The Rule**: Every flowchart and graph diagram must declare the initialization directive at the top of the code block:
+  ```mermaid
+  %%{init: {"flowchart": {"wrappingWidth": 400}} }%%
+  flowchart TD
+      ...
   ```
 
 ---

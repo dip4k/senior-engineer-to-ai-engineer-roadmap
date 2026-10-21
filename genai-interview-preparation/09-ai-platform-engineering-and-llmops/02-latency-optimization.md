@@ -68,6 +68,7 @@ OPTIMIZED PRODUCTION WATERFALL (p95: ~1,150ms | Perceived TTFT: ~420ms):
 #### Production Incident Diagnostic Triage Tree:
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     Alert["🚨 Production Latency Spike (p95 > 2.0s)"] --> SpanCheck{"📊 OpenTelemetry Trace Analysis:\nWhere is >50% of the latency spent?"}
     
@@ -197,7 +198,7 @@ A shipping portal with 50,000 daily active enterprise users:
 |---|---|---|---|---|
 | **Parallel Retrieval Fan-Out** | 50ms–150ms | Zero impact | Low (Async / Promises) | Zero |
 | **Pruning Reranker Candidates (150 `->` 40)**| 300ms–800ms | Negligible (<0.5% recall loss)| Low | Cuts GPU reranker compute by 70% |
-| **Context Compression (Parent-Child)** | 800ms–1,500ms (TTFT)| **Improves quality (Less noise)** | Moderate | Cuts LLM token cost by 75% (\$\$\$) |
+| **Context Compression (Parent-Child)** | 800ms–1,500ms (TTFT)| **Improves quality (Less noise)** | Moderate | Cuts LLM token cost by 75% (High Savings) |
 | **Server-Sent Events (Streaming)** | **Cuts perceived TTFT by 70%** | Zero impact | Moderate (Frontend + API stream)| Zero |
 | **Model Quantization (FP16 `->` FP8/INT4)** | 30%–50% throughput boost | Minimal (<1% perplexity delta)| Moderate (vLLM / AWQ) | Halves GPU VRAM requirement |
 | **Speculative Decoding** | 2x–2.5x token speedup | Zero impact (Exact mathematically) | High (Draft model serving) | Slight GPU overhead for draft model |

@@ -52,6 +52,7 @@ To prevent these failures, software engineers must never let a language model ac
 The proper architecture separates the shop into two distinct zones:
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph ControlPlane["🛡️ THE CONTROL PLANE (Application Code)"]
         direction TB
@@ -289,7 +290,7 @@ Turn 2 [transfer_funds]: PASSED - Executed successfully for ACC-9481
 
 | Architectural Pattern | Latency Overhead | Cost Profile | Failure Surface | Best Use Case |
 |---|---|---|---|---|
-| **Deterministic Pipeline** | Low (1x model call) | Minimal (\$0.001–\$0.01) | Static code bugs | Data transformation, ETL, classification |
+| **Deterministic Pipeline** | Low (1x model call) | Minimal ($0.001–$0.01) | Static code bugs | Data transformation, ETL, classification |
 | **Orchestrator-Workers** | Moderate (2–3x calls) | Predictable | Worker schema mismatch | Parallel research, modular report synthesis |
 | **Autonomous ReAct Loop** | High (5–15x calls) | Unbounded without caps | Compounding drift, infinite cycles | Dynamic debugging, exploratory troubleshooting |
 

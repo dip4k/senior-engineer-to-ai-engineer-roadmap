@@ -30,6 +30,7 @@ Most agent tutorials implement naive, in-memory `while` loops that break in prod
 The system is decomposed into 6 decoupled, single-responsibility modules:
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     classDef default fill:none,stroke:#4a5568,stroke-width:2px;
     classDef highlight fill:none,stroke:#3182ce,stroke-width:2px;
@@ -65,7 +66,7 @@ flowchart TD
 1. **Ingress Check**: The AI Gateway intercepts incoming client queries, evaluates tenant rate limits via a streaming token bucket, and checks the vector semantic cache for instant hits.
 2. **Hybrid Knowledge Retrieval**: Uncached queries trigger the hybrid retrieval engine, querying dense embeddings and sparse BM25 indices simultaneously with Reciprocal Rank Fusion ($k=60$).
 3. **Durable Orchestration Loop**: The agent plans multi-turn steps, committing every turn and tool call to an append-only Write-Ahead Log (WAL) event store for crash recovery.
-4. **Zero-Trust Policy Validation**: Proposed tool calls pass through an ABAC policy engine. Operations exceeding risk thresholds (e.g. refunds $> \$100$) pause execution for approval.
+4. **Zero-Trust Policy Validation**: Proposed tool calls pass through an ABAC policy engine. Operations exceeding risk thresholds (e.g. refunds $> $100$) pause execution for approval.
 5. **Telemetry & CI Quality Gate**: OpenTelemetry GenAI spans record latency, tokens, and cost. Automated evals check trajectory compliance and factual groundedness before final emission.
 
 ---
@@ -76,14 +77,14 @@ AgentForge serves as the reference production platform tying together the curric
 
 | Submodule | Target Phase | Hands-On Lab | Architectural Responsibility |
 | :--- | :--- | :--- | :--- |
-| `agent_forge/gateway/` | [Phase 01](../phase-01/) | [Lab 04: Agent Failure Defense](../labs/lab-04-agent-failure-defense.md) | Token bucket rate limiter, semantic cache, prefix cache optimization |
-| `agent_forge/retrieval/` | [Phase 02](../phase-02/) | [Lab 01: Multi-Tenant Hybrid RAG](../labs/lab-01-multi-tenant-hybrid-rag.md) | ACORN-1 predicate traversal, BM25 + dense HNSW, RRF fusion, tombstones |
-| `agent_forge/mcp/` | [Phase 03](../phase-03/) | [Lab 02: Tool Execution with MCP](../labs/lab-02-tool-execution-with-mcp.md) | JSON-RPC 2.0 stdio/SSE client, zero-trust policy engine, tool servers |
-| `agent_forge/runtime/` | [Phase 04](../phase-04/) | [Lab 03: Stateful Agent Orchestration](../labs/lab-03-stateful-agent-orchestration.md) | Durable orchestrator loop, event-sourced WAL, tool repair, crash rehydration |
-| `agent_forge/mcp/policy_engine.py` | [Phase 05](../phase-05/) | [Lab 06: Dual-LLM Quarantine Defenses](../labs/lab-06-dual-llm-quarantine-guardrails.md) | Zero-trust parameter validation, financial caps, idempotency keys |
-| `agent_forge/evals/` | [Phase 06](../phase-06/) | [Lab 05: AI Observability & Tracing](../labs/lab-05-ai-observability-tracing.md) | Deterministic trajectory diff, groundedness evaluator, LLM-as-judge |
-| `agent_forge/observability/` | [Phase 07](../phase-07/) | [Lab 05: AI Observability & Tracing](../labs/lab-05-ai-observability-tracing.md) | OpenTelemetry GenAI semantic conventions, trace waterfall export |
-| `tests/test_all.py` & `demo.py` | [Phase 08](../phase-08/) | [E2E Platform Verification](../labs/README.md) | CI/CD test gates, automated regression harness, multi-turn replay |
+| `agent_forge/gateway/` | [Phase 01](../01-prompt-and-context-engineering/) | [Lab 04: Agent Failure Defense](../labs/lab-04-agent-failure-defense.md) | Token bucket rate limiter, semantic cache, prefix cache optimization |
+| `agent_forge/retrieval/` | [Phase 02](../02-rag-and-knowledge-systems/) | [Lab 01: Multi-Tenant Hybrid RAG](../labs/lab-01-multi-tenant-hybrid-rag.md) | ACORN-1 predicate traversal, BM25 + dense HNSW, RRF fusion, tombstones |
+| `agent_forge/mcp/` | [Phase 03](../03-tools-and-model-context-protocol/) | [Lab 02: Tool Execution with MCP](../labs/lab-02-tool-execution-with-mcp.md) | JSON-RPC 2.0 stdio/SSE client, zero-trust policy engine, tool servers |
+| `agent_forge/runtime/` | [Phase 04](../04-agentic-systems-and-orchestration/) | [Lab 03: Stateful Agent Orchestration](../labs/lab-03-stateful-agent-orchestration.md) | Durable orchestrator loop, event-sourced WAL, tool repair, crash rehydration |
+| `agent_forge/mcp/policy_engine.py` | [Phase 05](../05-ai-security-and-guardrails/) | [Lab 06: Dual-LLM Quarantine Defenses](../labs/lab-06-dual-llm-quarantine-guardrails.md) | Zero-trust parameter validation, financial caps, idempotency keys |
+| `agent_forge/evals/` | [Phase 06](../06-evals-and-observability/) | [Lab 05: AI Observability & Tracing](../labs/lab-05-ai-observability-tracing.md) | Deterministic trajectory diff, groundedness evaluator, LLM-as-judge |
+| `agent_forge/observability/` | [Phase 07](../07-production-deployment-and-llmops/) | [Lab 05: AI Observability & Tracing](../labs/lab-05-ai-observability-tracing.md) | OpenTelemetry GenAI semantic conventions, trace waterfall export |
+| `tests/test_all.py` & `demo.py` | [Phase 08](../08-ai-augmented-sdlc-and-leadership/) | [E2E Platform Verification](../labs/README.md) | CI/CD test gates, automated regression harness, multi-turn replay |
 
 ---
 
@@ -184,4 +185,4 @@ When interviewing for Senior AI Platform Engineer or Vector Store Platform roles
 
 * **On Reliability**: *"In AgentForge, I designed an event-sourced WAL where tool executions carry deterministic idempotency keys. Even if the network times out or the orchestrator retries, side-effecting operations like payment refunds are guaranteed to execute exactly once."*
 * **On Retrieval Architecture**: *"Rather than relying exclusively on dense vector search, I implemented a hybrid retrieval engine combining BM25 lexical search with dense embeddings via Reciprocal Rank Fusion. This guarantees exact matches for order IDs while preserving semantic understanding of complex dispute policies."*
-* **On Security**: *"I decoupled tool execution from the model using the Model Context Protocol (MCP 2026) governed by a zero-trust policy engine. Tool calls exceeding \$100 are automatically suspended into a `paused_for_approval` state machine rather than relying on LLM self-policing."*
+* **On Security**: *"I decoupled tool execution from the model using the Model Context Protocol (MCP 2026) governed by a zero-trust policy engine. Tool calls exceeding $100 are automatically suspended into a `paused_for_approval` state machine rather than relying on LLM self-policing."*

@@ -46,6 +46,7 @@
 ### 1. The Architectural Comparison & Workflow
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph BiEncoder ["⚡ Bi-Encoder Architecture (Offline Indexing + Online Fast ANN)"]
         direction TB
@@ -258,7 +259,7 @@ In a production web service with a 50ms latency budget for reranking:
 - **Candidate Delivery:**
   > "FlashRank is an ultra-lightweight, quantized reranker running on ONNX / CPU that uses distilled miniature models (e.g. MiniLM or Rank-T5 quantized to INT8).
   > We deploy CPU rerankers when:
-  > 1. The service is hosted in a serverless or CPU-only microservice environment where provisioning \$1,000/month GPU instances is cost-prohibitive.
+  > 1. The service is hosted in a serverless or CPU-only microservice environment where provisioning $1,000/month GPU instances is cost-prohibitive.
   > 2. Candidate counts are small (e.g. top 15–20 candidates). FlashRank can score 20 candidates in <15ms on a standard modern CPU, eliminating GPU cold-start and infrastructure management overhead."
 
 ---

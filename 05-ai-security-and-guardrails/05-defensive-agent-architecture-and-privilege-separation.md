@@ -22,6 +22,7 @@
 In computer security, the **Confused Deputy** problem occurs when an attacker tricks a high-privilege program into misusing its authority:
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart LR
     Attacker["👤 Malicious Actor<br/>Injects command in invoice"] -->|Sends Invoice| Agent["🤖 Confused Deputy LLM<br/>Has API keys and SQL tools"]
     Agent -->|Executes tool for attacker| Enterprise["🗄️ Enterprise System<br/>Exfiltrates customer records"]
@@ -66,6 +67,7 @@ In defensive AI architecture:
 Formulated by security researcher Simon Willison, the **Dual-LLM Pattern** is the definitive architectural defense against indirect prompt injection in tool-capable systems:
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     User["👤 Untrusted Ingress<br/>Customer Email or PDF"] --> Reader["📖 Quarantined Reader LLM<br/>Low Privilege, ZERO Tools"]
     Reader --> Validator["🛡️ Pydantic Schema Validator<br/>Extracts Typed Data Only"]
@@ -118,6 +120,7 @@ Tool Scope              One global multi-purpose agent          Domain-scoped mi
 When an agent must execute dynamic code (data analysis, chart generation), execution must be aggressively isolated:
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart LR
     Agent["🤖 Orchestrator Agent"] --> Proxy["⚡ Execution Proxy"]
     Proxy --> Sandbox["📦 Ephemeral Sandbox<br/>gVisor or WebAssembly<br/>CPU: 0.5 vCPU, Mem: 256MB<br/>Egress: --network none"]
@@ -141,6 +144,7 @@ flowchart LR
 Any tool invocation that performs state mutation (transferring funds, deleting records, dispatching external emails) must enforce a **Two-Phase Intent Proposal**:
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     Req["🤖 Agent Formulates Tool Call"] --> Interceptor{"⚖️ Tool Policy Interceptor"}
     Interceptor -->|Read-Only Action| ExecDirect["⚙️ Execute on Read Replica"]

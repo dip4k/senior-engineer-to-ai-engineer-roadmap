@@ -26,7 +26,7 @@
 
 ### 2. 60-Second Architectural Deep-Dive (Unpack If Not Interrupted)
 > "A production-grade parsing architecture implements **Layout-Aware Document Processing**:
-> 1. **Document Triage Classifier:** Fast coordinate-based parsing (PyMuPDF) handles clean digital text at under \$0.001 per page, while scanned exhibits and complex tables are routed to vision OCR models (LayoutLMv3 or Surya).
+> 1. **Document Triage Classifier:** Fast coordinate-based parsing (PyMuPDF) handles clean digital text at under $0.001 per page, while scanned exhibits and complex tables are routed to vision OCR models (LayoutLMv3 or Surya).
 > 2. **Layout AST Detection:** Visual boundaries identify paragraphs, multi-column blocks, and table bounding boxes.
 > 3. **Table Linearization:** Tables are reconstructed into structured representations (HTML `<table>` or Markdown) that explicitly bind header coordinates to cell values, preventing row-column dissociation.
 > 4. **Reading-Order Topological Sort:** Multi-column text blocks are ordered topologically into natural human reading sequence before hitting the chunker."
@@ -42,7 +42,7 @@
 To understand why PDF parsing fails, an engineer must understand the Portable Document Format (PDF) specification:
 - A PDF is **not a document object model (DOM)** like HTML; it is a compiled display description language based on PostScript.
 - A PDF contains no native concept of a 'paragraph', 'table', 'column', or 'sentence'. It consists of absolute canvas coordinate draw instructions:
-  `BT /F1 12 Tf 72 712 Td (Outpatient Co-Pay:) Tj 200 0 Td (\$50) Tj ET`
+  `BT /F1 12 Tf 72 712 Td (Outpatient Co-Pay:) Tj 200 0 Td ($50) Tj ET`
 - The characters are placed arbitrarily on a 2D Cartesian plane `(x, y)`. The order in which text operators appear in the binary stream does **not** have to match the visual reading order. A PDF generator might draw the right column first, then the left column, or render table cell contents before the column titles.
 
 ```
@@ -58,7 +58,7 @@ WHAT THE HUMAN SEES (Visual Grid):
 └─────────────────────────┴─────────────┴─────────────────┘
 ```
 
-When naive extractors (like basic `pypdf` or `pdfminer`) read the text stream linearly, they output a flattened string where "\$1,000" is detached from "Out-of-Network" and "Individual". The semantic relationship between the label and the value is permanently destroyed before chunking even begins.
+When naive extractors (like basic `pypdf` or `pdfminer`) read the text stream linearly, they output a flattened string where "$1,000" is detached from "Out-of-Network" and "Individual". The semantic relationship between the label and the value is permanently destroyed before chunking even begins.
 
 ---
 
@@ -67,6 +67,7 @@ When naive extractors (like basic `pypdf` or `pdfminer`) read the text stream li
 A production ingestion pipeline constructs a **Document Semantic AST** through four distinct processing stages:
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart LR
     A["📄 Raw PDF"] --> B{"⚙️ Digital or Scanned?"}
     B -->|Digital| C["📐 Coordinate Extraction"]
@@ -145,8 +146,8 @@ Cost-sharing rules apply to all Benefit Category In-Network Out-of-Net covered m
 1. **Chunking Consequence:** The text is chunked into 500-character segments. The column text on the left is interwoven with table rows on the right.
 2. **Downstream Retrieval:** The embedding model sees words like "Family OOP Max `8,000`16,000 tiering determines member copay".
 3. **LLM Generation:** The LLM receives the confused context and hallucinates:
-   > *"Under your plan, the out-of-pocket maximum for family coverage is **\$8,000**."* (The LLM mistakenly grabs the In-Network figure because the Out-of-Network association was corrupted).
-4. **Business Impact:** The member seeks \$15,000 of out-of-network care assuming their ceiling is \$8,000, receives an unexpected \$16,000 bill, and files an expensive insurance grievance.
+   > *"Under your plan, the out-of-pocket maximum for family coverage is **$8,000**."* (The LLM mistakenly grabs the In-Network figure because the Out-of-Network association was corrupted).
+4. **Business Impact:** The member seeks $15,000 of out-of-network care assuming their ceiling is $8,000, receives an unexpected $16,000 bill, and files an expensive insurance grievance.
 
 ### The Layout-Aware Linearization (Correct Solution)
 The layout-aware parser extracts two distinct objects:
@@ -167,13 +168,13 @@ Cost-sharing rules apply to all covered medical services. Network tiering determ
 
 ## F. Trade-offs and Architectural Alternatives
 
-| Parsing Architecture | Accuracy on Complex Tables | Ingestion Speed (Pages/Sec) | Compute Infrastructure Cost (\$ / 1k Pages) | Multi-Column Reading Order | Scanned / Image PDF Support |
+| Parsing Architecture | Accuracy on Complex Tables | Ingestion Speed (Pages/Sec) | Compute Infrastructure Cost ($ / 1k Pages) | Multi-Column Reading Order | Scanned / Image PDF Support |
 |---|---|---|---|---|---|
-| **Raw Stream Extractors** (`pypdf`, `pdfminer.six`) | Low (Completely flattens grids) | Extreme (100–300 pages/s on 1 CPU) | ~\$0.001 (Negligible CPU) | Fails (Interweaves text across columns) | None (Returns empty string) |
-| **Heuristic Coordinate Parsers** (`pdfplumber`, `PyMuPDF`) | Moderate (Handles simple bordered tables) | High (20–50 pages/s on 1 CPU) | ~\$0.01 (Low CPU) | Moderate (Requires custom bounding heuristics) | None |
-| **Traditional OCR + Tables** (Tesseract + Camelot) | Moderate (Fragile on borderless tables) | Low (1–3 pages/s per core) | ~\$0.10 (Moderate CPU/RAM) | Poor | Good |
+| **Raw Stream Extractors** (`pypdf`, `pdfminer.six`) | Low (Completely flattens grids) | Extreme (100–300 pages/s on 1 CPU) | ~$0.001 (Negligible CPU) | Fails (Interweaves text across columns) | None (Returns empty string) |
+| **Heuristic Coordinate Parsers** (`pdfplumber`, `PyMuPDF`) | Moderate (Handles simple bordered tables) | High (20–50 pages/s on 1 CPU) | ~$0.01 (Low CPU) | Moderate (Requires custom bounding heuristics) | None |
+| **Traditional OCR + Tables** (Tesseract + Camelot) | Moderate (Fragile on borderless tables) | Low (1–3 pages/s per core) | ~$0.10 (Moderate CPU/RAM) | Poor | Good |
 | **Document Vision AI Models** (LayoutLMv3, Unstructured, Surya) | High (Preserves headers, hierarchy, tables) | Moderate (5–15 pages/s on GPU) | ~\`0.50–\`1.50 (GPU Instance) | High (Trained on visual layout graphs) | Excellent |
-| **Multimodal Vision LLMs** (GPT-4o, Claude 3.5 Sonnet Vision) | Highest (Understands complex nested forms & handwriting) | Very Low (0.5–2 pages/s; API bound) | ~\`10.00–\\$25.00 (High Token API Cost) | Highest (Understands human intent) | Flawless |
+| **Multimodal Vision LLMs** (GPT-4o, Claude 3.5 Sonnet Vision) | Highest (Understands complex nested forms & handwriting) | Very Low (0.5–2 pages/s; API bound) | ~\`10.00–$25.00 (High Token API Cost) | Highest (Understands human intent) | Flawless |
 
 ---
 
@@ -392,7 +393,7 @@ if __name__ == "__main__":
 ### Key Takeaways
 1. **PDFs are Canvas Instruction Sets:** PDFs store 2D draw commands, not semantic DOMs; text order in the stream does not match reading order.
 2. **Naive Extraction Kills Downstream RAG:** Linear stream extraction scrambles multi-column articles and flattens table headers away from data cells.
-3. **Tiered Parsing Optimizes TCO:** Route native digital text to fast coordinate parsers (\$0.001/page); reserve Vision/OCR models (\$0.05–\$0.50/page) for scanned pages and complex forms.
+3. **Tiered Parsing Optimizes TCO:** Route native digital text to fast coordinate parsers ($0.001/page); reserve Vision/OCR models ($0.05–$0.50/page) for scanned pages and complex forms.
 4. **HTML Over Markdown for Complex Tables:** Use HTML `<table>` representations when documents contain merged rows/columns (`colspan`/`rowspan`).
 
 ### Important Distinctions

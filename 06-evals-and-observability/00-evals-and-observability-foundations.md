@@ -111,6 +111,7 @@ Teams bypass code assertions and send every candidate output directly to a front
 Production teams evaluate AI applications across three distinct planes:
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph Planes["🛡️ Three Testing Planes"]
         P1["⚡ Plane 1: Deterministic Code Gate<br/>CPU Assertions • Cost: $0.00 • Latency: &lt;1ms"]
@@ -136,6 +137,7 @@ flowchart TD
 Evaluation is not a one-time gate before launch. It is a continuous operational flywheel:
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart LR
     A["📡 1. Production Traces<br/>Logs • Thumbs Down • Spans"] --> B["🔍 2. Anomaly Harvesting<br/>Quarantine Outliers"]
     B --> C["📦 3. Golden Dataset<br/>Versioned JSONL Benchmarks"]
@@ -276,10 +278,10 @@ Verified schema validity, word budget, and required domain terms.
 
 | Evaluation Technique | Latency (per test) | Financial Cost | Semantic Flexibility | Deterministic Precision | Best Suited For |
 |---|:---:|:---:|:---:|:---:|---|
-| **Exact String Match** | <0.1 ms | \$0.00 | None (Fragile) | 100% | Fixed entity IDs, UUIDs, enum codes |
-| **Heuristic Multi-Signal** | <1 ms | \$0.00 | Moderate | High | Schemas, word budgets, required keywords |
-| **LLM-as-a-Judge** | 500–2,000 ms | \$0.005–\$0.03 | High | Moderate (Needs Calibration) | Nuanced reasoning, empathy, tone |
-| **Human Expert Review** | Hours / Days | \$2.00–\$10.00 | Highest | Variable | Calibration gold sets, policy audits |
+| **Exact String Match** | <0.1 ms | $0.00 | None (Fragile) | 100% | Fixed entity IDs, UUIDs, enum codes |
+| **Heuristic Multi-Signal** | <1 ms | $0.00 | Moderate | High | Schemas, word budgets, required keywords |
+| **LLM-as-a-Judge** | 500–2,000 ms | $0.005–$0.03 | High | Moderate (Needs Calibration) | Nuanced reasoning, empathy, tone |
+| **Human Expert Review** | Hours / Days | $2.00–$10.00 | Highest | Variable | Calibration gold sets, policy audits |
 
 ### Common Production Failure Modes
 

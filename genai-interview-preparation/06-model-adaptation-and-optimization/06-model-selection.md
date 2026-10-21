@@ -44,6 +44,7 @@
 ### 1. The 4-Tier Architectural Decision Funnel
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     Start["🎯 New Enterprise AI Use Case"] --> B["🧠 Step 1: Baseline Prototype\nFoundation Model + Prompt Engineering"]
     
@@ -144,7 +145,7 @@ At High Volume (>1,000,000 queries/day):
 #### Workload B: Free-Text Purchase Order to ERP JSON Extractor
 - **Requirement:** Convert messy customer emails into strict SAP-compliant JSON with 45 proprietary entity fields at 200 requests/second.
 - **Architectural Selection:** **Fine-Tuned Small Model (LLaMA-3-8B LoRA) + Constrained Grammar Masking**.
-  - *Why:* Pure prompting on GPT-4o costs \\$25,000/month at 200 QPS. Fine-tuning an 8B model achieves 99.8% schema compliance, runs on 2 on-prem GPUs for \`2,000/month, and delivers sub-80ms latency.
+  - *Why:* Pure prompting on GPT-4o costs $25,000/month at 200 QPS. Fine-tuning an 8B model achieves 99.8% schema compliance, runs on 2 on-prem GPUs for \`2,000/month, and delivers sub-80ms latency.
 
 #### Workload C: Executive Strategic Supplier Negotiation Advisor
 - **Requirement:** High-level strategic reasoning, creative negotiation tactics, and supplier leverage analysis across multiple contracts.
@@ -243,7 +244,7 @@ Never deploy a fine-tuned model without an automated **Shadow Evaluation Gateway
 
 ### 2. Assuming Open-Source Self-Hosting is Always Cheaper
 - ❌ **Inaccurate Candidate Statement:** *"Using open-source models is always free because we don't pay API fees."*
-- ⚠️ **Why It Is Inaccurate:** Provisioning multi-GPU cloud instances (e.g. A100/H100), paying for 24/7 idle standby, managing Kubernetes inference orchestration, and dedicating senior engineering salaries for maintenance often costs far more than a \$500/month API bill at moderate traffic volumes.
+- ⚠️ **Why It Is Inaccurate:** Provisioning multi-GPU cloud instances (e.g. A100/H100), paying for 24/7 idle standby, managing Kubernetes inference orchestration, and dedicating senior engineering salaries for maintenance often costs far more than a $500/month API bill at moderate traffic volumes.
 - ✅ **Technically Rigorous Delivery:** *"Open source is cheaper only past a critical traffic tipping point (>500k queries/day). Below that threshold, commercial APIs offer superior unit economics."*
 
 ### 3. Believing RAG and Fine-Tuning are Mutually Exclusive

@@ -78,6 +78,7 @@ This naive implementation triggers three critical production failures:
 ## ⚙️ Core Serving Mechanisms: One Term at a Time
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart LR
     subgraph Prefill["📄 1. Prefill Phase (Prompt)"]
         direction TB
@@ -153,6 +154,7 @@ flowchart LR
 ### Mechanism 3: The End-to-End Serving Lifecycle
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     Client(["👤 Client App"]) -->|1. HTTP / SSE Request| GW["🛡️ AI Gateway<br/>(Rate Limit & Route)"]
     GW -->|2. Enqueue Request| Batcher["⚙️ Continuous Batcher<br/>(Scheduler & Queue)"]

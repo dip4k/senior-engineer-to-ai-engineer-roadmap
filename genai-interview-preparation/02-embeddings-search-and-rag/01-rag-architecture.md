@@ -118,6 +118,7 @@ In a relational database, `SELECT * WHERE id = 10` is **deterministic and boolea
 ### End-to-End Enterprise Architecture Diagram
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph Ingestion ["🚀 Offline Ingestion Pipeline"]
         D1["📄 Raw Enterprise Docs"] --> P1["⚙️ Layout-Aware Parser"]
@@ -151,7 +152,7 @@ flowchart TD
 
 ### The Scenario
 A claimant on Policy Plan `POL-2024-GOLD` submits an inquiry via the customer portal:
-> **User Query:** *"Why was my outpatient physical therapy session on October 4th reimbursed at only \$75 instead of 100% coverage?"*
+> **User Query:** *"Why was my outpatient physical therapy session on October 4th reimbursed at only $75 instead of 100% coverage?"*
 
 ### Step 1: Input & Ingestion Data
 The document repository contains:
@@ -181,7 +182,7 @@ During ingestion, chunks from `POL-2024-GOLD.pdf` are stored with:
    `tenant_id == 'tenant_health_corp' AND policy_id == 'POL-2024-GOLD' AND policy_year == 2024`
 3. **Retrieval:**
    - **Dense Retrieval:** Retrieves semantic passages related to physical therapy reimbursement limits.
-   - **Sparse BM25:** Matches exact terms: "physical therapy", "\$75", "outpatient".
+   - **Sparse BM25:** Matches exact terms: "physical therapy", "$75", "outpatient".
 4. **Cross-Encoder Reranking:** Takes top 20 fused candidates. Scores Section 4.2 at `0.94` relevance; deprioritizes general inpatient therapy and chiropractic clauses.
 
 ### Step 3: Prompt Construction
@@ -193,7 +194,7 @@ Source: POL-2024-GOLD.pdf | Section 4.2
 "Section 4.2 Outpatient Physical Therapy: Coverage is subject to a $75 per-session maximum allowable reimbursement rate after deductible, capped at 20 visits per calendar year. Network providers may balance bill up to contracted rates."
 
 [USER INQUIRY]
-Why was my outpatient physical therapy session on October 4th reimbursed at only \$75 instead of 100% coverage?
+Why was my outpatient physical therapy session on October 4th reimbursed at only $75 instead of 100% coverage?
 ```
 
 ### Step 4: Grounded Output
@@ -204,7 +205,7 @@ Suppose the engineer built a naive RAG system without **Metadata Pre-Filtering**
 1. The vector search runs globally across all indexed policy documents.
 2. The user query matches text in `POL-2021-GOLD.pdf`: *"Physical therapy is covered at 100% of reasonable and customary charges."*
 3. Because the 2021 text contains a closer semantic match to "100% coverage", its vector similarity score is higher than the 2024 text.
-4. The LLM receives the 2021 excerpt and confidently responds: *"Your physical therapy session should have been covered at 100%. The \$75 reimbursement was an administrative error; please submit an appeal."*
+4. The LLM receives the 2021 excerpt and confidently responds: *"Your physical therapy session should have been covered at 100%. The $75 reimbursement was an administrative error; please submit an appeal."*
 5. **Impact:** Massive legal liability, customer friction, and erroneous appeal processing costs due to an architectural failure in data isolation.
 
 ---
@@ -213,7 +214,7 @@ Suppose the engineer built a naive RAG system without **Metadata Pre-Filtering**
 
 | Architecture Pattern | Quality / Precision | p95 Latency | Compute / Token Cost | Dynamic Updates | Authorization & Tenancy |
 |---|---|---|---|---|---|
-| **Pure Parametric LLM (No RAG)** | Low (Hallucinations on private data) | Fast (150–400ms TTFT) | Low storage; High inference token cost if prompted | Requires full retrain / fine-tune (\$\$\$) | Zero RBAC; High risk of cross-tenant leakage |
+| **Pure Parametric LLM (No RAG)** | Low (Hallucinations on private data) | Fast (150–400ms TTFT) | Low storage; High inference token cost if prompted | Requires full retrain / fine-tune (High Cost) | Zero RBAC; High risk of cross-tenant leakage |
 | **Naive Vector-Only RAG (Dense Only)** | Moderate (Misses exact codes/numbers) | Fast (300–600ms) | Low storage; Moderate vector DB hosting | Real-time vector upsert (`O(1)`) | High risk if metadata filtering is omitted |
 | **Hybrid Search RAG (Dense + BM25)** | High (Captures concepts + exact codes) | Moderate (450–800ms) | Moderate (dual index storage: Vector + Inverted) | Real-time dual upsert | Robust with boolean storage engine predicates |
 | **Advanced RAG (Hybrid + Reranker + Guardrails)** | Highest (Minimal hallucinations; high precision) | Higher (800–1400ms) | High (GPU cross-encoder + dual index) | Real-time upsert; reranker model is frozen | Enterprise-grade; multi-tenant compliance |

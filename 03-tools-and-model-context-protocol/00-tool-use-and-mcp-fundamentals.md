@@ -72,6 +72,7 @@ To achieve production reliability, foundation model providers and the AI enginee
 Tool calling is not a single API call. It is an iterative, multi-turn loop governed by your host application.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     User(["👤 1. User Query"]) --> Host["💻 Host Application"]
     Host -->|2. Send Prompt + Tool Schemas| LLM["🧠 Foundation Model"]
@@ -106,6 +107,7 @@ As enterprises deploy multiple AI applications, tool integration complexity expl
 Imagine an enterprise with 4 AI interfaces (Claude Desktop, Cursor, an internal Slack bot, and a customer support web app) and 5 corporate data sources (PostgreSQL, GitHub, Salesforce, Jira, and Slack).
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph Siloed["⚠️ 1. M × N Point-to-Point Chaos (20 Fragile Integrations)"]
         H1["💻 4 Host Apps<br>(Claude, Cursor, Slack, Web)"] -->|"Custom Glue Code (4 × 5 = 20)"| D1[("🗄️ 5 Data Sources<br>(Postgres, GitHub, Salesforce, Jira, Slack)")]

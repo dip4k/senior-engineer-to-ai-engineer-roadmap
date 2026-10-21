@@ -23,6 +23,7 @@ To address these challenges, enterprise architectures adopt the **Google Agent2A
 ## 2. End-to-End System Architecture
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     User["👤 1. Customer Request (Multi-Intent Query)"]
     Triage["🤖 2. Triage Agent (Intent & Account Scoping)"]

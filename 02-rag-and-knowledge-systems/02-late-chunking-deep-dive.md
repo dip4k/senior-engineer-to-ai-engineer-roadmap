@@ -53,6 +53,7 @@ When Chunk 14 is passed into a traditional embedding model:
 4. When a compliance auditor queries: *"What are OmniCorp's indemnification obligations?"*, the cosine similarity between the query embedding and Chunk 14's embedding is low. The retrieval engine fails to surface the clause.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph Traditional["⚠️ TRADITIONAL CHUNKING: SEVERED ATTENTION"]
         T_Doc["📄 Full Document<br>'OmniCorp is Vendor ... Vendor indemnifies Client'"] --> T_Split["✂️ Split into Chunks Before Encoding"]
@@ -94,6 +95,7 @@ Instead of slicing the text into pieces and embedding each piece in isolation:
 6. Compute mean pooling **exclusively over the token vectors within each chunk span**.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph Late_Chunking["✨ LATE CHUNKING: DOCUMENT-LEVEL CONTEXTUALIZATION"]
         Doc["📄 Full Document (8,192 tokens)<br>'OmniCorp is Vendor ... Vendor indemnifies Client'"]

@@ -28,6 +28,7 @@ External retrieval suffers from retrieval blind spots (missing nuances from 5 tu
   * **Layer 2 (Long-Term Episodic Memory):** Offload compressed, semantic facts to an **External Memory Store (PostgreSQL `pgvector`)** with Ebbinghaus forgetting curves and user encryption keys for GDPR crypto-shredding.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     Turn["👤 User Turn N"] --> Pre["🛡️ Prefix Integrity Guard"]
     Pre --> Cache{"⚖️ Is Turn In-Session?<br>(< 20 Turns and < 30k Tokens)"}

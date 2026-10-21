@@ -101,6 +101,7 @@ Think of an autonomous artificial intelligence agent like an **Operating System 
 - The **Model Context Protocol** is the Open Database Connectivity driver standard: a vendor-neutral interface layer allowing the central program to speak to any database or service without needing customized drivers for each vendor.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph Controller ["🤖 Deterministic Agent Runtime Harness (Host Application)"]
         direction TB
@@ -152,7 +153,7 @@ flowchart TD
 ## E. Concrete Enterprise Production Scenario: Automated Insurance Underwriting Triage
 
 ### Scenario
-An insurance company receives an email claim requesting approval for a roof repair invoice of \$12,000. An autonomous agent is tasked with validating the policy, checking storm records for the date of loss, calculating the deductible, and either auto-approving the payment or routing the file to a senior fraud investigator.
+An insurance company receives an email claim requesting approval for a roof repair invoice of $12,000. An autonomous agent is tasked with validating the policy, checking storm records for the date of loss, calculating the deductible, and either auto-approving the payment or routing the file to a senior fraud investigator.
 
 ### Step-by-Step Execution Trace
 
@@ -169,13 +170,13 @@ The host system initializes the context window with the user's email text and th
 - **Tool Observation:** `{"status": "ACTIVE", "tier": "PREMIER", "roof_coverage": true, "deductible": 1000.0, "zip_code": "75001"}`
 
 #### Step 3: Second Action (Weather Verification)
-- **Model Thought:** "The policy covers roof damage subject to a \$1,000 deductible. Now I must verify whether severe weather or hail occurred in zip code 75001 on the reported loss date of October 2nd."
+- **Model Thought:** "The policy covers roof damage subject to a $1,000 deductible. Now I must verify whether severe weather or hail occurred in zip code 75001 on the reported loss date of October 2nd."
 - **Model Tool Call:** `query_weather_history(zip_code="75001", date="2026-10-02")`
 - **Host Execution:** The client queries the national meteorological service.
 - **Tool Observation:** `{"hail_detected": true, "max_hail_diameter_inches": 2.5, "wind_gust_mph": 68}`
 
 #### Step 4: Final Action and Termination
-- **Model Thought:** "Weather records corroborate severe hail on that date. The invoice is \$12,000 and the deductible is \$1,000, meaning the approved reimbursement amount is \$11,000. This is within the auto-approval threshold of \$15,000."
+- **Model Thought:** "Weather records corroborate severe hail on that date. The invoice is $12,000 and the deductible is $1,000, meaning the approved reimbursement amount is $11,000. This is within the auto-approval threshold of $15,000."
 - **Model Tool Call:** `submit_claim_decision(claim_id="CLM-441", action="APPROVE", amount=11000.0)`
 - **Host Execution:** The claim database is updated, an approval letter is queued, and the agentic loop terminates with a success status.
 

@@ -84,6 +84,7 @@
 ## 🗺️ Master Visual Roadmap
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph Track1["Track 1: Core Primitives & Input Harness"]
         P00["🧠 Phase 00: Foundations & Token Mechanics<br>(Tokens • Memory Math • RoPE • Lost in the Middle)"]

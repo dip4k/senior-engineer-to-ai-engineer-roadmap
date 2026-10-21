@@ -45,6 +45,7 @@ This fragmentation caused:
 ### Architectural Blueprint
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart LR
     subgraph ClientHost["🤖 AI Host / Orchestrator"]
         LLM["🧠 Reasoning Model<br>(Claude / o3 / Gemini)"]

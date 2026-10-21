@@ -72,6 +72,7 @@ Rather than merging weights or deploying isolated clusters, the system deploys *
 ## ⚙️ Core Multi-LoRA Mechanisms: One Term at a Time
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     ReqA["👤 Tenant A: Legal Request<br/>model: 'legal_v2'"] --> Sched["⚙️ Continuous Batch Scheduler"]
     ReqB["👤 Tenant B: Clinical Request<br/>model: 'clinical_v1'"] --> Sched
@@ -121,6 +122,7 @@ flowchart TD
 ### Mechanism 2: Segmented Batched GEMM (Punica / S-LoRA)
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart LR
     Batch["📄 Input Batch X"] --> BaseGEMM["🔢 1. Unified Base GEMM<br/>Y_base = X × W_0"]
     Batch --> SegGEMM["🔢 2. Segmented LoRA GEMM<br/>Y_lora = X_i × (B_i × A_i)"]

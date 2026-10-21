@@ -11,6 +11,7 @@
 ## 🧭 Interview Mastery Track Architecture
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     classDef default fill:none,stroke:#4a5568,stroke-width:2px;
     classDef highlight fill:none,stroke:#3182ce,stroke-width:2px;

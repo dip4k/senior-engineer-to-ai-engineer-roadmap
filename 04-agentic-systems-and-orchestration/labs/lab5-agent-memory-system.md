@@ -70,6 +70,7 @@ Marcus: "WHAT?! I don't have children! Whose Social Security Number is that?!"
 The engineering channel is in full panic. Marcus had just been shown the deeply sensitive medical and financial data of Sarah Jenkins, a completely different user from Tenant 9104. 
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph BAD_ARCH["⚠️ THE NAIVE MEMORY PIPELINE (WAR STORY)"]
         UserA(["👤 Marcus (Tenant 8412)<br/>Query: 'Deductions'"]) --> Embedder["🧠 Embedding Model"]
@@ -116,6 +117,7 @@ When engineers discuss "Agent Memory," they often conflate five completely diffe
 Imagine a top-tier student named Maya preparing for a gruelling 8-hour university physics exam at her study desk.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     Desk["🏛️ MAYA'S STUDY DESK (THE AGENT ARCHITECTURE)"]
     
@@ -224,6 +226,7 @@ Let's evaluate the four dominant architectures in production today.
 ### Mem0 vs. Zep / Graphiti vs. LangGraph Store vs. Google Vertex AI Memory
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart LR
     subgraph Vendors["🏢 MEMORY ARCHITECTURE PARADIGMS"]
         M0["🧠 Mem0<br/>• Adaptive Extraction<br/>• User/Session/Agent scopes<br/>• Hybrid Vector+KeyValue"]
@@ -292,6 +295,7 @@ Where:
 In agent systems, recent memories usually outrank older ones. However, high-importance memories (such as passwords or critical safety rules) remain durable despite decay.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart LR
     Mem[("📥 Memory Ingestion")] --> Score["⚖️ Score Calculator"]
     Score --> Vec["📐 Vector Semantic Similarity: S_sim<br/>(0.0 to 1.0)"]
@@ -362,6 +366,7 @@ Where:
 - `k` is a constant smoothing parameter (empirically tuned to 60).
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     Query["👤 User Query: 'Fix error ERR_K8S_AUTH in billing cluster'"] --> Split{"🔀 Query Dispatch"}
     
@@ -398,6 +403,7 @@ Traditional RAG retrieves isolated chunks. But human memory does not work like a
 3. When a query arrives, HippoRAG identifies entity landmarks, then runs **Personalized PageRank (PPR)** across the graph. This activates associative, multi-hop memories that semantic similarity completely misses because the intermediate connecting concepts share zero token overlap with the initial prompt!
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart LR
     subgraph HIPPORAG["🧠 HIPPORAG ASSOCIATIVE MEMORY ACTIVATION"]
         Q["👤 Query: 'Who solved the caching bug in Project Titan?'"] --> Seed["🌱 Seed Entity Recognition<br/>#91;'Project Titan', 'Caching Bug'#93;"]
@@ -483,6 +489,7 @@ Google's **Agent Development Kit (ADK)** and Vertex AI Agent Engine structure ag
 LangGraph makes a clean, brilliant architectural distinction between **State Persistence** and **Long-Term Memory**:
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph LangGraph["🔄 LANGGRAPH DUAL-LAYER STORAGE ENGINE"]
         direction TB
@@ -642,6 +649,7 @@ In vector databases and LLM memory engines, this is an **architectural nightmare
 The cryptographic solution to the Vector GDPR Dilemma is **Crypto-Shredding** (Key-Based Erasure).
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     Raw["📄 Raw Memory Payload"] --> Enc["🔒 AES-256-GCM Encrypt"]
     KMS["🔑 Cloud KMS Key K_user"] --> Enc
@@ -680,6 +688,7 @@ flowchart TD
 Never store user memories silently without explicit governance policies. Production systems implement **Categorized Memory Consent**:
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     Raw["🗣️ Raw User Statement in Dialogue"] --> Classifier{"🤖 Classifier Agent<br/>What category is this?"}
     
@@ -743,6 +752,7 @@ When a user chats over multiple months, their identity and context arrive in fra
 If your agent stores raw chat chunks, it has no structured grasp of the organizational hierarchy. A dynamic Knowledge Graph consolidates these fragments into entities and relationships:
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 graph TD
     User["👤 User (Deepak)"] -->|WORKS_ON| Proj["🚀 Project Apollo"]
     User -->|REPORTED_TO until: '2026-05'| Sarah["👩‍💼 Sarah"]
@@ -1487,6 +1497,7 @@ namespace Enterprise.Agentic.Memory
 You are tasked with building a stateful, GDPR-compliant Technical Support & Architecture Agent using either **Google ADK / Genkit** or **LangGraph**.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph MNEMOSYNE["🏛️ PROJECT MNEMOSYNE ARCHITECTURE"]
         User["👤 Client User / API"] --> Router["🛡️ Agent Gateway (Auth & Tenant Validation)"]

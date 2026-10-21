@@ -80,6 +80,7 @@ To analyze AI systems, architects translate classic STRIDE categories into AI-sp
 In August 2026, OWASP released the **2026 Edition of the OWASP Top 10 for LLM Applications**. This release evaluated **7,714 verified enterprise AI security incidents**.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     Ingress["👤 Ingress Layer<br/>LLM01: Prompt Injection"] --> Processing["🧠 Inference Layer<br/>LLM02: Sensitive Info<br/>LLM07: Misinformation<br/>LLM08: Hidden Context"]
     Processing --> ToolPlane["⚡ Tool & Action Layer<br/>LLM03: Excessive Agency<br/>LLM06: Unbounded Consumption"]
@@ -138,6 +139,7 @@ Unbounded Consumption rose because adversaries realized that draining operationa
 When models gain loops, tools, and memory, single-turn threat models fall short. In December 2025, OWASP published the **Top 10 for Agentic Applications (ASI01 through ASI10)**:
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     Core["🤖 Autonomous Agent Core<br/>ReAct Loop and State"] --> ASI1["🤖 ASI01: Agent Goal Hijack<br/>Mission Redirection"]
     Core --> ASI2["🛠️ ASI02: Tool Misuse<br/>Dangerous Parameter Execution"]
@@ -309,6 +311,7 @@ if __name__ == "__main__":
 * **The Fix**: **Enforce data-layer access control.** Never place data in a prompt that the active user is not authorized to read. Enforce Role-Based Access Control (RBAC) at the database retrieval query before assembling the prompt context.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart LR
     User["👤 User Query<br/>Role: Support Tier 1"] --> Auth{"🔒 Identity & RBAC Filter"}
     Auth -->|Clearance Checked| DB[("🗄️ Database Query<br/>WHERE clearance <= 1")]

@@ -25,6 +25,7 @@ In real-world software engineering, giving a language model full control over yo
 To build reliable systems, we must separate the **Control Plane** (your code) from the **Compute Plane** (the model).
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph ControlPlane["🛡️ THE CONTROL PLANE (Your Code)"]
         direction TB
@@ -76,6 +77,7 @@ The core lesson: **Never let an AI model act as your control plane.** Your appli
 In their research guide, *"Building Effective Agents"*, Anthropic established a helpful mental model called the **Spectrum of Agency**. This framework categorizes AI systems by how much autonomy the model possesses:
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart LR
     subgraph Workflows["⚙️ DETERMINISTIC WORKFLOWS (Code Controls Flow)"]
         direction LR
@@ -153,6 +155,7 @@ Even with 95% step accuracy, **over 40% of multi-step runs will derail or produc
 ### How Errors Cascade Through a System
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     S1["✅ Step 1: Extract Order ID<br>('ORD-9021')"]
     S2["🗄️ Step 2: Fetch Record<br>($450 USD, PENDING)"]
@@ -189,6 +192,7 @@ Anthropic categorizes deterministic AI architectures into five core patterns. Th
 Prompt chaining breaks a large task into a linear series of focused steps. Each step takes the output of the previous step as its input.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart LR
     Input(["👤 Customer Query"]) --> S1["🔍 Step 1: Extract Entities"]
     S1 --> Gate1{"🛡️ Gate 1: Valid?"}
@@ -228,6 +232,7 @@ flowchart LR
 Routing uses a fast, low-cost classifier to inspect the incoming request and direct it to the most suitable handler.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart LR
     In(["👤 Customer Message"]) --> Router{"🔀 Intent Router<br>(Fast Classifier)"}
     
@@ -264,6 +269,7 @@ Parallelization runs multiple calls concurrently using two distinct methods:
 #### Method 1: Sectioning (Task Splitting)
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     DocA["📄 Pull Request Diff"] --> FanOutA{"⚡ Parallel Execution"}
     FanOutA --> W1["🛡️ Worker 1: Security Audit"]
@@ -289,6 +295,7 @@ flowchart TD
 #### Method 2: Consensus Voting
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     DocB["📄 High-Stakes Transaction"] --> FanOutB{"⚡ Parallel Execution"}
     FanOutB --> V1["🧠 Model A (Claude Sonnet)"]
@@ -321,6 +328,7 @@ flowchart TD
 In the Orchestrator-Workers pattern, a central planner model looks at the user's objective, decides which subtasks are needed, assigns those subtasks to worker models, and summarizes the results.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     Goal(["🎯 Objective: Market Analysis"]) --> Orch["🧠 Orchestrator Model<br>(Generates Tasks)"]
     
@@ -358,6 +366,7 @@ flowchart TD
 The Evaluator-Optimizer pattern pairs two models: a **Generator** that creates a candidate answer and an **Evaluator** that checks the work against clear criteria or runs automated tests.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     Task(["📋 Task Requirements"]) --> Gen["🧠 Generator Model<br>(Drafts Candidate SQL)"]
     Gen --> Cand["📄 Candidate SQL Query"]

@@ -167,6 +167,7 @@ To prevent downstream 429 cascades when model providers throttle traffic:
 ### 6. Diagram or Workflow
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph Ingress ["💾 1. Surge Ingress & Buffer Layer"]
         direction LR

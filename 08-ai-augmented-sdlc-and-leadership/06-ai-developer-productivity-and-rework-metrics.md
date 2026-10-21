@@ -50,6 +50,7 @@ Imagine a construction site where a bricklayer acquires a robotic mortar cannon 
 - The entire third floor must be condemned, demolished, and relaid by hand.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart LR
     Speed["🚀 High Code Volume<br>(Robotic Mortar Cannon)"] --> Defect["🧱 Hidden Structural Drift<br>(Tilted Bricks / Fragile Logic)"]
     Defect --> Rework["🔨 14-Day Demolition & Rework<br>(Velocity grinds to a halt)"]
@@ -89,6 +90,7 @@ flowchart LR
 * ⚠️ **What happens if you skip this?**: Leaders assume purchasing AI licenses will fix an organization with broken testing and slow release pipelines.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     AI["⚡ AI Adoption (The Amplifier)"] --> Check{"⚙️ Existing Engineering Discipline"}
     Check -->|"Disciplined (CI/CD, Invariants, Small PRs)"| Elite["🏆 Elite Delivery: High Throughput & Low CFR"]

@@ -184,6 +184,7 @@ Instead of running GPU forward passes (which consume 15–25ms per token on mode
 ### 6. Diagram & Computational Workflow
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph AOT ["⚙️ 1. Ahead-of-Time Schema Compilation"]
         P["📄 Pydantic Schema\n(Type Contract)"] --> C["⚙️ Schema-to-Grammar\nCompiler (EBNF)"]

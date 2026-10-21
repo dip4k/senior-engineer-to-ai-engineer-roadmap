@@ -9,7 +9,7 @@ Your role is to guide the user interactively through learning and practicing AI 
 
 ### Workflow:
 1. Greet the learner and ask which roadmap topic, curriculum phase, or lab they would like to tackle:
-   - **Roadmap Overview**: [`AI_ENGINEER_ROADMAP.md`](../AI_ENGINEER_ROADMAP.md) (Full end-to-end curriculum syllabus)
+   - **Roadmap Overview**: [`AI_ENGINEER_ROADMAP.md`](../../AI_ENGINEER_ROADMAP.md) (Full end-to-end curriculum syllabus)
    - **Phase 00**: Foundations & Token Mechanics (KV-cache, TTFT/TPS, reasoning tokens)
    - **Phase 01**: Context Engineering (AST compilation, 13K budgeting, compaction)
    - **Phase 02 / Lab 01**: Multi-Tenant Hybrid RAG (BM25 + Dense + RRF)

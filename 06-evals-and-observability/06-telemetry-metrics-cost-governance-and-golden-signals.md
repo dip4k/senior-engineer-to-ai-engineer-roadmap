@@ -54,6 +54,7 @@ Measuring only total end-to-end duration obscures whether a slowdown stems from 
 Senior systems architects monitor generative AI platforms across **Six Golden Signals**:
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     Root["📊 THE SIX GOLDEN SIGNALS OF GENAI"]
     
@@ -135,7 +136,7 @@ flowchart TD
   Fully Burdened Cost Formula:
   Cost = Sum(Input_Tokens * Price_In) + Sum(Output_Tokens * Price_Out) + Tool_Compute_Cost
   ```
-* **Unit Economics**: Allows engineering to establish financial unit economics: *"An automated customer support resolution costs \$0.038, whereas a manual human agent costs \$4.50."*
+* **Unit Economics**: Allows engineering to establish financial unit economics: *"An automated customer support resolution costs $0.038, whereas a manual human agent costs $4.50."*
 
 ---
 

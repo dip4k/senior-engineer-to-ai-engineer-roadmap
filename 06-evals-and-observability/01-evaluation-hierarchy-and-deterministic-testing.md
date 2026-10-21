@@ -45,8 +45,8 @@ The naive approach sends every candidate output directly to an expensive model e
 
 This strategy collapses under engineering realities:
 * **Prohibitive Latency**: Querying a frontier model (such as Claude 3.7 Sonnet as of 2025-02 or GPT-4o as of 2024-08) takes 1,000ms to 3,000ms per test. Running 500 regression tests takes over 20 minutes if executed synchronously.
-* **High Financial Cost**: Evaluating 500 tests with long context prompts costs \$5.00 to \$15.00 per pull request. Teams quickly disable the test suite to save money.
-* **Wasted Diagnostic Compute**: Spending \$0.02 and 2 seconds of GPU compute to discover that a model output malformed JSON is an architectural flaw. If candidate text violates schema syntax or exceeds latency budgets, it should fail in sub-millisecond time on CPU.
+* **High Financial Cost**: Evaluating 500 tests with long context prompts costs $5.00 to $15.00 per pull request. Teams quickly disable the test suite to save money.
+* **Wasted Diagnostic Compute**: Spending $0.02 and 2 seconds of GPU compute to discover that a model output malformed JSON is an architectural flaw. If candidate text violates schema syntax or exceeds latency budgets, it should fail in sub-millisecond time on CPU.
 
 ---
 
@@ -55,6 +55,7 @@ This strategy collapses under engineering realities:
 Think of evaluation as an **inverted filtering funnel** or a **multi-stage compiler pipeline**:
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     Raw["📄 Raw Model Generation Output"] --> L1["⚡ Level 1: Deterministic Code Gate<br/>• Pydantic v2 Schemas<br/>• Regex Bounds<br/>• Latency and Token Ceilings<br/>• Code/SQL AST Parse"]
     
@@ -378,7 +379,7 @@ sequenceDiagram
 
 ### Anti-Pattern 2: The LLM Judge for Syntax Errors Trap
 * **The Pathology**: Asking an LLM judge: *"Is this valid JSON matching the Customer schema?"*
-* **The Consequence**: Incurring 2 seconds of latency and \$0.02 of API spend to accomplish what `model_validate_json()` does in 0.05 milliseconds for \$0.00.
+* **The Consequence**: Incurring 2 seconds of latency and $0.02 of API spend to accomplish what `model_validate_json()` does in 0.05 milliseconds for $0.00.
 * **The Remedy**: Never use an LLM judge to verify things that a compiler, regex, or schema validator can assert deterministically.
 
 ---
@@ -400,8 +401,8 @@ When establishing Level 1 gates in your CI/CD pipelines, track the following ope
 
 | Evaluation Mechanism | Marginal Cost | Latency | Scalability | Context Nuance | Best Used For |
 |---|---|---|---|---|---|
-| **Level 1: Deterministic Code** | **\$0.00 (CPU)** | **< 1 ms** | **Infinite (10k+/s)** | Low (Syntax/Schema) | **Pre-commit hooks, CI/CD PR status gates, schema compliance** |
-| **Level 2: LLM-as-a-Judge** | ~\$0.005–\$0.03 | 1,000–3,000 ms | Bounded by Rate Limits | High (Reasoning/Tone) | Semantic accuracy, groundedness, reference scoring |
+| **Level 1: Deterministic Code** | **$0.00 (CPU)** | **< 1 ms** | **Infinite (10k+/s)** | Low (Syntax/Schema) | **Pre-commit hooks, CI/CD PR status gates, schema compliance** |
+| **Level 2: LLM-as-a-Judge** | ~$0.005–$0.03 | 1,000–3,000 ms | Bounded by Rate Limits | High (Reasoning/Tone) | Semantic accuracy, groundedness, reference scoring |
 | **Level 3: Online Telemetry** | Telemetry ingestion | Real-time stream | High | Highest (Real Users) | Production drift detection, anomaly mining |
 
 ---
@@ -429,10 +430,10 @@ Explain why this proposal is an architectural anti-pattern, and what Level 1 det
 <summary>Suggested Solution</summary>
 
 **Why an LLM Judge is an architectural anti-pattern here:**  
-Using an LLM judge to verify code syntax incurs 1,000ms–3,000ms of latency. It costs \$0.01–\$0.03 per test and remains non-deterministic. The judge can hallucinate that invalid SQL is valid, or reject valid dialect syntax. Running 500 tests in a pull request costs \$5.00–\$15.00 and takes over 15 minutes.
+Using an LLM judge to verify code syntax incurs 1,000ms–3,000ms of latency. It costs $0.01–$0.03 per test and remains non-deterministic. The judge can hallucinate that invalid SQL is valid, or reject valid dialect syntax. Running 500 tests in a pull request costs $5.00–$15.00 and takes over 15 minutes.
 
 **What to use instead:**  
-Use a Level 1 deterministic Abstract Syntax Tree (AST) parser (such as `sqlglot` or PostgreSQL's `pg_parse_query`). An AST parser parses the query on local CPU in under 0.5 milliseconds for \$0.00 with 100% mathematical precision. If the SQL query contains a syntax error (e.g., `SELEC` instead of `SELECT`), the AST parser raises an immediate syntax error and halts the test gate before any expensive model judge is invoked.
+Use a Level 1 deterministic Abstract Syntax Tree (AST) parser (such as `sqlglot` or PostgreSQL's `pg_parse_query`). An AST parser parses the query on local CPU in under 0.5 milliseconds for $0.00 with 100% mathematical precision. If the SQL query contains a syntax error (e.g., `SELEC` instead of `SELECT`), the AST parser raises an immediate syntax error and halts the test gate before any expensive model judge is invoked.
 
 </details>
 

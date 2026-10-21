@@ -23,17 +23,18 @@ To address these vulnerabilities, enterprise architectures combine three decoupl
 ## 2. End-to-End System Architecture
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     Agent["🤖 1. Agent Tool Call Intent (JSON-RPC)"]
     Policy["📜 2. ABAC Policy Engine (Role & Dollar Limit)"]
-    Gate{"⚖️ 3. Risk & Value Gate (Amount > \$100?)"}
+    Gate{"⚖️ 3. Risk & Value Gate (Amount > $100?)"}
     HITL["👤 4. Human Sign-Off (Step-Up Approval)"]
     MCP["🛠️ 5. MCP Server (Streamable HTTP/SSE or stdio)"]
     Sandbox["📦 6. gVisor Micro-Sandbox (Zero-Trust Kernel)"]
 
     Agent --> Policy
     Policy --> Gate
-    Gate -- "Permitted (<= \$100)" --> MCP
+    Gate -- "Permitted (<= $100)" --> MCP
     Gate -- "Requires Approval" --> HITL
     HITL -- "Approved" --> MCP
     Gate -- "Destructive / Prohibited" --> Deny["🛑 Execution Denied"]
@@ -48,7 +49,7 @@ flowchart TD
 #### Diagram Walkthrough:
 1. **Agent Tool Call Intent**: The model emits a structured JSON-RPC `tools/call` intent specifying the tool name and typed arguments.
 2. **ABAC Policy Engine**: Evaluates caller identity, tenant roles, and financial thresholds before granting tool execution permissions.
-3. **Risk & Value Gate**: Permits low-risk actions (<= \$100.00) automatically, halts high-value operations (> \$100.00) for human review, and blocks destructive calls unconditionally.
+3. **Risk & Value Gate**: Permits low-risk actions (<= $100.00) automatically, halts high-value operations (> $100.00) for human review, and blocks destructive calls unconditionally.
 4. **Human Sign-Off**: Suspends execution and alerts human supervisors via Teams/Slack to approve or reject the sensitive transaction.
 5. **Model Context Protocol Server**: Routes permitted calls across standardized Linux Foundation MCP transports (`stdio` for local tools, Streamable HTTP/SSE for remote services).
 6. **gVisor Micro-Sandbox**: Confines dynamic code execution inside an ephemeral container (`runsc`) that intercepts kernel syscalls, blocking host secret access and lateral network pivoting.

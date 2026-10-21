@@ -4,7 +4,7 @@
 
 > **Enterprise Retrieval Pipeline**: Dense HNSW Vector Search + Sparse BM25 Inverted Index + Reciprocal Rank Fusion (RRF `k=60`) + Tenant-Level Pre-Filtering  
 > 
-> [🔙 Back to Phase 02: Retrieval & Knowledge Systems](../phase-02/) • [🧪 All Practice Labs](README.md) • [⚒️ AgentForge Retrieval Core](../agent-forge/agent_forge/retrieval/) • [📓 Interactive Colab Visualizer](../notebooks/02_hybrid_rag_and_rrf_visualizer.ipynb)
+> [🔙 Back to Phase 02: Retrieval & Knowledge Systems](../02-rag-and-knowledge-systems/) • [🧪 All Practice Labs](README.md) • [⚒️ AgentForge Retrieval Core](../agent-forge/agent_forge/retrieval/) • [📓 Interactive Colab Visualizer](../notebooks/02_hybrid_rag_and_rrf_visualizer.ipynb)
 
 ---
 
@@ -17,6 +17,7 @@ In production enterprise knowledge platforms, relying solely on dense semantic v
 This lab implements a production-grade **Multi-Tenant Hybrid RAG Engine** that fuses sparse keyword search (BM25) with dense vector search (cosine similarity) using the **Reciprocal Rank Fusion (RRF)** algorithm (`k=60`), protected by **strict pre-filtering tenant isolation**.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     classDef default fill:none,stroke:#4a5568,stroke-width:2px;
     classDef highlight fill:none,stroke:#3182ce,stroke-width:2px;

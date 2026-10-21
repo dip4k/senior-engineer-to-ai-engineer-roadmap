@@ -9,6 +9,7 @@
 ### Architectural Overview
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     Step1["📦 1. Ingest Golden Benchmark Dataset<br/>(50 diverse multi-turn test cases across 4 quadrants)"]
     Step2["⚙️ 2. Parallel Batch Execution<br/>(Candidate prompt, model snapshot & tool configuration)"]

@@ -69,6 +69,7 @@ A production guardrail architecture divides security into two execution checkpoi
 ### Stage 1: Pre-Inference Hardening (<30ms Budget)
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart LR
     Ingress["👤 Ingress Request<br/>User Chat or Webhook"] --> Quota{"📏 Quota Check<br/>Length < 8,000"}
     Quota --> PII["🔒 PII Vault<br/>Mask SSN & Email"]
@@ -96,6 +97,7 @@ flowchart LR
 ### Stage 2: Post-Inference Hardening (<150ms Budget)
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart LR
     ModelOut["🧠 Model Completion<br/>Raw Generated Text"] --> CanaryScan{"🛡️ Canary Scan<br/>Honeytoken Leaked?"}
     CanaryScan -->|No Leak| OutputPII["🔍 Output PII Scan<br/>Redact Secrets"]

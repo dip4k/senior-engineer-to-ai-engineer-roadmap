@@ -37,7 +37,7 @@ The existing monolithic README contains exceptional engineering depth that must 
 - **Transport Architecture**: Update legacy focus on dual-connection HTTP+SSE to reflect **Streamable HTTP (single POST endpoint)** and explain when `stdio` vs Streamable HTTP is optimal.
 - **Server State & Scaling**: Update stateful session descriptions to document the **Stateless MCP Core (Specification v2026-07-28)**, header-based routing (`Mcp-Protocol-Version`, `Mcp-Method`, `Mcp-Name`), and `_meta` context envelopes.
 - **Human-in-the-Loop (HITL)**: Upgrade the ad-hoc token validation pattern to incorporate the official **Elicitation primitive** (`elicitation/form` and `elicitation/url`), showing how cryptographic HMAC tokens integrate with standardized protocol dialogs.
-- **Mathematical & Syntax Hygiene**: Replace raw LaTeX syntax `$\le \$10,000$` with clean Unicode `≤ $10,000` and properly escape all currency symbols (`\$`).
+- **Mathematical & Syntax Hygiene**: Replace raw LaTeX syntax with clean Unicode `≤ $10,000` and use standard currency symbols (`$`).
 - **Diagrams**: Supplement all 4 Mermaid diagrams with comprehensive step-by-step prose walkthroughs explaining state machines and failure transitions.
 
 ### Category 3: ADD / NEW (Frontier Enhancements from Research)

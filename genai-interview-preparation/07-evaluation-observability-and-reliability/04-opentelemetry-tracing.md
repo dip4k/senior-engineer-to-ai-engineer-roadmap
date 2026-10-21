@@ -187,6 +187,7 @@ Where:
 ### 6. Diagram: Enterprise Agentic RAG Trace Waterfall
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph TraceTree ["⚙️ Distributed Trace: agent_turn_9a4f (Total: 2,450ms)"]
         direction TB
@@ -515,7 +516,7 @@ Capturing 100% of traces in an enterprise processing 10,000 requests per second 
 
 #### Question 4 (Financial Attribution): *"How do you construct a real-time dollar cost attribution engine using OpenTelemetry GenAI spans across multiple foundation model providers with tiered pricing models?"*
 - **Interviewer's Focus:** FinOps, token economics, and telemetry-driven cost accounting.
-- **Model Answer:** *"Foundation model providers bill on asymmetric rates per 1,000 or 1,000,000 tokens (e.g., GPT-4o at \$2.50/M input tokens and \$10.00/M output tokens; Claude 3.5 Sonnet at \$3.00/M input and \$15.00/M output; prompt caching read tokens at \$0.30/M).
+- **Model Answer:** *"Foundation model providers bill on asymmetric rates per 1,000 or 1,000,000 tokens (e.g., GPT-4o at $2.50/M input tokens and $10.00/M output tokens; Claude 3.5 Sonnet at $3.00/M input and $15.00/M output; prompt caching read tokens at $0.30/M).
   We build a real-time FinOps pipeline by feeding the OpenTelemetry span stream into an event streaming processor (Kafka + Flink, or ClickHouse materialized views):
   1. The processor extracts `tenant.id`, `gen_ai.request.model`, `gen_ai.usage.input_tokens`, `gen_ai.usage.output_tokens`, and cache attributes (`gen_ai.usage.cache_read_input_tokens`).
   2. It joins these attributes with a dynamic model rate card table maintained in Redis.

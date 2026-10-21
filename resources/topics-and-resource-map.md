@@ -317,6 +317,7 @@ We categorize all topics into four practical tiers:
 If you have limited time and need to maximize your architectural ROI, study these materials in sequence:
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     Step1["⚙️ 1. Building Effective Agents (Anthropic)<br>Master workflows vs autonomous loops"] --> Step2
     Step2["🛠️ 2. MCP Specification (JSON-RPC 2.0)<br>Understand open tool and resource standards"] --> Step3

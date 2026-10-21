@@ -197,6 +197,7 @@ Notice how the prompt tokens grow monotonically as history accumulates, but the 
 ### 6. Architectural Workflow Diagram
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     Start(["🚀 User Request Ingestion"]) --> PreCheck{"🛡️ Pre-Turn Check<br/>Turn < Max?<br/>Cost < Cap?<br/>Time < Deadline?"}
     

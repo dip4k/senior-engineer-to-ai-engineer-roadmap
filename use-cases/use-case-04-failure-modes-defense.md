@@ -28,6 +28,7 @@ To mitigate these risks, enterprise architectures deploy the **Dual-LLM Privileg
 ## 2. End-to-End System Architecture
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     Ingress["📥 1. Untrusted Document (Canary Token Tagged)"]
     Reader["🔍 2. Unprivileged Reader LLM (Zero Tools)"]

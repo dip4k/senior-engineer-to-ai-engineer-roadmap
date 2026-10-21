@@ -27,6 +27,7 @@ Phase 07 is organized into two complementary systems engineering tracks:
 ### Track A: Gateway, Wire Protocols & Economic Optimization
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     L00["Lesson 00: Serving Fundamentals<br/>Prefill vs. Decode Physics & VRAM Math<br/><i>Tier: 🟢 Core</i>"]
     L01["Lesson 01: Resilient AI Gateways<br/>Circuit Breakers & Token-Bucket Rate Limiting<br/><i>Tier: 🟢 Core</i>"]
@@ -54,6 +55,7 @@ flowchart TD
 ### Track B: High-Throughput Engines, Hardware Mechanics & Edge Deployment
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     L04["Lesson 04: Continuous Batching & RadixAttention<br/>PagedAttention VRAM & Trie Prefix Caching<br/><i>Tier: ⚫ Deep Dive</i>"]
     L05["Lesson 05: Speculative Decoding & Quantization<br/>Draft Verification Math & FP8 Tensor Cores<br/><i>Tier: ⚫ Deep Dive</i>"]
@@ -142,7 +144,7 @@ Test your serving engine internals, latency waterfalls, and platform capacity ma
 - **Model Economics & TCO Break-Even**: [Domain 06: Enterprise Model Selection Decision Framework & TCO Curves](../genai-interview-preparation/06-model-adaptation-and-optimization/06-model-selection.md)
 - **Live Coding Challenge**: [Thread-Safe Token-Bucket Limiter with Streaming Settlement](../interview/ai-platform-engineer-handbook.md#challenge-1-thread-safe-token-bucket-limiter-with-streaming-settlement)
 - **Live Interview Simulation**: [Round 3 Mock Interview: Production Optimization](../genai-interview-preparation/12-interview-practice-and-case-studies/03-round-3-production-optimization.md)
-- **Production Reference Code**: Inspect the token bucket limiter and model router in [`agent-forge/gateway/`](../agent-forge/gateway/).
+- **Production Reference Code**: Inspect the token bucket limiter and model router in [`agent-forge/gateway/`](../agent-forge/agent_forge/gateway/).
 
 ---
 

@@ -9,6 +9,7 @@ All topics are unified into **twelve comprehensive interview domains**. There ar
 ## 🏛️ Unified Interview Cognitive Progression
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph Layer1 ["🔍 Domain 01 & 02: Foundations & Knowledge Retrieval"]
         direction TB

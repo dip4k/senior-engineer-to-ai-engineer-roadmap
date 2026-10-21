@@ -4,7 +4,7 @@
 
 > **Zero-Trust AI Perimeter Defense**: Untrusted Ingestion DMZ + Privilege Separation + Data/Instruction Demarcation + Policy Denial Gates  
 > 
-> [🔙 Back to Phase 05: AI Security & Guardrails](../phase-05/) • [🧪 All Practice Labs](README.md) • [⚒️ AgentForge Policy Engine](../agent-forge/agent_forge/mcp/) • [🛡️ Interactive Policy & Guardrail Inspector](../notebooks/03_mcp_client_and_tool_inspector.ipynb)
+> [🔙 Back to Phase 05: AI Security & Guardrails](../05-ai-security-and-guardrails/) • [🧪 All Practice Labs](README.md) • [⚒️ AgentForge Policy Engine](../agent-forge/agent_forge/mcp/) • [🛡️ Interactive Policy & Guardrail Inspector](../notebooks/03_mcp_client_and_tool_inspector.ipynb)
 
 ---
 
@@ -18,6 +18,7 @@ In enterprise generative AI applications that ingest external data—such as cus
 This lab delivers an enterprise-grade **Dual-LLM Privilege Quarantine Architecture**. It enforces strict privilege separation between an **Unprivileged Ingestion LLM (Quarantine DMZ)**—which parses external inputs into typed JSON schemas with zero tool access—and a **Privileged Execution Agent**, guarded by a zero-trust `PolicyEngine` that blocks unauthorized administrative operations.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     classDef default fill:none,stroke:#4a5568,stroke-width:2px;
     classDef highlight fill:none,stroke:#3182ce,stroke-width:2px;

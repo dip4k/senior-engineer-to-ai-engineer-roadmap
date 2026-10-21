@@ -3,7 +3,7 @@
 - **System Scope:** Automated Banking Transaction Dispute & Fraud Intake Triage
 - **Throughput:** 250,000 Inquiries / Day (~50 QPS Peak)
 - **Target SLA:** Sub-50ms Classification Latency
-- **Cost Envelope:** < \$2,500 / Month Total Infrastructure Budget
+- **Cost Envelope:** < $2,500 / Month Total Infrastructure Budget
 - **Primary Operational Goal:** Maximize straight-through auto-processing on standard disputes while guaranteeing zero missed high-liability fraud rings through calibrated human abstention.
 
 ---
@@ -17,8 +17,8 @@ A Tier-1 commercial retail bank processes 250,000 card transaction disputes, cha
   - `CLASS_2: SUSPECTED_FRAUD_OR_TAKEOVER` (1.0% - 2,500 claims/day): Stolen credentials, unauthorized wire, organized fraud syndicate signature.
 
 ### The Business Mandate:
-- **Financial Risk:** An undetected fraud dispute (False Negative on Class 2) costs the bank an average of **\$15,000 in unrecoverable liability**.
-- **Operational Cost:** A manual review by a human fraud investigator costs **\$75 per case**.
+- **Financial Risk:** An undetected fraud dispute (False Negative on Class 2) costs the bank an average of **$15,000 in unrecoverable liability**.
+- **Operational Cost:** A manual review by a human fraud investigator costs **$75 per case**.
 - **Constraint:** Human review capacity is capped at **25,000 cases/day**. The model must automate at least 85% of traffic while keeping error rates on automated claims below 0.2%.
 
 ---
@@ -48,6 +48,7 @@ A Tier-1 commercial retail bank processes 250,000 card transaction disputes, cha
 ## 3. End-to-End Classification System Architecture
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     In["📄 Incoming Dispute Text\n(Web Form, Mobile App, Email)"] --> Pre["🧹 Feature Extraction & PII Scrubbing\n(Regex + Named Entity Recognition)"]
     Pre --> Model["⚙️ Fine-Tuned DeBERTa-v3-Large\n(Exported to TensorRT / ONNX Runtime)"]
@@ -87,8 +88,8 @@ Raw Softmax outputs exhibited an **Expected Calibration Error (ECE) of 0.14** (s
 
 ### 3. Asymmetric Decision Thresholding
 Given:
-- `C_FN(Fraud) = \$15,000` (Unrecovered loss)
-- `C_FP(Fraud) = \$75` (Adjuster review cost)
+- `C_FN(Fraud) = $15,000` (Unrecovered loss)
+- `C_FP(Fraud) = $75` (Adjuster review cost)
 - Optimal theoretical threshold:
   `tau = (75 / 75 + 15,000) ~= 0.005`
 - In practice, to bound human queue volume within our 25,000 cases/day capacity, we set the operational **Fraud Escalation Threshold at `P(Fraud) >= 0.12`**. Any claim with `>= 12%` calibrated fraud likelihood is flagged for investigation.
@@ -114,6 +115,7 @@ PRODUCTION AUDIT SCORECARD (AFTER 90 DAYS IN PRODUCTION):
 ## 6. Continuous Observability & Drift Monitoring
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart LR
     Traffic["🌐 Live Production Stream"] --> Shadow["🔍 Shadow Telemetry Collector"]
     

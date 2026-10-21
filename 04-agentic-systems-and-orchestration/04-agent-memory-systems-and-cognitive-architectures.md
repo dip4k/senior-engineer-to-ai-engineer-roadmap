@@ -19,6 +19,7 @@ Large language models are completely stateless. When you make an API call, the m
 When teams first try to give an agent "memory," they usually swing between two extremes:
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph Extremes["⚠️ Ungoverned Anti-Patterns"]
         EA["💥 Context Firehose<br/>60k tokens, high cost, lost-in-middle"]
@@ -63,6 +64,7 @@ Enterprise systems organize agent memory into four clear tiers:
 > **Where this analogy breaks**: In human memory, biological consolidation happens automatically during sleep without software intervention. In an AI agent, memory consolidation requires active, scheduled software jobs (summarizers, vector indexing, graph extraction) that incur token costs and API latency.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     WM["🧠 1. WORKING MEMORY<br>• Active prompt context window<br>• Immediate scratchpad thoughts"]
     
@@ -126,6 +128,7 @@ Where:
 * **Exponential Multiplier**: A multiplier that smoothly decreases toward zero as time passes.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart LR
     Q(["👤 User Query:<br>'Deploy Database'"]) --> Sim["🔍 Semantic Similarity<br>(Score: 0.92)"]
     Time["⏱️ Age: 30 Days<br>(720 Hours)"] --> Decay["📉 Recency Multiplier<br>exp(-0.005 * 720) = 0.027"]
@@ -165,6 +168,7 @@ flowchart LR
 In production architectures, memory management is decoupled from the agent runtime into a dedicated **Memory-as-a-Service** layer:
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     User(["👤 User Application"]) --> Agent["💻 Agent Worker Node<br/>Stateless Execution"]
     
@@ -213,6 +217,7 @@ If an agent embeds a customer's personal data into a vector database, removing t
 ### The Solution: The Crypto-Shredding Pattern
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart LR
     UserData["📄 Personal Data"] --> KMS["🔑 Cloud KMS<br>(Dedicated Key K_101)"]
     KMS --> Enc["🔒 AES-256-GCM Encrypted<br>(Stored alongside embedding)"]

@@ -44,6 +44,7 @@
 Every autoregressive generation step follows a strict mathematical pipeline:
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart LR
     L["📊 1. Raw Logits\nz in R^V (~128k dims)"] --> T["⚙️ 2. Temperature\nz_i / T"]
     T --> SM["⚙️ 3. Softmax\nP(w_i) in #91;0, 1#93;"]

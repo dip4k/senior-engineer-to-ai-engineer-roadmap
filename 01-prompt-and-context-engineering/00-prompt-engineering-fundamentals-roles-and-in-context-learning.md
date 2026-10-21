@@ -81,6 +81,7 @@ When the `Judge` instructs the courtroom: *"Do not discuss this case outside thi
 ### Diagram 1: How ChatML Turns Structured Messages into Raw Tokens
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     JSON["📋 Client Message Array<br>#91;System, User#93;"] --> Tok["🔤 Tokenizer Injects<br>Special Control Tokens"]
     Tok --> Wire["🌊 ChatML Token Stream<br>&lt;|im_start|&gt;system...&lt;|im_end|&gt;"]
@@ -110,6 +111,7 @@ flowchart TD
 ### Diagram 2: In-Context Learning (Zero-Shot vs Few-Shot)
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart LR
     Zero["📝 Zero-Shot Prompt<br>(Rules Only)"] --> V1["⚠️ High Variance<br>(Plausible but unpredictable)"]
     Few["🎯 Few-Shot Prompt<br>(Rules + 2 Examples)"] --> V2["✅ Tight Distribution<br>(Predictable conditioned output)"]

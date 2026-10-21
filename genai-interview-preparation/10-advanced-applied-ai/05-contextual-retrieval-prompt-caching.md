@@ -9,6 +9,7 @@ In senior technical interviews for Artificial Intelligence and Platform Engineer
 3. **The Multimodal Extraction Bottleneck:** Traditional OCR pipelines discard visual layouts, table borders, charts, and infographics, whereas late-interaction Vision-Language architectures (such as ColPali) index raw visual patches directly.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph Legacy ["⚙️ Traditional Naive Ingestion (Brittle & Layout-Blind)"]
         direction LR
@@ -108,6 +109,7 @@ Empirical testing on enterprise datasets demonstrates:
 Caching in AI systems occurs at two completely different architectural tiers:
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     UserQuery["👤 Incoming User Query"] --> GatewayTier["📡 Tier 1: Application Gateway Perimeter"]
     
@@ -171,6 +173,7 @@ Enterprise knowledge lives in PDF reports, investor presentations, medical chart
 - **Font & Hierarchy Oblivion:** Headers, bold callouts, and tiny footnote disclaimers are treated with equal weight.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph OCR_Pipe ["🚀 Traditional OCR Extraction Pipeline"]
         direction LR

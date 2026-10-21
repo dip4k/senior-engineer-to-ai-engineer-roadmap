@@ -222,6 +222,7 @@ Full Jitter minimizes queue contention and client collision by reducing the expe
 ### 6. Architectural Workflow Diagram
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph ForwardPhase["⚙️ Forward Saga Execution"]
         S0["⚙️ Start Saga (wf_deploy_7721)"] --> W1["⚙️ Step 1: Reserve Cloud Quota"]

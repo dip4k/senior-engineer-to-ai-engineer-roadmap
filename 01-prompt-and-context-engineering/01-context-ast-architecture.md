@@ -106,6 +106,7 @@ By adopting this mental model, prompt construction shifts from speculative promp
 A production Context AST is organized into three distinct operational layers based on **mutability** and **cache lifecycle**:
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph AST["🌳 3-LAYER CONTEXT AST ARCHITECTURE"]
         L1["🔒 Layer 1: Static Prefix<br>(Developer Invariants & Golden Few-Shot)"]
@@ -140,6 +141,7 @@ flowchart TD
 Modern LLM wire protocols (OpenAI, Anthropic, Google Gemini, Ollama) partition input into discrete message roles. Using roles correctly establishes privilege boundaries within the model:
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     Dev["🛡️ Developer / System Role<br>(Highest Execution Privilege)"] --> User["👤 User Role<br>(Untrusted Input Space)"]
     Dev --> Assistant["🤖 Assistant Role<br>(Model Reasoning & Output)"]

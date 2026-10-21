@@ -53,7 +53,7 @@
 > ┌────────────────────────────────────────────────────────┴──────────────────────┐
 > │ TIERED INGESTION TRIAGE:                                                      │
 > │ 1. Triage Classifier: Checks for digital fonts and canvas layout tags.       │
-> │    ├─ Native Digital (70%): Fast coordinate parser (PyMuPDF) -> \$0.001/page.  │
+> │    ├─ Native Digital (70%): Fast coordinate parser (PyMuPDF) -> $0.001/page.  │
 > │    └─ Scans / Tables (30%): LayoutLMv3 / Surya -> Bounding boxes & HTML tables│
 > └────────────────────────────────────────────────────────┬──────────────────────┘
 >                                                          │
@@ -96,6 +96,7 @@
 > **The Solution: Parallel Hybrid Search Architecture**:
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart LR
     Query["👤 User Query + JWT"] --> PreFilter["🔍 Hard Metadata Pre-Filter<br/>(Tenant_ID + ACL + Active_Version)"]
     PreFilter --> Dense["📐 Dense Vector Search<br/>(HNSW Cluster, efSearch=64)"]
@@ -126,7 +127,7 @@ flowchart LR
 >    - The API Gateway extracts `tenant_id` and `user_roles` from the OAuth2 JWT.
 >    - Checks the **Secure Semantic Cache** in Redis VSS using our compound key:
 >      `Cache_Key = Hash(Tenant_ID + Role_Group + Active_Corpus_Hash) : Vector(Query)`
->    - If cosine similarity `>= 0.97`, return cached answer immediately (15ms latency, \$0 token cost).
+>    - If cosine similarity `>= 0.97`, return cached answer immediately (15ms latency, $0 token cost).
 > 2. **Parallel Hybrid Retrieval (~35ms):**
 >    - Cache miss `->` asynchronous fan-out to HNSW and BM25 with hard pre-filtering.
 > 3. **GPU-Batched Cross-Encoder Reranking (~40ms):**

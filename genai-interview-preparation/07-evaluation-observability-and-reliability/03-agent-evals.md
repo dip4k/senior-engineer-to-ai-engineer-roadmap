@@ -71,7 +71,7 @@ Trajectory T = [ (s_0, a_0, o_0), (s_1, a_1, o_1), ..., (s_N, a_N, o_N) ]
 
 #### Why It Exists: The Two Fatal Flaws of Outcome-Only Evaluation
 In traditional machine learning, evaluating the final prediction (Accuracy, F1, BLEU) is sufficient because inference is a single forward pass. In autonomous agents, evaluating only the final outcome produces two catastrophic errors:
-1. **The Lucky Path Fallacy (False Positives):** An agent tasked with cancelling an order attempts 12 invalid SQL injections, calls a broken email tool twice, crashes, recovers, and finally calls `cancel_order`. An outcome-only evaluator marks this as a 100% SUCCESS. In production, this agent costs \$4.50 per query, exhibits dangerous erratic behavior, and risks database corruption.
+1. **The Lucky Path Fallacy (False Positives):** An agent tasked with cancelling an order attempts 12 invalid SQL injections, calls a broken email tool twice, crashes, recovers, and finally calls `cancel_order`. An outcome-only evaluator marks this as a 100% SUCCESS. In production, this agent costs $4.50 per query, exhibits dangerous erratic behavior, and risks database corruption.
 2. **The Unfair Failure Fallacy (False Negatives):** An agent executes 4 flawless reasoning steps, generates perfectly formatted parameters, and dispatches an API request to a shipping partner. The shipping partner returns an HTTP 504 Gateway Timeout due to third-party network congestion. An outcome-only evaluator marks the agent as a FAILURE, masking that the model's reasoning was 100% correct.
 
 #### Terminology Onboarding for Backend Engineers
@@ -188,6 +188,7 @@ CPRT = Total_Tokens_Consumed · Price_Per_Token
 ### 6. Diagram or Workflow
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     classDef init fill:#e1f5fe,stroke:#0288d1,stroke-width:2px,color:#01579b;
     classDef loop fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px,color:#4a148c;
@@ -285,7 +286,7 @@ TRAJECTORY 1 SCORECARD:
 - Dead-End Steps      : 4 (Step 1 was token waste; Step 2 was schema fail; Steps 3 & 4 were nonexistent tool loop)
 - Dead-End Rate (DER) : 4 / 7 = 57.1%
 - Path Efficiency (PER): 3 / 7 = 0.428
-- Token Cost          : 18,200 tokens (\$0.18)
+- Token Cost          : 18,200 tokens ($0.18)
 VERDICT               : REJECTED BY PR GATE (High Dead-End Rate, Severe Token Inefficiency).
 ```
 
@@ -316,7 +317,7 @@ TRAJECTORY 2 SCORECARD:
 - Dead-End Steps      : 0
 - Dead-End Rate (DER) : 0 / 3 = 0.0%
 - Path Efficiency (PER): 3 / 3 = 1.00 (Optimal Path)
-- Token Cost          : 1,850 tokens (\$0.018 - 10x cheaper!)
+- Token Cost          : 1,850 tokens ($0.018 - 10x cheaper!)
 VERDICT               : CERTIFIED FOR PRODUCTION.
 ```
 
@@ -430,7 +431,7 @@ Autonomous agents that interact with external financial, messaging, or database 
 - **Argument Schema Validity (V_arg):** Must strictly equal **100%**. Zero schema parsing errors permitted.
 - **Dead-End Rate (R_dead):** Must remain **≤ 10%**. Any run exceeding 25% dead-end steps is flagged as thrashing.
 - **Path Efficiency Ratio (PER):** Must exceed **≥ 0.70** relative to golden baseline paths.
-- **Cost Per Resolved Task (CPRT):** Must remain **≤ \$0.15** per task at p90.
+- **Cost Per Resolved Task (CPRT):** Must remain **≤ $0.15** per task at p90.
 
 ---
 
@@ -483,8 +484,8 @@ Autonomous agents that interact with external financial, messaging, or database 
 - **Candidate Delivery:**
   > "This is a fundamental **cost-latency-accuracy Pareto trade-off**. We do not pick a static arbitrary cap; we evaluate the business unit economics:
   > 1. *Task Criticality & Value:*
-  >    - If the agent is processing automated Tier-1 customer password resets, a 14-step trajectory costs \$0.20 and takes 30 seconds. Users will abandon the chat. We enforce a 4-step cap: 85% succeed in 4 seconds for \$0.03, and the remaining 15% escalate to human agents immediately.
-  >    - If the agent is resolving insurance fraud claims saving \$10,000, spending \$0.50 and 60 seconds on a 14-step trajectory for a 92% resolution rate is overwhelmingly positive ROI.
+  >    - If the agent is processing automated Tier-1 customer password resets, a 14-step trajectory costs $0.20 and takes 30 seconds. Users will abandon the chat. We enforce a 4-step cap: 85% succeed in 4 seconds for $0.03, and the remaining 15% escalate to human agents immediately.
+  >    - If the agent is resolving insurance fraud claims saving $10,000, spending $0.50 and 60 seconds on a 14-step trajectory for a 92% resolution rate is overwhelmingly positive ROI.
   > 2. *Dynamic Step Budgeting (Adaptive Routing):*
   >    We implement adaptive budgeting: the agent starts with a tight 4-step budget. If the task is classified as high-complexity or high-value, the runtime dynamically grants step extensions based on whether the agent is making verifiable progress."
 - **Scoring Rubric:**

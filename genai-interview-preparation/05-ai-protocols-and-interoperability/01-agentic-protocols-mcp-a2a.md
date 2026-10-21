@@ -36,6 +36,7 @@
 ### 1. The Tri-Protocol Architecture & Workflow
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph Layer1 ["👤 Layer 1: Agent-to-Human (AG-UI & Generative UI Stream)"]
         direction TB
@@ -182,7 +183,7 @@ Think of an enterprise artificial intelligence native application like a **Moder
   - The **Logistics Agent** monitors global shipping feeds and identifies 12 cargo containers carrying essential electronics that will miss assembly deadlines.
   - The Logistics Agent uses the Agent-to-Agent Protocol to contact the **Procurement Agent** and the **Manufacturing Scheduling Agent**.
   - The Procurement Agent queries alternative domestic component suppliers using the Model Context Protocol, finding replacement inventory at a 15% cost premium.
-  - The Manufacturing Scheduling Agent calculates the cost of plant idle time (\$50,000 per day) versus the premium freight fee (\$12,000).
+  - The Manufacturing Scheduling Agent calculates the cost of plant idle time ($50,000 per day) versus the premium freight fee ($12,000).
 - **Generative User Interface:** The system presents the plant manager with an interactive comparative decision matrix showing costs, delivery timelines, and risk assessments, allowing instantaneous operational redirection.
 
 ### 3. Automated Financial Regulatory Audit & Compliance

@@ -12,6 +12,7 @@ In technical hiring loops for Senior, Staff, and Lead Artificial Intelligence En
 6. **Repository-Scale Code Intelligence:** Ingesting large codebases for legacy modernization using **Tree-sitter Abstract Syntax Trees (ASTs)** and symbol dependency graphs rather than naive flat text dumps.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph OverviewStack["🔍 Enterprise AI Gateway, Streaming RAG & Evaluation Architecture"]
         direction TB
@@ -55,6 +56,7 @@ Because vector cosine distance measures semantic similarity, a question vector o
 #### The Three Core Pre-Retrieval Transformations:
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph Transformations["🔍 Pre-Retrieval Query Transformation Archetypes"]
         direction TB
@@ -107,6 +109,7 @@ Batch re-indexing an entire vector database nightly is unviable when enterprise 
 #### The Real-Time Event-Driven Architecture:
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph CDCPipeline["🔢 Real-Time Streaming Vector Sync via Change Data Capture (CDC)"]
         direction TB
@@ -141,6 +144,7 @@ Evaluating code synthesis (Python, TypeScript, SQL) using standard NLP metrics (
 - Two SQL queries can look completely different textually while producing identical database output tables. Conversely, a one-character typo in a SQL join clause destroys query results while scoring high on textual similarity.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph Sandbox["✅ Executable Sandbox Evaluation Pipeline (pass@k)"]
         direction TB

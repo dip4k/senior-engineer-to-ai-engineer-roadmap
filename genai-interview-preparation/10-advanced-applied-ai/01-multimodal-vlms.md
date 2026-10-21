@@ -74,7 +74,7 @@ Traditional document ingestion pipelines rely on a two-step cascaded architectur
 
 This cascaded approach suffers from the **Spatial Collapse Problem**:
 - **Loss of 2D Geometry:** When an OCR engine serializes a multi-column balance sheet into a 1D string, it frequently reads across columns instead of down columns, interweaving "Operating Expenses 2024" with "Cash Equivalents 2023".
-- **Semantic Typography Destruction:** In financial statements, semantic meaning is encoded visually: bold font designates root categories; indented rows designate child line items; italicized text marks GAAP qualifications; parentheses around `$ (45,210)` designate negative cash flow. OCR regularly strips formatting or drops parentheses, converting a \$45M deficit into a \$45M profit.
+- **Semantic Typography Destruction:** In financial statements, semantic meaning is encoded visually: bold font designates root categories; indented rows designate child line items; italicized text marks GAAP qualifications; parentheses around `$ (45,210)` designate negative cash flow. OCR regularly strips formatting or drops parentheses, converting a $45M deficit into a $45M profit.
 - **Error Propagation:** If OCR misreads a single blurred decimal point or adds a zero, the downstream LLM cannot recover because it never sees the raw visual evidence.
 
 Direct visual processing preserves raw pixel geometry, font weight, table borders, and hierarchical indentation directly in the self-attention mechanism across patch tokens.
@@ -158,6 +158,7 @@ Total Visual Tokens = (4 local tiles + 1 global overview) · 576 tokens/tile = 2
 ## 6. Diagram or Workflow
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     Doc["📄 Multi-Page Financial Statement\n(PDF / TIFF)"] --> Triage{"⚖️ Page Triage Engine\n(Hybrid Gate)"}
     
@@ -296,11 +297,11 @@ $ 6,400 $ 5,900 Long-term debt 22,400 24,100 TOTAL LIABILITIES 76,200 70,850"
 
 | Architecture / Technique | Precision on Complex Tables | End-to-End Latency (p95) | Cost per 100 Pages | Failure Signature | Operational Complexity |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Traditional OCR + Text LLM** (e.g., Tesseract + LLaMA-3) | 68% - 78% (frequent column drift) | 1.2s - 2.5s | \$0.04 - \$0.12 | Scrambled reading order, dropped parentheses | Moderate (requires heuristics & regex cleanups) |
-| **Layout-Aware OCR Engines** (e.g., AWS Textract / Azure Form Rec) | 85% - 91% (good tables, poor semantics) | 3.5s - 7.0s | \$1.50 - \$5.00 | Cell bounding box clipping, unhandled custom stamps | High (vendor lock-in, proprietary bounding schemas) |
-| **Pure End-to-End VLM** (Claude 3.5 Sonnet / GPT-4o) | 97% - 99.4% (near human parity) | 6.0s - 15.0s | \$15.00 - \$35.00 | Context exhaustion on large documents, rate limits | Low (single unified API, zero heuristic code) |
-| **Late-Interaction Visual RAG** (ColPali / BYQ-VLM) | 94% - 96% (retrieval only) | 150ms - 400ms | \$0.50 - \$1.20 | Cannot synthesize complex cross-page calculations | High (requires multi-vector MaxSim indexing & GPU storage) |
-| **Tiered Hybrid Architecture** (Text-Triage + Dynamic VLM) | 98.2% (balanced optimal) | 2.0s - 5.5s | \$3.50 - \$8.00 | Edge-case routing failures on ambiguous page layouts | High (orchestrator state machine, two execution paths) |
+| **Traditional OCR + Text LLM** (e.g., Tesseract + LLaMA-3) | 68% - 78% (frequent column drift) | 1.2s - 2.5s | $0.04 - $0.12 | Scrambled reading order, dropped parentheses | Moderate (requires heuristics & regex cleanups) |
+| **Layout-Aware OCR Engines** (e.g., AWS Textract / Azure Form Rec) | 85% - 91% (good tables, poor semantics) | 3.5s - 7.0s | $1.50 - $5.00 | Cell bounding box clipping, unhandled custom stamps | High (vendor lock-in, proprietary bounding schemas) |
+| **Pure End-to-End VLM** (Claude 3.5 Sonnet / GPT-4o) | 97% - 99.4% (near human parity) | 6.0s - 15.0s | $15.00 - $35.00 | Context exhaustion on large documents, rate limits | Low (single unified API, zero heuristic code) |
+| **Late-Interaction Visual RAG** (ColPali / BYQ-VLM) | 94% - 96% (retrieval only) | 150ms - 400ms | $0.50 - $1.20 | Cannot synthesize complex cross-page calculations | High (requires multi-vector MaxSim indexing & GPU storage) |
+| **Tiered Hybrid Architecture** (Text-Triage + Dynamic VLM) | 98.2% (balanced optimal) | 2.0s - 5.5s | $3.50 - $8.00 | Edge-case routing failures on ambiguous page layouts | High (orchestrator state machine, two execution paths) |
 
 ---
 
@@ -389,7 +390,7 @@ $ 6,400 $ 5,900 Long-term debt 22,400 24,100 TOTAL LIABILITIES 76,200 70,850"
    ACR = (Sum of Valid Tables) / (Total Tables Evaluated)
    ```
    *Target:* 100% (any failure triggers human-in-the-loop review).
-4. **Effective Cost per Processed Page:** Total API and compute expenditure divided by total processed pages. *Target:* < \$0.05 / page in production.
+4. **Effective Cost per Processed Page:** Total API and compute expenditure divided by total processed pages. *Target:* < $0.05 / page in production.
 
 ---
 
@@ -403,11 +404,11 @@ $ 6,400 $ 5,900 Long-term debt 22,400 24,100 TOTAL LIABILITIES 76,200 70,850"
 - **Weak Answer:** Suggests position embeddings are just an optimization trick to speed up convergence.
 
 ### Probe 2 (Scale & Concurrency Stress)
-**Interviewer:** "Your system must process 50,000 multi-page mortgage applications per night, averaging 45 pages each. If you use a frontier VLM for every page, your monthly bill exceeds \$350,000. How do you re-architect this pipeline to reduce cost by 80% without sacrificing extraction accuracy on critical tables?"
+**Interviewer:** "Your system must process 50,000 multi-page mortgage applications per night, averaging 45 pages each. If you use a frontier VLM for every page, your monthly bill exceeds $350,000. How do you re-architect this pipeline to reduce cost by 80% without sacrificing extraction accuracy on critical tables?"
 - **Interviewer's Angle:** Testing real-world systems architecture, cost optimization, and tiered routing.
 - **Bar-Raiser Answer:** "I implement a three-tier routing funnel:
   1. *Classification & Page Filtering:* A fast convolutional classifier categorizes the 45 pages into standard document classes (W-2s, paystubs, bank statements, disclosures). Non-critical boilerplate disclosures (often 25 of the 45 pages) are archived without LLM processing.
-  2. *Text-First Triage:* For digital-native PDFs, extract text using PyMuPDF. If font vectors and table layout lines pass structural validation heuristics, route to a small text model (LLaMA-3-8B or Claude 3.5 Haiku) at \$0.0005/page.
+  2. *Text-First Triage:* For digital-native PDFs, extract text using PyMuPDF. If font vectors and table layout lines pass structural validation heuristics, route to a small text model (LLaMA-3-8B or Claude 3.5 Haiku) at $0.0005/page.
   3. *Selective High-Res VLM:* Only the ~8 pages containing complex balance sheets, handwritten signatures, or low-quality scans are rendered and sent to the high-res VLM.
   4. *Provider Prompt Caching:* Cache the 4,000-token mortgage extraction schema across all pages, slashing input token billing by up to 75% on the VLM calls. This reduces total pipeline cost by over 82%."
 - **Good Answer:** Proposes caching schemas and using smaller open-source models for simpler pages.

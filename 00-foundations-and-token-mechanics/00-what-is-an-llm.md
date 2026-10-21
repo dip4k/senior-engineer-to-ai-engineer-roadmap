@@ -59,6 +59,7 @@ The text you send is called the **prompt**.
 ### Diagram 1: The generation loop
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart LR
     P["💬 Your prompt"] --> T["🔤 Tokenizer<br>(text → tokens)"]
     T --> M["🧠 Model<br>(scores next token)"]
@@ -87,6 +88,7 @@ flowchart LR
 ### Diagram 2: What fills the desk
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     A["⚙️ System instructions"] --> W[("🪟 Context window<br>(token limit)")]
     B["💬 Earlier messages"] --> W

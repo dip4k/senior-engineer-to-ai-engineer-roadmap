@@ -11,7 +11,7 @@
 
 ## 1. Executive Summary & Impact
 
-At 18:22 UTC, our automated Customer Support multi-agent system experienced an uncontrolled execution loop. An enterprise customer submitted a support inquiry: *"I received an incorrect invoice for \$450, and my account login is also locked."*
+At 18:22 UTC, our automated Customer Support multi-agent system experienced an uncontrolled execution loop. An enterprise customer submitted a support inquiry: *"I received an incorrect invoice for $450, and my account login is also locked."*
 
 The incoming request was picked up by our **Triage Agent**, which detected two intents (Billing + Account Security) and dispatched a sub-task to the **Billing Specialist Agent** and the **Security Specialist Agent** via our internal Agent-to-Agent (A2A) protocol.
 
@@ -20,10 +20,10 @@ Because the customer inquiry spanned both domains, the two agents began delegati
 * *Security Agent:* "Account security lock cannot be cleared while financial disputes are active on invoice #8912. Handing back to Billing to confirm dispute status."
 * *Billing Agent:* "Acknowledged. Re-checking dispute status for invoice #8912..."
 
-Over the next **14 minutes**, the two agents executed **148 consecutive turns**, exchanging increasingly bloated conversation histories. Before the cloud provider's rate limiter intervened, the single user session had consumed **24,500,000 tokens**, burning **\$1,220 in API costs** on a single customer ticket.
+Over the next **14 minutes**, the two agents executed **148 consecutive turns**, exchanging increasingly bloated conversation histories. Before the cloud provider's rate limiter intervened, the single user session had consumed **24,500,000 tokens**, burning **$1,220 in API costs** on a single customer ticket.
 
 ### Blast Radius Metrics
-* **Financial Waste:** **\$1,220** burned on a single interaction.
+* **Financial Waste:** **$1,220** burned on a single interaction.
 * **Context Saturation:** Request context window ballooned to 180,000 tokens, degrading worker pod memory.
 * **Customer Impact:** The customer was left waiting with an unresponsive chat widget for 14 minutes before receiving a timeout error.
 
@@ -31,7 +31,7 @@ Over the next **14 minutes**, the two agents executed **148 consecutive turns**,
 
 ## 2. Root Cause Analysis (The 5 Whys)
 
-1. **Why did a single customer ticket consume 24M tokens and \$1,220?**  
+1. **Why did a single customer ticket consume 24M tokens and $1,220?**  
    Because two autonomous specialist agents engaged in 148 consecutive round-trip delegations without resolving the ticket.
 2. **Why didn't the system stop after a reasonable number of attempts?**  
    Because while individual agents had internal while-loop iteration caps (max 5 tool calls per turn), the **cross-agent delegation bus had no global session turn counter**.
@@ -117,4 +117,4 @@ When an agent session reaches turn 8 of 10, the orchestrator injects an authorit
 > *"NOTICE: You have 2 turns remaining. You are strictly forbidden from delegating tasks to other agents. Synthesize current findings and present the best partial answer or request human escalation."*
 
 ### 3. Hard Financial Circuit Breaker per Session
-Our API Gateway now injects a `X-Session-Budget-Ceiling: 0.50` header. The moment cumulative token costs cross **\$0.50**, the proxy short-circuits the connection, returning a graceful fallback response to the user and alerting the engineering team.
+Our API Gateway now injects a `X-Session-Budget-Ceiling: 0.50` header. The moment cumulative token costs cross **$0.50**, the proxy short-circuits the connection, returning a graceful fallback response to the user and alerting the engineering team.

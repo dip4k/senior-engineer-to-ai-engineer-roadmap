@@ -30,6 +30,7 @@ To safely harness autonomous developer agents, enterprise architects must establ
 ## 2. End-to-End System Architecture
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     Issue["📥 1. Task Ingress (Issue & AST Repo Map)"]
     Contract["📜 2. Contract Guard (AGENT.md & Hooks)"]

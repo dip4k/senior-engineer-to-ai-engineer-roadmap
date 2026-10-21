@@ -50,6 +50,7 @@ Imagine asking a robotic vacuum to clean a room:
 - **The Engineered Workshop (AI-Friendly Architecture)**: Tools hang on clearly labeled pegboards. Cables run through overhead channels. Floor zones have distinct perimeter markings. The robot maps the perimeter, sweeps the entire area autonomously, and docks cleanly.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph Workshop["⚙️ THE AI-FRIENDLY CODEBASE"]
         Types["🏷️ Strict Types<br>(Pydantic schemas eliminate guessing)"]
@@ -97,6 +98,7 @@ flowchart TD
 * ⚠️ **What happens if you skip this?**: The agent embeds Stripe API calls directly inside domain order calculations, coupling your business logic to third-party vendor SDKs.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph HexLayers["⚙️ HEXAGONAL ARCHITECTURE BOUNDARIES"]
         API["🌐 API Layer<br>(FastAPI routes, controllers)"] --> Core["🧠 Core Domain<br>(Pure entities, business rules)"]

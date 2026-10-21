@@ -2,7 +2,7 @@
 
 > **The definitive master study sheet for Senior Developers, Tech Leads, and AI Architects preparing for Senior & Staff AI Engineer System Design, Architecture, and Technical Interviews.**
 > 
-> [Home / Master Curriculum](../README.md) • [📖 Production AI Glossary by Practice](../ai-engineering-glossary-by-practice.md) • [🎙️ AI Platform Engineer Interview Handbook](./ai-platform-engineer-handbook.md) • [🎯 High-Stakes Behavioral Stories Guide](./high-stakes-behavioral-and-scenario-guide.md) • [🗺️ Emerging AI Roadmap (2025–2026)](../ai-technology-roadmap-2025-2026.md) • [Phase 04: Agentic Systems](../phase-04/) • [Phase 03: Tools & MCP](../phase-03/) • [Phase 02: Enterprise RAG](../phase-02/) • [Phase 08: SDLC & Coding](../phase-08/)
+> [Home / Master Curriculum](../README.md) • [📖 Production AI Glossary by Practice](../ai-engineering-glossary-by-practice.md) • [🎙️ AI Platform Engineer Interview Handbook](./ai-platform-engineer-handbook.md) • [🎯 High-Stakes Behavioral Stories Guide](./high-stakes-behavioral-and-scenario-guide.md) • [🗺️ Emerging AI Roadmap (2025–2026)](../ai-technology-roadmap-2025-2026.md) • [Phase 04: Agentic Systems](../04-agentic-systems-and-orchestration/) • [Phase 03: Tools & MCP](../03-tools-and-model-context-protocol/) • [Phase 02: Enterprise RAG](../02-rag-and-knowledge-systems/) • [Phase 08: SDLC & Coding](../08-ai-augmented-sdlc-and-leadership/)
 
 > [!TIP]
 > **Technical vs. Behavioral vs. Platform Engineering**: This sheet covers general **System Design & Technical Architecture**. For deep-dive capacity math, vector engine storage internals (tombstoning, 1B sharding), 45-minute live coding challenges, and SRE incident war stories, study the companion [**AI Platform Engineer Interview Handbook**](./ai-platform-engineer-handbook.md). For crisis leadership and CARL+S frameworks, see [**High-Stakes Behavioral & Scenario Interviews Guide**](./high-stakes-behavioral-and-scenario-guide.md).
@@ -19,6 +19,7 @@ All interview topics and blueprints are calibrated against the curriculum's [Arc
 ---
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     classDef default fill:none,stroke:#4a5568,stroke-width:2px;
     classDef highlight fill:none,stroke:#3182ce,stroke-width:2px;
@@ -103,6 +104,7 @@ In a Senior or Staff AI Engineer interview, interviewers do not care if you can 
 ### Blueprint 1: Enterprise Production Hybrid RAG System
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     UserQuery["👤 User Query + RBAC Tenant JWT"] --> Rewriter["🔍 Query Reformulation and Decomposition"]
     
@@ -130,6 +132,7 @@ flowchart TD
 ### Blueprint 2: High-Throughput Resilient Multi-Provider AI Gateway
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     Client["📱 Client Microservice / Frontend"] --> APIGW["🚪 Enterprise AI Gateway (FastAPI / .NET)"]
     
@@ -159,6 +162,7 @@ flowchart TD
 ### Blueprint 3: Autonomous Multi-Turn Coding & Refactoring Agent with MCP
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     PR["📋 Incoming GitHub PR / Issue"] --> Orchestrator["🤖 Orchestrator Agent (Claude 3.7 / GPT-4o)"]
     
@@ -181,6 +185,7 @@ flowchart TD
 ### Blueprint 4: Enterprise Multi-Agent Customer Operations Platform
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     UserMsg["👤 Customer Support Inquiry"] --> TriageRouter["🔀 Triage and Sentiment Router (Fast SLM)"]
     
@@ -188,7 +193,7 @@ flowchart TD
     TriageRouter -->|"Technical Outage"| TechAgent["💻 Specialized Technical Support Agent"]
     TriageRouter -->|"Account Security"| SecurityAgent["🛡️ Identity and Security Agent"]
     
-    BillingAgent --> RefundAction{"⚖️ Refund Amount > \$100?"}
+    BillingAgent --> RefundAction{"⚖️ Refund Amount > $100?"}
     RefundAction -->|"Yes (State Mutation)"| HITLGate["⏸️ Human-in-the-Loop Interceptor"]
     HITLGate -->|"CSR Signs HMAC Token"| ExecuteRefund["💸 Execute Stripe / ERP Refund API"]
     RefundAction -->|"No (Low Risk)"| AutoRefund["✅ Execute Auto-Refund"]
@@ -229,7 +234,7 @@ sequenceDiagram
     Billing->>Governor: Register Tool Call Hash (SHA-256 Check)
     Governor-->>Billing: No Infinite Loop (Unique Signature)
     
-    alt Action Risk Level: HIGH (Mutate Database / Refund > \$500)
+    alt Action Risk Level: HIGH (Mutate Database / Refund > $500)
         Billing->>HITL: Issue Approval Nonce (HMAC SHA-256)
         Note over Billing,HITL: Execution Suspended (State: AWAITING_INPUT)
         Billing->>Store: Save Durable Checkpoint (chk-02, Suspended)

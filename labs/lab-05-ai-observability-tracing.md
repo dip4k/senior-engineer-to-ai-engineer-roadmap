@@ -4,7 +4,7 @@
 
 > **Production AI Observability**: OpenTelemetry GenAI Conventions + Span Lifecycle Tracking + Prompt/Completion Token Accounting + Duration Telemetry  
 > 
-> [🔙 Back to Phase 06: Evals & Observability](../phase-06/) • [🔙 Back to Phase 07: Production Deployment](../phase-07/) • [🧪 All Practice Labs](README.md) • [⚒️ AgentForge Observability Core](../agent-forge/agent_forge/observability/) • [📓 Interactive Colab Traces & Evals](../notebooks/06_eval_flywheel_and_trace_trees.ipynb)
+> [🔙 Back to Phase 06: Evals & Observability](../06-evals-and-observability/) • [🔙 Back to Phase 07: Production Deployment](../07-production-deployment-and-llmops/) • [🧪 All Practice Labs](README.md) • [⚒️ AgentForge Observability Core](../agent-forge/agent_forge/observability/) • [📓 Interactive Colab Traces & Evals](../notebooks/06_eval_flywheel_and_trace_trees.ipynb)
 
 ---
 
@@ -20,6 +20,7 @@ In production generative AI systems, standard HTTP tracing leaves engineers comp
 This lab delivers a lightweight, production-grade **OpenTelemetry GenAI Tracer** implementing the official **OpenTelemetry GenAI Semantic Conventions** (`gen_ai.*`). It captures hierarchical span trees across multi-turn reasoning steps, tracks token usage, calculates millisecond durations, and prepares traces for open APM ingestion (Jaeger, OpenTelemetry Collector, Datadog).
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     classDef default fill:none,stroke:#4a5568,stroke-width:2px;
     classDef highlight fill:none,stroke:#3182ce,stroke-width:2px;

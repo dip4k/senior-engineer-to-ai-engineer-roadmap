@@ -27,6 +27,7 @@ A naive single-agent ReAct loop fails in enterprise sourcing for three systemic 
 Production enterprise sourcing systems structure agent capabilities into three specialized, cooperating engines:
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph Ingress["📥 PROCUREMENT INGRESS"]
         Req["📄 Unstructured Requisition / RFP Brief / Email"]

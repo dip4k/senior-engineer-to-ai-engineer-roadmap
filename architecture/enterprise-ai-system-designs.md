@@ -42,6 +42,7 @@ An autonomous multi-step reconciliation engine combining deterministic schema va
 ### 1.4 Architecture Block Diagram
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     BankFeeds["🏦 Bank and Invoice Feeds"] --> Ingest["📄 Ingestion and Layout Parser"]
     Ingest --> Agent["🤖 Reconciliation Agent (Claude 3.7 / MAF 1.0)"]
@@ -91,6 +92,7 @@ A two-stage grounded search system combining **Late Chunking** and **Contextual 
 ### 2.4 Architecture Block Diagram
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     UserQuery["👤 User Query + JWT Token"] --> AuthGate["⚙️ RBAC / ACL Identity Extraction"]
     AuthGate --> Router{"🧠 Query Intent Classifier"}
@@ -138,6 +140,7 @@ An autonomous SRE diagnostic and remediation agent built on the **Google Agent D
 ### 3.4 Architecture Block Diagram
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     Alert["🚨 Alert: High Latency and Pod Crashes"] --> DiagAgent["🔍 Diagnostic Agent (Read-Only IAM)"]
     
@@ -187,6 +190,7 @@ A CI/CD-native autonomous coding agent that executes on GitHub webhooks, parses 
 ### 4.4 Architecture Block Diagram
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     PR["📝 GitHub PR Created / Updated"] --> Webhook["⚡ CI/CD Webhook Worker"]
     Webhook --> Context["🔍 Extract Diff + AST + AGENT.md Rules"]
@@ -236,6 +240,7 @@ A multi-agent customer operations swarm utilizing a fast classification model fo
 ### 5.4 Architecture Block Diagram
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     Customer["👤 Customer Inbound Message"] --> Gateway["🚪 Omnichannel Gateway"]
     Gateway --> Triage["🤖 Triage Agent (Fast SLM Classifier)"]
@@ -288,6 +293,7 @@ A unified enterprise AI Gateway providing dual-tier caching (L1 SHA-256 exact ha
 ### 6.4 Architecture Block Diagram
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     Client["📱 Internal App / Microservice"] --> Gateway["🛡️ Enterprise AI Gateway"]
     
@@ -344,6 +350,7 @@ A CI/CD quality gate implementing the Hamel Husain 3-level evaluation methodolog
 ### 7.4 Architecture Block Diagram
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     PR["📝 Prompt / RAG / Model Update PR"] --> CI_Runner["⚙️ CI/CD Evaluation Runner"]
     
@@ -404,6 +411,7 @@ The **Dual-LLM Privilege Separation (Quarantine) Pattern**: An unprivileged "Rea
 ### 8.4 Architecture Block Diagram
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     UntrustedData["📥 Untrusted Ingress<br>(Customer Email / Scraped Web / PDF)"] --> ReaderLLM["🔒 Unprivileged Reader LLM<br>• ZERO Tools Registered<br>• ZERO Mutating Credentials<br>• Constrained JSON Grammar"]
     
@@ -448,6 +456,7 @@ An autonomous multi-agent mesh where specialized agents continuously model deman
 ### 9.4 Architecture Block Diagram
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     Kafka["📡 Real-Time IoT and POS Sales Stream"] --> MeshRouter["🔀 Supply Chain Event Router"]
     
@@ -500,6 +509,7 @@ A privacy-preserving enterprise compliance agent integrating an inbound **PII To
 ### 10.4 Architecture Block Diagram
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     Employee["👤 Employee Inquiry (e.g., Benefits / Leave)"] --> Enclave["🏢 Corporate Secure Enclave"]
     
@@ -577,6 +587,7 @@ All mutations to transactional ERPs are strictly mediated via the **Model Contex
 ### 11.4 Architecture Block Diagram
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph Inbound["⚙️ Multi-Channel Intake Layer"]
         Req["👤 User Requisition<br>(Slack / Teams / Copilot Studio / Portal)"]

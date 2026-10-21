@@ -48,6 +48,7 @@ Imagine the kitchen of a three-star restaurant with twelve line cooks:
 - Instead, the kitchen runs on an immutable, laminated **Station Handbook** posted at every prep table. It specifies exact knife cuts, cooking temperatures, allergen protocols, and plating rules.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph SDD["📄 SPEC-DRIVEN DEVELOPMENT ARCHITECTURE"]
         Root["📄 Root AGENT.md<br>(The Station Handbook: &lt;150 lines)"]

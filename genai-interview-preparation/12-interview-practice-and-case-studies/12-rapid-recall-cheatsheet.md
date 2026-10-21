@@ -346,7 +346,7 @@ Arithmetic Intensity = Total FLOPs / Total Memory Access Bytes
 | **2. Retrieval-Augmented Gen (RAG)** | Dynamic knowledge, real-time facts, citations | Moderate (Vector DB + Embedding pipeline) | Adds 50ms – 150ms retrieval latency | Unstructured raw text documents | Outdated index, retrieval noise |
 | **3. LoRA / QLoRA Adaptation** | Domain style, complex schema enforcement | Low-Medium (1–2 GPUs, 2–8 hours training) | Zero inference latency overhead | 1,000 – 10,000 curated input/output pairs | Catastrophic forgetting on general tasks |
 | **4. Full Parameter SFT** | Deep behavior shift, novel language mastery | High (Multi-GPU clusters, days of compute) | Zero inference latency overhead | 50,000 – 500,000 verified pairs | Model divergence, high training cost |
-| **5. Continual Pre-Training** | Proprietary domain corpus (legal, bio, telecom)| Massive (\$100k+, hundreds of GPUs) | Zero inference latency overhead | 10B – 100B raw domain tokens | Catastrophic forgetting, loss divergence |
+| **5. Continual Pre-Training** | Proprietary domain corpus (legal, bio, telecom)| Massive ($100k+, hundreds of GPUs) | Zero inference latency overhead | 10B – 100B raw domain tokens | Catastrophic forgetting, loss divergence |
 
 ---
 

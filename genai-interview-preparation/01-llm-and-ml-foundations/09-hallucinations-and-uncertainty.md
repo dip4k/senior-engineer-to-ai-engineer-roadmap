@@ -210,6 +210,7 @@ If all 5 samples phrase the answer differently but mean the exact same thing, `M
 ### 6. Diagram & Computational Workflow
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph Ingestion ["📄 1. Request & Context Grounding"]
         U["👤 User Prompt + Retrieved Chunks"] --> M["🧠 Primary LLM Generation"]

@@ -17,6 +17,7 @@ Build an end-to-end, production-grade **Context Assembly and Execution Engine** 
 ## 🏛️ Pipeline System Architecture
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     Raw["📄 Raw Financial Logs & Manual"] --> AST["🌳 1. Context AST Compiler"]
     AST --> Sanitize["🛡️ 2. Delimiter Sandbox & Cleaner"]

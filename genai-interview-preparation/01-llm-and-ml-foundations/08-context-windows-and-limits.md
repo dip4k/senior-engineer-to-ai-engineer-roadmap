@@ -212,6 +212,7 @@ Consider Llama-3-70B architecture:
 ### 6. Diagram & Computational Workflow
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph Ingestion ["🔤 Long-Context Token Stream"]
         InputTokens["🔤 Input Tokens (1 to 128,000)"] --> QKVProj["⚙️ Q, K, V Linear Projections"]

@@ -28,6 +28,7 @@ Phase 05 accommodates two distinct engineering learning tracks:
 ### Track A: Application Security & Autonomous Agent Defense (<8 Nodes)
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     L00["⚙️ Lesson 00: Security Fundamentals<br/>Attention Plane vs Control Plane"] --> L01["🚨 Lesson 01: Threat Modeling<br/>OWASP Top 10 & Agentic ASI"]
     L01 --> L02["🚨 Lesson 02: Injection Defenses<br/>Delimiters & Honeytokens"]
@@ -55,6 +56,7 @@ flowchart TD
 ### Track B: Regulated Systems, Fairness & Output Trust (<8 Nodes)
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     L00_B["⚙️ Lesson 00: Security Fundamentals<br/>Deterministic Trust Boundaries"] --> L01_B["🚨 Lesson 01: Threat Modeling<br/>STRIDE for AI Systems"]
     L01_B --> L03["⚙️ Lesson 03: Hallucination Mitigation<br/>Active Grounding & CFG Decoders"]

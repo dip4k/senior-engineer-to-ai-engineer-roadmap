@@ -7,6 +7,7 @@ This document maps the architectural dependencies, technical prerequisites, and 
 ## 🏛️ Interview Competency Prerequisite DAG
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph L1 ["Level 1: Core Technical Foundations"]
         direction LR

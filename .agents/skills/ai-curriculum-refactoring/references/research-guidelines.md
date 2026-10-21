@@ -23,6 +23,7 @@ The curriculum must prioritize **durable systems engineering patterns**:
 Never permit an agent to directly rewrite curriculum files based on raw web search output. Always enforce this multi-stage pipeline:
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     S1["🔍 1. Research<br>(web search)"] --> S2["📜 2. Verify<br>(Primary Sources)"]
     S2 --> S3["🏷️ 3. Classify<br>(Tag Finding)"]

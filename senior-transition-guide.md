@@ -7,6 +7,7 @@
 ---
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart LR
     subgraph NonAI ["Legacy Software: 1.0 and 2.0"]
         B1["⚙️ Imperative Code and SQL Schemas"]
@@ -54,6 +55,7 @@ The transition to AI engineering does **not** require throwing away that experie
 To understand where foundation models fit in production, let's trace how we got here:
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph S1 ["Software 1.0: Deterministic"]
         A1["💻 Code: Handcrafted Logic"] --> B1["💾 Data: Structured Records"]
@@ -170,6 +172,7 @@ To calibrate depth, prerequisites, and pacing, all topics in this curriculum are
 ## 3. What to Read: Recommended Reading Order for Senior Engineers
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     Start["🚀 Senior Engineer Transition"] --> P0["🧱 Phase 00: Foundations and Tokens"]
     P0 --> P1["🎯 Phase 01: Prompt and Context"]
@@ -238,6 +241,7 @@ Each enterprise use case has been extracted into a standalone architectural blue
 ## 6. The Senior Engineer's Accelerated 90-Day Execution Roadmap
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart LR
     subgraph Month1 ["Month 1: Precision Core"]
         M1A["💰 Token Budgets and Economics"] --> M1B["⚡ Prompt Caching and Schemas"]

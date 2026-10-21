@@ -53,6 +53,7 @@ Treat every agent task as a Distributed Trace Tree with typed GenAI span convent
 Think of agent observability as a **hierarchical span tree** governed by the **OpenTelemetry (OTel)** standard:
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     Root["🌳 Root Trace: Agent Orchestrator<br/>W3C traceparent: 00-4bf92f...-01"] --> Router["🧭 Span: intent_router<br/>gen_ai.system: anthropic"]
     Root --> Turn1["🔄 Span: agent_turn_1"]

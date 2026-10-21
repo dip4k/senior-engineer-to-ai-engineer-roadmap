@@ -145,6 +145,7 @@ Streaming Tokens ──► [ Clause Buffer ] ──► Regex Check
 ## 6. Diagram or Workflow
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     Mic["🎙️ User Microphone\n(Client WebRTC)"] --> AEC["🛡️ Acoustic Echo Cancellation\n(Subtracts Agent Audio)"]
     AEC --> NetIn["🌐 Ingress RTP / UDP\n(Opus 20ms frames)"]
@@ -234,10 +235,10 @@ A patient calls with acute chest pain. The agent must respond in real time, answ
 
 | Architecture Pattern | Mouth-to-Ear Latency (p50 / p95) | Interruption (Barge-In) Fidelity | Guardrail / Policy Inspectability | Infrastructure Cost (per 1,000 min) | Protocol Reliability |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Cascaded HTTP/REST (Batch)** | 2,400ms / 4,200ms | Broken (User must wait for complete playback) | Complete (Full text inspected before speech) | \$15.00 - \$25.00 | TCP HTTP/1.1 (High latency, zero streaming) |
-| **Cascaded WebSocket Streaming** | 420ms / 780ms | Moderate (Buffer flush over TCP subject to HoL delays) | High (Token-level guardrails & tool calling) | \$30.00 - \$55.00 | TCP WebSockets (Packet loss triggers audio stutter) |
-| **Cascaded WebRTC Full-Duplex** | 350ms / 480ms | Pristine (<30ms client buffer purge via DataChannel) | High (Text stream inspectable between STT and LLM) | \$40.00 - \$70.00 | UDP / RTP / SRTP (Jitter buffers conceal packet loss) |
-| **Native Speech-to-Speech (S2S)** (GPT-4o Voice / Gemini Live) | 260ms / 390ms | Native (Handled inside foundation model weights) | Low (Black-box audio; cannot inspect internal tokens) | \$120.00 - \$250.00 | Proprietary WebSocket / WebRTC streams |
+| **Cascaded HTTP/REST (Batch)** | 2,400ms / 4,200ms | Broken (User must wait for complete playback) | Complete (Full text inspected before speech) | $15.00 - $25.00 | TCP HTTP/1.1 (High latency, zero streaming) |
+| **Cascaded WebSocket Streaming** | 420ms / 780ms | Moderate (Buffer flush over TCP subject to HoL delays) | High (Token-level guardrails & tool calling) | $30.00 - $55.00 | TCP WebSockets (Packet loss triggers audio stutter) |
+| **Cascaded WebRTC Full-Duplex** | 350ms / 480ms | Pristine (<30ms client buffer purge via DataChannel) | High (Text stream inspectable between STT and LLM) | $40.00 - $70.00 | UDP / RTP / SRTP (Jitter buffers conceal packet loss) |
+| **Native Speech-to-Speech (S2S)** (GPT-4o Voice / Gemini Live) | 260ms / 390ms | Native (Handled inside foundation model weights) | Low (Black-box audio; cannot inspect internal tokens) | $120.00 - $250.00 | Proprietary WebSocket / WebRTC streams |
 
 ---
 
@@ -364,9 +365,9 @@ A patient calls with acute chest pain. The agent must respond in real time, answ
 ### Probe 4 (Cost vs. Quality Trade-Off)
 **Interviewer:** "If the business demands cutting voice infrastructure costs by 65%, what architectural trade-offs do you make across STT, LLM, and TTS?"
 - **Interviewer's Angle:** Evaluating practical cost-awareness and optimization strategies.
-- **Bar-Raiser Answer:** "We analyze the cost breakdown: TTS is typically the most expensive component (~\$0.015 to \$0.030 per minute), followed by the LLM and STT.
+- **Bar-Raiser Answer:** "We analyze the cost breakdown: TTS is typically the most expensive component (~$0.015 to $0.030 per minute), followed by the LLM and STT.
   To cut costs by 65%:
-  1. *Self-Host Open-Source Models on Spot GPUs:* Replace proprietary TTS APIs with self-hosted MeloTTS or XTTS-v2 on clustered L4 GPUs, dropping TTS cost from \$20/1k minutes to ~\$3/1k minutes.
+  1. *Self-Host Open-Source Models on Spot GPUs:* Replace proprietary TTS APIs with self-hosted MeloTTS or XTTS-v2 on clustered L4 GPUs, dropping TTS cost from $20/1k minutes to ~$3/1k minutes.
   2. *Prompt Distillation & Small LLMs:* Replace frontier models with an 8B model (LLaMA-3.1-8B-Instruct) fine-tuned specifically for conversational dialogue and served on vLLM with FP8 quantization.
   3. *Self-Host Faster-Whisper:* Run batched, streaming Faster-Whisper on CPU/GPU instances.
   4. *Aggressive VAD Gating:* Never send non-speech or background silence frames to downstream STT/LLM services. This slashes processed token volume by 35%."

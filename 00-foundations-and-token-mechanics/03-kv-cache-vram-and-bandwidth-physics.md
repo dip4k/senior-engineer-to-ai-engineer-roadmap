@@ -51,6 +51,7 @@ The important fact: the Key and Value of an earlier token do not change when you
 A request has two phases with opposite hardware behaviour.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart LR
     P["💬 Prompt Tokens<br>(all tokens known)"] --> F["⚡ Prefill Phase<br>(compute-bound parallel)"]
     F --> C[("💾 KV Cache<br>(filled in VRAM)")]
@@ -155,6 +156,7 @@ The naive way to give each request a notebook is to reserve one contiguous block
 * ⚙️ **The Engineering**: **PagedAttention** (Kwon et al., 2023; the technique behind the vLLM serving engine) borrows virtual-memory paging. The cache is cut into small fixed-size blocks, each holding the Keys and Values of a fixed number of tokens. A per-request block table maps logical positions ("tokens 0 to 15") to whichever physical blocks are free, so a request takes blocks only as it grows and they need not be contiguous. The paper reports near-zero KV cache waste and, for the systems it compared against, 2-4× higher throughput at the same latency. It also enables sharing: requests with the same starting text (for example an identical system prompt) can point their block tables at the same physical blocks.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart LR
     R["📑 Logical Tokens<br>(request sequence)"] --> T["🗺️ Block Table<br>(virtual to physical map)"]
     T --> B1[("🧊 Physical Block 7")]

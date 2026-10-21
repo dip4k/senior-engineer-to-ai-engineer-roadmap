@@ -49,6 +49,7 @@ A normal model is the first person: it starts writing the answer immediately. A 
 ### Diagram 1: Direct answer versus thinking first
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart LR
     P["💬 User Prompt"] --> D["⚡ Direct Answer<br>(few tokens, low latency)"]
     P --> T["🧠 Thinking Tokens<br>(working scratchpad, billed)"]
@@ -77,6 +78,7 @@ flowchart LR
 ### Diagram 2: What one request is made of
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart LR
     I["📥 Input Tokens<br>(user prompt)"] --> B[("💰 Cost Ledger<br>(total bill)")]
     TH["🧠 Thinking Tokens<br>(hidden reasoning)"] --> O["📤 Output Tokens<br>(higher price/token)"]
@@ -124,6 +126,7 @@ The ratio is large here because the example sets thinking at 2,400 times the ans
 ### Diagram 3: The governor's decision
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     R["📥 Request Arrives"] --> W{"🛡️ Worst Case Fits<br>Daily Token Budget?"}
     W -- "No" --> X["🚫 Reject Call<br>(zero spend committed)"]
@@ -237,7 +240,7 @@ spent today: $0.0671 of $0.08
 What to notice:
 - **The easy task uses a fraction of its budget.** A budget is a limit, not a purchase. You only pay for what the model generates.
 - **The hard task hits the cap.** It needed 9,000 thinking tokens and got 4,000. The governor reports `cap-hit` so you can log it and decide whether the answer is trustworthy or the task needs a bigger budget.
-- **The second retry is refused before any money is spent.** Worst case (\$0.0433) is more than what is left (\$0.0129). Check this number, not the running total alone.
+- **The second retry is refused before any money is spent.** Worst case ($0.0433) is more than what is left ($0.0129). Check this number, not the running total alone.
 - **Real providers enforce caps differently.** In the simulation the budget is strict. Real dials are often soft guidance, so always also pass the provider's hard output cap.
 
 ## 6. Trade-Offs

@@ -21,6 +21,7 @@ Enterprise LLMOps replaces vibe checks with **OpenTelemetry GenAI semantic conve
 ## 2. End-to-End System Architecture
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     PR["📝 1. Prompt / Model Pull Request"]
     L1["⚡ 2. Level 1 Deterministic Gate (Regex & Schema)"]

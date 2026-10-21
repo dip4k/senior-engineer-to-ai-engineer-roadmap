@@ -232,6 +232,7 @@ P_conflict = 1 - e^(-λ · Δt · (N - 1))
 ### 6. Architectural Workflow Diagram
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph ClientLayer["👤 Client & Supervisor"]
         U["👤 User Loan Request"] --> O["🤖 Supervisor Orchestrator"]

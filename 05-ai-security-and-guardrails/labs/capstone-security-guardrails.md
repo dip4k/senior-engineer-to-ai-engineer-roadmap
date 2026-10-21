@@ -8,6 +8,7 @@ Architect and build an end-to-end, production-grade **Secure Agent Gateway** tha
 ### Architectural Requirements
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart LR
     Req["🔒 Incoming Request<br/>(Canary, PII)"] --> Pre["🛡️ Pre-Guard Pipeline<br/>(Regex + Embeddings)"]
     Pre --> Reader["🧠 Quarantined Reader LLM<br/>(Zero Tools, Strict Extraction)"]

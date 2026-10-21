@@ -174,6 +174,7 @@ During decoding, the model generates one token at a time. To generate a single t
 ### 6. Diagram of Tokenization and Latency Regimes
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph TokenizerPipeline ["🔤 Byte-Level BPE Tokenization Pipeline"]
         direction TB

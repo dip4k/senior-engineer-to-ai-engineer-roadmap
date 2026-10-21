@@ -4,7 +4,7 @@
 
 > **Regulated Decisioning Pipeline**: Tabular Risk Scoring + Fairlearn Bias Audit + SHAP Attributions + Grounded LLM Adverse Action Generator  
 > 
-> [🔙 Back to Phase 06: Evals & Observability](../phase-06/) • [🛡️ Phase 05: AI Security & Guardrails](../phase-05/) • [🧪 All Practice Labs](README.md) • [🏗️ Enterprise AI System Designs](../architecture/enterprise-ai-system-designs.md) • [📓 Interactive Colab Fairness & SHAP](../notebooks/07_ml_fairness_and_shap_explainability.ipynb)
+> [🔙 Back to Phase 06: Evals & Observability](../06-evals-and-observability/) • [🛡️ Phase 05: AI Security & Guardrails](../05-ai-security-and-guardrails/) • [🧪 All Practice Labs](README.md) • [🏗️ Enterprise AI System Designs](../architecture/enterprise-ai-system-designs.md) • [📓 Interactive Colab Fairness & SHAP](../notebooks/07_ml_fairness_and_shap_explainability.ipynb)
 
 ---
 
@@ -18,6 +18,7 @@ In regulated enterprise domains—including commercial credit underwriting, proc
 This lab delivers an end-to-end, enterprise-grade **Hybrid ML + GenAI** pipeline that fuses deterministic tabular machine learning, statistical fairness auditing, SHAP (SHapley Additive exPlanations) attribution vectors, and a guarded LLM generator producing legally compliant Adverse Action explanations.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     classDef default fill:none,stroke:#4a5568,stroke-width:2px;
     classDef highlight fill:none,stroke:#3182ce,stroke-width:2px;

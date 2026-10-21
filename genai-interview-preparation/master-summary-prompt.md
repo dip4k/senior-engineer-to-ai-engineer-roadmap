@@ -144,7 +144,7 @@ This curriculum spans 6 comprehensive tracks, 45 production-grade modules, and o
   - Indirect prompt injection defense: Treating untrusted retrieved documents as external user input; structural delimiter isolation and secondary lightweight guardrail classification before presentation.
 - **High-Reliability Classification Systems:**
   - Addressing severe class imbalance (e.g., 99.8% normal claims, 0.2% fraudulent disputes).
-  - Asymmetric business cost matrix: False Negative (letting fraud pass) costs \$5,000; False Positive (escalating genuine claim to human reviewer) costs \$20.
+  - Asymmetric business cost matrix: False Negative (letting fraud pass) costs $5,000; False Positive (escalating genuine claim to human reviewer) costs $20.
   - Platt Scaling & Probability Calibration: Aligning raw model logits with true empirical probabilities, establishing calibrated decision thresholds, and routing low-confidence or high-cost predictions to a human-in-the-loop review queue.
 
 ---
@@ -158,7 +158,7 @@ This curriculum spans 6 comprehensive tracks, 45 production-grade modules, and o
    - Root causes: Runaway Cross-Encoder reranking 250 chunks synchronously on CPU, and an unpartitioned semantic cache serving cached responses across tenant security boundaries.
    - Remediation: Shrunk reranking window to top-30 chunks, offloaded reranker to GPU, enforced compound HMAC tenant cache keys, and added automated latency circuit breakers.
 3. **High-Throughput Financial Dispute Classifier (250,000 Disputes/Day):**
-   - Replaced fragile 70-billion parameter LLM prompt classifier (\$1,000/day API bill, 1.8s latency) with an optimized, domain-fine-tuned DeBERTa-v3 sequence classification model (sub-25ms latency, \$18,000/year self-hosted infrastructure, 99.4% precision on high-cost fraud categories).
+   - Replaced fragile 70-billion parameter LLM prompt classifier ($1,000/day API bill, 1.8s latency) with an optimized, domain-fine-tuned DeBERTa-v3 sequence classification model (sub-25ms latency, $18,000/year self-hosted infrastructure, 99.4% precision on high-cost fraud categories).
 
 ---
 

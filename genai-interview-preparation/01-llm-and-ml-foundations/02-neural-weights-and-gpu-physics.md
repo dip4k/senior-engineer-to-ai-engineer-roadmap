@@ -126,6 +126,7 @@ Using **Activation Checkpointing (Gradient Checkpointing)**, we discard intermed
 ### 6. Memory Layout Diagram
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart LR
     subgraph InferenceGPU ["💾 Inference Memory Allocation (e.g., 24 GB GPU)"]
         direction TB

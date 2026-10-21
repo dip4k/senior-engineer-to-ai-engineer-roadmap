@@ -49,6 +49,7 @@ To solve this problem, software engineers must understand where an AI model stor
    - Access control policies (such as user permissions and tenant isolation) apply directly to the records.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart LR
     subgraph Parametric["🧠 Parametric Memory (Weights)"]
         W["🧠 Frozen Model Parameters<br>• Trained once at high cost<br>• Fuzzy statistical memory<br>• Cannot cite sources<br>• No access control"]
@@ -84,6 +85,7 @@ In software engineering terms:
 - The **librarian** is your **Retrieval Engine** (searching indices, scoring relevance, and passing snippets into the model's context window).
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     Q(["👤 1. User Asks Question"]) --> R["🔍 2. Librarian (Retrieval Engine)<br>Searches external index"]
     R --> D["📄 3. Relevant Document Chunks<br>Extracted with source IDs"]
@@ -117,6 +119,7 @@ flowchart TD
 A production RAG system separates work into three distinct operational stages:
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph Offline["⚙️ 1. OFFLINE INGESTION & INDEXING"]
         Docs["📄 Enterprise Docs"] --> Split["✂️ Parse & Chunk"]

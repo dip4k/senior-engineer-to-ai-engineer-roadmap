@@ -199,6 +199,7 @@ If a model only won because it generated 500 extra tokens of fluff, `β_0` will 
 ### 6. Diagram or Workflow
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     classDef trigger fill:#e1f5fe,stroke:#0288d1,stroke-width:2px,color:#01579b;
     classDef process fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px,color:#4a148c;
@@ -380,10 +381,10 @@ Sending thousands of production candidate trajectories to a third-party frontier
 - All golden set inputs and live telemetry traces must pass through an on-premise regex and NER (Named Entity Recognition) scrubber (e.g., Microsoft Presidio) to mask customer names, account numbers, and IP addresses prior to dispatching judge API calls.
 
 #### Operational Scalability & API Economics
-Running a 500-sample dual-pass evaluation generates 1,000 frontier LLM calls per PR. At \$0.01 per call, running 50 PRs a day costs \$500/day (\$15,000/month).
+Running a 500-sample dual-pass evaluation generates 1,000 frontier LLM calls per PR. At $0.01 per call, running 50 PRs a day costs $500/day ($15,000/month).
 - **Production Cost Optimization:**
   1. *Prompt Caching:* The judge system prompt and evaluation rubric are identical across all 1,000 calls. Structure the prompt to leverage API provider prefix prompt caching, reducing input token billing by 50% to 75%.
-  2. *SHA-256 Deduplication Caching:* Cache `(Candidate_Output_Hash, Baseline_Output_Hash, Rubric_Version)` in Redis. If a PR only changes a frontend component without altering LLM prompts, evaluation completes in 0ms with \$0 cost.
+  2. *SHA-256 Deduplication Caching:* Cache `(Candidate_Output_Hash, Baseline_Output_Hash, Rubric_Version)` in Redis. If a PR only changes a frontend component without altering LLM prompts, evaluation completes in 0ms with $0 cost.
   3. *Tiered Gate Gating:* Run a 30-sample fast smoke test with a lightweight model (e.g., GPT-4o-mini or Claude 3.5 Haiku) on initial commit; run the full 500-sample dual-pass frontier evaluation only on final PR approval.
 
 ---
@@ -414,13 +415,13 @@ Running a 500-sample dual-pass evaluation generates 1,000 frontier LLM calls per
   - *Good:* Explains that it represents position bias and marks it as a tie or discard.
   - *Bar-Raiser:* Explains both tie and pruning policies, calculates the impact on the win-rate denominator, and flags high inconsistency as an automated alert for rubric ambiguity.
 
-#### Question 2 (Scale & Concurrency Stress): *"Evaluating 1,000 PR test cases with dual-pass pairwise judge costs 2,000 frontier LLM calls per PR. How do you scale this for 50 PRs a day under a strict \$300/month budget?"*
+#### Question 2 (Scale & Concurrency Stress): *"Evaluating 1,000 PR test cases with dual-pass pairwise judge costs 2,000 frontier LLM calls per PR. How do you scale this for 50 PRs a day under a strict $300/month budget?"*
 - **Interviewer's Focus:** Systems efficiency, stratified sampling, tiered CI/CD gating, and prompt caching.
 - **Candidate Delivery:**
-  > "Running 100,000 frontier judge calls per day is economically unfeasible on a \$300 budget. We implement a **4-pillar optimization architecture**:
+  > "Running 100,000 frontier judge calls per day is economically unfeasible on a $300 budget. We implement a **4-pillar optimization architecture**:
   > 1. **Stratified Core Set Sampling:** Instead of running 1,000 cases on every commit, we use k-means clustering over historical query embeddings to extract a **50-query representative core set** that covers the semantic surface area.
   > 2. **Tiered CI/CD Funnel:**
-  >    - *Tier 1 (PR Pre-merge Commit):* Run the 50-query core set using a distilled, cost-efficient judge (e.g., GPT-4o-mini or Claude 3.5 Haiku) with prompt caching. Total cost: ~\$0.05 per PR.
+  >    - *Tier 1 (PR Pre-merge Commit):* Run the 50-query core set using a distilled, cost-efficient judge (e.g., GPT-4o-mini or Claude 3.5 Haiku) with prompt caching. Total cost: ~$0.05 per PR.
   >    - *Tier 2 (Nightly Staging Batch):* Run the full 1,000-query suite once per night against the merged staging branch using frontier judges.
   > 3. **Semantic Result Caching:** Hash `(SHA256(Candidate), SHA256(Baseline), Rubric_ID)` in Redis. In iterative PRs where developers modify non-prompt code, cache hit rate exceeds 70%.
   > 4. **Early Stopping / Sequential Testing:** Use Wald's Sequential Probability Ratio Test (SPRT). If after 20 samples the candidate model is losing with p < 0.001, abort the evaluation early and reject the PR."

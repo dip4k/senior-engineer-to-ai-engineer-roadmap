@@ -171,6 +171,7 @@ A pure DFA cannot match unbounded nested braces because it lacks memory. Grammar
 ## 6. Diagram or Workflow
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     Schema["📋 JSON Schema / Pydantic Model\n(Fields, Types, Nested Objects)"] --> Compiler["⚙️ Grammar Compiler\n(EBNF / Pushdown Automata)"]
     Compiler --> DFA["📐 State Transition Table\nδ(State, Char) ➔ Next State"]

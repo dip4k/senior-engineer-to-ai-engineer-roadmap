@@ -94,6 +94,7 @@ Budgets count prose only (not code, diagrams or tables) and are hard limits: ove
 ## 📐 Core Pedagogical Arc
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart LR
     Prob["🧩 Problem and<br>Analogy"] --> Naive["⚠️ Why naive<br>fails"]
     Naive --> Mech["⚙️ One term at a time<br>(Analogy, Eng, Breakage)"]

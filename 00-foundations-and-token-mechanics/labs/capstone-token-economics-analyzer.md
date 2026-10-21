@@ -22,6 +22,7 @@
 ## 🏛️ System Architecture
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph CLIENT_TIER["📱 1. Client Application Tier"]
         Req(["👤 Incoming Client Request<br>(Prompt + User / System Tokens)"])

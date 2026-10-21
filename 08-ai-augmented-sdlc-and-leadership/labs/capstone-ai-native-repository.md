@@ -7,6 +7,7 @@
 ---
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     A["🤖 1. Root AGENT.md Directives"] --> B["👤 2. Feature User Story"]
     B --> C["🔄 3. Red-Green-Refactor Loop"]

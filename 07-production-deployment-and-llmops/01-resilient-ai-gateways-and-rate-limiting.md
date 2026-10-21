@@ -67,6 +67,7 @@ The solution is an **AI Gateway Microservice** (such as Agent Router, formerly E
 ## ⚙️ Core Gateway Mechanisms: One Term at a Time
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     Closed["🟢 CLOSED (Healthy)<br/>Traffic routed to Primary.<br/>Failure counter reset on success."]
     Open["🔴 OPEN (Tripped)<br/>Primary marked down.<br/>100% traffic routed to Secondary.<br/>Cool-off timer running."]
@@ -362,6 +363,7 @@ Total Latency : 21.45 ms
 ## 🏛️ Ingress Architecture & System Flow
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     Client(["👤 Client Application"]) -->|1. POST Request| GW["🛡️ AI Gateway Router"]
     GW -->|2. Check Balance| Redis[("🗄️ Redis State<br/>Token Bucket")]

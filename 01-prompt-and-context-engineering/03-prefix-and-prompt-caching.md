@@ -70,6 +70,7 @@ When a prompt cache hit occurs, the serving engine skips matrix multiplications 
 #### Diagram 1: Cold Miss vs. Warm Hit
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph ColdRequest["❄️ Cold Cache Request (Miss)"]
         P1["📥 Input Prompt<br>(10,000 Tokens)"] --> GPU1["🧠 GPU Tensor Cores<br>(Execute Full Attention)"]
@@ -190,6 +191,7 @@ In classical prompt engineering with Claude or open-source models, developers fr
 #### Diagram 2: RadixAttention Tree Topology
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     Root[("🌳 Root: Empty Prefix")] --> PrefixA[("💾 System Prompt Prefix<br>(5,000 Tokens Cached)")]
     PrefixA --> Branch1["🎯 Few-Shot Set 1<br>(1,000 Tokens)"]

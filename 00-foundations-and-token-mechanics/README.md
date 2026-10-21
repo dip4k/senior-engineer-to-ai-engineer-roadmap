@@ -34,6 +34,7 @@ An LLM is not a thinking brain or a standard CPU microservice. In plain terms, i
 Every production request consumes GPU High-Bandwidth Memory (HBM) throughput, static VRAM for model weights, and dynamic VRAM for its Key-Value (KV) activation scratchpad. Operating AI systems at scale requires senior engineers to master the physical constraints of GPU memory hierarchies, subword tokenization economics, attention architectures, and test-time reasoning tokens.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     S1["⚡ 1. Hardware & Token Physics<br>(Lessons 01 & 02: FlashAttention & BPE)"] --> S2
     S2[("💾 2. KV-Cache & Memory Math<br>(Lesson 03: VRAM, MHA/GQA & PagedAttention)")] --> S3

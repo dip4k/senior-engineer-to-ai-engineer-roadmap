@@ -185,6 +185,7 @@ To resolve this deterministically, the decomposition engine must enforce three i
 ### 6. Diagram or Workflow
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     UQ["👤 User Query"] --> QC{"🔀 Query Router"}
     

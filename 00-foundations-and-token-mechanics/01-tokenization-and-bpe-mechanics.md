@@ -74,6 +74,7 @@ table size ≈ vocabulary size × numbers per row × bytes per number
 ### Diagram 1: Encoding one word
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart LR
     W["📄 Raw Word<br>'lowest'"] --> C["🔤 Single symbols<br>l o w e s t"]
     C --> M["⚙️ Apply merges<br>in learned order"]
@@ -142,6 +143,7 @@ After reading the token IDs, the model produces one raw score for every entry in
 ### Diagram 2: The sampling pipeline
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart LR
     L["📊 Logits<br>(raw score per token)"] --> S["🌡️ Scale by T<br>& Softmax"]
     S --> F{"🎯 Top-k / Top-p<br>(trim tail)"}

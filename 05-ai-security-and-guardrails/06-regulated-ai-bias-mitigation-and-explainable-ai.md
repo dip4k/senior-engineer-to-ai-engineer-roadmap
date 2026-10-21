@@ -75,6 +75,7 @@ To guarantee mathematical parity and hallucination-free explanations, systems se
 ### Diagram 1A: Stage 1 Model Training & CI/CD Fairness Gate (<8 Nodes)
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     Data["⚙️ 1. Training & Validation Data<br/>Features X + Protected Group A"] --> Train["🧠 2. Train Tabular Classifier<br/>Gradient Boosted Decision Trees"]
     Train --> Audit["⚖️ 3. Automated Fairness Suite<br/>Compute DIR & Equalized Odds"]
@@ -103,6 +104,7 @@ flowchart TD
 ### Diagram 1B: Stage 2 Production Hybrid Inference & Attribution (<8 Nodes)
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart LR
     App["📊 1. Live Applicant Data<br/>Income, DTI, Credit Score"] --> Model["✅ 2. Approved Tabular Model<br/>Computes Risk Score"]
     Model --> XAI["🔢 3. Local Feature Attributor<br/>Calculates Shapley Values"]
@@ -298,6 +300,7 @@ For tabular models, algorithms like **TreeSHAP** compute exact feature attributi
 To stop language model hallucinations, production architectures enforce a deterministic attribution bridge:
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart LR
     Features["⚙️ 1. Applicant Features<br/>DTI, Revolving Balances"] --> Tree["🔢 2. Feature Attributor<br/>Calculates Shapley Values"]
     Tree --> Extract["🎯 3. Rank Risk Drivers<br/>Identify Top Adverse Features"]

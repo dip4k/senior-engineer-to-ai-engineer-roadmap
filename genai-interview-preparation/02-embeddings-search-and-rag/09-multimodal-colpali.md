@@ -184,6 +184,7 @@ q_3 ("2024")  [  0.10   |  0.05   |  0.91   |  0.14   ] ──► 0.91 (Patch 3:
 ## 6. Diagram or Workflow
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph INGESTION["⚡ Offline Ingestion Lifecycle (Direct Visual Indexing)"]
         P1["📄 PDF Page"] --> P2["🖼️ High-Res Image<br/>(448x448 RGB)"]
@@ -357,7 +358,7 @@ In multi-vector late interaction, applying metadata filtering is computationally
   Total GPU Time = 10,000,000 / 30 pages/sec = 333,333 seconds ≈ 92.6 GPU hours.
   On an 8x A100 node: 92.6 / 8 ≈ 11.6 wall-clock hours.
   ```
-- Contrast with OCR pipelines: Running AWS Textract on 10M pages costs ~\$15,000 to \$25,000 and takes multiple days under standard API rate limits.
+- Contrast with OCR pipelines: Running AWS Textract on 10M pages costs ~$15,000 to $25,000 and takes multiple days under standard API rate limits.
 
 ---
 

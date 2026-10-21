@@ -282,6 +282,7 @@ Where M_causal[i, j] = 0.0 if j ≤ i, else -infinity
 ## 6. Diagram or Workflow
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph Ingestion ["🚀 Tokenization & Masking Pipeline"]
         T["📄 Raw Text: 'The bank refused the loan'"] --> WP["🔤 WordPiece Tokenizer"]

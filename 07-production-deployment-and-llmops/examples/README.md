@@ -9,6 +9,7 @@
 In high-throughput enterprise deployments, raw client requests must never bind directly to cloud foundation model SDKs. These reference implementations demonstrate the **Protective Ingress Perimeter**:
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     Client["👤 Client Application<br/>(Web / Mobile / Desktop)"] --> GW["⚡ Enterprise AI Gateway"]
     

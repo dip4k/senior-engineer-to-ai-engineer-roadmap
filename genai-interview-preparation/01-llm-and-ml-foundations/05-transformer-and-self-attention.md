@@ -119,6 +119,7 @@ Given an input sequence matrix `X` of shape `[N, d_model]` (where `N` is sequenc
 ### 6. Diagram & Computational Workflow
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph Inputs ["🔤 Input Token Sequence"]
         X["📄 Input Matrix X<br/>#91;N x d_model#93;"]

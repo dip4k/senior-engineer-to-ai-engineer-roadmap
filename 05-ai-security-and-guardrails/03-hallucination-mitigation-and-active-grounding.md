@@ -60,6 +60,7 @@ You require the model to point to the exact paragraph, line, and word offset in 
 Hallucinations in production LLM systems fall into two distinct engineering categories:
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     H["🚀 Production Hallucinations"] --> EXT["🚨 Extrinsic: Factuality Failure<br/>Model invents non-existent facts<br/>Solution: RAG Knowledge Injection"]
     H --> INT["🛑 Intrinsic: Faithfulness Failure<br/>Model contradicts provided context<br/>Solution: Offset Citations and NLI Gates"]
@@ -70,7 +71,7 @@ flowchart TD
 ```
 
 1. **Extrinsic Hallucinations (Factuality)**: The model produces assertions that cannot be validated against real-world truth. For example: claiming that *"PostgreSQL was created in 2014 by Microsoft"*. This occurs because pre-training data lacks the fact. The architectural defense is **Retrieval-Augmented Generation (RAG)**.
-2. **Intrinsic Hallucinations (Faithfulness)**: The model produces assertions that contradict the reference context provided in the prompt. For example: the retrieved chunk states *"Operating expenses were \$12.4M"*, but the model writes *"Operating expenses reached \$42.1M"*. This occurs due to attention noise over long contexts. The architectural defense is **Deterministic Offset Verification** and **Natural Language Inference (NLI)** checking.
+2. **Intrinsic Hallucinations (Faithfulness)**: The model produces assertions that contradict the reference context provided in the prompt. For example: the retrieved chunk states *"Operating expenses were $12.4M"*, but the model writes *"Operating expenses reached $42.1M"*. This occurs due to attention noise over long contexts. The architectural defense is **Deterministic Offset Verification** and **Natural Language Inference (NLI)** checking.
 
 ---
 
@@ -108,6 +109,7 @@ If the substring does not match the retrieved document verbatim, the output is r
 When answers require synthesis rather than direct quotation, enterprise pipelines route generated text through an **Active Verification Loop**:
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     Output["🧠 Generated LLM Output"] --> NLI{"⚙️ NLI Evaluator<br/>Premise vs Hypothesis"}
     NLI -->|Entailment Score >= 0.90| Deliver["✅ Deliver Verified Output"]
@@ -135,6 +137,7 @@ flowchart TD
 For structured data extraction (JSON, SQL, code), probabilistic token generation should be constrained at the decoding stage.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart LR
     Logits["🔤 Raw Vocabulary Logits<br/>128,000 Tokens"] --> Masker{"⚙️ FSM Grammar Masker<br/>Evaluate Parse State"}
     Masker -->|Invalid Next Tokens| Masked["📊 Mask Logits to -Infinity<br/>Disallow Letters"]

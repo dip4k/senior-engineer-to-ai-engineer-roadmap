@@ -16,6 +16,7 @@ This is not a general tutorial, an academic machine learning course, or a shallo
 ## 🏛️ Unified 12-Domain Interview Architecture
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph Level1 ["⚙️ Level 1: Foundations & Knowledge Systems"]
         direction TB

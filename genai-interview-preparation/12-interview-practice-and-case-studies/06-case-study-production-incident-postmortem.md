@@ -106,6 +106,7 @@ Total Request Duration: 8,240ms [CRITICAL SLA BREACH]
 ## 5. Architectural Remediation & Permanent Safeguards
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart LR
     subgraph Safeguards ["🚀 Permanent Production Invariants"]
         I1["🔒 Invariant 1: Compound Cache Key\nHash(Tenant + Role + Version)"]

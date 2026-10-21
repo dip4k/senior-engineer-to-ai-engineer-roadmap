@@ -199,6 +199,7 @@ Where:
 ### 6. Diagram or Workflow
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     classDef client fill:#E1F5FE,stroke:#0288D1,stroke-width:2px,color:#01579B;
     classDef memory fill:#E8F8F5,stroke:#26A69A,stroke-width:2px,color:#004D40;

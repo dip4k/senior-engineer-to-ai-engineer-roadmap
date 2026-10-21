@@ -110,6 +110,7 @@ Chunking establishes an unavoidable fundamental trade-off:
   5. The application extracts the `parent_id` from the metadata and hydrates the **Parent Chunk** into the LLM context window.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     Doc["📄 Document: Section 4.2 Outpatient Care (1024 Tokens)"]
     Doc --> P1["📦 Parent Chunk #91;UUID: p_101#93; (1024 Tokens)"]
@@ -206,7 +207,7 @@ When using linear recursive chunking, chunk overlap prevents boundary severing:
 
 ### 3. Contextual Enrichment at Ingestion
 Raw chunks lose global context when severed from the document. A chunk reading:
-> *"The penalty is \$500 per violation."*
+> *"The penalty is $500 per violation."*
 does not state *what* document or section it came from.
 - **Senior Solution (Contextual Chunking):** Prepend document metadata or a parent heading breadcrumb to the chunk text prior to embedding:
   ```

@@ -100,6 +100,7 @@ In enterprise software, the most dangerous threat is **Indirect Prompt Injection
 In this scenario, **the user interacting with the AI system is completely innocent**. The malicious instruction hides inside external data ingested by the application:
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     Attacker["👤 External Attacker<br/>Plants payload in invoice"] --> Storage[("📄 External Storage<br/>Invoices, PDFs, Webhooks")]
     User["👤 Innocent Employee<br/>'Summarize vendor invoice'"] --> Agent["🤖 Enterprise Agent<br/>Has Email and DB Tools"]

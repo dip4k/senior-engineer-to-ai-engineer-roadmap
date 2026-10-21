@@ -54,6 +54,7 @@ Do not send every raw prompt down the same retrieval path.
 Instead, treat your runtime system as a **Query Planning Dispatcher**:
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     Q(["👤 1. Incoming Query"]) --> SC{"🛡️ 2. Semantic Cache Hit?"}
     SC -- "Hit (< 10ms)" --> RET["⚡ Fast Cached Answer"]
@@ -107,6 +108,7 @@ A production router can be implemented using two architectural patterns:
 When a query contains multiple intents, **Query Decomposition** breaks the composite question into independent, atomic **Sub-Queries**:
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     CQ(["👤 Composite Query<br>'Compare Q2 vs Q3 Cloud Margins'"]) --> PLAN["🎯 Query Decomposer"]
     PLAN --> SQ1["📄 Sub-Query 1:<br>'Cloud division Q2 margin'"]
@@ -139,6 +141,7 @@ flowchart TD
 Introduced by Yan et al. (arXiv:2401.15884), **Corrective RAG (CRAG)** adds an automated evaluation step between retrieval and generation:
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     RET_DOCS["📄 Retrieved Candidates"] --> EVAL{"🛡️ Retrieval Evaluator<br>(Confidence Check)"}
     EVAL -- "Score >= 0.75 (Correct)" --> RECOMPOSE["🎯 Decompose & Filter Chunks<br>Prune irrelevant sentences"]

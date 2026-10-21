@@ -183,6 +183,7 @@ STATIC MEMORY BASELINE:       16 bytes per parameter (before activations & KV ca
   - When serving, you can branch 50 different customer personas off the same frozen 14 GB base image by applying lightweight diff overlays dynamically.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph MultiTenant ["⚙️ Multi-Tenant LoRA Serving Architecture"]
         direction TB
@@ -216,10 +217,10 @@ A customer service SaaS vendor hosts 200 enterprise corporate clients:
 ### The Full Fine-Tuning Anti-Pattern (Cost Disaster):
 - Full fine-tuning 200 copies of an 8B model requires:
   `200 * 16 GB = 3,200 GB (3.2 TB) of GPU VRAM`.
-- To serve these models concurrently, the vendor must provision a cluster of **40x NVIDIA A100 (80GB) GPUs**, costing ~\$120,000/month in cloud infrastructure.
+- To serve these models concurrently, the vendor must provision a cluster of **40x NVIDIA A100 (80GB) GPUs**, costing ~$120,000/month in cloud infrastructure.
 
 ### The LoRA Multi-Tenant Solution:
-1. Deploy **one single instance** of the base 8B model on a single 24GB GPU (\$500/month).
+1. Deploy **one single instance** of the base 8B model on a single 24GB GPU ($500/month).
 2. Train a separate LoRA adapter (`r = 8`, size = 32 MB) for each of the 200 clients. Total storage for all 200 adapters: `200 * 32 MB = 6.4 GB` (stored cheaply on S3/NVMe SSD).
 3. Using an adapter-serving framework (like **S-LoRA** or **vLLM multi-LoRA**):
    - When a request arrives from Client A, the server loads Adapter A into a shared CUDA memory segment and executes the batched forward pass.

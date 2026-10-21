@@ -44,6 +44,7 @@ To govern AI tooling safely, systems architects must look past vendor marketing 
 To understand modern AI coding toolchains, compare their physical deployment locations:
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph FormFactors["⚙️ THREE AI CODING FORM FACTORS"]
         IDE["✈️ 1. IDE Shadow Workspace<br>(Cursor, Windsurf)"]
@@ -70,6 +71,7 @@ flowchart TD
 ### Mechanism 1: Three Architectural Form Factors
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     User["👤 Developer Prompt"] --> Engine{"⚙️ Form Factor Router"}
     Engine -->|"In-Editor Diff"| IDE_Node["💻 IDE Shadow Workspace<br>Stages virtual buffers before disk write"]

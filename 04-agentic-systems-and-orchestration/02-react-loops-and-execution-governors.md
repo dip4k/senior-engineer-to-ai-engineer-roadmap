@@ -39,6 +39,7 @@ To build agents that run safely in production, we need two engineering disciplin
 ### The ReAct Cycle
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart LR
     T["💡 1. Thought<br>(Reasoning)"] --> A["⚡ 2. Action<br>(Tool Call)"]
     A --> O["👁️ 3. Observation<br>(Tool Output)"]
@@ -58,6 +59,7 @@ flowchart LR
 ### The Governed Agent Architecture
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     Harness["🛡️ Agent Harness<br>(Sandboxes & Permissions)"] --> Router{"⚖️ Governor Dispatch"}
     Router --> HashCheck["🔍 Action Hash Filter<br>(Cycle Detection)"]
@@ -101,6 +103,7 @@ In software:
 ### The 4 Core Systems of an Agent Harness
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart LR
     H_Core["🛡️ Agent Harness Systems"] --> C1["💻 1. Sandboxing<br>(CPU/RAM limits & isolation)"]
     H_Core --> C2["🚨 2. Interceptors<br>(Permissions & HITL gates)"]
@@ -153,6 +156,7 @@ When an external API returns a large 20-page JSON payload, feeding that entire p
 Formalized by Yao et al. (2022), the **ReAct (Reasoning + Acting)** pattern combines natural language deliberation with structured tool actions:
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     Goal(["🎯 User Task / Objective"]) --> T1["💡 1. Thought<br>(Reasoning & Sub-goal)"]
     T1 --> A1["⚡ 2. Action<br>(Tool Call with Args)"]
@@ -213,6 +217,7 @@ With loop governance, Turn 3 would detect the repetitive failure. The governor a
 To prevent infinite loops, deadlocks, and runaway costs, a production agent runtime implements four deterministic controls:
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     Start["🎯 Agent Proposes Tool Call"] --> HashCheck{"🔍 1. Action Fingerprint<br>(Duplicate check?)"}
     

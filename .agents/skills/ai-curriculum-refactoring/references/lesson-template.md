@@ -136,6 +136,7 @@ Only for Tier 2–3 lessons not covered by the phase capstone.
 A correct diagram is small. This one has 6 nodes. Bigger flows are split into several diagrams (see [diagram-guidelines.md](./diagram-guidelines.md)).
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart LR
     Q(["👤 User Query"]) --> E["🧠 Embedding Model<br>(text → numbers)"]
     E --> S[("🗄️ Vector Search<br>(nearest neighbours)")]

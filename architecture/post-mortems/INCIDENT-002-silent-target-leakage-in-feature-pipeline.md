@@ -11,20 +11,20 @@
 
 ## 1. Executive Summary & Impact
 
-In March 2026, we deployed a real-time risk assessment model to approve instant merchant working capital credit lines up to \$25,000. In offline backtesting on 2 years of historical applications, the LightGBM + Transformer ensemble model showed stellar metrics: a **0.94 ROC-AUC**, a **92% precision score**, and a projected default rate of **under 1.8%**.
+In March 2026, we deployed a real-time risk assessment model to approve instant merchant working capital credit lines up to $25,000. In offline backtesting on 2 years of historical applications, the LightGBM + Transformer ensemble model showed stellar metrics: a **0.94 ROC-AUC**, a **92% precision score**, and a projected default rate of **under 1.8%**.
 
-Based on these results, risk leadership authorized 100% autonomous decisioning for applications under \$10,000.
+Based on these results, risk leadership authorized 100% autonomous decisioning for applications under $10,000.
 
-Eighty-four days later, the finance division alerted engineering that the 90-day delinquency rate on the newly onboarded merchant cohort had surged to **4.7%**—an unexpected credit write-off of **\$1,420,000**. Throughout the entire 84-day period, our ML monitoring dashboards were completely green, reporting a mean model approval confidence of 91.2% with zero operational infrastructure crashes.
+Eighty-four days later, the finance division alerted engineering that the 90-day delinquency rate on the newly onboarded merchant cohort had surged to **4.7%**—an unexpected credit write-off of **$1,420,000**. Throughout the entire 84-day period, our ML monitoring dashboards were completely green, reporting a mean model approval confidence of 91.2% with zero operational infrastructure crashes.
 
 The investigation revealed a catastrophic **Silent Statistical Failure**: a point-in-time extraction query in our offline training data pipeline had an insidious **temporal target leakage bug**. One of the strongest predictive features—`chargeback_count_last_30d`—was queried from a mutable operational database table that updated retroactively when a chargeback resolved, rather than taking an immutable historical snapshot at the exact microsecond of the credit application. 
 
 In offline training, the model had learned to "look into the future." In live production, future chargebacks had not occurred yet, causing the model to approve high-risk merchants with supreme confidence.
 
 ### Blast Radius Metrics
-* **Financial Impact:** **\$1,420,000** in unrecoverable merchant credit defaults.
+* **Financial Impact:** **$1,420,000** in unrecoverable merchant credit defaults.
 * **Duration of Silent Failure:** 84 days without operational alarms.
-* **Underwriting Disruption:** Halted automated approvals above \$10k, forcing 4,200 applications into manual review queues.
+* **Underwriting Disruption:** Halted automated approvals above $10k, forcing 4,200 applications into manual review queues.
 
 ---
 
@@ -73,7 +73,7 @@ GROUP BY app.application_id;
 
 ## 4. Immediate Triage & Containment
 
-1. **Threshold Fallback:** Halted autonomous approvals above \$5,000 immediately, routing applications to human underwriters.
+1. **Threshold Fallback:** Halted autonomous approvals above $5,000 immediately, routing applications to human underwriters.
 2. **Feature Store Quarantine:** Isolated the corrupted feature `chargeback_count_last_30d` from production scoring pipelines.
 3. **Retraining on Verified Slices:** Rebuilt the historical training dataset from immutable audit logs (Kafka event stream) with strict `AS OF` temporal join semantics.
 

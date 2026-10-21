@@ -46,6 +46,7 @@ In 2025 and 2026, the industry consolidated around standardized, production-grad
 To evaluate the ecosystem objectively, software architects distinguish between three distinct architectural layers:
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph Layer1["🛠️ TIER 1: AGENT DEVELOPMENT KITS (ADKs)"]
         direction TB
@@ -80,6 +81,7 @@ flowchart TD
 3. **Tier 2 (Runtimes)**: Orchestration engines (LangGraph, Llama Stack, PydanticAI) execute graphs, maintain write-ahead logs, and enforce step-count loop governors.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph Runtimes["⚙️ AGENT RUNTIMES"]
         direction TB
@@ -144,6 +146,7 @@ Let us examine the architecture, trade-offs, and design patterns of the leading 
 The **Microsoft Agent Framework (MAF)** unifies Microsoft's two previous initiatives: Semantic Kernel and AutoGen. It combines Semantic Kernel's enterprise typing and dependency injection with AutoGen's asynchronous multi-agent conversational patterns.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart LR
     SK["🔷 Semantic Kernel<br/>• Strong C#/.NET & Python typing<br/>• Kernel Plugins & Filters<br/>• Enterprise DI"]
     AG["🤖 AutoGen<br/>• Asynchronous Actor Mesh<br/>• Conversational Swarms<br/>• Event-Driven Mailboxes"]
@@ -245,6 +248,7 @@ Created by LangChain, **LangGraph** models agent execution as a stateful, cyclic
 Use this decision logic when evaluating frameworks for enterprise initiatives:
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     Start{"🏢 Primary Infrastructure & Language?"}
     

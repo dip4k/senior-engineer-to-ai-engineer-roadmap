@@ -47,9 +47,9 @@
 ### 1. Why Traditional NLP Metrics (BLEU / ROUGE) Fail in RAG
 For decades, machine translation used **BLEU** (precision of matching n-grams) and summarization used **ROUGE** (recall of matching n-grams):
 - **Why they fail in enterprise RAG:**
-  - *Ground Truth:* *"The deductible is \$500 per individual."*
-  - *Model Answer A:* *"Under this plan, an individual member pays a \$500 deductible."* (Factually 100% accurate, but low BLEU score due to different syntax).
-  - *Model Answer B:* *"The deductible is \$5,000 per individual."* (Near-perfect 90% BLEU score, but a catastrophic, business-critical hallucination!).
+  - *Ground Truth:* *"The deductible is $500 per individual."*
+  - *Model Answer A:* *"Under this plan, an individual member pays a $500 deductible."* (Factually 100% accurate, but low BLEU score due to different syntax).
+  - *Model Answer B:* *"The deductible is $5,000 per individual."* (Near-perfect 90% BLEU score, but a catastrophic, business-critical hallucination!).
 - BLEU and ROUGE evaluate **syntactic surface overlap**, not **semantic factual veracity**.
 
 ---
@@ -57,6 +57,7 @@ For decades, machine translation used **BLEU** (precision of matching n-grams) a
 ### 2. The RAG Evaluation Triad & CI/CD Gate Architecture
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph Inputs ["📄 Input Artifacts"]
         direction TB
@@ -211,7 +212,7 @@ TEST RUN 2: HYBRID SEARCH + RERANKER + GROUNDED PROMPT
 
 | Evaluation Approach | Setup Cost | Evaluation Latency | Captures Semantic Nuance? | Reproducibility | CI/CD Automated? |
 |---|---|---|---|---|---|
-| **Human Expert Review** | Extreme (\$\$\$) | Days to weeks | **Highest** | Low (Inter-annotator variance) | Impossible |
+| **Human Expert Review** | Extreme (Very High) | Days to weeks | **Highest** | Low (Inter-annotator variance) | Impossible |
 | **Traditional n-gram (BLEU/ROUGE)** | Negligible | Milliseconds | **Zero (Penalizes valid synonyms)**| 100% | Yes |
 | **Semantic Embedding Similarity** | Low | Sub-second | Moderate (Blind to negation) | High | Yes |
 | **Ragas (LLM-as-a-Judge Triad)** | Moderate (API token cost) | 2–5 seconds per sample | **High (Deconstructs atomic claims)** | High (With temperature=0) | **Yes (Industry Standard)** |
@@ -257,11 +258,11 @@ Using an LLM to evaluate an LLM introduces known biases (Zheng et al., 2023):
   > - Expected Ground Truth: *'This plan does not cover dental services.'*
   > We evaluate the **Abstention Rate**: the percentage of unanswerable queries where the model correctly outputs the standardized refusal string rather than attempting to guess."
 
-### Follow-up 3: "How do you run automated Ragas regression testing in a GitHub Actions or GitLab CI/CD pipeline without spending \$500 per PR in LLM API tokens?"
+### Follow-up 3: "How do you run automated Ragas regression testing in a GitHub Actions or GitLab CI/CD pipeline without spending $500 per PR in LLM API tokens?"
 - **Interviewer's Goal:** Testing cost-conscious production DevOps engineering.
 - **Candidate Delivery:**
   > "We tier our CI/CD evaluation into two stages:
-  > 1. **PR Commit Tier (Fast / Smoke Test):** Runs on every PR commit across a **curated subset of 30 high-impact queries**. Uses a quantized local model (or fast API like Claude 3.5 Haiku / GPT-4o-mini) as the judge. Total cost <\$0.50, finishes in 60 seconds.
+  > 1. **PR Commit Tier (Fast / Smoke Test):** Runs on every PR commit across a **curated subset of 30 high-impact queries**. Uses a quantized local model (or fast API like Claude 3.5 Haiku / GPT-4o-mini) as the judge. Total cost <$0.50, finishes in 60 seconds.
   > 2. **Nightly / Release Merge Tier:** Runs the full 500-query Golden Dataset using GPT-4o as judge, computing all 4 Ragas metrics, latency benchmarks, and generating a regression scorecard before merging to `main`."
 
 ### Follow-up 4: "Why does Context Precision evaluate ranking order rather than a simple binary hit rate?"

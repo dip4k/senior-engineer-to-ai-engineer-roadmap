@@ -41,6 +41,7 @@ If you examine senior job descriptions across top-tier AI companies, they usuall
 In production, these are not two separate disciplines. They are **two halves of the same distributed system**:
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph ClientPlane ["📡 1. Ingress and Traffic Control"]
         User(["👤 Client / SDK / UI"]) --> Gateway["🚪 Resilient AI Gateway<br>(Rate Limits • Semantic Cache • Prefix Cache)"]
@@ -85,6 +86,7 @@ This produces surface-level familiarity with ephemeral APIs, but it leaves engin
 The senior engineering path reverses this pyramid:
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     L1["🧱 1. First Principles and Hardware Constraints<br>(Tokenizers, KV-Cache, Latency, Non-Determinism)"] --> L2
     L2["🛠️ 2. Build Core Primitives from Scratch<br>(Mini Agent Loop, Mini Vector Index, Token-Bucket Throttler)"] --> L3
@@ -111,6 +113,7 @@ When you understand how to build the primitives yourself, you can confidently ex
 > **Platform Roadmap Alignment**: This roadmap specifically details the **platform systems execution plane** (gateways, runtimes, storage engines, OTel conventions, and sandboxes). It maps 1:1 to the repository's foundational 9-phase curriculum ([Phases 00–08](./README.md#master-curriculum-syllabus)) and the [`agent-forge`](./agent-forge) reference platform core.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart LR
     P00["🚪 P00: Foundations and Gateways"] --> P01["🧠 P01: Context and AST"]
     P01 --> P02["🔍 P02: Vector and ACORN Retrieval"]
@@ -211,6 +214,7 @@ RRF_Score(d) = Σ [ 1 / (60 + rank_m(d)) ]  for each search engine m
 ```
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     Q["👤 User Query + Tenant ID"] --> Search{"🔍 Parallel Hybrid Dispatch"}
     Search --> BM25["📑 Sparse BM25 Index<br>(Exact Alphanumeric Match)"]
@@ -324,7 +328,7 @@ Autonomous agents with write permissions introduce critical enterprise attack su
 
 #### Zero-Trust Policy Engine
 Before any MCP tool executes, it must pass through the Zero-Trust Policy Engine (`policy_engine.py`):
-* **Threshold-Based Approval (HITL)**: Automated refunds $\le \$100.00$ are permitted automatically; transactions $> \$100.00$ trigger an approval breakpoint.
+* **Threshold-Based Approval (HITL)**: Automated refunds $\le $100.00$ are permitted automatically; transactions $> $100.00$ trigger an approval breakpoint.
 * **Dual-LLM Quarantine**: External untrusted documents pass through an unprivileged reader model that extracts structured facts without tool access.
 * **Canary Tokens**: Dynamic cryptographic tokens in prompts detect and block exfiltration attempts.
 
@@ -340,6 +344,7 @@ Before any MCP tool executes, it must pass through the Zero-Trust Policy Engine 
 3. **Platform Performance Metrics**: Time to First Token (TTFT), Time Per Output Token (TPOT), and total dollar cost per task.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart LR
     PR["📦 PR / Model Version Update"] --> EvalRunner["🧪 Automated Evaluation Gate"]
     

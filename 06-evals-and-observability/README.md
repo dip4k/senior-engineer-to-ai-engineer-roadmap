@@ -14,6 +14,7 @@ This causes three catastrophic failure modes in production:
 * **Uncontrolled Cost Inflation**: Jailbreak patches double context lengths across live conversations, quietly inflating monthly cloud costs.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     A["🔄 CONTINUOUS EVALUATION FLYWHEEL<br/>Trace Logs and Edge Cases<br/>Versioned Golden Sets"]
     
@@ -207,7 +208,7 @@ Test your evaluation methodology, OpenTelemetry tracing, and classification syst
 - **Production Incident Diagnosis**: [Domain 07: 15-Minute GenAI Incident Diagnosis & Canary Rollbacks](../genai-interview-preparation/07-evaluation-observability-and-reliability/05-production-diagnosis.md)
 - **Domain Classification & Calibration**: [Domain 10: Extreme Class Imbalance & Platt Calibration](../genai-interview-preparation/10-advanced-applied-ai/04-genai-classification.md)
 - **Production Case Study**: [High-Throughput Financial Dispute Classifier (250,000 Disputes/Day)](../genai-interview-preparation/12-interview-practice-and-case-studies/07-case-study-financial-dispute-classifier.md)
-- **Production Reference Code**: Inspect the GenAI distributed tracer in [`agent-forge/observability/tracer.py`](../agent-forge/observability/tracer.py).
+- **Production Reference Code**: Inspect the GenAI distributed tracer in [`agent-forge/observability/tracer.py`](../agent-forge/agent_forge/observability/tracer.py).
 - **Automated Lab Verification**:
   ```bash
   python scripts/verify_lab.py --lab 5   # OpenTelemetry GenAI Semantic Conventions Tracing

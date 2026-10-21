@@ -5,10 +5,11 @@
 ---
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph PrototypePit["⚙️ The Prototype Pit"]
         P1["⚠️ Unbounded ReAct Agent Loops"]
-        P2["💸 Uncached \$30k Monthly Token Invoices"]
+        P2["💸 Uncached $30k Monthly Token Invoices"]
         P3["🔓 Free-form SQL Prompt Injection"]
         P4["🎲 'Vibe Check' Deployments to Production"]
     end
@@ -104,6 +105,7 @@ result = agent.run("Extract invoice #9812 and email the summary to finance.")
 Anthropic's seminal paper *"Building Effective Agents"* demonstrates that 90% of successful "agentic" applications are actually **deterministic workflows**:
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph AnthropicPatterns["⚙️ The 5 Core Workflow Patterns"]
         P1["📄 1. Prompt Chaining\nStep A -> Step B -> Step C"]
@@ -255,6 +257,7 @@ Imagine you have a giant 500-page book with a golden bookmark at page 450. But b
 ### ❌ The Anti-Pattern: Prefix Taint
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart LR
     subgraph TaintedCache["✅ PREFIX TAINT (0% Cache Hit Rate)"]
         T1["⏱️ #91;Dynamic Time/UUID#93;\n(Token 0-15) ❌ Changes every ms"] --> T2["📄 #91;Static 20,000 Token Docs#93;\n(Token 16-20,000) 💥 Entire Cache Miss!"]
@@ -277,6 +280,7 @@ Always structure prompts into two immutable zones:
 2. **The Dynamic Suffix (Volatile)**: Current date, user query, retrieved RAG context, session variables.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart LR
     subgraph CleanCache["✅ Optimized Prefix (90% Cache Hit)"]
         C1["📄 #91;Static 20,000 Token Docs#93;\n(Token 0-20,000) ✅ 100% Cache HIT"] --> C2["⚡ #91;Dynamic Date and User Query#93;\n(Tail Tokens) ⚡ Only prefill delta"]
@@ -420,6 +424,7 @@ def execute_sql(query: str) -> str:
 ### ✅ The Production Fix: The Defense-in-Depth SQL Harness
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     LLMQuery["🤖 LLM Generates SQL"] --> ASTCheck{"⚖️ AST Parser and Validator\n(e.g., sqlglot)"}
     ASTCheck -- "Contains DROP / ALTER / Non-SELECT" --> Reject["🚨 REJECT and Log Alert"]
@@ -492,6 +497,7 @@ Imagine you are building a bridge for cars. To test if the bridge is safe, the b
 ### ✅ The Production Fix: The 3-Tier Eval Pyramid
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph EvalPyramid["🚀 The Production Evaluation Pyramid"]
         E1["⚡ Tier 1: Deterministic Assertions\nSchema validation, regex, latency < 800ms, token limits, banned words"]
@@ -571,6 +577,7 @@ def answer_user(prompt: str):
 Use an abstracted gateway router (or tools like LiteLLM / Portkey) with automatic failover, circuit breaking, and standardized schema translation:
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart LR
     AppRequest["⚙️ Application Request"] --> Router{"📡 Resilience Gateway"}
     Router -- "Primary (Try 1)" --> OpenAI["🧠 Provider 1: OpenAI (GPT-4.5 / o3)"]
@@ -790,6 +797,7 @@ Imagine you want your student to know today's weather forecast.
 - Use **Fine-Tuning** ONLY when you need to teach a small open-source model (e.g. 8B parameters) to output an esoteric internal JSON dialect, speak in a specialized medical syntax, or emulate a highly specific brand voice.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     Decision{"⚙️ What are you trying to accomplish?"}
     Decision -- "Teach facts, fresh documents, access-controlled data" --> RAG["🔢 Use RAG\n(Vector Search + Keyword Hybrid)"]
@@ -837,6 +845,7 @@ def get_answer(query: str):
 3. If similarity exceeds a strict threshold (e.g., **≥ 0.94**), return the cached answer in **12 milliseconds** at zero LLM generation cost!
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     UserQuery["👤 User Query\n'How do I change my password?'"] --> Embed["🧠 Fast Embedding Model (5ms)"]
     Embed --> VectorCache[("🗄️ Redis Vector Semantic Cache")]
@@ -911,6 +920,7 @@ Instead of passing 100 tools on every request:
 3. Or deploy a **Hierarchical Router**: A lightweight triage router directs the user to specialized domain agents (e.g. `BillingAgent` with 3 tools, `ClusterAgent` with 4 tools).
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     UserPrompt["👤 User: 'Restart container pod-xyz'"] --> ToolRAG["🛠️ Tool Vector Index (150 tools)"]
     ToolRAG -- "Semantic Retrieval (Top 3)" --> FilteredTools["🛠️ Injected Tools:\n1. restart_pod\n2. get_pod_status\n3. view_pod_logs"]
@@ -975,6 +985,7 @@ def chat(user_message: str):
 Treat your context window as a **strictly allocated financial budget**:
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph ContextBudget["📄 128k Context Window Allocation"]
         B1["⚙️ 1. System Prompt and Tool Schemas: 15% (19,200 tokens)"]

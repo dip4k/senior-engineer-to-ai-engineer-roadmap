@@ -57,6 +57,7 @@ In aerospace engineering, flight control firmware updates require rigorous physi
 Below is the distributed architecture showing how classical ML and generative AI telemetry unify via W3C `traceparent` context propagation:
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     Ingress["🌐 1. Production Ingress<br/>User Transaction Event"]
     Scorer["⚙️ 2. Classical Scorer<br/>XGBoost Risk Model<br/>(MLflow Model Registry)"]

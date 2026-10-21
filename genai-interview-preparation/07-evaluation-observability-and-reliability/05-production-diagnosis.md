@@ -159,6 +159,7 @@ MACS = (1 / 50) × Sum_{i=1}^{50} ( (v_i · v_i') / (||v_i|| × ||v_i'||) )
 ### 6. Diagram: 15-Minute Incident Diagnostic Decision Tree
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     START["🚨 T+0: Incident Alert<br/>25% Quality Drop / Thumbs-Down Surge"] --> CD["🔍 Step 1: CI/CD & Deploy Audit<br/>Was code, prompt, or config deployed in last 2h?"]
 
@@ -452,7 +453,7 @@ When diagnosing vector database index corruption, engineers may initiate an emer
 - **Interviewer's Focus:** Cost-effective evaluation architectures and tiered evaluation sizing.
 - **Model Answer:** *"Running 500 queries through a frontier model (GPT-4o or Claude 3.5 Sonnet) using a frontier judge costs several dollars per PR, which explodes CI/CD budgets across dozens of daily commits. We optimize this via a **Tiered Gating Strategy**:
   1. **Tier 1 (Fast Deterministic Pre-Merge Gate - 0 LLM Cost):** CI/CD runs 500 queries through embedding retrieval ONLY. We evaluate Mean Reciprocal Rank (MRR@k) and Context Recall deterministically against ground-truth document IDs. This costs zero generation tokens and finishes in 15 seconds.
-  2. **Tier 2 (Stratified Sample - Low Cost):** For generation, we do not run all 500 queries on every commit. We select a stratified random sample of **30 canonical queries** covering all domain categories. We use a smaller, faster judge model (e.g., GPT-4o-mini or Claude 3.5 Haiku calibrated against the frontier judge) to evaluate Faithfulness. Cost: < \$0.05 per build.
+  2. **Tier 2 (Stratified Sample - Low Cost):** For generation, we do not run all 500 queries on every commit. We select a stratified random sample of **30 canonical queries** covering all domain categories. We use a smaller, faster judge model (e.g., GPT-4o-mini or Claude 3.5 Haiku calibrated against the frontier judge) to evaluate Faithfulness. Cost: < $0.05 per build.
   3. **Tier 3 (Full 500-Set Nightly Shadow Run):** The full 500-query golden set runs once nightly on production shadow traffic or before major release cutoffs.
   This tiered funnel catches 98% of semantic regressions in CI/CD while reducing evaluation token costs by over 90%."*
 - **Scoring Rubric:**

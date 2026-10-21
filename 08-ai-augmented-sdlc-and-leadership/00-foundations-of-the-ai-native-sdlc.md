@@ -55,6 +55,7 @@ Software 3.0: Reasoning models orchestrate tools and code via agents.
 In Software 3.0, we do not build an autopilot that flies the plane while the pilot naps in first class. Instead, **we step into Tony Stark's Iron Man suit**:
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart LR
     Pilot["👤 Human Engineer<br>(System Architect)"] -->|"Commands and Invariants"| Suit["🦾 The Iron Man Suit<br>(AI Coding Agent)"]
     Suit -->|"10x Execution Speed"| World["💻 Enterprise Codebase<br>(Tools and Compilers)"]
@@ -86,6 +87,7 @@ flowchart LR
 * ⚠️ **What happens if you skip this?**: Open-loop output delivers code with inverted boolean logic and missing null checks directly to human pull requests.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     Task["🎯 Developer Invariant Task"] --> Obs["1. 👁️ Observe: Read Diff and Stderr"]
     Obs --> Plan["2. 🧠 Reason: Plan Minimal Fix"]

@@ -79,6 +79,7 @@ Attention(Q, K, V) = Softmax( (Q * K^T) / sqrt(d_k) ) * V
 ### 3. Architecture & Attention Masking Visualizations
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph Bidirectional ["🧠 BERT: Full Bidirectional Attention Matrix"]
         direction TB

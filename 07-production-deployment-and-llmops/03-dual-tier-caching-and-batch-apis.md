@@ -79,6 +79,7 @@ Engineers frequently confuse gateway caching with provider prompt caching. They 
 ## ⚙️ Core Caching Mechanisms: One Term at a Time
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     Client(["👤 Client Request"]) -->|1. Raw Prompt| GW["🛡️ Gateway Normalizer"]
     GW -->|2. Exact Hash| T1{"🗄️ Tier 1 Exact Hash<br/>SHA-256 in Redis?"}

@@ -46,6 +46,7 @@
 A production RAG failure is rarely monolithic. It maps to exactly one of seven discrete pipeline stages:
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     Start["🚨 Bug Report: Bad Answer"] --> Q1{"🧠 Is Correct Evidence in the LLM Prompt?"}
     
@@ -199,7 +200,7 @@ REMEDIATION APPLIED:
 | **Alphanumeric code missed** | Switch to a larger embedding model | Add Sparse BM25 (Hybrid Search) | +15ms latency; near-zero compute cost |
 | **Table numbers scrambled** | Prompt LLM to "read tables carefully" | Deploy Layout-Aware Table Parser (HTML) | Ingestion compute increase; 0ms query latency |
 | **Old policy version retrieved** | Fine-tune LLM on new policy | Enforce strict Metadata Pre-Filtering (`effective_year`) | 0ms added latency; guarantees 100% version accuracy |
-| **Correct text pruned by reranker** | Increase LLM context to top-30 chunks | Fine-tune cross-encoder or adjust RRF weights | Keeps prompt small; saves LLM token costs (\$\$\$) |
+| **Correct text pruned by reranker** | Increase LLM context to top-30 chunks | Fine-tune cross-encoder or adjust RRF weights | Keeps prompt small; saves LLM token costs (High Savings) |
 | **LLM ignores injected chunk** | Re-run query with higher temperature | Prune context to top-3; place key facts at top/bottom | Cuts latency by 40%; eliminates Lost-in-the-Middle |
 
 ---

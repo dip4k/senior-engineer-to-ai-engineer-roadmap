@@ -16,6 +16,7 @@ This module details the **Six-Step System Design Delivery Framework**, the **Sev
 Senior candidates do not jump straight into drawing boxes. They manage the interview as an architectural design review using a structured framework:
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph Framework["🚀 6-Step Senior AI System Design Delivery Framework (60 Mins)"]
         direction TB
@@ -84,8 +85,8 @@ In senior interviews, there is no single "correct" answer; every architectural d
 ### 2. Commercial Application Programming Interface vs. Self-Hosted Fine-Tuned Model
 - **The Conflict:** Commercial frontier APIs (such as GPT-4o or Claude 3.5 Sonnet) offer the highest general reasoning capability with zero infrastructure management, but carry linear per-token costs and variable network latency. Self-hosting an open-weights model requires substantial fixed infrastructure costs and engineering maintenance.
 - **The Senior Resolution:** We model the **Volume Break-Even Tipping Point**:
-  - Below 50,000 requests per day, commercial APIs cost \$20 to \$30 daily, making dedicated cloud accelerators an unjustified capital expense.
-  - Above 300,000 requests per day, commercial API costs exceed \$15,000 monthly. At that volume, self-hosting a distilled 8-billion parameter model (fine-tuned on domain tasks using Low-Rank Adaptation) on two cloud accelerators costs approximately \$1,800 monthly, delivering **over \$150,000 in annual net savings** while keeping customer data strictly on-premises.
+  - Below 50,000 requests per day, commercial APIs cost $20 to $30 daily, making dedicated cloud accelerators an unjustified capital expense.
+  - Above 300,000 requests per day, commercial API costs exceed $15,000 monthly. At that volume, self-hosting a distilled 8-billion parameter model (fine-tuned on domain tasks using Low-Rank Adaptation) on two cloud accelerators costs approximately $1,800 monthly, delivering **over $150,000 in annual net savings** while keeping customer data strictly on-premises.
 
 ### 3. Massive Context Window vs. Hybrid Retrieval with Reranking
 - **The Conflict:** Modern Large Language Models offer context windows exceeding one million tokens, tempting engineers to feed entire libraries into a single prompt. However, massive context windows increase latency linearly, incur heavy input token costs on every call, and suffer from the 'Lost in the Middle' attention degradation.
@@ -130,6 +131,7 @@ In senior interviews, there is no single "correct" answer; every architectural d
 ### 2. High-Level Architectural Flow
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph Intake["📡 Ingress & Semantic Layer (25k-60k QPS)"]
         User["👤 User Request<br/>(Text / Photo Upload)"] --> GW["👤 User Intake Gateway<br/>(Rate Limiting, Auth, ViT Preprocess)"]
@@ -171,6 +173,7 @@ flowchart TD
 ### 2. Architectural Blueprint
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph IngressLayer["⚙️ Tenant Perimeter & Access Control"]
         TenantReq["🔍 Tenant Request<br/>(Clause Analysis / Risk Query)"] --> Gateway["🔤 Tenant Gateway & ACL Propagator<br/>(Injects Signed Tenant_ID & RBAC Token)"]
@@ -235,7 +238,7 @@ In Tier-1 bar-raiser interviews, interviewers intentionally push extreme alterna
 > **The Senior Defense:**
 > "Dumping 500 documents (~350,000 tokens) into a 2M prompt context fails on four critical software engineering dimensions:
 > 1. **Time to First Token (TTFT):** Prompt prefill scales linearly with token length. Processing 350k tokens adds 8 to 15 seconds of TTFT before the user sees a single word, destroying interactive SLAs.
-> 2. **Economic Viability:** At \$3.00 to \$5.00 per 1M input tokens, a single query costs \$1.05 to \$1.75. At 100,000 queries per day, that is \$100,000+/day compared to under \$300/day with RAG.
+> 2. **Economic Viability:** At $3.00 to $5.00 per 1M input tokens, a single query costs $1.05 to $1.75. At 100,000 queries per day, that is $100,000+/day compared to under $300/day with RAG.
 > 3. **The Attention Degradation (Lost-in-the-Middle):** Empirical research confirms that needle-in-a-haystack recall drops sharply when extracting subtle clauses buried in 300k tokens compared to isolated, reranked 512-token chunks.
 > 4. **Dynamic Authorization & RBAC:** In enterprise systems, access control is row-level and user-specific. Pre-stuffing an entire library into prompt memory completely bypasses per-document access control lists."
 

@@ -40,6 +40,7 @@ Picture this scene: You join the video call for your final System Design round. 
 > *"It's 2:15 AM on Cyber Monday. Our customer support agent system handles 20,000 active sessions across 40 enterprise tenants. Anthropic starts returning 429s and 503s on Claude 3.5 Sonnet. Our vector search P99 latency spikes from 35ms to 4.2 seconds, and an agent loop just refunded the exact same order twelve times in a row. Walk me through what broke, how you triage it, and how your platform architecture makes this impossible."*
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     classDef default fill:none,stroke:#4a5568,stroke-width:2px;
     classDef highlight fill:none,stroke:#e53e3e,stroke-width:2px;
@@ -88,6 +89,7 @@ KV Cache Memory (bytes/sequence) = 2 · n_layers · n_kv_heads · d_head · L_co
 * `P_precision`: Bytes per parameter (2 bytes for FP16/BF16, 1 byte for FP8).
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart LR
     Tokens["🔤 Context Window (32K Tokens)"] --> Attention["⚙️ Attention Layers (80 Layers × 8 KV Heads)"]
     Attention --> VRAM["👤 KV Cache: 1.05 GB per Active User"]
@@ -184,6 +186,7 @@ Assume a 61-layer model, 32,000-token context, running in FP16 (2 bytes per para
 * **Cost Reality**: In AWS/Azure, hosting 7.7 TB of RAM requires roughly 16x `r6i.32xlarge` instances costing over **28,000 USD per month** just for idle memory!
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph RawRAM ["💾 1. Naive In-Memory HNSW"]
         M1["⚙️ 7.68 TB RAM Needed<br>Cost: ~28,000 USD / month"]
@@ -212,6 +215,7 @@ flowchart TD
 > **Question**: *"When does it make financial and operational sense to stop calling Claude / OpenAI APIs and spin up our own self-hosted open-weight cluster (e.g. Llama 3.3 70B on vLLM)?"*
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart LR
     Volume["🔤 Low Volume / Burst Traffic<br>(< 5M tokens/day)"] --> API["🧠 Hosted Frontier API<br>(Claude / Gemini / OpenAI)"]
     Volume2["🔤 High Volume / Predictable Load<br>(> 150M tokens/day)"] --> Cluster["⚙️ Self-Hosted Cluster<br>(8x H100 Node on vLLM)"]
@@ -244,6 +248,7 @@ In a relational database, running `DELETE FROM products WHERE id = 123` simply m
 In an **HNSW graph**, every vector is a navigation waypoint. If you delete node `X`, all incoming edges pointing to `X` are now dangling pointers. If you simply sever them, the graph fractures into **isolated islands**, causing subsequent searches to fail with catastrophic recall drops.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph FracturedGraph ["⚙️ What Happens If You Naively Delete a Node?"]
         NodeA["⚙️ Node A"] --> DeletedNode["⚙️ Node X (DELETED!)"]
@@ -270,6 +275,7 @@ flowchart TD
 > **Question**: *"You must distribute 1 billion vectors across 50 nodes. How do you partition the data, and how does query execution work?"*
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph ScatterGather ["⚙️ Strategy A: Scatter-Gather"]
         Q1["🔍 Query Vector"] --> S1["💾 Shard 1 (Random 20M)"]
@@ -302,6 +308,7 @@ flowchart TD
 When interviewers ask about metadata-filtered vector search, they are checking if you know why standard HNSW fails when you add `WHERE department = 'legal' AND confidentiality = 'strict'`.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart LR
     subgraph PostFilterFail ["🛑 Naive Post-Filtering Failure"]
         HNSW1["🔢 HNSW Search Top-100"] --> Filter1{"🔍 Filter: department='legal'"}
@@ -592,6 +599,7 @@ sequenceDiagram
 > *"We upgraded our agent loop model from version checkpoint `v1` to `v2` after unit tests showed a 4% improvement in general benchmark accuracy. However, within 48 hours of deployment, our Tier-2 customer escalation rate jumped by 22%. The model wasn't throwing exceptions; it was subtly hallucinating tool sequences—calling `shipping_update` before calling `inventory_check`, causing false stock rejections."*
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart LR
     subgraph TrajectoryA ["✅ Golden Trajectory (Pass)"]
         A1["⚙️ 1. inventory_check"] --> A2["⚙️ 2. payment_auth"] --> A3["⚙️ 3. shipping_create"]
@@ -629,6 +637,7 @@ Here is the exact framework to use when the hiring manager asks:
 > *"Most of our AI team comes from Python and machine learning backgrounds. How does your distributed systems experience add value to our AI platform?"*
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph TraditionalAI ["⚙️ Standard ML Prototype Baseline"]
         T1["⚠️ Single-threaded Python while loops"]

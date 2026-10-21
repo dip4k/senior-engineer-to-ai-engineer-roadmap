@@ -44,6 +44,7 @@ To bridge statistical vectors and deterministic relational structures, enterpris
 > **Knowledge Graphs** represent *deterministic, symbolic relationships* (who owns what, what inherits from what, and what violates which policy).
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     Query(["👤 User Query"])
     
@@ -82,6 +83,7 @@ flowchart TD
 Developed by Microsoft Research (Edge et al., April 2024, arXiv:2404.16130), **GraphRAG** solves the global aggregation problem by transforming unstructured text into hierarchical knowledge graph summaries.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph Ingestion["⚙️ 1. HIERARCHICAL GRAPHRAG INDEXING"]
         Docs["📄 Raw Enterprise Corpus"] --> Extract["🧠 LLM Entity & Relation Extraction"]
@@ -98,6 +100,7 @@ flowchart TD
 3. **Pre-Generated Summaries**: An LLM pre-generates executive summaries for every detected community cluster before any query is asked.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph QueryModes["🔍 2. DUAL QUERY MODALITIES"]
         Q_Local(["👤 Local Query:<br>'Vendor X compliance history'"]) --> LocalSearch["🎯 Local Search Engine<br>1. Match seed entity<br>2. Traverse 1-2 hop neighborhood<br>3. Extract connected claims"]
@@ -134,6 +137,7 @@ When engineers deploy open-ended GraphRAG without schema constraints, enterprise
 **Schema-Constrained GraphRAG** resolves the breakdown of naive graph extraction by constraining entity extraction and graph traversal with **formal enterprise taxonomies, domain schemas, and controlled Master Data vocabularies**.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph Extraction["🏷️ 1. TAXONOMY-GUIDED EXTRACTION"]
         RawDoc["📄 Raw Invoice:<br>'Purchased 50 ThinkPad laptops'"] --> LLM_Ext["🧠 LLM Extractor with Strict Schema"]

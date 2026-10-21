@@ -86,6 +86,7 @@ Exact SRAM sizes and speeds differ by chip generation and were not verified for 
 ### Diagram 1: Standard attention, the long way round
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     A[("💾 Load Q & K<br>from slow HBM")] --> B["⚡ Compute Scores<br>(N × N matrix)"]
     B --> C[("💾 Write Scores<br>to HBM (traffic penalty)")]
@@ -132,6 +133,7 @@ The original paper reports speedups across multiple benchmarks. These include 15
 ### Diagram 2: FlashAttention, the tile loop
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart LR
     Q["⚡ Load Query Tile<br>(into on-chip SRAM)"] --> L["🔄 Stream K & V Tiles<br>(block by block)"]
     L --> S["🧠 Online Softmax<br>& partial accumulator<br>(stays in SRAM)"]

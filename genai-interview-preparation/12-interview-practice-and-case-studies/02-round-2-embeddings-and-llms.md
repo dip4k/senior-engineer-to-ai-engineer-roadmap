@@ -123,6 +123,7 @@
 - **Interviewer Evaluation:** **Pass (Staff Level)**. Mastered matrix initialization invariants, zero-latency weight folding, and the exact 16-byte AdamW memory calculation.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     Start["⚙️ Enterprise AI Adaptation Decision"] --> NeedKnowledge{"📄 Does task require private,<br/>frequently updated factual knowledge?"}
     

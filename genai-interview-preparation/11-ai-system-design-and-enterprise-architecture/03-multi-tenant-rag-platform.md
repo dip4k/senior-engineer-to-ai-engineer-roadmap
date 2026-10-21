@@ -169,6 +169,7 @@ Standard HNSW graphs fail under high delete churn: removing a node requires find
 ### 6. Diagram or Workflow
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph Ingestion ["🚀 Asynchronous Real-Time CDC Ingestion Pipeline"]
         PG["🐘 PostgreSQL (Primary OLTP)"] -->|"Logical Decoding (WAL)"| DEB["⚡ Debezium Connector"]

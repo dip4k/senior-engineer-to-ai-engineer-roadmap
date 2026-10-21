@@ -62,6 +62,7 @@ Modern high-throughput serving systems combine two complementary techniques:
 ## ⚙️ Core Acceleration Mechanisms: One Term at a Time
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart LR
     Prompt["📄 Input Context"] --> Draft["⚡ Draft Model (1B-3B)<br/>Autoregressive Loop"]
     Draft --> Candidates["🔤 5 Draft Tokens<br/>#91;T1, T2, T3, T4, T5#93;"]
@@ -111,6 +112,7 @@ flowchart LR
 ### Mechanism 2: Dynamic Draft Trees & Medusa Heads (EAGLE-2 & EAGLE-3)
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph Medusa["🧠 Medusa Architecture"]
         M_Base["🧠 Frozen 70B Base Model"]

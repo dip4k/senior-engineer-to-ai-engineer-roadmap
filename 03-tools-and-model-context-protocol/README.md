@@ -63,6 +63,7 @@ The Model Context Protocol establishes clear separation of concerns across local
 For developer workstations and local IDE agents, MCP servers execute as local child processes using standard I/O pipes:
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph Host["💻 1. Workstation Host (IDE)"]
         User(["👤 Human Operator"]) --> IDE["💻 Developer IDE (Cursor / Claude)"]
@@ -93,6 +94,7 @@ flowchart TD
 In distributed cloud environments, MCP servers deploy as stateless microservices behind Layer-7 API gateways:
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph Host["💻 1. Enterprise Host Platform"]
         AgentCore["💻 Agent Host Orchestrator"]
@@ -132,6 +134,7 @@ flowchart TD
 Choose the path tailored to your engineering objectives:
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart LR
     L0_L1["📄 Foundation<br/>Lessons 00–01"] --> L2_L3["⚡ Protocol Core<br/>Lessons 02–03"]
     L2_L3 --> L4_L6["🛡️ Enterprise & Security<br/>Lessons 04–06"]
@@ -187,7 +190,7 @@ Test your tool schema design, execution sandboxing, and protocol wire standards:
 - **OpenAPI Schema Ingestion & Tool RAG**: [Domain 05: OpenAPI Ingestion & JSON Schema Strictness](../genai-interview-preparation/05-ai-protocols-and-interoperability/02-openapi-and-tool-schemas.md)
 - **Streaming & Transports (SSE vs. WebSockets)**: [Domain 05: Real-Time Streaming & Wire Transports](../genai-interview-preparation/05-ai-protocols-and-interoperability/03-streaming-and-transports.md)
 - **Protocol Security & OAuth2 Token Exchange**: [Domain 05: Enterprise Protocol Security (RFC 8693 & W3C Trace)](../genai-interview-preparation/05-ai-protocols-and-interoperability/04-protocol-security.md)
-- **Production Reference Code**: Inspect the enterprise MCP payment and policy servers in [`agent-forge/mcp/`](../agent-forge/mcp/).
+- **Production Reference Code**: Inspect the enterprise MCP payment and policy servers in [`agent-forge/mcp/`](../agent-forge/agent_forge/mcp/).
 - **Automated Lab Verification**:
   ```bash
   python scripts/verify_lab.py --lab 2

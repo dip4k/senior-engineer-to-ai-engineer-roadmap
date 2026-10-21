@@ -229,6 +229,7 @@ Else:
 ### 6. Architectural Workflow Diagram
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     classDef worker1 fill:#1e293b,stroke:#38bdf8,stroke-width:2px,color:#f8fafc;
     classDef walStore fill:#0f172a,stroke:#818cf8,stroke-width:2px,color:#f8fafc;

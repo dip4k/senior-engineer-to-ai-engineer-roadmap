@@ -17,6 +17,7 @@ As of late 2026, AI engineering has passed several foundational inflection point
 5. **Governance-as-Code:** Phased enforcement of the **EU AI Act** and certification under **ISO 42001** have made automated evaluation suites, LLM-as-a-judge guardrails, and adversarial red-teaming mandatory release criteria.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph ModernStack ["The Modern AI Engineering Stack (2025–2026)"]
         A["💻 Interface and Development<br>• Spec-Driven Development (SDD)<br>• Autonomous SWE Agents (Claude Code, Antigravity)"]
@@ -105,6 +106,7 @@ flowchart TD
   - **Hybrid Retrieval Triad:** Combines dense semantic vector search + sparse BM25 lexical search + graph traversal queries, ranked via reciprocal rank fusion (RRF) and cross-encoder rerankers.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart LR
     Q["👤 User Query"] --> Router{"🔀 Query Classifier"}
     Router -->|"Semantic / Specific"| Dense["🧠 Dense Vector Search<br>(HNSW Index)"]
@@ -183,6 +185,7 @@ flowchart LR
 ## 🗓️ Enterprise Adoption Horizon (0–12 Months)
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart LR
     subgraph H1["Horizon 1: Foundations (Months 0–3)"]
         T1["📝 IDE Contracts (SPEC.md / AGENTS.md)"]

@@ -19,6 +19,7 @@ In traditional software engineering, seasoned developers know that creating a si
 In AI engineering, building a single "do-everything" agent fails for an even more fundamental, mathematical reason: **how transformer models process prompt context**.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph Monolith["⚠️ Monolithic Agent Trap"]
         direction TB
@@ -86,6 +87,7 @@ When coordinating multiple specialized agents, distributed systems architects im
 ### Topology A: Supervisor-Worker (Centralized Orchestrator)
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     Sup["👑 Supervisor Orchestrator Agent<br/>Breaks goal into subtasks"]
     Sup -->|"Subtask 1"| W1["🔍 Research Specialist<br/>2 Tools"]
@@ -107,6 +109,7 @@ flowchart TD
 ### Topologies B & C: Dynamic Handoffs and Event Bus
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph Handoff["🔄 Dynamic Peer Handoff"]
         Triage["🤖 Triage Agent"] -->|"📦 Handoff DTO"| Billing["💳 Billing Specialist"]
@@ -147,6 +150,7 @@ flowchart TD
 When execution transitions from Agent A to Agent B, how should state and conversation history be transmitted?
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph AntiPattern["⚠️ Anti-Pattern: Full History Dump"]
         AP_A["🤖 Agent A Session<br/>Raw DB: 18,000 Tokens"]
@@ -210,6 +214,7 @@ Total input tokens: **~1,450 tokens** instead of 20,000 tokens—an **85% to 90%
 As multi-agent ecosystems scale across different engineering teams, programming languages, and cloud providers, connecting agents cannot rely on proprietary Python library wrappers. The software industry has standardized on the **Tri-Protocol Stack**:
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     Human(["👤 Human Operator"])
     

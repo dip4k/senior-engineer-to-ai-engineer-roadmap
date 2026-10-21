@@ -45,6 +45,7 @@ MCP standardizes how an AI Host connects to external data and execution capabili
 The Model Context Protocol defines three distinct architectural roles: the **Host**, the **Client**, and the **Server**.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     Host["💻 Host Application<br>(UI, LLM Orchestrator)"] --> Client["⚡ MCP Client Instance"]
     Client -->|Local Subprocess IPC| StdioPipe(["💻 stdio Transport<br>(stdin / stdout)"])

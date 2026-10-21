@@ -177,6 +177,7 @@ Modern vector databases (Qdrant, Milvus, Weaviate, Pinecone, Faiss) bypass coord
 ### 6. Diagram & Computational Workflow
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph Ingestion ["🚀 Offline Ingestion Pipeline"]
         RawDoc["📄 Raw Document Text"] --> EmbedModel["🧠 Embedding Model<br/>(e.g., text-embedding-3-small)"]

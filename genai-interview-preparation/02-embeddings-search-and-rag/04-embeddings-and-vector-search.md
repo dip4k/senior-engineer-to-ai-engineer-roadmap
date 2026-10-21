@@ -49,6 +49,7 @@ In this space, **semantic similarity is modeled as geometric proximity**: words,
 ### 2. Deconstruction of the 3 Fundamental Distance Metrics
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart LR
     subgraph MetricComparison["🔢 Vector Space Metrics & Angular vs Spatial Distinctions"]
         direction TB
@@ -178,6 +179,7 @@ HNSW GRAPH OVERHEAD:
 - **Vector Embedding:** A **Locality-Sensitive Projection**: changing a single comma shifts the vector coordinates by a fraction of a millimeter. The vector's direction acts as a semantic compass bearing in 1536-dimensional conceptual space.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph Hypersphere["⚖️ Unit Hypersphere Invariant (L2 Normalization: ||u|| = 1.0)"]
         direction TB
@@ -197,7 +199,7 @@ A fraud analyst is searching anti-money laundering (AML) compliance documentatio
 > **User Query:** *"Sanctioned country transaction threshold limits"*
 
 ### Ingestion Data: 3 Document Passages
-- **Passage A (High alignment, Short):** *"Transactions exceeding \$10,000 involving sanctioned jurisdictions require mandatory regulatory escalation."*
+- **Passage A (High alignment, Short):** *"Transactions exceeding $10,000 involving sanctioned jurisdictions require mandatory regulatory escalation."*
 - **Passage B (High alignment, Extremely Long):** A 1,500-word excerpt detailing Office of Foreign Assets Control (OFAC) procedures, mentioning threshold limits and sanctions 20 times.
 - **Passage C (Irrelevant, Long):** A 2,000-word corporate travel reimbursement policy detailing currency limits for European business trips.
 
@@ -249,6 +251,7 @@ Example: 10,000,000 Chunks at 1536 Dimensions:
 - **Product Quantization (PQ):** Deconstructs the 1536-dimensional vector into 192 sub-vectors of 8 dimensions each, clusters them into codebook centroids, and stores byte indexes. Achieves **8x–16x memory reduction**, enabling billion-scale search on a single node.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph HNSW["🔢 HNSW: Hierarchical Navigable Small World (Multi-Layer Skip Graph)"]
         Search["🔢 Query Vector Entrance"] --> L2["⚙️ Layer 2 (Express): Sparse Long-Range Routing Links"]

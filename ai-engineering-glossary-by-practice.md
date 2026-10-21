@@ -468,13 +468,14 @@
 ### Architectural Topology
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
-    User["👤 1. User Request (Angular / BFF)"]
-    Gateway["🔍 2. Security Gateway (Entra ID + PII Filter)"]
-    Router["🤖 3. AI Orchestrator (LangGraph Router)"]
-    RAG["🔍 4. RAG Engine (Azure AI Search)"]
-    MCP["🛠️ 5. MCP Tool Service (Enterprise APIs)"]
-    Review{"⚖️ 6. HITL Gate (Refund > \$500?)"}
+    User["👤 1. User Request<br>(Angular / BFF)"]
+    Gateway["🔍 2. Security Gateway<br>(Entra ID + PII Filter)"]
+    Router["🤖 3. AI Orchestrator<br>(LangGraph Router)"]
+    RAG["🔍 4. RAG Engine<br>(Azure AI Search)"]
+    MCP["🛠️ 5. MCP Tool Service<br>(Enterprise APIs)"]
+    Review{"⚖️ 6. HITL Gate<br>(Refund > $500?)"}
 
     User --> Gateway
     Gateway --> Router
@@ -494,7 +495,7 @@ flowchart TD
 3. **AI Orchestrator**: LangGraph evaluates intent and routes the task to specialized sub-agents.
 4. **RAG Engine**: Retrieves grounded corporate facts from Azure AI Search using hybrid search and reranking.
 5. **MCP Tool Service**: Dispatches side-effecting transactions across internal ERP and ticketing services.
-6. **HITL Gate**: Inspects outputs; actions exceeding \$500 halt for human supervisor approval before dispatch.
+6. **HITL Gate**: Inspects outputs; actions exceeding $500 halt for human supervisor approval before dispatch.
 
 ### Senior Interview Defense: The Architectural Question Tree
 

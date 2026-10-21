@@ -77,6 +77,7 @@ Fewer bytes can also mean faster generation. Decoding is typically memory-bound 
 #### Diagram 1: From 16 bits to 4 bits
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart LR
     W["🔢 16-Bit Weight<br>(e.g. 0.037)"] --> D["➗ Scale Division<br>(normalize by group max)"]
     D --> R["🎯 Round to Int<br>(-8 to +7 for 4-bit)"]
@@ -112,6 +113,7 @@ small weights ≈ 0.03, outlier = 4.0  →  step ≈ 0.57  →  0.03 ÷ 0.57 rou
 #### Diagram 2: One outlier ruins the scale
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     A["📊 Weight Group<br>(values near 0.03)"] --> B["⚠️ Outlier Emerges<br>(one weight is 4.0)"]
     B --> C["📏 Stretched Step Size<br>(scale = 4.0 / 7 ≈ 0.57)"]
@@ -146,6 +148,7 @@ Both methods are **post-training** quantizers that use **calibration**: you feed
 #### Diagram 3: The quantize-and-check loop
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     M["🤖 Select Model<br>& Target Precision"] --> Q["⚙️ Calibration & Quantization<br>(AWQ / GPTQ)"]
     Q --> T["🧪 Run Production Test Suite<br>(accuracy & latency)"]

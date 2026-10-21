@@ -29,6 +29,7 @@ Under production enterprise workloads, this naive approach collapses catastrophi
 ### The Production Failure Scenarios
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph Failures["⚠️ NAIVE EXTRACTION FAILURE MODES IN PRODUCTION"]
         F1["💥 Multi-Column Cross-Bleeding<br>Line 1 of Col 1 concatenates with Col 2,<br>producing scrambled sentences."]
@@ -56,6 +57,7 @@ Do not view document ingestion as simply "reading a text file."
 Instead, view document ingestion as a **Relational Knowledge Normalizer**. Think of it as an ETL (Extract, Transform, Load) pipeline that takes complex documents (like multi-column PDFs with tables and images) and converts them into structured data. It maintains the relationships between different parts of the document (like connecting a specific paragraph back to its parent section header) and preserves important metadata (like page numbers and document IDs).
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     Doc["📄 Complex Enterprise PDF<br>(Multi-column layout & borderless tables)"] --> Detect["📐 1. Layout Boundary Detection<br>(Polygon bounding boxes & reading order)"]
     Detect --> Reconstruct["📊 2. Tabular Reconstruction<br>(Markdown pipe tables | H1 | H2 |)"]

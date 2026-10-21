@@ -83,6 +83,7 @@ In production, this naive implementation fails due to two network-layer obstacle
 ## ⚙️ Core Streaming Mechanisms: One Term at a Time
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart LR
     Client(["👤 Browser / Client"]) -->|1. Connect SSE| NGINX["🛡️ NGINX / Envoy<br/>(Buffering: OFF)"]
     NGINX -->|2. Forward Request| Gateway["⚙️ Gateway SSE Engine"]
@@ -147,6 +148,7 @@ flowchart LR
 ### Mechanism 3: Disconnect Detection & Upstream Cancellation Propagation
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     ClientClose(["👤 User Closes Tab / Navigates"]) -->|1. TCP FIN / RST Packet| Socket["🔌 Gateway TCP Socket"]
     Socket -->|2. Socket State Closed| Poller{"🛡️ Socket Poller<br/>is_disconnected()?"}

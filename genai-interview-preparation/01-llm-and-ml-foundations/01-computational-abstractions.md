@@ -210,6 +210,7 @@ The validation loss `L` directly translates to **Perplexity (PPL)**:
 ### 6. Architecture and Workflow Diagram
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph DataIngestion ["⚙️ Data Ingestion & Supervision Transformation"]
         direction TB

@@ -66,6 +66,7 @@ Below the balance point the job is **memory-bound**: the math units wait for dat
 ### Diagram 1: Where one token's time goes
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart LR
     V[("💾 VRAM<br>(holds model weights)")] --> B["🚌 High-Bandwidth Bus<br>(memory pipeline)"]
     B --> C["⚡ Compute Units<br>(Tensor Cores)"]
@@ -124,6 +125,7 @@ That square growth is why long inputs strain memory. [Lesson 06](./06-roofline-a
 ### Diagram 2: One attention step
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     X["🔢 Token Vectors"] --> QKV["⚙️ Project Q, K, V<br>(linear projections)"]
     QKV --> S["📊 Score Every Pair<br>(N × N attention matrix)"]

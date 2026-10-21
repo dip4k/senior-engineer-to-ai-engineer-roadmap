@@ -233,6 +233,7 @@ Optimal Path: `query_metrics` → `list_volumes` → `delete_volume` (`S_min = 3
 ### 6. Architectural Workflow Diagram
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     Start(["📥 Agent Trajectory Recording"]) --> Ingest["🔍 Parse Execution Steps<br/>(Tool, Canonical Args, Status)"]
     

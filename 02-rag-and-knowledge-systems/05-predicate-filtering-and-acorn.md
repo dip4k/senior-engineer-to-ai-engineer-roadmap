@@ -35,6 +35,7 @@ LIMIT 5;
 When engineers integrate vector search with structured predicates, naive implementations encounter **The Filtered ANN Dilemma**:
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph Dilemma["⚠️ THE FILTERED ANN SEARCH DILEMMA"]
         subgraph PostFilter["🚫 NAIVE POST-FILTERING"]
@@ -65,6 +66,7 @@ In enterprise AI infrastructure, security cannot be implemented as a post-genera
 Security must be enforced as a **Cryptographic Tenant Perimeter** inside the query execution plan of the retrieval storage engine itself:
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart LR
     User(["👤 Client Request + JWT"]) --> Gateway["🛡️ API Gateway Auth"]
     Gateway --> Inject["⚡ Inject Tenant Boundary<br>(app.current_tenant_id)"]
@@ -97,6 +99,7 @@ Instead of modifying the index or severing edges, ACORN-1 changes the traversal 
 - Node `u` acts as an **unfiltered navigational waypoint**. The traversal travels *through* `u` to reach valid nodes on the other side of the graph, preserving topological navigability across the entire metric space without modifying the underlying index structure.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart LR
     Start["📄 Valid Node A<br>(tenant_42)"] --> Waypoint["⚠️ Invalid Node B<br>(tenant_99 - Waypoint)"]
     Waypoint --> Target["📄 Valid Node C<br>(tenant_42)"]
@@ -168,6 +171,7 @@ When a query executes `ORDER BY embedding <=> query_vector LIMIT 5` with a selec
 When designing multi-tenant retrieval infrastructure, software architects must choose between two primary topologies:
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph Dedicated["🔒 STRATEGY A: DEDICATED PARTITIONING (Silo Pattern)"]
         T1_DB[("🗄️ Tenant 1 Collection<br>Isolated HNSW Index")]

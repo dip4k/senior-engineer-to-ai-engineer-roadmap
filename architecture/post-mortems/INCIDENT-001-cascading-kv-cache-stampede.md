@@ -20,7 +20,7 @@ The cluster was hit by a massive **KV-Cache Stampede**: 1,200 incoming requests 
 ### Blast Radius Metrics
 * **Latency Impact:** P99 TTFT increased from **90ms to 4,800ms** (5,233% increase).
 * **Throughput Drop:** System throughput collapsed from 1,450 req/sec to 210 req/sec.
-* **Redundant Compute Cost:** Incurred an estimated **\$38,000** in redundant GPU prefill compute cycles over 42 minutes.
+* **Redundant Compute Cost:** Incurred an estimated **$38,000** in redundant GPU prefill compute cycles over 42 minutes.
 * **Customer Impact:** 42,000 corporate end-users encountered gateway timeouts or degraded search fallbacks.
 
 ---

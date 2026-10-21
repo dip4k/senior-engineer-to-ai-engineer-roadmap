@@ -44,6 +44,7 @@ To neutralize indirect prompt injection payloads, we decouple the attack surface
 ### Stage 1: The Confused Deputy Attack Chain
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     Attacker(["👤 1. Malicious External Actor"]) -->|Injects prompt| PublicTicket[("🗄️ 2. Public Support Ticket")]
     PublicTicket -->|Reads ticket| HostIngress["🔌 3. Host Ingress Controller"]
@@ -69,6 +70,7 @@ flowchart TD
 ### Stage 2: Defense-in-Depth Inspection Perimeter
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     ToolDispatcher["⚡ 1. Tool Dispatcher"] --> PolicyGate{"🛡️ 2. Security Policy Gate"}
     PolicyGate -->|SQL Query| ASTValidator["🛡️ 3. AST Semantic Validator"]

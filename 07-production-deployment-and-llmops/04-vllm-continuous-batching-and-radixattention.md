@@ -78,6 +78,7 @@ Furthermore, naive runtimes pre-allocate contiguous memory for each request base
 ## ⚙️ Core Serving Mechanisms: One Term at a Time
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     Root["<b>🌳 Radix Root</b><br/>Shared System Prompt (Tokens 0-512)<br/>Physical Blocks: #91;B1, B2, B3#93;"]
     
@@ -317,6 +318,7 @@ Prefill Savings: 4 tokens reused directly from VRAM (66.7% bypassed)!
 ## 🏛️ Engine Architecture & System Flow
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph Scheduler["🔄 Continuous Batching Scheduler"]
         Admission["⚙️ Request Queue"] --> BatchLoop["⚙️ Iteration Scheduler"]

@@ -25,6 +25,7 @@ Modern production RAG is split into two distinct operational phases. **Phase 1: 
 ### Stage 1: The Librarian's Prep (Offline Dual-Index Ingestion)
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     D["📄 1. Huge Library Books<br>(PDFs, Docs, Spreadsheets)"] --> CC["🎯 2. Contextual Chunking<br>(Cut into index cards + parent summary note)"]
     CC --> E1["🧠 3. Dense Embeddings<br>(Concept & Meaning Vectors)"]
@@ -47,6 +48,7 @@ flowchart TD
 ### Stage 2: The Student's Test Day (Online Retrieval, Rerank & Generation)
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     UQ(["👤 1. User Question<br>'Why did Project Apollo fail?'"]) --> QR["🧠 2. Query Rewriter<br>(Expand acronyms, HyDE)"]
     QR --> HYBRID[("🗄️ 3. Hybrid Search & RRF Fusion<br>Dense Vectors + BM25 Keywords (k=60)")]
@@ -187,6 +189,7 @@ In enterprise systems, retrieval quality is mathematically bounded by the struct
 The ingestion flow is a decoupled, asynchronous ETL pipeline triggered whenever enterprise documents are created, updated, or synced via Change Data Capture (CDC):
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart LR
     A["⚙️ 1. Multi-Source Ingestion<br>(PDFs, Markdown, DB Records)"] --> B["⚙️ 2. Layout Analysis<br>(Tables, Reading Order)"]
     B --> C["⚙️ 3. Advanced Chunking<br>(Parent-Child, Late Chunking)"]
@@ -208,6 +211,7 @@ flowchart LR
 Modern AI systems engineering categorizes RAG into three distinct evolutionary paradigms:
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     P1["🔢 1. Naive RAG<br>(Embed → Vector Top-K → Direct Prompt Stuffing)"] -->|Keyword Blindness| P2["🧠 2. Advanced Hybrid RAG<br>(BM25 + Dense + RRF + Cross-Encoder)"]
     P2 -->|Multi-Hop Gaps| P3["🔍 3. Agentic & Adaptive RAG<br>(Adaptive Routing + CRAG + Verification)"]

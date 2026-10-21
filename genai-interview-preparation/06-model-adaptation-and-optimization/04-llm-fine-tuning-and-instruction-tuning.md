@@ -42,6 +42,7 @@
 ### 1. The Model Adaptation Continuum
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart LR
     P["🔤 1. Pretraining\n(Trillions of Unlabeled Tokens)\nSelf-Supervised Causal Loss"] --> CP["⚙️ 2. Continual Pretraining\n(Domain Raw Corpus)\nUnsupervised Vocabulary Shift"]
     CP --> IT["📄 3. SFT / Instruction Tuning\n(Prompt-Response Pairs)\nTask & Behavioral Alignment"]
@@ -156,8 +157,8 @@ A retail bank wants to build an automated assistant for customer balance inquiri
 ### The Naive Mistake: Fine-Tuning on Customer Account Data
 The bank fine-tunes LLaMA-3-8B on 500,000 customer transcripts, including real account balances and dispute notes.
 - **Catastrophe 1 (Data Privacy Breach):** A customer asks: *"Tell me about unusual transactions on checking accounts."* The model's parametric weights recall a training transcript and leak John Smith's real balance and transaction history.
-- **Catastrophe 2 (Stale Knowledge):** Mary had \$5,000 in her account when the model was trained last month. She spent \$4,800 yesterday. The fine-tuned model tells Mary her balance is \$5,000.
-- **Catastrophe 3 (Hallucinated Fees):** The bank changes its overdraft fee from \$35 to \$25. The fine-tuned weights continuously quote \$35.
+- **Catastrophe 2 (Stale Knowledge):** Mary had $5,000 in her account when the model was trained last month. She spent $4,800 yesterday. The fine-tuned model tells Mary her balance is $5,000.
+- **Catastrophe 3 (Hallucinated Fees):** The bank changes its overdraft fee from $35 to $25. The fine-tuned weights continuously quote $35.
 
 ### The Senior Architectural Solution: Hybrid Architecture
 1. **Fine-Tuning Role:** Fine-tune a lightweight model on 2,000 synthetic dialogue pairs to strictly master the bank's **Tone, Empathy, and Tool-Calling JSON Schema**:
@@ -171,7 +172,7 @@ The bank fine-tunes LLaMA-3-8B on 500,000 customer transcripts, including real a
 
 | Dimension | Prompt Engineering | RAG (Retrieval-Augmented) | Parameter-Efficient (LoRA) | Full Model Fine-Tuning |
 |---|---|---|---|---|
-| **GPU / Training Cost** | Zero (\`0) | Low (\`100s for vector DB) | Low (\`10–\`50 on 1 GPU) | Extreme (\$10,000s in GPU clusters) |
+| **GPU / Training Cost** | Zero (\`0) | Low (\`100s for vector DB) | Low (\`10–\`50 on 1 GPU) | Extreme ($10,000s in GPU clusters) |
 | **Data Freshness** | Bounded by prompt context | **Real-Time (`O(1)` DB update)** | Static (Requires re-training) | Static (Requires long re-training) |
 | **Factual Veracity** | Moderate | **Highest (Verifiable citations)** | Low (Parametric hallucinations) | Low (Parametric hallucinations) |
 | **Output Format / Style** | Moderate (Prompt drift) | Moderate | **High (Deterministic JSON/style)**| **Highest** |

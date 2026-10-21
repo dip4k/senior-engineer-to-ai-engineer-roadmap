@@ -24,6 +24,7 @@ Across enterprise software engineering organizations, developer adoption of AI c
 - **46% of developers explicitly distrust AI code accuracy**, an increase from 31% in 2024.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph TrustGap["👤 THE 2025 DEVELOPER TRUST GAP"]
         Adopt["📈 84% Developer Adoption<br>Universal usage in daily coding"]
@@ -54,6 +55,7 @@ Imagine you hire a brilliant sixteen-year-old savant intern. They have memorized
 - At midnight, two concurrent transfers hit the account simultaneously. The intern never operated a live banking database, so they did not implement row-level locks or idempotency keys. Money vanishes into thin air.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart LR
     Intern["🧑‍💻 Savant Intern<br>(AI Coding Model)"] -->|"Emits clean syntax in seconds"| Code["📄 Pristine Code<br>(Lacks database locks)"]
     Code -->|"Skimmed by reviewer"| Prod["🚨 Production Outage<br>(Race conditions under load)"]
@@ -83,6 +85,7 @@ flowchart LR
 * ⚠️ **What happens if you skip this?**: The test suite validates the model's hallucinations instead of verifying the real domain contract.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph CircularTrap["🛑 CIRCULAR AGENTIC TESTING TRAP"]
         Impl["🤖 1. Agent Writes Implementation<br>(Contains unhandled race condition)"]

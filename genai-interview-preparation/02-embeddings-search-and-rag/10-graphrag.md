@@ -40,7 +40,7 @@ The interviewer is probing whether you understand the fundamental theoretical li
 ### Green Flags
 - Formulating the core trade-off: **Local Fact Retrieval (Vector RAG)** vs. **Global Sensemaking / Thematic Synthesis (GraphRAG Global Search)**.
 - Explaining the Leiden algorithm's three phases: local node movement, partition refinement, and graph aggregation.
-- Providing concrete token math for a 10M token corpus: 20,000 chunks, multiple LLM passes with gleaning, hundreds of community summaries, costing \$15–\$250 depending on model tier.
+- Providing concrete token math for a 10M token corpus: 20,000 chunks, multiple LLM passes with gleaning, hundreds of community summaries, costing $15–$250 depending on model tier.
 
 ---
 
@@ -52,7 +52,7 @@ The interviewer is probing whether you understand the fundamental theoretical li
 >
 > For serving, GraphRAG supports two modes: **Local Search** (which traverses 1-hop subgraphs for entity-specific queries) and **Global Search** (which executes a parallel Map-Reduce over high-level community summaries to answer corpus-wide thematic questions).
 >
-> The trade-off is **indexing cost and serving latency**: for a 10-million token corpus, standard vector indexing costs under \$0.25 and takes 3 minutes. GraphRAG indexing consumes ~50 million LLM tokens costing \$15 to \$300 and takes several hours of batch compute. Furthermore, Global Search requires parallel Map-Reduce LLM calls, taking 4 to 8 seconds per query."
+> The trade-off is **indexing cost and serving latency**: for a 10-million token corpus, standard vector indexing costs under $0.25 and takes 3 minutes. GraphRAG indexing consumes ~50 million LLM tokens costing $15 to $300 and takes several hours of batch compute. Furthermore, Global Search requires parallel Map-Reduce LLM calls, taking 4 to 8 seconds per query."
 
 ---
 
@@ -192,6 +192,7 @@ Microsoft GraphRAG supports three distinct query paradigms depending on the quer
 ## 6. Diagram or Workflow
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph INGESTION["⚙️ Offline Ingestion Lifecycle (Knowledge Compilation)"]
         D1["📄 Raw Documents"] --> D2["✂️ 600-Token Chunks"]
@@ -268,10 +269,10 @@ No single chunk mentions the word *"liability shift"* or *"off-balance-sheet fra
 |---|---|---|---|---|
 | **Query Type Strengths** | Local facts, exact passages, semantic needle lookup | Mixed keyword/semantic, acronyms, product IDs | Deterministic multi-hop relational joins | **Global corpus sensemaking, thematic synthesis** |
 | **Query Type Weaknesses** | Dataset-wide themes, multi-hop reasoning | Dataset-wide themes, cross-chunk aggregation | Unstructured narrative questions, vague queries | Simple fact lookups (excessively slow & costly) |
-| **Indexing Cost (10M Tokens)** | **\$0.20 – \$0.30** (Embedding API only) | \$0.20 – \$0.30 | High (Schema extraction + Graph ETL) | **\$15 – \$300** (Massive LLM token extraction) |
+| **Indexing Cost (10M Tokens)** | **$0.20 – $0.30** (Embedding API only) | $0.20 – $0.30 | High (Schema extraction + Graph ETL) | **$15 – $300** (Massive LLM token extraction) |
 | **Indexing Time (10M Tokens)** | **2 – 5 minutes** (Fast embedding batch) | 3 – 6 minutes | Hours | **2 – 6 hours** (Rate-limited LLM batch calls) |
 | **Query Latency (p95)** | **15 – 30 ms** | 80 – 250 ms | 50 – 500 ms (Cypher query + LLM) | **4,000 – 8,000 ms** (Parallel Map-Reduce LLM calls) |
-| **Query Cost per Request** | **<\$0.001** | <\$0.002 | \$0.005 – \$0.01 | **\$0.05 – \$0.20** (Multiple LLM calls per search) |
+| **Query Cost per Request** | **<$0.001** | <$0.002 | $0.005 – $0.01 | **$0.05 – $0.20** (Multiple LLM calls per search) |
 | **Index Updates (Dynamic Data)** | **O(1) Real-time** (Insert chunk into HNSW) | O(1) Real-time | Moderate (Add node/edge) | **Complex & Costly** (Requires community re-clustering) |
 
 ### 8.1 Tri-Way Hierarchy Matrix: GraphRAG vs. RAPTOR vs. Parent-Child RAG
@@ -286,7 +287,7 @@ When questions require information spanning multiple abstraction levels, senior 
 | **Indexing Compute Cost** | **Very High** (hundreds of LLM extraction calls + gleaning) | **High** (recursive LLM summarization passes across tree levels) | **Low–Medium** (embedding generation only; no LLM extraction) |
 | **Index Update Burden** | **Very High** (new documents require edge rewiring & community re-clustering) | **High** (new documents require rebuilding affected cluster branches) | **Low** (O(1) chunk insert into vector index and parent blob store) |
 | **Runtime Query Latency** | **4,000–8,000 ms** (Map-Reduce over community summaries) | **200–800 ms** (Tree traversal or collapsed flat tree search) | **80–250 ms** (Vector lookup on child + parent hydration) |
-| **Runtime Query Cost** | **High** (\$0.05–\$0.20 per query) | **Medium** (\$0.005–\$0.02 per query) | **Low** (<\$0.003 per query) |
+| **Runtime Query Cost** | **High** ($0.05–$0.20 per query) | **Medium** ($0.005–$0.02 per query) | **Low** (<$0.003 per query) |
 
 ### 8.2 Deep Dive: RAPTOR (Recursive Abstractive Processing for Tree-Organized Retrieval)
 
@@ -434,7 +435,7 @@ Evaluated using automated LLM-as-a-Judge pairwise head-to-head comparisons:
 - **Weak Answer:** States that Leiden is just faster or uses more threads than Louvain.
 
 ### Follow-Up 2: Scale & Incremental Updates
-> *"An enterprise ingests 10,000 new customer feedback transcripts every day into a 10-million token corpus. How do you maintain the GraphRAG index without spending \$100 and 4 hours recomputing the entire graph and community hierarchy from scratch every night?"*
+> *"An enterprise ingests 10,000 new customer feedback transcripts every day into a 10-million token corpus. How do you maintain the GraphRAG index without spending $100 and 4 hours recomputing the entire graph and community hierarchy from scratch every night?"*
 
 - **Interviewer's Focus:** Incremental graph maintenance and cache invalidation strategies.
 - **Bar-Raiser Answer:**
@@ -443,7 +444,7 @@ Evaluated using automated LLM-as-a-Judge pairwise head-to-head comparisons:
   > 2. **Graph Mutation:** Upsert new nodes and increment edge weights on existing graph nodes.
   > 3. **Impact-Bounded Community Re-clustering:** Instead of global Leiden execution, we identify the 'affected subgraph'—the set of communities containing nodes whose incident edge weights changed by more than a threshold `θ` (e.g., >15%). We run localized Leiden refinement only on this subgraph.
   > 4. **Selective Summary Invalidation:** We re-generate community summaries only for the affected clusters. Unmodified communities retain their cached summary embeddings.
-  > This bounds incremental daily compute to under 5% of a full rebuild, cutting daily cost from \$100 to under \$5."
+  > This bounds incremental daily compute to under 5% of a full rebuild, cutting daily cost from $100 to under $5."
 - **Good Answer:** Suggests extracting entities only from new documents and updating only affected communities rather than recomputing the whole graph.
 - **Weak Answer:** Suggests running full re-indexing every night or appending new text into a single unclustered community.
 
@@ -471,7 +472,7 @@ Evaluated using automated LLM-as-a-Judge pairwise head-to-head comparisons:
 - **Weak Answer:** Suggests asking the LLM in the prompt to not reveal secret information to unauthorized users.
 
 ### Follow-Up 5: Staff-Level Architecture (Intelligent Query Routing)
-> *"Given that Vector RAG costs \$0.001 and takes 25ms, while GraphRAG Global Search costs \$0.10 and takes 5s, design a production query router that deterministically directs incoming user traffic to the optimal engine."*
+> *"Given that Vector RAG costs $0.001 and takes 25ms, while GraphRAG Global Search costs $0.10 and takes 5s, design a production query router that deterministically directs incoming user traffic to the optimal engine."*
 
 - **Interviewer's Focus:** System decomposition, latency/cost tiering, intent classification.
 - **Bar-Raiser Answer:**
@@ -820,7 +821,7 @@ if __name__ == "__main__":
 3. **Dual Query Modes:**
    - **Global Search:** Map-Reduce over hierarchical community summaries (C0, C1, C2) for thematic inquiries.
    - **Local Search:** 1-hop subgraph traversal around extracted seed entities for specific relational inquiries.
-4. **Economics:** GraphRAG indexing consumes ~50M tokens for a 10M token corpus (\$15–\$250+, hours of compute) compared to pennies and minutes for vector search. Global Search costs \$0.05–\$0.20 per query with 4–8s latency.
+4. **Economics:** GraphRAG indexing consumes ~50M tokens for a 10M token corpus ($15–$250+, hours of compute) compared to pennies and minutes for vector search. Global Search costs $0.05–$0.20 per query with 4–8s latency.
 
 ### Important Distinctions
 - **GraphRAG vs. Text-to-Cypher:** Text-to-Cypher writes deterministic database queries against rigid schemas; GraphRAG extracts unstructured text into hierarchical communities and pre-generates natural language summaries.
@@ -842,7 +843,7 @@ if __name__ == "__main__":
    *A:* Through a two-stage Map-Reduce: the query is scored against pre-computed community summaries in parallel (Map), and the most relevant findings are synthesized into an executive report (Reduce).
 
 4. **Q: Approximately how many LLM tokens and how much money does it take to index a 10-million token corpus with GraphRAG using GPT-4o-mini?**  
-   *A:* Approximately 40–50 million LLM tokens (including gleaning and community summaries), costing roughly \$12–\$15 (or \$200+ with flagship GPT-4o).
+   *A:* Approximately 40–50 million LLM tokens (including gleaning and community summaries), costing roughly $12–$15 (or $200+ with flagship GPT-4o).
 
 5. **Q: What fatal security flaw can occur if multi-tenant access control is applied incorrectly in GraphRAG?**  
    *A:* Indirect data leakage: if confidential documents are summarized into shared community summaries, unauthorized users can discover sensitive facts through the high-level summary even if raw chunks are locked.

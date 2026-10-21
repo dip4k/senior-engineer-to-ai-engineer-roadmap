@@ -152,6 +152,7 @@ logits_masked(v) = -infinity   if v not in ValidNextTokens(State_t, CFG)
 ### 6. Architectural Workflow Diagram
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph Ingestion_Build_Time["🗄️ Build-Time: Schema Compilation & Catalog Indexing"]
         A["📄 Enterprise OpenAPI 3.1 Spec"] --> B["🔄 Recursive $ref Dereferencer\n& Cycle Breaker"]

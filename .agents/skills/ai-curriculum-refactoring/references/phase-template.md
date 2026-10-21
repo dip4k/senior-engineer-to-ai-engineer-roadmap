@@ -82,6 +82,7 @@ Start with an accessible, high-impact mental model (ELI10) that grounds the enti
 Include one phase-level Mermaid diagram of at most 8 nodes (see [diagram-guidelines.md](./diagram-guidelines.md)). Put deeper flows in the lessons:
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart LR
     D["Source Records"] --> P["Parse and Clean"]
     P --> I["Index<br>(keyword + vector)"]

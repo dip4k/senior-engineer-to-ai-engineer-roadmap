@@ -112,7 +112,7 @@ Asynchronous state management, distributed workflow orchestration, and event-dri
 > "Holding a synchronous server thread open while waiting for a human manager to review and approve an action is an anti-pattern that leads to thread starvation and connection pool exhaustion.
 > 
 > We implement **Asynchronous State Suspension**:
-> 1. When an agent determines that an action requires human approval (such as executing a financial transfer over \$1,000), the execution engine intercepts the tool call.
+> 1. When an agent determines that an action requires human approval (such as executing a financial transfer over $1,000), the execution engine intercepts the tool call.
 > 2. The engine serializes the complete agent state—including conversation history, intermediate reasoning scratchpad, and planned tool parameters—into a persistent distributed database.
 > 3. The server thread is terminated immediately, releasing all memory and connection resources back to the pool.
 > 4. An asynchronous event is dispatched to a human review queue.

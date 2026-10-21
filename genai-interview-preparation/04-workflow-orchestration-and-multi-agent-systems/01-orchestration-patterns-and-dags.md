@@ -224,6 +224,7 @@ Invariant 4: Convergence Metric Verification
 ### 6. Architectural Workflow Diagram
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     classDef startNode fill:#1e293b,stroke:#38bdf8,stroke-width:2px,color:#f8fafc;
     classDef workNode fill:#0f172a,stroke:#818cf8,stroke-width:2px,color:#f8fafc;

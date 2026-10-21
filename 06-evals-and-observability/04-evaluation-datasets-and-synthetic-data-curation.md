@@ -50,6 +50,7 @@ Manually authoring 500 comprehensive test cases with multi-step ground-truth too
 Think of golden dataset curation as an **automated feedback flywheel and release gate**:
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph LiveTraffic["1. Production Ingress"]
         User["🌐 Live Production Traffic"] --> Traces["📊 OTel Distributed Traces"]
@@ -107,6 +108,7 @@ A production evaluation suite should comprise between 100 and 500 test cases cat
 When seed prompts are limited, teams apply the **Evol-Instruct** methodology (WizardLM, 2023). They use a stronger teacher model (such as Claude 3.7 Sonnet as of 2025-02 or GPT-4o as of 2024-08) to expand seed prompts across two evolutionary axes:
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     Seed["🌱 Seed Prompt<br/>Check status of my order"]
     
@@ -345,6 +347,7 @@ fi
 Below is the end-to-end data pipeline for evaluation dataset curation and continuous release gating:
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart LR
     Seed["🌱 Curated Seed Prompts"] --> Evol["⚙️ Evol-Instruct Engine<br/>Depth and Breadth"]
     Prod["📡 Production Anomaly Traces"] --> Noise["🎲 Noise Injector"]

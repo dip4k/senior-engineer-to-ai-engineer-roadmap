@@ -33,6 +33,7 @@
 > "That causes **Context Starvation**. If the vector database returns the top 20 globally similar documents, but all 20 belong to restricted corporate tenants or privileged executive files, an application-layer post-filter strips all 20 results. The LLM receives zero context and responds that no information exists—even though perfectly valid, accessible documents existed at ranks 21 through 40. Furthermore, calculating distance across unauthorized vectors wastes GPU compute and introduces side-channel timing attack vectors."
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph Ingestion["🚀 Asynchronous Document Ingestion Pipeline"]
         RawDocs["⚙️ Unstructured Docs (PDF, HTML, DOCX)"] --> Triage{"🤖 Format Triage & Layout Parser"}
@@ -82,7 +83,7 @@ flowchart TD
 >
 > To solve this economically at a 5-million-page scale:
 > 1. We deploy a **Tiered Classification Gateway**:
->    - 75% of pages are native digital text with simple layouts: we route them to fast coordinate-based extractors (`PyMuPDF`) at \$0.001/page.
+>    - 75% of pages are native digital text with simple layouts: we route them to fast coordinate-based extractors (`PyMuPDF`) at $0.001/page.
 >    - 20% of pages contain tables or multi-column layouts: we route them to a specialized layout-aware parser (such as LayoutLMv3 or Surya) that detects bounding boxes and reconstructs tables into **HTML `<table>` blocks** preserving explicit row and column headers.
 >    - 5% of degraded scans go to an OCR pipeline.
 > 2. This tiered architecture maintains >98% structural table fidelity while slashing ingestion compute costs by over 80% compared to blindly running multimodal Vision LLMs on all 5 million pages."

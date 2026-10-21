@@ -103,6 +103,7 @@ result near 1 → same direction   result near 0 → unrelated
 ### Diagram 1: Preparing the library
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart LR
     D["Documents"] --> C["Split into chunks"]
     C --> E["Embedding model"]
@@ -120,6 +121,7 @@ flowchart LR
 ### Diagram 2: Answering a question
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart LR
     Q["User question"] --> E["Same embedding model"]
     E --> S["Find nearest vectors"]

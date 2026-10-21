@@ -8,6 +8,7 @@
 ## 🗺️ The Three Tracks at a Glance
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart LR
     Start(["👤 You: Software Engineer"])
     Start --> F["⚡ Fast Track<br/>~20 hrs · Tier 1 only"]
@@ -104,6 +105,7 @@ Not sure where to start? Pick your background:
 Reading phases out of order is possible but will leave gaps. Here is the minimal dependency chain:
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart LR
     P00["⚙️ Phase 00<br/>Foundations"] --> P01["📄 Phase 01<br/>Context"]
     P01 --> P02["🔍 Phase 02<br/>Retrieval"]

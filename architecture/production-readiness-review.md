@@ -11,12 +11,13 @@
 In traditional software, a system passes production readiness if unit tests pass, load testing satisfies latency targets, and infrastructure metrics are green. 
 
 In **AI-Native Systems (Software 3.0)**, traditional testing is insufficient. Because Large Language Models and multi-agent workflows are **probabilistic, non-deterministic reasoning engines**, systems rarely fail with loud, reproducible stack traces. Instead, they fail **silently and catastrophically**:
-* A subtle change in user phrasing triggers an infinite tool loop that burns \$2,000 in API tokens in minutes.
+* A subtle change in user phrasing triggers an infinite tool loop that burns $2,000 in API tokens in minutes.
 * A cache stampede overwhelms connection pools when KV-cache prefix hits drop to 0%.
 * An indirect prompt injection buried in an uploaded PDF tricks an agent into exfiltrating database credentials.
 * Model drift causes customer-facing agents to hallucinate pricing commitments that bind the company legally.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     G1["⚡ 1. Resilience & Latency SLAs"]
     G2["🔤 2. Cost & Token Governance"]

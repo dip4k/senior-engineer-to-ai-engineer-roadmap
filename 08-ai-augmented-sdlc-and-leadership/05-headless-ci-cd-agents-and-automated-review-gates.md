@@ -46,6 +46,7 @@ Consider the safety protocol for a commercial airliner:
 - Instead, a separate, certified safety inspector (The Validator) arrives with an independent checklist. The inspector did not perform the repair. They have no emotional attachment to the work. They pressure-test the hydraulic lines and inspect the torque seals.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart LR
     Builder["🛠️ The Builder Agent<br>(Drafts feature code & tests)"] -->|"Submits Pull Request"| PR["📄 Git PR Diff"]
     PR --> Validator["🕵️ The Validator Bot<br>(Independent CI sandbox)"]
@@ -100,6 +101,7 @@ flowchart LR
 * ⚙️ **The Engineering**: Production review engines (e.g., CodeRabbit) operate in four staged layers:
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     Trigger["🚀 1. Webhook PR Trigger"] --> Linters["2. ⚡ Deterministic Linters & SAST<br>(Ruff, Semgrep, Actionlint)"]
     Linters --> AST["3. 🔍 AST & Symbol Investigation<br>(ast-grep maps cross-file callers)"]

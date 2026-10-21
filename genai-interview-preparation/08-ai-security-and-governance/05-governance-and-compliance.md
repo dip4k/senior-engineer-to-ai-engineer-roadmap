@@ -220,6 +220,7 @@ Because the JSON header explicitly specifies the byte offset of each tensor, the
 ### 6. Diagram or Workflow
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     User["👤 1. User Request / Deletion\nGDPR Art 17 / Inference"] --> Gateway["📡 2. Compliance Gateway\nJWT Claims & Trace ID"]
     

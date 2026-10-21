@@ -21,6 +21,7 @@ To maintain 99.95% application availability and predictable cost ceilings, enter
 ## 2. End-to-End System Architecture
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     App["🌐 1. Client Ingress (Web / Microservices)"]
     Quota{"⚖️ 2. Token Bucket Quota (Redis Lua Script)"}

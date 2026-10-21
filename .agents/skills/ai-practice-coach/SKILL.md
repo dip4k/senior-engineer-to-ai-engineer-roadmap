@@ -35,6 +35,7 @@ A model-driven, autonomous AI engineering mentor that guides engineers through a
 The coach guides learners across 8 progressive mastery milestones:
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     M1["🧱 Milestone 1: LLM Silicon, Compute and Tokens<br>(KV-Cache, TTFT/TPS, Memory Bandwidth, Reasoning Tokens)"] --> M2
     M2["📝 Milestone 2: Context Engineering and Compaction<br>(Context AST, Prompt Caching, Sliding Window, Hierarchical Memory)"] --> M3

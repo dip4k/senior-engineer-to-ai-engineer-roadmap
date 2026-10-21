@@ -16,6 +16,7 @@ However, your Chief Information Security Officer (CISO) has issued a strict mand
 ### Architectural Requirements
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph Clients["💻 Client Layer"]
         STDIO(["💻 STDIO Transport<br/>Local Dev Workstation<br/>(Cursor / Claude Desktop)"])

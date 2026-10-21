@@ -51,6 +51,7 @@ P99 TTFT for Legitimate Users: Spiked from 140ms to 32,500ms
 ## 3. The Broken Flow vs. Inoculated Architecture
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph BrokenFlow["⚙️ Broken: Silent Disconnect Flow"]
         ClientA["📱 Browser Client<br>(Closes tab after 8s)"] -.->|TCP FIN / Drop| LB1["⚖️ Ingress Load Balancer<br>(Silently buffers)"]

@@ -157,6 +157,7 @@ Clean enterprise documents cluster tightly around one or two closely related dom
 ### 6. Diagram or Workflow
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     Doc["⚙️ 1. Ingest Raw Doc\nUnsanitized Payload"] --> Reg["⚙️ 2. Regex Engine\nSSN, Cards, IBAN"]
     Reg --> NER["🧠 3. Transformer NER\nNames, Locations, PII"]

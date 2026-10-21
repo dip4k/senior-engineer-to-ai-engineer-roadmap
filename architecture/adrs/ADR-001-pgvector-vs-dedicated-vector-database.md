@@ -34,7 +34,7 @@ The team is divided between two schools of thought:
 
 ### Alternative 3: Managed Serverless Vector Index (Pinecone)
 * **Pros:** Zero cluster maintenance; auto-scaling throughput.
-* **Cons:** High variable cost (\$0.04 to \$0.10 per 1k searches at scale); vendor lock-in; data leaves enterprise VPC boundary, requiring complex security approvals.
+* **Cons:** High variable cost ($0.04 to $0.10 per 1k searches at scale); vendor lock-in; data leaves enterprise VPC boundary, requiring complex security approvals.
 
 ---
 

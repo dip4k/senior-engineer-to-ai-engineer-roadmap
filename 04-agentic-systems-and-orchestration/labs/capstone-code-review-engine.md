@@ -3,6 +3,7 @@
 ### The Multi-Turn Code Review & Refactoring Engine 🔴
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     Orch["👑 REVIEW & REFACTORING ORCHESTRATOR<br>State Machine • SQLite Checkpoint Manager"]
     

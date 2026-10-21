@@ -9,6 +9,7 @@
 ---
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     Reg["📡 1. Regulatory Ingress (EU AI Act & NIST)"]
     Classify["🤖 2. Risk Classifier (Risk Tier Triage)"]
@@ -97,6 +98,7 @@ While the EU AI Act provides the **legal hammer**, two frameworks provide the **
    * Provides concrete checklists for mitigating the top 12 generative AI risks, including prompt injection, hallucination, data poisoning, and IP leakage.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     Legal["🚨 LEGAL COMPLIANCE: EU AI Act\n(What you MUST do under threat of law)"]
     Mgmt["⚙️ MANAGEMENT STANDARD: ISO/IEC 42001\n(How the organization structures AI policies and controls)"]
@@ -114,6 +116,7 @@ flowchart TD
 The EU AI Act entered into force on **August 1, 2024**. Rather than dropping all requirements at once, the European Parliament instituted a phased rollout. As an engineer, you must know exactly which milestone impacts your current sprint backlog.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     M0["📅 Aug 1, 2024\nEntered into Force\n(Clock Starts)"]
     M1["🚫 Feb 2, 2025\n🔴 Prohibited AI Banned\n(Articles 5 and 111)"]
@@ -152,6 +155,7 @@ flowchart TD
 The EU AI Act rejects a one-size-fits-all approach. It categorizes every AI system into one of **four risk tiers**. Your engineering workload depends almost entirely on which bucket your application falls into.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     Start["🚀 New AI Feature / System Conception"] --> Q1{"⚖️ Is it a Prohibited Practice?\n• Social Scoring\n• Workplace Emotion AI\n• Biometric Scraping\n• Subliminal Exploitation"}
     
@@ -235,6 +239,7 @@ flowchart TD
 One of the greatest sources of confusion among software engineers is: *"If I am building an app using Claude 3.7 or GPT-4.5 / o3, am I considered a GPAI provider?"*
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     Lab["🏢 GPAI PROVIDER\n(OpenAI, Anthropic, Google, Meta, Mistral)\n• Trains foundation model\n• Invests > 10^25 FLOPs compute\n• Responsible for base safety and copyright"]
     
@@ -274,6 +279,7 @@ When an enterprise auditor or regulatory inspector knocks on your door, they won
 Here is the 7-pillar technical compliance checklist every AI engineer must build:
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph Pipeline["⚙️ 7-PILLAR COMPLIANCE ENGINE"]
         P1["📄 1. Model and System Cards\n(Versioned markdown docs in git)"]
@@ -321,6 +327,7 @@ flowchart TD
 
 #### The Anti-Pattern: Unchecked Direct Execution
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart LR
     User["👤 User: 'Cancel customer 482's account'"] --> Agent["🤖 Autonomous Agent"]
     Agent --> DB[("🚀 Production DB\nDELETE FROM users")]
@@ -330,6 +337,7 @@ flowchart LR
 
 #### The Pattern: The Dual-Control HITL Gatekeeper
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart LR
     User["👤 User: 'Cancel customer 482'"] --> Agent["🤖 Autonomous Agent"]
     Agent --> Staged["👤 Create Staged Intent\nAction: DELETE\nUser: 482\nReason: Customer request"]
@@ -349,6 +357,7 @@ In modern AI agent architectures, long-term memory is typically implemented usin
 Now comes the nightmare: **GDPR Article 17 (Right to Erasure).** A user submits a formal request: *"Delete all personal data you hold about me within 30 days."*
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph Problem["🛑 THE VECTOR DELETION TRAP"]
         V1["👤 User asks to be forgotten"] --> V2["🔢 Vector indexes (HNSW) use tightly connected graph nodes"]
@@ -723,6 +732,7 @@ namespace EnterpriseAi.Governance
 When engineering leadership decides to implement a responsible AI program, they often get overwhelmed by competing terminology. The industry has converged on **four major frameworks**:
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph BigFour["⚙️ Responsible AI Frameworks"]
         NIST["📐 NIST AI RMF 1.0 and 600-1\n(Operational Risk Lifecycle)"]

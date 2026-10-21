@@ -124,6 +124,7 @@ Why is vector search alone inadequate for enterprise workloads?
 - **Sparse BM25 Strength:** Inverted lexical indices excel at exact keyword frequency, term frequency-inverse document frequency (TF-IDF), and exact phrase matching.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     Q["🔍 User Query"] --> Dense["📐 Dense Vector Search (HNSW)"]
     Q --> Sparse["🔤 Sparse Lexical Search (BM25)"]

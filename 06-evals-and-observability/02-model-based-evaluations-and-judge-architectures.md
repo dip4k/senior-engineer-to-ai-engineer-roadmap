@@ -67,6 +67,7 @@ Overall Score = Passed Criteria / Total Criteria
 Think of an LLM judge not as a creative critic, but as a **strict automated compiler linter with Chain-of-Thought verification**:
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph Ingestion["1. Ingestion"]
         Q["👤 User Query and Context"]
@@ -342,6 +343,7 @@ PASS: Judge is statistically calibrated for production CI/CD gating.
 Below is the distributed trace topology for an automated model-based evaluation runner executing pairwise position-swapped assessments:
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     Runner["⚙️ Pairwise Runner"] --> PairA["📋 Order 1: (Candidate A, Candidate B)"]
     Runner --> PairB["📋 Order 2: (Candidate B, Candidate A)"]
@@ -399,10 +401,10 @@ When deploying model-based judges in continuous integration, track the following
 
 | Evaluation Methodology | Marginal Cost | Latency | Consistency | Nuance & Reasoning | Best Used For |
 |---|---|---|---|---|---|
-| **Exact Match / Regex** | \$0.00 | < 1 ms | 100% | Zero | Level 1 unit assertions, schema validation |
-| **Embedding Cosine Distance** | ~\$0.00002 | 15–30 ms | 100% (Fixed Model) | Low (Semantic proximity only) | Coarse similarity filtering, RAG retrieval relevance |
-| **LLM-as-a-Judge (Binary CoT)** | ~\$0.005–\$0.02 | 1,000–2,500 ms | High (>95% at temp=0) | Deep (Nuance, logic, grounding) | Level 2 CI/CD regression gating, faithfulness |
-| **Human Expert Review** | \$5.00–\$25.00 | Hours to Days | Moderate (60–80% agreement) | Highest | Golden dataset creation, judge calibration |
+| **Exact Match / Regex** | $0.00 | < 1 ms | 100% | Zero | Level 1 unit assertions, schema validation |
+| **Embedding Cosine Distance** | ~$0.00002 | 15–30 ms | 100% (Fixed Model) | Low (Semantic proximity only) | Coarse similarity filtering, RAG retrieval relevance |
+| **LLM-as-a-Judge (Binary CoT)** | ~$0.005–$0.02 | 1,000–2,500 ms | High (>95% at temp=0) | Deep (Nuance, logic, grounding) | Level 2 CI/CD regression gating, faithfulness |
+| **Human Expert Review** | $5.00–$25.00 | Hours to Days | Moderate (60–80% agreement) | Highest | Golden dataset creation, judge calibration |
 
 ---
 

@@ -22,6 +22,7 @@ By completing Phase 01, you will be able to:
 The diagram below illustrates the end-to-end data lifecycle of a production context engineering pipeline:
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     User(["👤 Untrusted Client Request / Task Event"]) --> AST["⚙️ 1. Context AST Compiler<br>(Pydantic v2 Schema, Role Hierarchy & XML Delimiters)"]
     

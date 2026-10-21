@@ -84,9 +84,9 @@ A **Model Cascade** is a distributed inference architecture that dynamically dis
 
 ### Why It Exists & What Problem It Solves
 Foundation models exhibit extreme cost and latency asymmetries:
-- An 8B parameter model running in FP8/bfloat16 on a single NVIDIA A10G costs approximately **\$0.15 per million tokens** (fully amortized) and generates 80–120 tokens/sec.
-- A 70B parameter model requires 2x–4x H100s or cloud API pricing at **\$0.60–\$0.90 per million tokens**.
-- A 400B+ reasoning model (such as DeepSeek-R1 or GPT-4o) costs **\$2.50–\$10.00 per million tokens** and incurs significant Time to First Token (TTFT).
+- An 8B parameter model running in FP8/bfloat16 on a single NVIDIA A10G costs approximately **$0.15 per million tokens** (fully amortized) and generates 80–120 tokens/sec.
+- A 70B parameter model requires 2x–4x H100s or cloud API pricing at **$0.60–$0.90 per million tokens**.
+- A 400B+ reasoning model (such as DeepSeek-R1 or GPT-4o) costs **$2.50–$10.00 per million tokens** and incurs significant Time to First Token (TTFT).
 
 In enterprise production workloads (customer support, internal knowledge search, code documentation, form extraction), **75% to 85% of queries are routine and well-specified**. Blasting 100% of volume to a frontier model burns millions of dollars annually in unnecessary compute. Conversely, forcing all queries through an 8B model results in catastrophic failure on complex reasoning, subtle multi-hop synthesis, or strict regulatory tasks.
 
@@ -177,6 +177,7 @@ CONFIDENCE METRICS COMPARISON ACROSS QUERY TYPES:
 ## 6. Diagram or Workflow
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     Req["📥 Inbound Enterprise Request"] --> PreRoute{"🔢 Stage 1: Fast Pre-Router\n(Embedding Centroid / ModernBERT)"}
 
@@ -215,16 +216,16 @@ Incoming enterprise requests hit **Stage 1 (Pre-Router)**, which uses a 10ms emb
 
 ### Domain Setting: Enterprise Commercial Banking Fraud & Transaction Inquiries
 An enterprise banking platform handles **1,000,000 customer inquiries per day**.
-- **Tier 1 (SLM):** Self-Hosted Llama-3.1-8B-Instruct deployed on 4x NVIDIA A10G instances. Hosting cost = \$1,800/month. Effective token cost = \$0.12 per 1M tokens.
-- **Tier 2 (Frontier):** Managed Claude 3.5 Sonnet / Llama-3.1-70B. API cost = \$3.00 per 1M blended input/output tokens.
+- **Tier 1 (SLM):** Self-Hosted Llama-3.1-8B-Instruct deployed on 4x NVIDIA A10G instances. Hosting cost = $1,800/month. Effective token cost = $0.12 per 1M tokens.
+- **Tier 2 (Frontier):** Managed Claude 3.5 Sonnet / Llama-3.1-70B. API cost = $3.00 per 1M blended input/output tokens.
 
 ### Step-by-Step Processing Trace
 
 #### Case A: Routine Transaction Status Query (8B Handled)
-- **User Query:** *"Why was my debit card transaction of \$42.50 at Trader Joe's declined on October 8th?"*
-- **Context Provided by RAG:** Card Status: Active. Daily Limit: \$500. Decline Code: 51 (Insufficient Funds). Balance on Oct 8: \$12.10.
+- **User Query:** *"Why was my debit card transaction of $42.50 at Trader Joe's declined on October 8th?"*
+- **Context Provided by RAG:** Card Status: Active. Daily Limit: $500. Decline Code: 51 (Insufficient Funds). Balance on Oct 8: $12.10.
 - **Stage 1 Pre-Router:** Intent = `TRANSACTION_DECLINE_STATUS`. Complexity Score = 0.12 (< 0.50 threshold). Route to 8B.
-- **8B Generation:** *"Your transaction of \$42.50 was declined due to insufficient available funds (Decline Code 51). Your balance on October 8th was \$12.10."*
+- **8B Generation:** *"Your transaction of $42.50 was declined due to insufficient available funds (Decline Code 51). Your balance on October 8th was $12.10."*
 - **Logit Telemetry:**
   - Generated Tokens: 28
   - Average Shannon Entropy: `0.24` (Threshold `tau_entropy = 0.65`)
@@ -232,7 +233,7 @@ An enterprise banking platform handles **1,000,000 customer inquiries per day**.
   - Schema Check: N/A (Plain text)
 - **Routing Decision:** Accepted. 
 - **Latency:** 210ms TTFT + TPOT. 
-- **Cost:** \$0.00004.
+- **Cost:** $0.00004.
 
 #### Case B: Multi-Jurisdictional Sanctions & Beneficial Ownership (Escalated)
 - **User Query:** *"Our client is a Cyprus holding company with 25% ownership by an entity registered in the British Virgin Islands whose ultimate beneficiary is an EU national residing in Switzerland. Can we process a wire transfer to an escrow account in Dubai under current OFAC and EU sanctions?"*
@@ -240,7 +241,7 @@ An enterprise banking platform handles **1,000,000 customer inquiries per day**.
 - **Routing Decision:** Immediate escalation to Frontier 70B/400B.
 - **Justification:** Bypassed 8B completely, saving 450ms of wasted compute and eliminating the risk of a high-liability compliance hallucination.
 - **Latency:** 850ms.
-- **Cost:** \$0.0045.
+- **Cost:** $0.0045.
 
 #### Financial Summary Across 1,000,000 Daily Requests:
 - **Baseline (100% Frontier Model):**
@@ -258,11 +259,11 @@ An enterprise banking platform handles **1,000,000 customer inquiries per day**.
 
 | Routing Architecture | Quality Retention vs. Frontier | Latency Impact (p50 / p99) | Compute / Infrastructure Cost | Operational Complexity | Failure Recovery Mode |
 |---|---|---|---|---|---|
-| **Static Frontier (No Cascade)** | 100% (Baseline) | p50: 900ms<br>p99: 2,400ms | Extremely High (\$54,000/mo) | Minimal (Single API client) | API retries / Multi-region failover |
-| **Static Small Model (8B Only)** | 72%–81% (Severe failure on reasoning) | p50: **180ms**<br>p99: **420ms** | **Lowest** (\$1,800/mo) | Low (Self-hosted vLLM) | None (Generates confident hallucinations) |
-| **Predictive Pre-Routing (RouteLLM)** | 96%–98% | p50: 200ms<br>p99: 1,050ms | Very Low (\$12,500/mo) | Moderate (Requires routing classifier maintenance) | Static classification error propagates |
-| **Sequential Fallback Cascade (FrugalGPT)** | **98.5%–99.2%** | p50: 190ms<br>p99: **3,200ms** (High tail penalty!) | Low (\$11,800/mo) | High (Token logit extraction & scoring) | Model 2 evaluates when Model 1 fails |
-| **Speculative Dual-Issue Cascade** | **98.5%–99.2%** | p50: 190ms<br>p99: **1,100ms** (Guaranteed SLA) | Moderate-Low (\$14,200/mo) | Very High (Asynchronous cancellation tokens) | Automatic cancellation of slower branch |
+| **Static Frontier (No Cascade)** | 100% (Baseline) | p50: 900ms<br>p99: 2,400ms | Extremely High ($54,000/mo) | Minimal (Single API client) | API retries / Multi-region failover |
+| **Static Small Model (8B Only)** | 72%–81% (Severe failure on reasoning) | p50: **180ms**<br>p99: **420ms** | **Lowest** ($1,800/mo) | Low (Self-hosted vLLM) | None (Generates confident hallucinations) |
+| **Predictive Pre-Routing (RouteLLM)** | 96%–98% | p50: 200ms<br>p99: 1,050ms | Very Low ($12,500/mo) | Moderate (Requires routing classifier maintenance) | Static classification error propagates |
+| **Sequential Fallback Cascade (FrugalGPT)** | **98.5%–99.2%** | p50: 190ms<br>p99: **3,200ms** (High tail penalty!) | Low ($11,800/mo) | High (Token logit extraction & scoring) | Model 2 evaluates when Model 1 fails |
+| **Speculative Dual-Issue Cascade** | **98.5%–99.2%** | p50: 190ms<br>p99: **1,100ms** (Guaranteed SLA) | Moderate-Low ($14,200/mo) | Very High (Asynchronous cancellation tokens) | Automatic cancellation of slower branch |
 
 ---
 

@@ -22,6 +22,7 @@ This appendix provides reference deployment architectures, query specifications,
 In Microsoft Azure enterprise environments, **Azure AI Search** serves as the managed retrieval engine, providing native two-stage hybrid search, multi-tenant RBAC, and integrated deep cross-attention semantic reranking.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph Stage1["⚡ STAGE 1: HYBRID MULTI-RETRIEVAL (< 30ms)"]
         UQ(["👤 User Query + Entra ID"]) --> PFilter{"🛡️ OData Security Pre-Filter<br>tenant_id eq 'tenant_42'"}
@@ -39,6 +40,7 @@ flowchart TD
 3. **Candidate Output**: Both engines return independent top-50 candidate pools for rank harmonization.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph Stage2["🎯 STAGE 2: RRF FUSION & SEMANTIC RERANKING"]
         Top50["📄 Top 50 Lexical & Dense Candidates"] --> RRF["🎯 Reciprocal Rank Fusion<br>Score = sum #91; 1 / (60 + rank) #93;"]
@@ -126,6 +128,7 @@ In Google Cloud environments, **Vertex AI Search & Grounding** enables hybrid en
 For enterprises operating under strict data sovereignty, financial banking privacy, or defense air-gap requirements, managed hyperscaler clouds may be prohibited. The **Meta Llama Stack (`llama-stack`)** provides an open-weights enterprise retrieval architecture:
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     Agent(["👤 Llama Stack Agent Client"]) --> RAGRouter{"🎯 Agentic RAG Engine<br>(Parametric vs Retrieval)"}
     

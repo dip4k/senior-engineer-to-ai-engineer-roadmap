@@ -200,6 +200,7 @@ FSM State Invariants:
 ### 6. Diagram or Workflow
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     UQ["👤 User Query"] --> QC{"🔀 Adaptive Router"}
     

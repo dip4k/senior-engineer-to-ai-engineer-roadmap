@@ -54,6 +54,7 @@ Instead, separate retrieval into two decoupled, specialized stages:
 2. **Stage 2 (Definitive Evidence Scoring)**: Pass the top-50 fused candidates through a **Cross-Encoder** model that evaluates deep query-document cross-attention, selecting the definitive top-5 evidence chunks.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph Stage1["⚡ STAGE 1: DUAL RETRIEVAL & RRF FUSION (< 25ms)"]
         Q(["👤 User Query"]) --> BM25[("🗄️ Sparse BM25 Index")]
@@ -73,6 +74,7 @@ flowchart TD
 3. **Rank-Harmonic Fusion**: Reciprocal Rank Fusion combines the lists based on positional rank rather than raw score numbers.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph Stage2["🧠 STAGE 2: DEEP CROSS-ATTENTION RERANKING (< 100ms)"]
         Fused["📄 Top-50 Fused Candidates"] --> Cross["🧠 Cross-Encoder Reranker<br>Full token-to-token attention"]
@@ -138,6 +140,7 @@ A document appearing near the top of **both** lists achieves almost double the s
 To design an optimal retrieval pipeline, you must understand the architectural distinction between Bi-Encoders and Cross-Encoders:
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph BiEncoder["⚡ BI-ENCODER (Dual Encoder - Fast & Asymmetric)"]
         Q1(["👤 Query 'Q'"]) --> E1["🧠 Transformer Encoder"]

@@ -282,6 +282,7 @@ public class HybridClientService
 ## 7. Architecture & Telemetry View
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph ClientDevice["👤 Client Workstation / Edge Device"]
         UI["👤 User Interface (Web / Desktop)"] --> Router{"⚙️ Hybrid Edge-Cloud<br/>Decision Router"}

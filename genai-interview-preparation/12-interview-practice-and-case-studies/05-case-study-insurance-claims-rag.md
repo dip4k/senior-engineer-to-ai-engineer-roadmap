@@ -42,6 +42,7 @@ Apex Health Technologies provides automated claims adjudication and member suppo
 ## 3. End-to-End System Architecture
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph Ingestion ["🚀 Asynchronous Ingestion Pipeline (Kafka Driven)"]
         D["📄 50M Policy Pages"] --> Triage{"🤖 Format Triage"}

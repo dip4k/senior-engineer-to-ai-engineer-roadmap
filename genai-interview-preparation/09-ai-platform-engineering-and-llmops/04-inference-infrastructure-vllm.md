@@ -20,7 +20,7 @@
 > 2. **PagedAttention Virtual Memory Management:** Legacy engines pre-allocate contiguous chunks of VRAM for the maximum context length (e.g. 8k tokens), wasting up to 70% of memory to internal and external fragmentation. PagedAttention borrows OS virtual memory paging, dividing the KV-cache into fixed-size physical blocks (e.g. 16 tokens). A **Block Table** maps logical token sequences to non-contiguous physical VRAM blocks on demand, with copy-on-write sharing for common prompt prefixes."
 
 ### 3. Production Latency & Cost Trade-Offs
-> "PagedAttention increases concurrent serving capacity by **2x to 4x on the exact same GPU cluster**, driving down serving costs from \$15/M tokens on commercial APIs to \$1.80/M tokens self-hosted. By pairing PagedAttention with Chunked Prefills (interleaving prefill chunks with decode steps), we prevent p99 decode latency spikes during massive prompt bursts."
+> "PagedAttention increases concurrent serving capacity by **2x to 4x on the exact same GPU cluster**, driving down serving costs from $15/M tokens on commercial APIs to $1.80/M tokens self-hosted. By pairing PagedAttention with Chunked Prefills (interleaving prefill chunks with decode steps), we prevent p99 decode latency spikes during massive prompt bursts."
 
 ### 4. Staff Bottom Line & Failure Mitigation
 > "When designing an inference cluster, disaggregate the Prefill and Decode pools (Splitwise architecture): dedicate compute-heavy H100 nodes to prompt processing and high-bandwidth memory nodes to decode generation, preventing long prompt arrivals from degrading interactive Time-to-First-Token (TTFT) SLAs."
@@ -158,6 +158,7 @@ Think of modern model serving like an **Elevator in a High-Rise Office Tower**:
 - **PagedAttention** is like flexible office seating: instead of reserving an entire private floor for a client who might only bring two employees, the building manager assigns individual desks on demand throughout the building using a central occupancy map.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph Gateway ["📡 Enterprise AI Gateway (Traffic Management)"]
         direction TB

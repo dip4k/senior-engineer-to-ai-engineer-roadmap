@@ -4,7 +4,7 @@
 
 > **Standardized Execution Boundary**: JSON-RPC 2.0 Schemas + Tool Discovery Registry + ABAC Policy Engine + Human-in-the-Loop Step-Up Gates  
 > 
-> [🔙 Back to Phase 03: Tools & Model Context Protocol](../phase-03/) • [🧪 All Practice Labs](README.md) • [⚒️ AgentForge MCP Core](../agent-forge/agent_forge/mcp/) • [📓 Interactive Colab Inspector](../notebooks/03_mcp_client_and_tool_inspector.ipynb)
+> [🔙 Back to Phase 03: Tools & Model Context Protocol](../03-tools-and-model-context-protocol/) • [🧪 All Practice Labs](README.md) • [⚒️ AgentForge MCP Core](../agent-forge/agent_forge/mcp/) • [📓 Interactive Colab Inspector](../notebooks/03_mcp_client_and_tool_inspector.ipynb)
 
 ---
 
@@ -20,6 +20,7 @@ In production enterprise systems, this approach creates catastrophic vulnerabili
 This lab delivers a production-grade **Model Context Protocol (MCP) Tool Execution Engine** governed by an **Attribute-Based Access Control (ABAC) Policy Engine**. It exposes strongly-typed tools via standardized JSON-RPC 2.0 schemas, enforces automated dollar-limit safety tiers, routes high-value transactions to Human-in-the-Loop (HITL) approval, and strictly denies unauthorized administrative operations.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     classDef default fill:none,stroke:#4a5568,stroke-width:2px;
     classDef highlight fill:none,stroke:#3182ce,stroke-width:2px;

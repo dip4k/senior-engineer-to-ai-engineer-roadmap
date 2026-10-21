@@ -70,6 +70,7 @@ Imagine constructing a high-speed transit network across multiple cities:
 - Local contractors build their station platforms (Domain Adapters) to click directly into the existing rails.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph Governance["⚙️ THE FOUR PILLARS OF HYBRID AI GOVERNANCE"]
         P1["📜 1. Machine Contracts<br>(AGENT.md & OpenAPI 3.1)"]
@@ -126,6 +127,7 @@ ENTERPRISE CAPABILITY ACCELERATOR INTERFACE CONTRACT
 * ⚠️ **What happens if you skip this?**: Every department builds separate RAG pipelines, burning millions on duplicate vector databases and conflicting vendor contracts.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph Accelerator["⚙️ ENTERPRISE CAPABILITY ACCELERATOR"]
         Core["⚙️ Shared Cognitive Platform Core<br>(Ingestion, Hybrid Search, OTel, Caching)"]

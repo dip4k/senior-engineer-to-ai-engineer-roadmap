@@ -12,6 +12,7 @@ In senior and staff technical interviews for Artificial Intelligence Engineering
 6. **Advanced Speculative Decoding:** Deploying **Medusa heads** and **EAGLE feature-level draft verification** to accelerate token generation without the memory overhead of a separate draft model.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph Overview["⚙️ Advanced Agentic Orchestration & Next-Gen Serving Architecture"]
         direction TB
@@ -51,6 +52,7 @@ When building agents for enterprise applications (e.g., enterprise ERPs, e-comme
 Instead of hardcoding every tool schema into the system prompt, we implement **Dynamic Tool Retrieval (Tool RAG)**:
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph Offline ["🛠️ Phase 1: Offline Tool Registration & Vector Indexing"]
         direction LR
@@ -98,6 +100,7 @@ As tasks become complex, a single "God Agent" suffers from **context pollution**
 #### The Three Production Multi-Agent Topologies:
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph Topologies["🤖 Multi-Agent Collaboration Topologies"]
         direction TB
@@ -210,6 +213,7 @@ In modern transformer architectures, inference consists of two mathematically in
    - **Memory-Bandwidth-Bound (GEMV):** Extremely low arithmetic intensity. Emitting a single token requires reading the entire model weight tensor from High Bandwidth Memory (HBM) into compute cores. Tensor Cores sit mostly idle waiting on memory transfer.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph Colocated["⚙️ Co-Located Serving Contention (Standard Engine)"]
         direction TB
@@ -251,7 +255,7 @@ flowchart TD
 ### Core Engineering Problem Solved
 Enterprises frequently customize models for specific departments: legal contract drafting, clinical medical coding, SQL generation, and code translation. Full fine-tuning or deploying 100 distinct models creates massive operational waste:
 - 100 models × 70B parameters × 2 bytes (FP16) = 14,000 GB of VRAM.
-- Requires dozens of 8x H100 nodes costing over \$150,000 per month just for idle capacity.
+- Requires dozens of 8x H100 nodes costing over $150,000 per month just for idle capacity.
 
 ### The Multi-LoRA Solution (S-LoRA & Punica)
 Because Parameter-Efficient Fine-Tuning freezes the base model weights $W_0$ and trains only small rank-decomposed adapter matrices $A$ and $B$:

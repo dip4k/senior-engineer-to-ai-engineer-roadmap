@@ -12,13 +12,13 @@
 
 | Lab | Name | Core Architectural Pattern | Target Phase Hub | Verification Command |
 | :--- | :--- | :--- | :--- | :--- |
-| **Lab 01** | [Multi-Tenant Hybrid RAG](lab-01-multi-tenant-hybrid-rag.md) | Dense HNSW + Sparse BM25 + RRF ($k=60$) + Tenant Pre-Filtering | [Phase 02: Retrieval & Knowledge Systems](../phase-02/) | `python scripts/verify_lab.py --lab 1` |
-| **Lab 02** | [Tool Execution with MCP](lab-02-tool-execution-with-mcp.md) | JSON-RPC 2.0 Discovery + ABAC Policy Engine + HITL Approval | [Phase 03: Tools & Model Context Protocol](../phase-03/) | `python scripts/verify_lab.py --lab 2` |
-| **Lab 03** | [Stateful Agent Orchestration](lab-03-stateful-agent-orchestration.md) | Event-Sourced Write-Ahead Log (WAL) + State Rehydration | [Phase 04: Agentic Systems & Orchestration](../phase-04/) | `python scripts/verify_lab.py --lab 3` |
-| **Lab 04** | [Agent Failure Defense](lab-04-agent-failure-defense.md) | Dual-Phase Streaming Token Bucket (Acquire/Settle) + TPM/RPM | [Phase 01: Prompt Engineering](../phase-01/) / [Phase 07](../phase-07/) | `python scripts/verify_lab.py --lab 4` |
-| **Lab 05** | [AI Observability & Tracing](lab-05-ai-observability-tracing.md) | OpenTelemetry GenAI Semantic Conventions (`gen_ai.*`) | [Phase 06: Evals & Observability](../phase-06/) / [Phase 07](../phase-07/) | `python scripts/verify_lab.py --lab 5` |
-| **Lab 06** | [Dual-LLM Quarantine Defenses](lab-06-dual-llm-quarantine-guardrails.md) | Unprivileged Ingestion DMZ + Privilege Separation + ABAC | [Phase 05: AI Security & Guardrails](../phase-05/) | `python scripts/verify_lab.py --lab 6` |
-| **Lab 07** | [Hybrid ML Fairness & XAI](lab-07-hybrid-ml-fairness-and-explainability.md) | Tabular Risk Scoring + 4/5ths Bias Audit + SHAP Attributions | [Phase 05: AI Security](../phase-05/) / [Phase 06: Evals](../phase-06/) | `python scripts/verify_lab.py --lab 7` |
+| **Lab 01** | [Multi-Tenant Hybrid RAG](lab-01-multi-tenant-hybrid-rag.md) | Dense HNSW + Sparse BM25 + RRF ($k=60$) + Tenant Pre-Filtering | [Phase 02: Retrieval & Knowledge Systems](../02-rag-and-knowledge-systems/) | `python scripts/verify_lab.py --lab 1` |
+| **Lab 02** | [Tool Execution with MCP](lab-02-tool-execution-with-mcp.md) | JSON-RPC 2.0 Discovery + ABAC Policy Engine + HITL Approval | [Phase 03: Tools & Model Context Protocol](../03-tools-and-model-context-protocol/) | `python scripts/verify_lab.py --lab 2` |
+| **Lab 03** | [Stateful Agent Orchestration](lab-03-stateful-agent-orchestration.md) | Event-Sourced Write-Ahead Log (WAL) + State Rehydration | [Phase 04: Agentic Systems & Orchestration](../04-agentic-systems-and-orchestration/) | `python scripts/verify_lab.py --lab 3` |
+| **Lab 04** | [Agent Failure Defense](lab-04-agent-failure-defense.md) | Dual-Phase Streaming Token Bucket (Acquire/Settle) + TPM/RPM | [Phase 01: Prompt Engineering](../01-prompt-and-context-engineering/) / [Phase 07](../07-production-deployment-and-llmops/) | `python scripts/verify_lab.py --lab 4` |
+| **Lab 05** | [AI Observability & Tracing](lab-05-ai-observability-tracing.md) | OpenTelemetry GenAI Semantic Conventions (`gen_ai.*`) | [Phase 06: Evals & Observability](../06-evals-and-observability/) / [Phase 07](../07-production-deployment-and-llmops/) | `python scripts/verify_lab.py --lab 5` |
+| **Lab 06** | [Dual-LLM Quarantine Defenses](lab-06-dual-llm-quarantine-guardrails.md) | Unprivileged Ingestion DMZ + Privilege Separation + ABAC | [Phase 05: AI Security & Guardrails](../05-ai-security-and-guardrails/) | `python scripts/verify_lab.py --lab 6` |
+| **Lab 07** | [Hybrid ML Fairness & XAI](lab-07-hybrid-ml-fairness-and-explainability.md) | Tabular Risk Scoring + 4/5ths Bias Audit + SHAP Attributions | [Phase 05: AI Security](../05-ai-security-and-guardrails/) / [Phase 06: Evals](../06-evals-and-observability/) | `python scripts/verify_lab.py --lab 7` |
 
 ---
 
@@ -27,6 +27,7 @@
 The 7 labs together form the foundational layers of a hardened enterprise AI runtime:
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     classDef default fill:none,stroke:#4a5568,stroke-width:2px;
     classDef highlight fill:none,stroke:#3182ce,stroke-width:2px;

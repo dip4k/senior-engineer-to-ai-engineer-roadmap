@@ -178,6 +178,7 @@ When scanning tool arguments and LLM prompts, any continuous alphanumeric token 
 ### 6. Diagram or Workflow
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     LLM["🧠 1. LLM Tool Proposal\nTool: 'run_sql' or 'run_python'"] --> Guard["🛡️ 2. Pre-Execution Guardrail\nPydantic Bounds & NeMo"]
     Guard --> ABAC["⚖️ 3. ABAC Policy Engine\nSubject, Resource, Action, Env"]

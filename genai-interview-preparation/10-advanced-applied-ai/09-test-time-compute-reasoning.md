@@ -9,6 +9,7 @@ For years, foundation model capability scaled primarily through pre-training: in
 The modern frontier centers on **Inference-Time Scaling (Test-Time Compute)**: allowing models to spend variable computational budgets during the inference phase itself. Instead of predicting the next token in a single greedy or nucleus pass, the model generates internal reasoning tokens (often thousands of "thinking" tokens), explores multiple solution hypotheses, verifies intermediate steps, backtracks upon detecting contradictions, and only then produces the user-facing response.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph Traditional ["🔤 1. Traditional Next-Token Autoregressive Generation"]
         direction LR
@@ -50,6 +51,7 @@ To solve this, systems evaluate intermediate candidate steps using reward models
    - If an engineer asks a model to solve a distributed concurrency deadlock, the PRM evaluates Step 1 (thread identification), Step 2 (lock ordering analysis), and Step 3 (mutex contention). If Step 3 violates protocol, the system assigns a negative score immediately, prunes that branch, and backtracks to explore an alternative path.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph ORM ["🧠 Outcome Reward Model (ORM): Flawed End-State Feedback"]
         direction LR

@@ -199,7 +199,13 @@ def check_file(path: Path, run_code: bool) -> tuple[list[Finding], dict]:
         if lang != "mermaid":
             continue
         diagram_count += 1
-        head = code.strip().splitlines()[0].strip() if code.strip() else ""
+        raw_lines = [ln.strip() for ln in code.strip().splitlines() if ln.strip()]
+        head = ""
+        for ln in raw_lines:
+            if ln.startswith("%%") or ln.startswith("---") or ln.startswith("config:"):
+                continue
+            head = ln
+            break
         if head.startswith(("flowchart", "graph")):
             n = flowchart_nodes(code)
             if n > MAX_NODES:

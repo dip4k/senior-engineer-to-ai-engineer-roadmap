@@ -4,7 +4,7 @@
 
 > **Production Gateway Defense**: Dual-Phase Streaming Token Bucket + Upfront Token Reservation + Post-Stream Settlement + TPM/RPM Throttling  
 > 
-> [🔙 Back to Phase 01: Prompt & Context Engineering](../phase-01/) • [🔙 Back to Phase 07: Production Deployment](../phase-07/) • [🧪 All Practice Labs](README.md) • [⚒️ AgentForge Gateway Core](../agent-forge/agent_forge/gateway/) • [📓 Interactive Colab Defense](../notebooks/05_token_bucket_and_failure_defense.ipynb)
+> [🔙 Back to Phase 01: Prompt & Context Engineering](../01-prompt-and-context-engineering/) • [🔙 Back to Phase 07: Production Deployment](../07-production-deployment-and-llmops/) • [🧪 All Practice Labs](README.md) • [⚒️ AgentForge Gateway Core](../agent-forge/agent_forge/gateway/) • [📓 Interactive Colab Defense](../notebooks/05_token_bucket_and_failure_defense.ipynb)
 
 ---
 
@@ -18,6 +18,7 @@ In production generative AI applications, rate limiting differs fundamentally fr
 This lab delivers an enterprise-grade **Dual-Phase Token Bucket Limiter** designed specifically for streaming LLM workloads. It reserves estimated tokens *before* streaming begins (`acquire`), settles the delta once exact token counts are known (`settle`), and enforces hard per-tenant ceilings across both Requests Per Minute (RPM) and Tokens Per Minute (TPM).
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     classDef default fill:none,stroke:#4a5568,stroke-width:2px;
     classDef highlight fill:none,stroke:#3182ce,stroke-width:2px;

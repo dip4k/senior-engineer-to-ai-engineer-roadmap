@@ -71,6 +71,7 @@ For engineers looking for an end-to-end conceptual overview before diving into t
 If you stepped away from AI engineering in early 2024 and returned today, you wouldn't just find smarter models—you would find an entirely different engineering discipline:
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart LR
     subgraph Y2024["Early 2024: Prompt Alchemy"]
         A1["📄 Unstructured Prompts<br>('Please return valid JSON')"] --> B1["⬛ Monolithic Black Box LLM<br>(Raw text completion)"]
@@ -128,6 +129,7 @@ flowchart LR
 The curriculum progresses systematically from silicon and hardware inference realities up to multi-agent orchestration and engineering leadership:
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     S0["🧱 **Phase 00: Foundations and Tokens**<br>• Hardware Physics • KV-Cache VRAM • Thinking Tokens"] --> S1
     S1["📝 **Phase 01: Context Engineering**<br>• Context AST • Token Budgeting • Schema Masking"] --> S2
@@ -287,6 +289,7 @@ In addition to the 9 curriculum phases, this repository provides battle-tested e
 The curriculum maps directly to the seven primary enterprise AI architectural archetypes, supported by comprehensive system designs and deep-dive use case blueprints:
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph Knowledge["1. Knowledge and Tool Layer"]
         A1["🔍 Enterprise Grounded Search<br>(Phases 01, 02, 05)"]
@@ -336,6 +339,7 @@ flowchart TD
 Modern AI systems engineering relies on open, standardized protocols rather than proprietary walled gardens:
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph S1["Anthropic and Protocols"]
         B1["🧠 Claude 4 and Claude Code CLI"] --> B2["⚡ Model Context Protocol (MCP)"]

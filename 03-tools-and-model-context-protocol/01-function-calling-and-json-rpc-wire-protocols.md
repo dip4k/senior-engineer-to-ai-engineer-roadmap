@@ -48,6 +48,7 @@ The single-turn tool invocation loop establishes a clear boundary between model 
 ### Stage 1: Context Preparation & Inference
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     User(["👤 1. User Request"]) --> Host["💻 Host Application"]
     Host --> ContextEngine["⚡ 2. Context Engine"]
@@ -74,6 +75,7 @@ flowchart TD
 ### Stage 2: Gateway Interception & Execution Plane
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     TokenStream["📄 1. Token Stream (tool_calls)"] --> Dispatcher["⚡ 2. Tool Dispatcher"]
     Dispatcher --> Validator{"🛡️ 3. Pydantic Validator"}

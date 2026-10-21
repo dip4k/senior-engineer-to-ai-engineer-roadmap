@@ -53,6 +53,7 @@ Do not view search as querying a single database table.
 View search as **Dual Coordinate Retrieval**: querying two fundamentally different mathematical spaces in parallel:
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     Q(["👤 User Query:<br>'Audit server SKU-90812 under NDA'"]) --> BM25[("🗄️ Lexical Inverted Index<br>(Exact term match 'SKU-90812')")]
     Q --> HNSW[("🗄️ Semantic Vector Graph<br>(Conceptual recall 'server compliance')")]
@@ -134,6 +135,7 @@ HNSW is the multi-dimensional geometric equivalent of a Skip List:
 - **Lower Graph Layers**: Contain progressively denser clusters of vectors with tight neighborhood links.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph MultiLayer["🗺️ HNSW MULTI-LAYER SKIP LIST TRAVERSAL"]
         L2["🚄 Layer 2: Express Highway<br>Sparse entry nodes with long geometric jumps"]
@@ -153,6 +155,7 @@ flowchart TD
 3. **Local Base Graph**: The search enters Layer 0, where all vectors reside, to perform fine-grained beam search.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart LR
     subgraph BaseGraph["🔍 LAYER 0: LOCAL BEAM SEARCH NEIGHBORHOOD"]
         Entry["📍 Candidate Node"] --- N1["📍 Neighbor A"]

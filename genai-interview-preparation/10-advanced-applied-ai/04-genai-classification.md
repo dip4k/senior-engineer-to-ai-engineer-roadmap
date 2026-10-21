@@ -29,7 +29,7 @@
 > "To engineer high-reliability enterprise classification:
 > 1. **Model Architecture:** Benchmark a fine-tuned encoder (DeBERTa-v3) against an LLM. An encoder delivers sub-20ms latency and stable logits at 1/50th the hosting cost of an LLM.
 > 2. **Probability Calibration:** Deep networks are notoriously overconfident. We calibrate logits using **Platt Scaling (Temperature Scaling)** on held-out validation data to minimize Expected Calibration Error (ECE).
-> 3. **Selective Abstention (The Reject Option):** When calibrated confidence falls in the uncertainty band (0.40 to 0.75), or when financial liability exceeds \$25,000, the system automatically **abstains** and dispatches the claim to a human adjuster.
+> 3. **Selective Abstention (The Reject Option):** When calibrated confidence falls in the uncertainty band (0.40 to 0.75), or when financial liability exceeds $25,000, the system automatically **abstains** and dispatches the claim to a human adjuster.
 > 4. **Drift Observability:** Track Population Stability Index (PSI) to detect input feature drift and concept drift in production."
 
 ### 3. Senior Bottom-Line
@@ -64,8 +64,8 @@ Predicted: Standard    $0                  $250 (Rework cost)    $50,000 (Loss!)
 Predicted: Incomplete  $50 (Customer delay)$0                    $50,000 (Loss!)
 Predicted: Fraud       $100 (Adjuster rev) $100 (Adjuster rev)   $0 (Loss averted!)
 ```
-- **False Negative on Fraud (Predicting Standard when Fraudulent):** `Cost = \$50,000`.
-- **False Positive on Fraud (Predicting Fraud when Standard):** `Cost = \$100` (one hour of adjuster review).
+- **False Negative on Fraud (Predicting Standard when Fraudulent):** `Cost = $50,000`.
+- **False Positive on Fraud (Predicting Fraud when Standard):** `Cost = $100` (one hour of adjuster review).
 - Therefore, the optimal decision boundary must be heavily shifted to prioritize **Fraud Recall over Fraud Precision**.
 
 ---
@@ -128,6 +128,7 @@ Decision =  ├── Immediate Fraud Escalation (if P(Fraud) >= τ_fraud_low)
 - **Class C (Suspected Fraud - 1%):** An immediate red alert requiring supervisor escalation.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     Claim["📄 Incoming Claim Record"] --> Model["⚙️ Fine-Tuned Classifier\n(DistilBERT / LLaMA-LoRA)"]
     Model --> Calib["📐 Temperature Calibration\n(Platt Scaling: z / T_cal)"]
@@ -156,10 +157,10 @@ A nationwide auto insurer handles 250,000 glass and collision repair claims per 
 ### Step 1: Baseline Architecture Comparison
 - **Option A (Prompting GPT-4o):**
   - Latency: 1,400ms per claim.
-  - Cost: 250,000 claims * 800 tokens * \$5.00 / 1M tokens ~= **\$1,000/day -> \$365,000/year** in API bills!
+  - Cost: 250,000 claims * 800 tokens * $5.00 / 1M tokens ~= **$1,000/day -> $365,000/year** in API bills!
 - **Option B (Fine-Tuned DeBERTa-v3-Large on 2x A10G GPUs):**
   - Latency: **18ms per claim**.
-  - Cost: 2 cloud GPUs = **\$1,500/month -> \$18,000/year**.
+  - Cost: 2 cloud GPUs = **$1,500/month -> $18,000/year**.
   - **Decision:** Fine-Tuned DeBERTa selected on latency, cost, and output calibration.
 
 ### Step 2: Imbalanced Training & Asymmetric Cost Thresholding
@@ -180,9 +181,9 @@ During training on 100,000 historical claims:
 |---|---|---|---|---|---|
 | **Heuristic Regex / Rule Engine** | **<1ms** | Negligible | Poor (Binary 0/1) | Manual weighting | Very Poor (Brittle) |
 | **Traditional ML (XGBoost on Tabular)**| 2ms–5ms | Low (CPU instances) | Good (Tree calibration)| High (Scale pos weight) | Fails on unstructured text narratives |
-| **Fine-Tuned Small Encoder (DeBERTa)**| **15ms–25ms** | Low (1–2 GPUs: ~\$1.5k/mo) | **Highest (Platt scaling)**| **High (Focal loss / class weights)**| **Excellent** |
-| **LLM + Prompt Engineering (GPT-4o)** | 800ms–2000ms | Extreme (~\$30k/mo) | Poor (Uncalibrated logprobs)| Moderate | Highest (Broad contextual reasoning) |
-| **LLM with Constrained JSON Output** | 400ms–800ms | High (Self-hosted 8B: ~\$4k/mo)| Moderate | Moderate | High |
+| **Fine-Tuned Small Encoder (DeBERTa)**| **15ms–25ms** | Low (1–2 GPUs: ~$1.5k/mo) | **Highest (Platt scaling)**| **High (Focal loss / class weights)**| **Excellent** |
+| **LLM + Prompt Engineering (GPT-4o)** | 800ms–2000ms | Extreme (~$30k/mo) | Poor (Uncalibrated logprobs)| Moderate | Highest (Broad contextual reasoning) |
+| **LLM with Constrained JSON Output** | 400ms–800ms | High (Self-hosted 8B: ~$4k/mo)| Moderate | Moderate | High |
 
 ---
 
@@ -233,8 +234,8 @@ A classifier deployed in production degrades over time due to two distinct pheno
 - **Interviewer's Goal:** Testing bridge between machine learning math and business economics.
 - **Candidate Delivery:**
   > "Under binary classification between Normal (`Y=0`) and Fraud (`Y=1`):
-  > Let `C_FP` be the cost of a False Positive (\$100 manual review cost).
-  > Let `C_FN` be the cost of a False Negative (\$50,000 unrecovered fraud loss).
+  > Let `C_FP` be the cost of a False Positive ($100 manual review cost).
+  > Let `C_FN` be the cost of a False Negative ($50,000 unrecovered fraud loss).
   > By Bayesian Decision Theory, to minimize expected financial loss, we classify as Fraud whenever the expected loss of predicting Normal exceeds the expected loss of predicting Fraud:
   > `P(Fraud) * C_FN >= (1 - P(Fraud)) * C_FP`.
   > Solving for threshold `tau`:

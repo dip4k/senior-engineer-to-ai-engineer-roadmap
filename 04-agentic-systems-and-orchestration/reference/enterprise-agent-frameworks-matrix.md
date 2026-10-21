@@ -67,6 +67,7 @@ The production evolution of OpenAI's experimental Swarm project.
 Use this decision logic when evaluating frameworks for enterprise initiatives:
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     Start{"🏢 Primary Tech Stack & Infrastructure?"}
     

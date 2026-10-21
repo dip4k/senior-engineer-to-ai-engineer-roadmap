@@ -122,6 +122,7 @@ A **compaction pipeline** is an automated series of progressive reductions that 
 #### Diagram 1: The 4-Tier Compaction Escalation Pipeline
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     Req["📥 Incoming Context<br>(Tokens > Target Budget?)"] -->|Under Budget| Run["🚀 Dispatch to LLM"]
     Req -->|Over Budget| T1["🧹 Tier 1: Pruning<br>(Minify JSON, strip nulls, cap arrays)"]

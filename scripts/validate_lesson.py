@@ -129,6 +129,8 @@ def check_latex(content: str) -> Gate:
     clean = re.sub(r"```[\s\S]*?```", "", clean)
     # Strip inline code spans so backticked variables/code are not flagged
     clean = re.sub(r"`[^`\n]+`", "", clean)
+    # Strip currency expressions so monetary amounts ($0.00, $500, $15k, etc.) are not mistaken for LaTeX
+    clean = re.sub(r"\$[\d,]+(?:\.\d+)?(?:[kKmMbB]|/month|/day|/year|/page|/query|/s|/PR|/test)?", "", clean)
     for pattern in LATEX_PATTERNS:
         if pattern.search(clean):
             return Gate("Zero-LaTeX", False, f"found pattern {pattern.pattern!r}")

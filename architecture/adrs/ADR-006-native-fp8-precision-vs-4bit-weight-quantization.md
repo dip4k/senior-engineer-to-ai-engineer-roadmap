@@ -29,6 +29,7 @@ The engineering organization is evaluating two primary quantization paths:
 ## Hardware Execution Flow Comparison
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph INT4["⚙️ 4-Bit Weight-Only Scheme"]
         W4["💾 INT4 Compressed Weights (VRAM)"] --> Dequant["⚙️ Register Dequantization Engine<br>(Unpack INT4 → Convert to FP16)"]

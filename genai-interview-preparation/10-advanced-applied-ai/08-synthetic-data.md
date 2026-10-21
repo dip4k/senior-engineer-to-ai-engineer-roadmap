@@ -232,6 +232,7 @@ Generated pairs pass through four consecutive gates:
 ## 6. Diagram or Workflow
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     Seed["🌱 Golden Seed Bank\n(100 Verified Human Tasks)"] --> Mutate{"⚙️ Evol-Instruct Mutator\n(Teacher Model)"}
 

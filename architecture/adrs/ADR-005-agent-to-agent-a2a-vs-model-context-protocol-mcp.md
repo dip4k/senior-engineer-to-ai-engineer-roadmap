@@ -31,6 +31,7 @@ Attempting to solve both problems with a single protocol leads to catastrophic a
 ## Architectural Protocol Boundary Diagram
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph Horizontal["⚙️ Horizontal A2A Federation Layer"]
         AgentA["🤖 Client Triage Agent<br>(Customer Operations)"] <-->|"A2A Task Envelope<br>(Task State • Capability Card • SLAs)"| AgentB["💳 Domain Specialist Agent<br>(Billing and Financial Ledger)"]

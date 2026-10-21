@@ -4,7 +4,7 @@
 
 > **Durable Agent Runtime**: Event-Sourced Write-Ahead Log (WAL) + State Rehydration + Deterministic Crash Replay + Session Checkpointing  
 > 
-> [🔙 Back to Phase 04: Agentic Systems & Orchestration](../phase-04/) • [🧪 All Practice Labs](README.md) • [⚒️ AgentForge Runtime Core](../agent-forge/agent_forge/runtime/) • [📓 Interactive Colab Replay](../notebooks/04_stateful_agent_and_wal_replay.ipynb)
+> [🔙 Back to Phase 04: Agentic Systems & Orchestration](../04-agentic-systems-and-orchestration/) • [🧪 All Practice Labs](README.md) • [⚒️ AgentForge Runtime Core](../agent-forge/agent_forge/runtime/) • [📓 Interactive Colab Replay](../notebooks/04_stateful_agent_and_wal_replay.ipynb)
 
 ---
 
@@ -20,6 +20,7 @@ In enterprise cloud environments, this in-memory design leads to severe producti
 This lab delivers an enterprise-grade **Stateful Agent Event Store** built on the **Write-Ahead Log (WAL)** and **Event Sourcing** architectural patterns. Every state transition is appended to an immutable log *before* taking subsequent actions, enabling deterministic crash rehydration, session replay, and full auditability.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     classDef default fill:none,stroke:#4a5568,stroke-width:2px;
     classDef highlight fill:none,stroke:#3182ce,stroke-width:2px;

@@ -125,6 +125,7 @@ During cache lookup, the vector database applies a **mandatory hard pre-filter**
 - **Enterprise Semantic Cache is a Biometric Safe Inside a Specific Room:** You can only enter Room 402 if you have the keycard for Room 402 (`tenant_id`), and once inside, the safe only opens if the handprint (`query_vector`) matches above 98% certainty.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     Req["👤 User Query + JWT"] --> Auth["🔒 Extract Tenant ID & Roles"]
     Auth --> Hash["🏷️ Compute Context Signature:\nHash(Tenant_ID + Role + Doc_Version)"]
@@ -244,12 +245,12 @@ If a malicious user submits an adversarial prompt that causes the LLM to halluci
 - **Interviewer's Goal:** Probing knowledge of unit economics and latency budgeting.
 - **Candidate Delivery:**
   > "A semantic cache lookup is not free: it requires:
-  > 1. One embedding model forward pass (~15ms on GPU, \$0.00002).
+  > 1. One embedding model forward pass (~15ms on GPU, $0.00002).
   > 2. One vector index lookup in Redis/Qdrant (~3ms).
   > If the cache misses, we have added **18ms of pure latency overhead** to the subsequent RAG pipeline!
   > Economically:
   > - An LLM completion costs ~\`0.005–`0.02.
-  > - An embedding query costs ~\$0.00002.
+  > - An embedding query costs ~$0.00002.
   > - If cache hit rate is **above 5%**, the cost savings on LLM generation tokens massively outweigh the embedding lookup costs.
   > - However, if cache hit rate is <2%, the system is paying an 18ms latency tax on every request for zero benefit, and semantic caching should be disabled."
 
@@ -413,7 +414,7 @@ if __name__ == "__main__":
 ## K. Revision Notes (Rapid-Recall Deck)
 
 ### Key Takeaways
-1. **Semantic Caching Replaces Exact Hash:** Uses vector proximity to catch rephrasings; drops latency to sub-20ms and token costs to \$0.
+1. **Semantic Caching Replaces Exact Hash:** Uses vector proximity to catch rephrasings; drops latency to sub-20ms and token costs to $0.
 2. **Never Cache Naked Vectors:** Always partition cache keys by `Tenant_ID + Role_Hash + Corpus_Version_Hash`.
 3. **The Cosine Cliff:** Setting threshold `tau < 0.96` introduces semantic false positives (confusing affirmative and negative queries).
 4. **Invalidate by Namespacing:** Increment the corpus version hash to invalidate all historical cached responses instantly without expensive index scans.

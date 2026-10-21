@@ -280,6 +280,7 @@ Where:
 ## 6. Diagram or Workflow
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     subgraph HostDomain ["⚙️ 1. Trusted Client & Host Domain"]
         direction LR

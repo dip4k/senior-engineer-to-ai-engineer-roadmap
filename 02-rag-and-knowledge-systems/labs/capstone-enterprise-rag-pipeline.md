@@ -19,6 +19,7 @@ Build a standalone, production-grade **Enterprise Multi-Tenant Hybrid RAG Pipeli
 ## 🏛️ Pipeline System Architecture
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart TD
     Query(["👤 User Query + Tenant Auth Context"]) --> PreFilter{"🛡️ 1. Query-Time Metadata Filter"}
     PreFilter --> ParallelRet[("🗄️ 2. Parallel BM25 & Dense Retrieval")]

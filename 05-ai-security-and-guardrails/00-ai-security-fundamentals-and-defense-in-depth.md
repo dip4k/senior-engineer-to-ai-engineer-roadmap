@@ -69,6 +69,7 @@ The cook reads the scroll from top to bottom. The cook does not know who wrote w
 * ⚠️ **What happens if you skip this?** If the model controls its loop, an injected prompt hijacks the control plane and runs unauthorized tools.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart LR
     subgraph Traditional["⚙️ Deterministic System"]
         Code["📄 Compiled Program (Code)"] --> CPU["⚙️ CPU Execution"]
@@ -96,6 +97,7 @@ flowchart LR
 Because language models cannot guarantee code-data separation internally, enterprise software must enforce **trust boundaries** outside the model:
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}} }%%
 flowchart LR
     Ingress["👤 Untrusted Ingress<br/>User Chat and Webhooks"] --> Gateway["🛡️ Security Gateway<br/>Delimiters and Canaries"]
     Gateway --> Reasoning["🧠 Reasoning Zone<br/>LLM Inference Core"]

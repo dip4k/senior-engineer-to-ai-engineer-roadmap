@@ -342,7 +342,7 @@ The following section presents three realistic interview assessment forms based 
 
 #### Detailed Interviewer Assessment Notes:
 > **1. Scope & Capacity:**
-> Jordan did not clarify document volume, QPS, or latency requirements. When prompted, Jordan assumed we could *"just pass all relevant PDFs directly into an LLM with a 1-million token context window."* When I pointed out that sending 200 pages per request would cost \$4.00 per query and take 12 seconds of latency, Jordan pivoted to LangChain defaults without calculating memory or storage footprints.
+> Jordan did not clarify document volume, QPS, or latency requirements. When prompted, Jordan assumed we could *"just pass all relevant PDFs directly into an LLM with a 1-million token context window."* When I pointed out that sending 200 pages per request would cost $4.00 per query and take 12 seconds of latency, Jordan pivoted to LangChain defaults without calculating memory or storage footprints.
 >
 > **2. Ingestion & Retrieval:**
 > Recommended fixed character chunking (1,000 characters with 100 character overlap). When asked how this handles multi-page financial balance sheets and nested tables, Jordan admitted the tables would be split across chunks, but claimed *"modern embeddings understand fragmented tables naturally."* This is incorrect; split tables lose column headers and destroy numerical grounding.
